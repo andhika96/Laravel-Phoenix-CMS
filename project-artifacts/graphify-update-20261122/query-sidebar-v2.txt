@@ -1,0 +1,33 @@
+Graph: D:/Laragon/www/laravel-13-phoenix/graphify-out/graph.json (21767 nodes) | Traversal: BFS depth=2 | Start: ['RequestQueryMemo', 'get_menus_with_category_v2()', 'get_menus_with_category_v1()', '.sidebarParentAccess()', '.category()', 'get()', 'MenuSeeder', 'withUploadRetry()', 'v20Types()'] | 179 nodes found
+
+[!] TRUNCATED: showing 28 of 179 nodes (~1000-token budget). The answer may be among the 151 cut nodes — raise the token budget to 7152 to get all 179 (CLI: --budget 7152, MCP: token_budget=7152) or narrow the query (e.g. context_filter=['call'], or get_node for a specific symbol).
+
+NODE RequestQueryMemo [src=app/Support/RequestQueryMemo.php loc=L9 community=app/Helper]
+NODE get_menus_with_category_v2() [src=app/Helper/Common.php loc=L1235 community=app/Helper]
+NODE get_menus_with_category_v1() [src=app/Helper/Common.php loc=L1021 community=app/Helper]
+NODE .sidebarParentAccess() [src=app/Models/Awesome_Admin/Custom_Permissions.php loc=L24 community=app/Helper]
+NODE .category() [src=app/Models/Article/Article.php loc=L28 community=app/Models/Awesome_Admin]
+NODE get() [src=public/js/pagebuilder_elementor_v24/widget-registry.js loc=L198 community=public/js/pagebuilder_elementor_v24]
+NODE MenuSeeder [src=database/seeders_new/MenuSeeder.php loc=L6 community=database/seeders_new]
+NODE withUploadRetry() [src=resources/js/filemanager_v2/data/live.js loc=L119 community=resources/js/filemanager_v2/data]
+NODE v20Types() [src=tests/pagebuilder-v24-widget-runtime-parity.test.mjs loc=L21 community=tests]
+NODE Account [src=app/Models/Awesome_Admin/Account.php loc=L20 community=app/Helper]
+NODE Common.php [src=app/Helper/Common.php loc=L1 community=app/Helper]
+NODE Illuminate\Database\Seeder [src= loc= community=database/seeders_new]
+NODE Account.php [src=app/Models/Awesome_Admin/Account.php loc=L1 community=app/Models/Awesome_Admin]
+NODE live.js [src=resources/js/filemanager_v2/data/live.js loc=L1 community=resources/js/filemanager_v2/data]
+NODE Custom_Permissions [src=app/Models/Awesome_Admin/Custom_Permissions.php loc=L12 community=app/Http/Controllers/Web/Awesome_Admin]
+NODE Article [src=app/Models/Article/Article.php loc=L11 community=app/Http/Controllers/Web/Article]
+NODE Illuminate\Database\Eloquent\Relations\BelongsTo [src= loc= community=app/Models/Awesome_Admin]
+NODE .remember() [src=app/Support/RequestQueryMemo.php loc=L11 community=app/Helper]
+NODE uploadFile() [src=resources/js/filemanager_v2/data/live.js loc=L323 community=resources/js/filemanager_v2/data]
+NODE pagebuilder_elementor_v24/widget-registry.js [src=public/js/pagebuilder_elementor_v24/widget-registry.js loc=L1 community=public/js/pagebuilder_elementor_v24]
+NODE Parent_Menu_BE_JSON.php [src=app/Models/Awesome_Admin/Parent_Menu_BE_JSON.php loc=L1 community=app/Models/Awesome_Admin]
+NODE pagebuilder-v24-widget-runtime-parity.test.mjs [src=tests/pagebuilder-v24-widget-runtime-parity.test.mjs loc=L1 community=tests]
+NODE Article_Status.php [src=app/Models/Article/Article_Status.php loc=L1 community=app/Models/Awesome_Admin]
+NODE .get() [src=app/Support/RequestQueryMemo.php loc=L16 community=app/Helper]
+NODE .store() [src=app/Support/RequestQueryMemo.php loc=L21 community=app/Helper]
+NODE checkTotalAccessViewMenuPermissionForMenuCategoryV1() [src=app/Helper/Common.php loc=L2257 community=app/Helper]
+NODE checkTotalAccessViewMenuPermissionForMenuV1() [src=app/Helper/Common.php loc=L2314 community=app/Helper]
+NODE checkUserViewMenuAccessPermissionForMenuV1() [src=app/Helper/Common.php loc=L2355 community=app/Helper]
+... (truncated — 151 more nodes cut by ~1000-token budget. Narrow with context_filter=['call'] or use get_node for a specific symbol)

@@ -1,0 +1,253 @@
+{
+  "import_stubs_with_existing_source": [
+    "app_models_awesome_admin_roles",
+    "app_models_awesome_admin_language",
+    "app_models_awesome_admin_site_config",
+    "app_models_awesome_admin_smtp_service",
+    "app_models_awesome_admin_sub_menu_be_json",
+    "app_models_awesome_admin_category_menu_be_json",
+    "app_models_awesome_admin_themes",
+    "app_models_awesome_admin_theme_settings",
+    "app_models_notification_lpnotification",
+    "app_models_awesome_admin_smtp",
+    "app_http_resources_article_publicarticleresource",
+    "app_http_requests_account_updateforuseraccountrequest",
+    "app_http_requests_account_checkdataaccountrequest",
+    "app_support_article_articletemplateoptions",
+    "app_http_requests_awesome_admin_submitrolerequest",
+    "app_http_resources_user_userprofileresource",
+    "app_http_requests_account_addaccountrequest",
+    "app_http_requests_account_editaccountrequest",
+    "app_events_cms_userregistered",
+    "app_events_cms_userupdated",
+    "app_http_resources_manage_coverimage_managecoverimagelistresource",
+    "app_http_resources_manage_coverimage_managecoverimageeditresource",
+    "app_models_coverimage_coverimage",
+    "app_http_requests_coverimage_addcoverimagerequest",
+    "app_http_requests_coverimage_editcoverimagerequest",
+    "app_http_middleware_workflowaccess",
+    "app_models_workflow_workflow",
+    "app_models_workflow_workflowrun",
+    "app_support_workflow_workflowgraph",
+    "app_http_controllers_web_awesome_admin_awesome_admin_language_controller",
+    "app_http_controllers_web_awesome_admin_awesome_admin_permission_controller",
+    "app_http_controllers_web_filemanagerv2_filemanagerv2pagecontroller",
+    "app_http_controllers_web_pagebuilderelementor_pagebuilderelementorpublishedpagecontroller",
+    "app_http_controllers_web_pagebuilderelementorv24_formdatasetcontroller",
+    "app_http_controllers_web_pagebuilderelementorv24_moduleassetcontroller",
+    "app_http_controllers_web_pagebuilderelementorv24_pagebuilderelementorv24controller",
+    "app_http_controllers_web_pagebuilderelementorv24_sharedassetcontroller"
+  ],
+  "false_self_calls_removed": [
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L18",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_bootstrap"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L23",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_profiles"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L28",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_settings"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L57",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_savesettings"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L80",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_browse"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L90",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_folders"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L110",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_rename"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L123",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_move"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L137",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_togglestar"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L163",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_upload"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L179",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_startupload"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L203",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_beginfolderuploadbatch"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L215",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_completefolderuploadbatch"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L227",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_completeupload"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L232",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_cancelupload"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L243",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_delete"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L256",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_deletepreview"
+    },
+    {
+      "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+      "line": "L267",
+      "node": "app_http_controllers_api_v2_filemanagerv2controller_filemanagerv2controller_deletemany"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/StorageSettingsController.php",
+      "line": "L53",
+      "node": "app_http_controllers_web_awesome_admin_storagesettingscontroller_storagesettingscontroller_save"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/StorageSettingsController.php",
+      "line": "L84",
+      "node": "app_http_controllers_web_awesome_admin_storagesettingscontroller_storagesettingscontroller_test"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/StorageSettingsController.php",
+      "line": "L100",
+      "node": "app_http_controllers_web_awesome_admin_storagesettingscontroller_storagesettingscontroller_activate"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/StorageSettingsController.php",
+      "line": "L109",
+      "node": "app_http_controllers_web_awesome_admin_storagesettingscontroller_storagesettingscontroller_remove"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/StorageSettingsController.php",
+      "line": "L117",
+      "node": "app_http_controllers_web_awesome_admin_storagesettingscontroller_storagesettingscontroller_response"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Event/Event_Controller.php",
+      "line": "L100",
+      "node": "app_http_controllers_web_event_event_controller_event_controller_register"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Event/Event_Controller.php",
+      "line": "L122",
+      "node": "app_http_controllers_web_event_event_controller_event_controller_cancel"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Manage_Article/Manage_Article_Controller.php",
+      "line": "L627",
+      "node": "app_http_controllers_web_manage_article_manage_article_controller_manage_article_controller_delete"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Manage_CoverImage/Manage_CoverImage_Controller.php",
+      "line": "L462",
+      "node": "app_http_controllers_web_manage_coverimage_manage_coverimage_controller_manage_coverimage_controller_delete"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Manage_Event/Manage_Event_Controller.php",
+      "line": "L355",
+      "node": "app_http_controllers_web_manage_event_manage_event_controller_manage_event_controller_canceloccurrence"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Manage_Event/Manage_Event_Controller.php",
+      "line": "L380",
+      "node": "app_http_controllers_web_manage_event_manage_event_controller_manage_event_controller_markattendance"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L86",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_directoryexists"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L108",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_read"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L113",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_readstream"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L127",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_deletedirectory"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L135",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_createdirectory"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L142",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_setvisibility"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L155",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_mimetype"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L160",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_lastmodified"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L165",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_filesize"
+    },
+    {
+      "source": "app/Services/CmsStorage/MediaAdapter.php",
+      "line": "L173",
+      "node": "app_services_cmsstorage_mediaadapter_mediaadapter_listcontents"
+    },
+    {
+      "source": "app/Services/FileManagerV2/FileManagerV2Storage.php",
+      "line": "L510",
+      "node": "app_services_filemanagerv2_filemanagerv2storage_filemanagerv2storage_move"
+    },
+    {
+      "source": "app/Services/FileManagerV2/FileManagerV2Storage.php",
+      "line": "L553",
+      "node": "app_services_filemanagerv2_filemanagerv2storage_filemanagerv2storage_makedirectory"
+    },
+    {
+      "source": "app/Services/FileManagerV2/FileManagerV2Storage.php",
+      "line": "L1146",
+      "node": "app_services_filemanagerv2_filemanagerv2storage_filemanagerv2storage_delete"
+    }
+  ]
+}

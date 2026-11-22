@@ -1,0 +1,265 @@
+{
+  "count": 99,
+  "verified": [
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/StorageSettingsController.php",
+      "target": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+      "line": 31,
+      "relation": "references"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+      "target": "public/assets/css/cms/storage-settings.css",
+      "line": 6,
+      "relation": "references_stylesheet"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+      "target": "resources/views/components/notice-toast.blade.php",
+      "line": 13,
+      "relation": "includes"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+      "target": "routes/breadcrumbs.php",
+      "line": 14,
+      "relation": "references"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+      "target": "resources/views/awesome_admin/storage/destination-summary.blade.php",
+      "line": 136,
+      "relation": "includes"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+      "target": "resources/views/awesome_admin/storage/editor.blade.php",
+      "line": 176,
+      "relation": "includes"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+      "target": "resources/views/awesome_admin/storage/details.blade.php",
+      "line": 177,
+      "relation": "includes"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+      "target": "resources/views/awesome_admin/storage/confirmation.blade.php",
+      "line": 178,
+      "relation": "includes"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+      "target": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "line": 184,
+      "relation": "references"
+    },
+    {
+      "source": "routes/api.php",
+      "target": "routes/api/route_v1_account.php",
+      "line": 16,
+      "relation": "includes"
+    },
+    {
+      "source": "routes/api.php",
+      "target": "routes/api/route_v1_manage_article.php",
+      "line": 21,
+      "relation": "includes"
+    },
+    {
+      "source": "routes/api.php",
+      "target": "routes/api/route_v1_manage_event.php",
+      "line": 22,
+      "relation": "includes"
+    },
+    {
+      "source": "routes/api.php",
+      "target": "routes/api/route_v1_file_manager.php",
+      "line": 26,
+      "relation": "includes"
+    },
+    {
+      "source": "routes/api/route_v1_file_manager.php",
+      "target": "routes/shared/route_file_manager.php",
+      "line": 9,
+      "relation": "includes"
+    },
+    {
+      "source": "routes/web.php",
+      "target": "routes/web/route_manage_article.php",
+      "line": 21,
+      "relation": "includes"
+    },
+    {
+      "source": "routes/web.php",
+      "target": "routes/web/route_manage_event.php",
+      "line": 23,
+      "relation": "includes"
+    },
+    {
+      "source": "routes/web.php",
+      "target": "routes/web/route_awesome_admin.php",
+      "line": 26,
+      "relation": "includes"
+    },
+    {
+      "source": "routes/web/route_assets.php",
+      "target": "app/Http/Controllers/Web/CmsMediaController.php",
+      "line": 12,
+      "relation": "references"
+    },
+    {
+      "source": "routes/web/route_awesome_admin.php",
+      "target": "app/Http/Controllers/Web/Awesome_Admin/StorageSettingsController.php",
+      "line": 7,
+      "relation": "references"
+    },
+    {
+      "source": "routes/web/route_filemanager_v2.php",
+      "target": "routes/shared/route_file_manager.php",
+      "line": 21,
+      "relation": "includes"
+    }
+  ],
+  "vue_options": [
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "computed",
+      "name": "filters",
+      "line": 28
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "computed",
+      "name": "visibleProfiles",
+      "line": 38
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "computed",
+      "name": "candidateProfile",
+      "line": 50
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "computed",
+      "name": "detailProfile",
+      "line": 54
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "selectPrevious",
+      "line": 99
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "changeTab",
+      "line": 103
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "restoreFocus",
+      "line": 108
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "preventBusyDismiss",
+      "line": 114
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "openDetails",
+      "line": 121
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "fromDetails",
+      "line": 127
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "openEditor",
+      "line": 146
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "isActiveRevision",
+      "line": 155
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "canActivate",
+      "line": 159
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "isTesting",
+      "line": 163
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "stepStatus",
+      "line": 167
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "showNotice",
+      "line": 171
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "testDate",
+      "line": 179
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "testStatus",
+      "line": 183
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "saveProfile",
+      "line": 187
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "testConnection",
+      "line": 198
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "changeProfile",
+      "line": 202
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "confirmChange",
+      "line": 213
+    },
+    {
+      "source": "public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js",
+      "section": "methods",
+      "name": "submitStorage",
+      "line": 220
+    }
+  ]
+}

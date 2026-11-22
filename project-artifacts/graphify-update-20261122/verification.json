@@ -1,0 +1,39 @@
+{
+  "root": "D:\\Laragon\\www\\laravel-13-phoenix",
+  "mode": "incremental-local-AST",
+  "changed_code_files": 105,
+  "pruned_sources": [
+    "routes/experimentalFeaturesWeb.php",
+    "routes/experimentalFeaturesWebv2.php",
+    "routes/filemanager_v2.php",
+    "routes/pagebuilder_elementor_public.php",
+    "routes/pagebuilder_elementor_v24.php",
+    "routes/workflow.php"
+  ],
+  "ast_corpus_files": 1708,
+  "metadata_files": 79,
+  "changed_metadata_files": 4,
+  "before_nodes": 21355,
+  "before_edges": 37737,
+  "nodes": 21767,
+  "edges": 38853,
+  "communities": 1570,
+  "unchanged_nodes_preserved": 20539,
+  "literal_scope_checks": 20,
+  "vue_options_members": 23,
+  "import_stubs_skipped": 37,
+  "false_self_calls_removed": 42,
+  "duplicate_ids": 0,
+  "duplicate_edges": 0,
+  "dangling_edges": 0,
+  "source_hash_mismatch": 0,
+  "unaffected_nodes_lost": 0,
+  "source_and_staged_git_status_unchanged": true,
+  "confidence": {
+    "AMBIGUOUS": 1,
+    "EXTRACTED": 37493,
+    "INFERRED": 1359
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261122\\backup_20261122_134430\\graphify-out",
+  "graph_sha256": "25cce00053ef734a62b4b9dfca6a1f4e9ac3b574248d3f178d508e96a41a30fd"
+}
