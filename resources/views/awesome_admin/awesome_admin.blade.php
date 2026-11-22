@@ -132,6 +132,15 @@
 				</div>
 
 				<div class="col-6 col-md-3 col-xl-2">
+					<a href="{{ route('cms.admin.awesome_admin.storage') }}" class="text-decoration-none">
+						<div class="d-block mb-2">
+							<i class="fad fa-database fa-3x" aria-hidden="true"></i>
+						</div>
+						<span class="lead">{{ t('Storage Settings') }}</span>
+					</a>
+				</div>
+
+				<div class="col-6 col-md-3 col-xl-2">
 					<a href="{{ url('awesome_admin/language') }}" class="text-decoration-none">
 						<div class="d-block mb-2">
 							<i class="fad fa-language fa-3x"></i>

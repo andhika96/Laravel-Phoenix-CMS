@@ -9,6 +9,9 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+    # Resolve managed media before the public/storage link can serve an older copy.
+    RewriteRule ^storage/(articles|avatars|ckfinder|coverimage|events|favicons|gallery|icons|images|page_themes|photos|site-logo|slideshow|thumbnail|filemanager|filemanager_v2)(/|$) index.php [L,NC]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$

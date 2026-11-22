@@ -2,6 +2,7 @@
 
 namespace App\Models\Awesome_Admin;
 
+use App\Support\RequestQueryMemo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -37,4 +38,11 @@ class Page_Theme_Setting extends Model
 	protected $casts = [
 		'page_theme_options' => 'array',
 	];
+
+	public static function findForUri($uri): ?self
+	{
+		$setting = RequestQueryMemo::remember([self::class, $uri], static fn () => self::where('uri', $uri)->first());
+
+		return $setting ? clone $setting : null;
+	}
 }

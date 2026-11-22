@@ -1,0 +1,46 @@
+{
+  "url": "http://127.0.0.1:18737/awesome_admin/storage",
+  "engine": "Chrome 158.0.8127.36",
+  "screens": [
+    {
+      "viewport": 1440,
+      "profileFont": "13px",
+      "controlFonts": [
+        "13px"
+      ],
+      "minControlHeight": 34,
+      "columns": 3,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": 1024,
+      "profileFont": "14px",
+      "controlFonts": [
+        "14px"
+      ],
+      "minControlHeight": 35,
+      "columns": 2,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": 390,
+      "profileFont": "13.45px",
+      "controlFonts": [
+        "13.45px"
+      ],
+      "minControlHeight": 44,
+      "columns": 1,
+      "horizontalOverflow": false
+    }
+  ],
+  "navigations": [],
+  "pageErrors": [],
+  "verified": [
+    "Actual Phoenix Aurora layout, breadcrumbs and Vue rendering",
+    "Aligned location, test status and action rows at all measured widths",
+    "Local and S3 filters, combined search, empty state",
+    "Native detail, add, edit and confirmation modals, Escape and focus restoration",
+    "Real AJAX Test Connection for Local Laravel with progress and shared Phoenix Notice",
+    "Keyboard tabs, active and previous storage, failed profile blocks activation, canceled confirmation"
+  ]
+}

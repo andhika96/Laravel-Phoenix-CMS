@@ -1,0 +1,120 @@
+{
+ "additionalProperties": false,
+ "createOnlyProperties": [
+  "/properties/CustomerManagedKeyIdentifier"
+ ],
+ "definitions": {
+  "Tag": {
+   "additionalProperties": false,
+   "properties": {
+    "Key": {
+     "description": "Tag key.",
+     "maxLength": 128,
+     "minLength": 1,
+     "type": "string"
+    },
+    "Value": {
+     "description": "Tag value.",
+     "maxLength": 256,
+     "minLength": 0,
+     "type": "string"
+    }
+   },
+   "required": [
+    "Key",
+    "Value"
+   ],
+   "type": "object"
+  }
+ },
+ "description": "Creates an app bundle to collect data from an application using AppFabric.",
+ "handlers": {
+  "create": {
+   "permissions": [
+    "appfabric:CreateAppBundle",
+    "appfabric:GetAppBundle",
+    "appfabric:TagResource",
+    "appfabric:ListTagsForResource",
+    "iam:CreateServiceLinkedRole",
+    "kms:CreateGrant",
+    "kms:DescribeKey",
+    "kms:Encrypt",
+    "kms:Decrypt",
+    "kms:GenerateDataKey",
+    "kms:RetireGrant"
+   ]
+  },
+  "delete": {
+   "permissions": [
+    "appfabric:GetAppBundle",
+    "appfabric:ListTagsForResource",
+    "appfabric:DeleteAppBundle"
+   ]
+  },
+  "list": {
+   "permissions": [
+    "appfabric:ListAppBundles"
+   ]
+  },
+  "read": {
+   "permissions": [
+    "appfabric:GetAppBundle",
+    "appfabric:ListTagsForResource"
+   ]
+  },
+  "update": {
+   "permissions": [
+    "appfabric:GetAppBundle",
+    "appfabric:TagResource",
+    "appfabric:UntagResource",
+    "appfabric:ListTagsForResource"
+   ]
+  }
+ },
+ "primaryIdentifier": [
+  "/properties/Arn"
+ ],
+ "properties": {
+  "Arn": {
+   "description": "The Amazon Resource Name (ARN) of the app bundle.",
+   "maxLength": 1011,
+   "minLength": 1,
+   "pattern": "^arn:.+$",
+   "type": "string"
+  },
+  "CustomerManagedKeyIdentifier": {
+   "description": "The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use to encrypt the application data. If this is not specified, an AWS owned key is used for encryption.",
+   "maxLength": 1011,
+   "minLength": 1,
+   "pattern": "arn:.+$|^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+   "type": "string"
+  },
+  "Tags": {
+   "description": "A map of the key-value pairs of the tag or tags to assign to the resource.",
+   "insertionOrder": false,
+   "items": {
+    "$ref": "#/definitions/Tag"
+   },
+   "maxItems": 50,
+   "minItems": 0,
+   "type": "array"
+  }
+ },
+ "readOnlyProperties": [
+  "/properties/Arn"
+ ],
+ "replacementStrategy": "delete_then_create",
+ "tagging": {
+  "cloudFormationSystemTags": false,
+  "permissions": [
+   "appfabric:TagResource",
+   "appfabric:UntagResource",
+   "appfabric:ListTagsForResource"
+  ],
+  "tagOnCreate": true,
+  "tagProperty": "/properties/Tags",
+  "tagUpdatable": true,
+  "taggable": true
+ },
+ "typeName": "AWS::AppFabric::AppBundle"
+}

@@ -1,0 +1,440 @@
+.storage-settings,
+.storage-dialog {
+    --storage-ink: var(--ph-text-main, var(--bs-body-color));
+    --storage-muted: var(--ph-text-muted, var(--bs-secondary-color));
+    --storage-border: var(--ph-border-color, var(--bs-border-color));
+    --storage-accent: var(--ph-theme-primary, var(--bs-primary));
+    --storage-accent-ink: color-mix(in srgb, var(--storage-accent) 42%, var(--storage-ink));
+    --storage-accent-surface: var(--ph-theme-primary-subtle, color-mix(in srgb, var(--storage-accent) 11%, transparent));
+    --storage-neutral-surface: color-mix(in srgb, var(--storage-ink) 5%, transparent);
+    --storage-control: max(34px, 2.5em);
+    font: inherit;
+}
+
+.storage-settings[v-cloak] {
+    display: none !important;
+}
+
+.storage-breadcrumb .breadcrumb {
+    margin-bottom: 0;
+}
+
+.storage-heading,
+.storage-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+}
+
+.storage-heading {
+    margin-top: 0.9rem;
+    margin-bottom: 0.7rem;
+}
+
+.storage-settings :is(h1, h2, h3) {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.storage-settings h1 {
+    font-size: 1.65em;
+}
+
+.storage-settings h2 {
+    margin-bottom: 0.24rem;
+    font-size: 1.17em;
+}
+
+.storage-muted,
+.storage-location {
+    color: var(--storage-muted);
+    overflow-wrap: anywhere;
+}
+
+.storage-settings :is(.btn, .nav-link, .form-control, .form-select) {
+    min-height: var(--storage-control);
+    font-size: inherit;
+}
+
+.storage-settings :is(.btn, .nav-link, .form-control, .form-select):focus-visible {
+    outline: 2px solid var(--storage-accent);
+    outline-offset: 2px;
+}
+
+.storage-tabs {
+    --bs-nav-underline-gap: 1.25rem;
+    --bs-nav-underline-link-active-color: var(--storage-accent-ink);
+    --bs-nav-underline-border-width: 2px;
+    border-bottom: 1px solid var(--storage-border);
+}
+
+.storage-tabs .nav-link {
+    margin-bottom: -1px;
+    padding: 0.54rem 0.1rem;
+    color: var(--storage-muted);
+}
+
+.storage-tabs .nav-link.active {
+    color: var(--storage-accent-ink);
+    border-bottom-color: var(--storage-accent);
+}
+
+.storage-section-heading {
+    padding: 1.25rem 0 1rem;
+    border-bottom: 1px solid var(--storage-border);
+}
+
+.storage-search {
+    position: relative;
+    flex: 0 1 15rem;
+}
+
+.storage-search i {
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    top: 50%;
+    color: var(--storage-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.storage-search .form-control {
+    padding-inline-start: 2.05rem;
+}
+
+.storage-catalog {
+    display: grid;
+    grid-template-columns: minmax(8.5rem, 9.25rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.4rem;
+    padding: 1.05rem 0 1.75rem;
+}
+
+.storage-filter {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.storage-filter .storage-filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.43rem 0.72rem;
+    border-color: transparent;
+    color: var(--storage-ink);
+    text-align: start;
+    white-space: nowrap;
+}
+
+.storage-filter .storage-filter-button:hover {
+    background: var(--storage-neutral-surface);
+}
+
+.storage-filter .storage-filter-button[aria-pressed="true"],
+.storage-profile-actions .storage-details-button:hover {
+    color: var(--storage-accent-ink);
+    background: var(--storage-accent-surface);
+}
+
+.storage-filter .storage-filter-button[aria-pressed="true"] {
+    font-weight: 650;
+}
+
+.storage-count {
+    color: var(--storage-muted);
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
+}
+
+.storage-grid-area {
+    container: storage-profile-grid / inline-size;
+    min-width: 0;
+}
+
+.storage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+@container storage-profile-grid (min-width: 520px) {
+    .storage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container storage-profile-grid (min-width: 795px) {
+    .storage-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.storage-profile {
+    --storage-card-padding: 0.95rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-width: 0;
+    border-radius: 0.55rem;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--storage-ink) 5%, transparent);
+}
+
+.storage-profile-active {
+    border-color: color-mix(in srgb, var(--storage-accent) 36%, var(--storage-border));
+}
+
+.storage-profile-heading,
+.storage-destination-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.68rem;
+    min-width: 0;
+}
+
+.storage-profile-heading {
+    min-height: 3.75rem;
+    padding: var(--storage-card-padding) var(--storage-card-padding) 0;
+}
+
+.storage-profile-title {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.storage-profile-title h3 {
+    font-size: 1.035em;
+}
+
+.storage-provider {
+    display: inline-grid;
+    flex: 0 0 2.35rem;
+    place-items: center;
+    height: 2.35rem;
+    border-radius: 0.55rem;
+    background: var(--storage-neutral-surface);
+    color: var(--storage-ink);
+    font-size: 1.1em;
+}
+
+.storage-provider-s3 {
+    background: var(--storage-accent-surface);
+    color: var(--storage-accent-ink);
+}
+
+.storage-role {
+    padding: 0.18rem 0.48rem;
+    border-radius: 0.35rem;
+    background: var(--storage-neutral-surface);
+    color: var(--storage-ink);
+    font-size: 0.91em;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.storage-role-active {
+    color: var(--storage-accent-ink);
+    background: var(--storage-accent-surface);
+}
+
+.storage-role-active i {
+    margin-inline-end: 0.14rem;
+    color: var(--storage-accent);
+    font-size: 0.52em;
+    vertical-align: 0.16em;
+}
+
+.storage-profile-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.78rem;
+    padding: 0.85rem var(--storage-card-padding) 0.8rem;
+}
+
+.storage-location-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.17rem;
+    min-height: 3.3rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.37rem;
+    background: var(--storage-neutral-surface);
+}
+
+.storage-location-label,
+.storage-test time {
+    font-size: 0.93em;
+}
+
+.storage-location {
+    color: var(--storage-ink);
+}
+
+.storage-test,
+.storage-test-result {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.storage-test {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.6rem;
+}
+
+.storage-test-result {
+    font-weight: 600;
+}
+
+.storage-test time {
+    white-space: nowrap;
+}
+
+.storage-profile-actions,
+.storage-switch-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.4rem;
+}
+
+.storage-profile-actions {
+    justify-content: space-between;
+    padding: 0.5rem var(--storage-card-padding);
+    border-top: 1px solid var(--storage-border);
+}
+
+.storage-profile-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-inline: 0.48rem;
+}
+
+.storage-profile-actions .storage-test-button {
+    justify-content: center;
+    min-width: 7.85rem;
+    border-color: var(--storage-border);
+}
+
+.storage-profile-actions .storage-details-button {
+    border-color: transparent;
+    color: var(--storage-accent-ink);
+    font-weight: 650;
+}
+
+.storage-details-button i {
+    font-size: 0.82em;
+}
+
+.storage-empty {
+    padding: 2rem 1rem;
+    border: 1px dashed var(--storage-border);
+    border-radius: 0.55rem;
+    text-align: center;
+}
+
+.storage-empty i {
+    margin-bottom: 0.6rem;
+    color: var(--storage-muted);
+}
+
+.storage-settings {
+    max-width: 55rem;
+}
+
+.storage-setting {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 0.65rem 1.15rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--storage-border);
+}
+
+.storage-setting h3 {
+    margin-bottom: 0.27rem;
+}
+
+.storage-destination {
+    max-width: 25rem;
+}
+
+.storage-switch-actions {
+    margin-top: 0.6rem;
+}
+
+.storage-details-fields {
+    display: grid;
+    grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr);
+    gap: 0.5rem 0.75rem;
+    margin: 1rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--storage-border);
+}
+
+.storage-details-fields dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.storage-dialog .storage-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.storage-dialog .storage-form-note {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .storage-catalog,
+    .storage-setting {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .storage-catalog {
+        gap: 0.85rem;
+    }
+
+    .storage-filter {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .storage-settings {
+        --storage-control: max(44px, 2.75em);
+    }
+
+    .storage-search {
+        flex-basis: 100%;
+    }
+
+    .storage-section-heading {
+        padding-top: 1rem;
+        gap: 0.65rem;
+    }
+
+    .storage-count {
+        display: none;
+    }
+
+    .storage-dialog .storage-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,0 +1,42 @@
+(() => {
+    const settings = document.getElementById('storage-settings');
+    if (!settings) return;
+
+    const driver = document.getElementById('storage-driver');
+    if (driver) {
+        const s3Fields = document.getElementById('storage-s3-fields');
+        const localHelp = document.getElementById('storage-local-help');
+        driver.addEventListener('change', () => {
+            const usesS3 = driver.value === 's3';
+            s3Fields.hidden = !usesS3;
+            s3Fields.disabled = !usesS3;
+            localHelp.hidden = usesS3;
+        });
+    }
+
+    const search = document.getElementById('storage-search');
+    const profiles = [...settings.querySelectorAll('[data-storage-profile]')];
+    search.addEventListener('input', () => {
+        const term = search.value.trim().toLocaleLowerCase();
+        profiles.forEach(profile => {
+            profile.hidden = !profile.textContent.toLocaleLowerCase().includes(term);
+        });
+        document.getElementById('storage-search-empty').hidden = profiles.some(profile => !profile.hidden);
+    });
+
+    settings.addEventListener('submit', event => {
+        const confirmation = event.target.dataset.confirm;
+        if (confirmation && !window.confirm(confirmation)) {
+            event.preventDefault();
+            return;
+        }
+        if (event.submitter instanceof HTMLButtonElement) {
+            event.submitter.disabled = true;
+            if (event.submitter.dataset.busy) event.submitter.textContent = event.submitter.dataset.busy;
+        }
+    });
+
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) settings.querySelectorAll('button[type="submit"]').forEach(button => { button.disabled = false; });
+    });
+})();

@@ -1,0 +1,136 @@
+ M app/Helper/Common.php
+ M app/Helper/Helper.php
+ M app/Http/Controllers/Api/V2/FileManagerV2Controller.php
+ M app/Http/Controllers/Web/Account/Account_Controller.php
+ M app/Http/Controllers/Web/Article/ArticleFrontendController.php
+ M app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Config_Controller.php
+ M app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Role_Controller.php
+ M app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php
+ M app/Http/Controllers/Web/Event/Event_Controller.php
+ M app/Http/Controllers/Web/Homepage/Homepage_Controller.php
+ M app/Http/Controllers/Web/Manage_Article/ManageArticleTemplateController.php
+ M app/Http/Controllers/Web/Manage_Article/Manage_Article_Controller.php
+ M app/Http/Controllers/Web/Manage_CoverImage/Manage_CoverImage_Controller.php
+ M app/Http/Controllers/Web/Manage_Event/Manage_Event_Controller.php
+ M app/Http/Controllers/Web/Workflow/WorkflowController.php
+ M app/Http/Middleware/ArunaPermission.php
+ M app/Http/Requests/Article/EditCategoryRequest.php
+ M app/Http/Requests/Event/EventCategoryRequest.php
+ M app/Http/Resources/Manage_Article/ManageArticleListResource.php
+ M app/Http/Resources/Manage_Article/ManageArticleListWidgetResource.php
+ M app/Http/Resources/Manage_Event/EventOccurrenceResource.php
+ M app/Http/Resources/User/UserListResource.php
+ M app/Models/Article/Article_Status.php
+ M app/Models/Awesome_Admin/Account.php
+ M app/Models/Awesome_Admin/Custom_Permissions.php
+ M app/Models/Awesome_Admin/Page_Theme_Setting.php
+ M app/Models/Awesome_Admin/Parent_Menu_BE_JSON.php
+ M app/Providers/AppServiceProvider.php
+ M app/Services/FileManagerV2/FileManagerV2Storage.php
+ M app/Support/AuthThemeImages.php
+ M app/Support/PageBuilderElementor/ImageRenditionResolver.php
+ M app/Support/PageBuilderElementorV23/ImageRenditionResolver.php
+ M app/Support/PageBuilderElementorV24/ImageRenditionResolver.php
+ M public/.htaccess
+ M public/assets/plugins/ckfinder/config.php
+ M public/assets/plugins/ckfinder/core/connector/php/connector.php
+ M resources/views/awesome_admin/awesome_admin.blade.php
+ M routes/api.php
+ M routes/breadcrumbs.php
+ D routes/experimentalFeaturesWeb.php
+ D routes/experimentalFeaturesWebv2.php
+ D routes/filemanager_v2.php
+ D routes/pagebuilder_elementor_public.php
+ D routes/pagebuilder_elementor_v24.php
+ M routes/web.php
+ D routes/workflow.php
+ D storage/framework/testing/disks/public/ckfinder/events/ckfinder-source.jpg
+ D storage/framework/testing/disks/public/events/112026/date_06/3b30d3d8d2c65fa00641ab329967daf3.jpg
+ D storage/framework/testing/disks/public/events/112026/date_06/b1f8f0539d20fcc529ea6cec7195cf23_small.jpg
+ M tests/Feature/LegacyFileManagerRemovalTest.php
+ M tests/Feature/PageBuilderElementorV24AssetIsolationTest.php
+ M tests/Feature/PageBuilderElementorV24AutomaticCompiledNativeIsolationTest.php
+ M tests/Feature/PageBuilderElementorV24BaselineIsolationTest.php
+ M tests/pagebuilder-v23-form-dataset-delete.test.mjs
+ M tests/pagebuilder-v23-form-row-grid.test.mjs
+ M tests/pagebuilder-v24-form-dataset-delete.test.mjs
+ M tests/pagebuilder-v24-form-row-grid.test.mjs
+?? app/Http/Controllers/Api/v1/AccountController.php
+?? app/Http/Controllers/Api/v1/AdminDataController.php
+?? app/Http/Controllers/Api/v1/NotificationController.php
+?? app/Http/Controllers/Api/v1/PublicArticleController.php
+?? app/Http/Controllers/Web/Awesome_Admin/StorageSettingsController.php
+?? app/Http/Controllers/Web/CmsMediaController.php
+?? app/Http/Middleware/ApiArticlePayload.php
+?? app/Http/Middleware/ApiCoverImagePayload.php
+?? app/Http/Middleware/ApiMenuPermission.php
+?? app/Http/Middleware/ApiV1Json.php
+?? app/Models/Awesome_Admin/PassportClient.php
+?? app/Services/CmsStorage/MediaAdapter.php
+?? app/Services/CmsStorage/StorageProfiles.php
+?? app/Support/RequestQueryMemo.php
+?? database/migrations/2026_11_22_100000_create_cms_storage_settings.php
+?? docs/deployment/nginx-cms-media.conf
+?? public/assets/css/cms/storage-settings.css
+?? public/assets/js/vue3/manage_storage/vueV3-manage-storage-2026.js
+?? resources/views/awesome_admin/awesome_admin_storage.blade.php
+?? resources/views/awesome_admin/storage/confirmation.blade.php
+?? resources/views/awesome_admin/storage/destination-summary.blade.php
+?? resources/views/awesome_admin/storage/details.blade.php
+?? resources/views/awesome_admin/storage/editor.blade.php
+?? routes/api/route_v1_account.php
+?? routes/api/route_v1_article.php
+?? routes/api/route_v1_auth.php
+?? routes/api/route_v1_awesome_admin.php
+?? routes/api/route_v1_dashboard.php
+?? routes/api/route_v1_event.php
+?? routes/api/route_v1_file_manager.php
+?? routes/api/route_v1_manage_article.php
+?? routes/api/route_v1_manage_coverimage.php
+?? routes/api/route_v1_manage_event.php
+?? routes/api/route_v1_notification.php
+?? routes/api/route_v1_testing.php
+?? routes/api/route_v1_workflow.php
+?? routes/shared/route_file_manager.php
+?? routes/web/route_account.php
+?? routes/web/route_article.php
+?? routes/web/route_arunika.php
+?? routes/web/route_assets.php
+?? routes/web/route_auth.php
+?? routes/web/route_awesome_admin.php
+?? routes/web/route_dashboard.php
+?? routes/web/route_event.php
+?? routes/web/route_experimental.php
+?? routes/web/route_filemanager_v2.php
+?? routes/web/route_homepage.php
+?? routes/web/route_manage_article.php
+?? routes/web/route_manage_coverimage.php
+?? routes/web/route_manage_event.php
+?? routes/web/route_notification.php
+?? routes/web/route_pagebuilder.php
+?? routes/web/route_pagebuilder_elementor.php
+?? routes/web/route_pagebuilder_elementor_public.php
+?? routes/web/route_pagebuilder_elementor_v23.php
+?? routes/web/route_pagebuilder_elementor_v24.php
+?? routes/web/route_profile.php
+?? routes/web/route_setup.php
+?? routes/web/route_testing.php
+?? routes/web/route_workflow.php
+?? storage/framework/testing/disks/cms-fm/.htaccess
+?? storage/framework/testing/disks/cms-fm/runtime/locks/f87b7ae64260ba5286b8f821afc4e90f0091157548a1b44cc732627b5b11e1a4.lock
+?? storage/framework/testing/disks/cms-fm/runtime/quota/5a2ffbb1e9e4d441e84ae4161a71a1e7fc297d786cdfb1733ecf339e78c3ba9c.json
+?? storage/framework/testing/disks/cms-media-baseline/avatars/16736cfa-2f98-4185-af90-c8b55a37f8ad.png
+?? storage/framework/testing/disks/cms-media-baseline/avatars/17fde0a2-1341-4704-af6e-dfc8bf34c5c9.png
+?? storage/framework/testing/disks/cms-media-baseline/avatars/b9923852-ee5f-4b3a-8de0-2b60b8386bd5.png
+?? storage/framework/testing/disks/cms-media-baseline/ckfinder/articles/3712d848-705c-445f-8438-444b3ef05910.txt
+?? storage/framework/testing/disks/cms-media-baseline/ckfinder/articles/8e4bf5b1-99d0-4ba6-8b82-9867b04c398c.txt
+?? storage/framework/testing/disks/cms-media-baseline/ckfinder/articles/d6abc685-ce2e-4261-b217-0389cd8d0180.txt
+?? storage/framework/testing/disks/cms-media-profiles/cms-01m80kgtxkkftntgedz0awf54g/avatars/b9923852-ee5f-4b3a-8de0-2b60b8386bd5.png
+?? storage/framework/testing/disks/cms-media-profiles/cms-01m80kgtzjyb9ab181tkz66mk2/site-logo/9cba1b2d-0847-4178-97de-095ca197db31.png
+?? storage/framework/testing/disks/cms-media-profiles/cms-01m80kgv2g9nnmgrxh4rdhp2da/ckfinder/articles/8e4bf5b1-99d0-4ba6-8b82-9867b04c398c.txt
+?? storage/framework/testing/disks/cms-media-profiles/cms-01m80m9s77m6ywb41d0tygybjw/avatars/17fde0a2-1341-4704-af6e-dfc8bf34c5c9.png
+?? storage/framework/testing/disks/cms-media-profiles/cms-01m80m9s932q1hqs5rebjymk92/site-logo/2252436d-66be-439d-bd43-be77f769a566.png
+?? storage/framework/testing/disks/cms-media-profiles/cms-01m80m9sbx70bq8g7nx0efr9s2/ckfinder/articles/d6abc685-ce2e-4261-b217-0389cd8d0180.txt
+?? storage/framework/testing/disks/cms-media-profiles/cms-01m80mm5496j99g5bmyy0km75a/avatars/16736cfa-2f98-4185-af90-c8b55a37f8ad.png
+?? storage/framework/testing/disks/cms-media-profiles/cms-01m80mm56gcycp9ht5dpk44csx/site-logo/ea4af4d0-4dbb-4257-9749-08884e268a27.png
+?? storage/framework/testing/disks/cms-media-profiles/cms-01m80mm5a2mhyprrz7x1c0zh9q/ckfinder/articles/3712d848-705c-445f-8438-444b3ef05910.txt

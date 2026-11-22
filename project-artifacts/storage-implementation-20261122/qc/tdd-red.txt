@@ -1,0 +1,48 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[31;1mE[0m[31;1mE[0m[31;1mE[0m[31;1mE[0m[31;1mE[0m                                                               5 / 5 (100%)
+
+Time: 00:00.386, Memory: 70.00 MB
+
+There were 5 errors:
+
+1) Tests\Feature\CmsMediaStorageTest::test_read_prefers_current_and_checks_only_the_immediately_previous_profile
+ErrorException: require(D:\Laragon\www\laravel-13-phoenix\database\migrations/2026_11_22_100000_create_cms_storage_settings.php): Failed to open stream: No such file or directory
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php:265
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+
+2) Tests\Feature\CmsMediaStorageTest::test_replacement_deletes_both_copies_before_upload_and_restores_on_rollback
+ErrorException: require(D:\Laragon\www\laravel-13-phoenix\database\migrations/2026_11_22_100000_create_cms_storage_settings.php): Failed to open stream: No such file or directory
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php:265
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+
+3) Tests\Feature\CmsMediaStorageTest::test_activation_requires_test_of_the_exact_saved_revision
+ErrorException: require(D:\Laragon\www\laravel-13-phoenix\database\migrations/2026_11_22_100000_create_cms_storage_settings.php): Failed to open stream: No such file or directory
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php:265
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+
+4) Tests\Feature\CmsMediaStorageTest::test_media_route_reads_the_selected_bytes_and_denies_private_paths
+ErrorException: require(D:\Laragon\www\laravel-13-phoenix\database\migrations/2026_11_22_100000_create_cms_storage_settings.php): Failed to open stream: No such file or directory
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php:265
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+
+5) Tests\Feature\CmsMediaStorageTest::test_saved_secret_is_encrypted_and_never_part_of_the_profile_payload
+ErrorException: require(D:\Laragon\www\laravel-13-phoenix\database\migrations/2026_11_22_100000_create_cms_storage_settings.php): Failed to open stream: No such file or directory
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php:265
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\CmsMediaStorageTest.php:27
+
+[37;41mERRORS![0m
+[37;41mTests: 5[0m[37;41m, Assertions: 0[0m[37;41m, Errors: 5[0m[37;41m.[0m

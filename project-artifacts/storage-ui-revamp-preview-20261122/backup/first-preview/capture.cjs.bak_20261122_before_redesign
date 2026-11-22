@@ -1,0 +1,143 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require(process.argv[2]);
+
+const root = 'http://127.0.0.1:18735/awesome_admin/storage';
+const image = file => path.join(__dirname, 'images', file + '.png');
+
+async function open(browser, design, mobile = false) {
+    const page = await browser.newPage({
+        viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+        deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce',
+    });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.addInitScript(() => {
+        localStorage.setItem('theme', 'light');
+        localStorage.setItem('theme-color', '#1DA1F2');
+    });
+    await page.route('**/*', route => {
+        if (new URL(route.request().url()).origin === new URL(root).origin) return route.continue();
+        return route.abort();
+    });
+    const response = await page.goto(root + '?layout=' + design, { waitUntil: 'load' });
+    assert.equal(response.status(), 200, design);
+    const view = page.locator('#ph-app-storage-settings');
+    await view.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForFunction(() => [...document.images].filter(img => img.offsetParent).every(img => img.naturalWidth > 0));
+    const breadcrumbs = view.locator('.breadcrumb');
+    await breadcrumbs.getByRole('link', { name: 'Awesome Admin' }).waitFor();
+    assert.match(await breadcrumbs.innerText(), /Awesome Admin[\s\S]*Storage Settings/);
+    return { page, view, errors };
+}
+
+async function dimensions(view) {
+    return view.evaluate(section => {
+        const controls = [...section.querySelectorAll('.btn,.form-control')].filter(control => control.offsetParent);
+        const font = element => parseFloat(getComputedStyle(element).fontSize);
+        return {
+            contentFont: font(section),
+            fonts: [...new Set(controls.map(font))],
+            height: Math.min(...controls.map(control => control.getBoundingClientRect().height)),
+            viewOverflow: section.scrollWidth > section.clientWidth + 1,
+            pageOverflow: document.documentElement.scrollWidth > innerWidth + 1,
+        };
+    });
+}
+
+(async () => {
+    const browser = await chromium.launch({ headless: true, executablePath: process.argv[3] });
+    try {
+        const evidence = [];
+        for (const design of ['current', 'panel', 'split', 'table']) {
+            const { page, view, errors } = await open(browser, design);
+            const metrics = await dimensions(view);
+            assert.deepEqual(metrics.fonts, [metrics.contentFont], design);
+            assert.equal(metrics.viewOverflow || metrics.pageOverflow, false, design);
+            await page.screenshot({ path: image(design + '-desktop'), animations: 'disabled' });
+            assert.deepEqual(errors, []);
+            await page.close();
+            if (design === 'current') {
+                evidence.push({ design, desktop: metrics, errors });
+                continue;
+            }
+            const mobile = await open(browser, design, true);
+            const mobileMetrics = await dimensions(mobile.view);
+            assert.deepEqual(mobileMetrics.fonts, [mobileMetrics.contentFont], design);
+            assert.ok(mobileMetrics.height >= 44, JSON.stringify(mobileMetrics));
+            assert.equal(mobileMetrics.viewOverflow || mobileMetrics.pageOverflow, false, design);
+            await mobile.page.screenshot({ path: image(design + '-mobile'), animations: 'disabled', fullPage: true });
+            assert.deepEqual(mobile.errors, []);
+            await mobile.page.close();
+            evidence.push({ design, desktop: metrics, mobile: mobileMetrics, breadcrumbs: true });
+        }
+
+        for (const result of evidence.filter(row => row.design !== 'current')) {
+            const { design } = result;
+            const { page, view, errors } = await open(browser, design);
+            await view.getByRole('searchbox').fill('no-profile-matches');
+            await view.getByText('Profil tidak ditemukan.').waitFor();
+            await view.getByRole('searchbox').fill('');
+            if (design === 'split') {
+                await view.locator('.storage-choice').filter({ hasText: 'Local Laravel' }).click();
+                await view.locator('#storage-detail-title').getByText('Local Laravel').waitFor();
+            }
+            if (design === 'table') {
+                assert.equal(await view.getByRole('columnheader').count(), 5);
+            }
+            const add = view.getByRole('button', { name: 'Tambah profil', exact: true });
+            await add.click();
+            const editor = page.getByRole('dialog', { name: 'Tambah profil storage', exact: true });
+            await editor.waitFor();
+            await page.waitForFunction(() => document.activeElement?.id === 'storage-name');
+            await editor.getByLabel('Tipe storage').selectOption('s3');
+            await editor.getByLabel('Nama profil').fill('S3 Dokumen');
+            await editor.getByLabel('Bucket', { exact: true }).fill('phoenix-dokumen');
+            if (design === 'panel') {
+                await page.screenshot({ path: image('s3-editor'), animations: 'disabled' });
+            }
+            await page.keyboard.press('Escape');
+            await editor.waitFor({ state: 'hidden' });
+            await page.waitForFunction(() => document.activeElement?.textContent.trim() === 'Tambah profil');
+            const options = view.getByRole('button', { name: 'Opsi Local Laravel', exact: true });
+            await options.click();
+            await view.getByRole('button', { name: 'Aktifkan profil', exact: true }).click();
+            const confirm = page.getByRole('dialog', { name: 'Aktifkan profil storage' });
+            await confirm.getByText(/akan dipakai untuk upload baru/).waitFor();
+            await confirm.getByRole('button', { name: 'Batal' }).click();
+            await confirm.waitFor({ state: 'hidden' });
+            await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Opsi Local Laravel');
+
+            const test = view.getByRole('button', { name: 'Test Connection Local Laravel', exact: true });
+            const mainNavigations = [];
+            page.on('framenavigated', frame => { if (frame === page.mainFrame()) mainNavigations.push(frame.url()); });
+            await page.route('**/storage/local/test', async route => {
+                await new Promise(resolve => setTimeout(resolve, 400));
+                await route.continue();
+            });
+            await test.click();
+            await test.locator('.spinner-border').waitFor();
+            const notice = page.locator('.ph-notice .ph-notice-toast.show');
+            await notice.getByText('Koneksi berhasil.', { exact: true }).waitFor();
+            assert.match(await notice.innerText(), /Tulis lulus · Baca lulus · Hapus lulus/);
+            await page.waitForFunction(() => {
+                const toast = document.querySelector('.ph-notice .ph-notice-toast.show');
+                return toast && Number(getComputedStyle(toast).opacity) >= 0.99;
+            });
+            if (design === 'table') {
+                await page.screenshot({ path: image('shared-notice'), animations: 'disabled' });
+            }
+            assert.deepEqual(mainNavigations, []);
+            assert.deepEqual(errors, []);
+            await page.close();
+
+            Object.assign(result, {
+                focusRestored: true, notice: 'Phoenix shared toast', mainNavigations, errors,
+            });
+        }
+        console.log(JSON.stringify(evidence, null, 2));
+    } finally {
+        await browser.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

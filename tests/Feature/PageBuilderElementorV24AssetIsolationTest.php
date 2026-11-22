@@ -36,7 +36,7 @@ class PageBuilderElementorV24AssetIsolationTest extends TestCase
             public_path('assets/css/pagebuilder/elementor-v24/frontend_elementor_v24.css'),
             resource_path('data/pagebuilder_elementor_v24_shapes.json'),
             resource_path('views/emails/pagebuilder-elementor-v24-form-text.blade.php'),
-            base_path('routes/pagebuilder_elementor_v24.php'),
+            base_path('routes/web/route_pagebuilder_elementor_v24.php'),
             database_path('migrations/2026_08_22_210800_create_pagebuilder_elementor_v24_form_datasets_table.php'),
         ];
 

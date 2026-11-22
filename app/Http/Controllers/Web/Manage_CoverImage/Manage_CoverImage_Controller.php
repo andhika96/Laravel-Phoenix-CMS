@@ -66,6 +66,11 @@ class Manage_CoverImage_Controller extends Controller
 			{
 				$cover_slideshow_vars = [];
 
+				if ($request->routeIs('api.v1.manage_coverimage.store'))
+				{
+					$new_data['user_id'] = $request->user()->getKey();
+				}
+
 				$new_data['uri']								??= $request->input('uri');
 				$new_data['cover_type']							??= $request->input('cover_type');
 				$new_data['cover_page_name']					??= $request->input('cover_page_name');
@@ -239,6 +244,7 @@ class Manage_CoverImage_Controller extends Controller
 				try
 				{
 					$cover_slideshow_vars = [];
+					$getCoverImageData = CoverImage::query()->lockForUpdate()->findOrFail($getCoverImageData->getKey());
 
 					$new_data['uri']								??= $request->input('uri');
 					$new_data['cover_type']							??= $request->input('cover_type');
@@ -252,7 +258,9 @@ class Manage_CoverImage_Controller extends Controller
 
 					if ($request->input('cover_type') == 'background_image')
 					{
-						$getInputVarsFromJS = json_decode($request->input('cover_image_bgimage_js'), true);
+						$savedImages = json_decode($getCoverImageData->cover_bgimage_vars ?? '[]', true) ?: [];
+						$getInputVarsFromJS = json_decode($request->routeIs('api.v1.manage_coverimage.update')
+							? ($getCoverImageData->cover_bgimage_vars ?? '[]') : $request->input('cover_image_bgimage_js'), true);
 
 						if (is_array($request->input('cover_image')['background_image']))
 						{
@@ -262,20 +270,22 @@ class Manage_CoverImage_Controller extends Controller
 								
 								if ($request->hasFile('cover_image.background_image.'.$key.'.desktop_image'))
 								{
+									$this->deleteReplacedImage($savedImages, $getInputVarsFromJS[$key]['desktop_image'] ?? null, $key, 'desktop_image');
 									$cover_background_image_vars[$key]['desktop_image'] ??= $this->uploadMaterial($request->file('cover_image')['background_image'][$key]['desktop_image']);
 								}
 								else
 								{
-									$cover_background_image_vars[$key]['desktop_image'] = $getInputVarsFromJS[$key]['desktop_image'];
+									$cover_background_image_vars[$key]['desktop_image'] = $getInputVarsFromJS[$key]['desktop_image'] ?? null;
 								}
 
 								if ($request->hasFile('cover_image.background_image.'.$key.'.mobile_image'))
 								{
+									$this->deleteReplacedImage($savedImages, $getInputVarsFromJS[$key]['mobile_image'] ?? null, $key, 'mobile_image');
 									$cover_background_image_vars[$key]['mobile_image'] ??= $this->uploadMaterial($request->file('cover_image')['background_image'][$key]['mobile_image']);
 								}
 								else
 								{
-									$cover_background_image_vars[$key]['mobile_image'] = $getInputVarsFromJS[$key]['mobile_image'];
+									$cover_background_image_vars[$key]['mobile_image'] = $getInputVarsFromJS[$key]['mobile_image'] ?? null;
 								}
 							}
 						}
@@ -284,7 +294,9 @@ class Manage_CoverImage_Controller extends Controller
 					}
 					elseif ($request->input('cover_type') == 'slideshow')
 					{
-						$getInputVarsFromJS = json_decode($request->input('cover_image_slideshow_js'), true);
+						$savedImages = json_decode($getCoverImageData->cover_slideshow_vars ?? '[]', true) ?: [];
+						$getInputVarsFromJS = json_decode($request->routeIs('api.v1.manage_coverimage.update')
+							? ($getCoverImageData->cover_slideshow_vars ?? '[]') : $request->input('cover_image_slideshow_js'), true);
 
 						if (is_array($request->input('cover_image')['slideshow']))
 						{
@@ -294,26 +306,22 @@ class Manage_CoverImage_Controller extends Controller
 								
 								if ($request->hasFile('cover_image.slideshow.'.$key.'.desktop_image'))
 								{
+									$this->deleteReplacedImage($savedImages, $getInputVarsFromJS[$key]['desktop_image'] ?? null, $key, 'desktop_image');
 									$cover_slideshow_vars[$key]['desktop_image'] ??= $this->uploadMaterial($request->file('cover_image')['slideshow'][$key]['desktop_image']);
-								
-									// Delete file
-									$this->deleteFile($getInputVarsFromJS[$key]['desktop_image']);
 								}
 								else
 								{
-									$cover_slideshow_vars[$key]['desktop_image'] = $getInputVarsFromJS[$key]['desktop_image'];
+									$cover_slideshow_vars[$key]['desktop_image'] = $getInputVarsFromJS[$key]['desktop_image'] ?? null;
 								}
 
 								if ($request->hasFile('cover_image.slideshow.'.$key.'.mobile_image'))
 								{
+									$this->deleteReplacedImage($savedImages, $getInputVarsFromJS[$key]['mobile_image'] ?? null, $key, 'mobile_image');
 									$cover_slideshow_vars[$key]['mobile_image'] ??= $this->uploadMaterial($request->file('cover_image')['slideshow'][$key]['mobile_image']);
-								
-									// Delete file
-									$this->deleteFile($getInputVarsFromJS[$key]['mobile_image']);
 								}
 								else
 								{
-									$cover_slideshow_vars[$key]['mobile_image'] = $getInputVarsFromJS[$key]['mobile_image'];
+									$cover_slideshow_vars[$key]['mobile_image'] = $getInputVarsFromJS[$key]['mobile_image'] ?? null;
 								}
 							}
 						}
@@ -650,7 +658,12 @@ class Manage_CoverImage_Controller extends Controller
 	public function listData(Request $request)
 	{
 		$api = new Base_API_Rev_Controller();
-		$result = CoverImage::whereLike('cover_page_name', '%'.$request->input('search').'%')->paginate(15);
+		$query = CoverImage::whereLike('cover_page_name', '%'.$request->input('search').'%');
+		if ($request->routeIs('api.v1.manage_coverimage.index') && !$request->user()->hasAnyRole(['Super Admin', 'Administrator']))
+		{
+			$query->where('user_id', $request->user()->getKey());
+		}
+		$result = $query->paginate(15);
 
 		$formattedResponse = $api->paginateResponse($result, ManageCoverImageListResource::class);
 
@@ -741,8 +754,22 @@ class Manage_CoverImage_Controller extends Controller
 		return null;
 	}
 
+	private function deleteReplacedImage(array $saved, ?string $submitted, int|string $index, string $field): void
+	{
+		$path = $submitted ?? ($saved[$index][$field] ?? null);
+		if ($path && in_array($path, array_column($saved, $field), true))
+		{
+			$this->deleteFile($path);
+		}
+	}
+
 	protected function deleteFile($file)
 	{
+		if (request()->routeIs('api.v1.manage_coverimage.*') && $file && (!is_string($file) || !str_starts_with($file, 'coverimage/')))
+		{
+			return;
+		}
+
 		if ($file) 
 		{
 			Storage::disk('public')->delete($file);

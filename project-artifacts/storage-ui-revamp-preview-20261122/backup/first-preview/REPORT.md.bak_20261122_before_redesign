@@ -1,0 +1,18 @@
+# Preview Revamp Storage Settings
+
+22 November 2026. Tiga usulan menggunakan layout tema Aurora, ukuran teks Site Config, dan empat profil contoh Local/S3 yang sama.
+
+| Opsi | Cara pakai | Desktop | Mobile |
+| --- | --- | --- | --- |
+| A. Panel ringkas | Ringkasan storage aktif dan sebelumnya di atas daftar profil. Test Connection dan Edit langsung tersedia di setiap baris. | [A desktop](images/panel-desktop.png) | [A mobile](images/panel-mobile.png) |
+| B. Daftar dan detail | Pilih profil di kiri untuk melihat lokasi, hasil tes, dan tindakan di kanan. | [B desktop](images/split-desktop.png) | [B mobile](images/split-mobile.png) |
+| C. Tabel profil | Bandingkan lokasi, tipe, status, serta waktu tes melalui kolom yang tetap sejajar. | [C desktop](images/table-desktop.png) | [C mobile](images/table-mobile.png) |
+
+[Pembanding](index.html) menyediakan pilihan layout dan ukuran layar. [Dialog profil S3](images/s3-editor.png) memakai dialog Bootstrap Phoenix. [Hasil tes](images/shared-notice.png) memakai partial toast CMS yang juga digunakan Manage Appearance.
+
+## Verifikasi
+
+- Browser Chrome membuka Blade dan Vue di server loopback dengan DB SQLite contoh terpisah. Pada masing-masing opsi, breadcrumb menuju Awesome Admin, pencarian profil berjalan, formulir S3 terbuka, dan Escape mengembalikan fokus ke tombol pemicu. Dialog aktivasi diuji dengan membatalkannya.
+- Test Connection untuk profil Local di sandbox menampilkan status proses pada tombol dan toast yang berisi hasil tulis, baca, dan hapus, tanpa navigasi dokumen. Pengukuran desktop dan mobile membuktikan kontrol mengikuti font layout tanpa overflow. [Bukti Chrome](browser-proof.json)
+- Bagian revamp disimpan dalam folder ini. Halaman aktif menggunakan perbaikan breadcrumb dan versi Vue/notice yang telah diperiksa ulang. [Pemeriksaan halaman aktif di fixture](../storage-implementation-20261122/qc/browser-proof-breadcrumbs.txt)
+- [Backup sebelum revamp](../storage-implementation-20261122/qc/revamp-backup.json) dipakai untuk mengembalikan draf Blade dan Vue dari source aktif sebelum preview. Penelusuran memakai Manage SMTP, Manage Appearance, registri breadcrumb, dan Graphify sebagai peta awal. Snapshot Graphify belum diperbarui sesuai instruksi pembaruan manual.

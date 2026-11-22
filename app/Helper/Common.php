@@ -19,6 +19,7 @@ use App\Models\Awesome_Admin\Page_Theme_Setting;
 use App\Models\Article\Article_Status;
 
 use App\Models\Notification\LPNotification;
+use App\Support\RequestQueryMemo;
 
 use Illuminate\Support\Number;
 use Illuminate\Support\Facades\DB;
@@ -34,11 +35,11 @@ if ( ! function_exists('custom_theme'))
 {
 	function custom_theme($key)
 	{
-		$themeSettings = Theme_Settings::find(1);
+		$themeSettings = RequestQueryMemo::remember(['theme-settings'], static fn () => Theme_Settings::find(1));
 
 		if ($themeSettings)
 		{
-			$themes = Themes::find($themeSettings->theme_id);
+			$themes = RequestQueryMemo::remember(['theme', $themeSettings->theme_id], static fn () => Themes::find($themeSettings->theme_id));
 
 			if ($key == 'cms')
 			{
@@ -81,11 +82,11 @@ if ( ! function_exists('custom_page_theme'))
 {
 	function custom_page_theme($key)
 	{
-		$pageThemeSettings = Page_Theme_Setting::where('uri', $key)->first();
+		$pageThemeSettings = Page_Theme_Setting::findForUri($key);
 
 		if ( ! $pageThemeSettings)
 		{
-			$pageThemeSettings = Page_Theme_Setting::where('uri', 'login')->first();
+			$pageThemeSettings = Page_Theme_Setting::findForUri('login');
 		}
 
 		return $pageThemeSettings['page_theme'];
@@ -96,11 +97,11 @@ if ( ! function_exists('custom_page_theme_setting'))
 {
 	function custom_page_theme_setting($key)
 	{
-		$pageThemeSettings = Page_Theme_Setting::where('uri', $key)->first();
+		$pageThemeSettings = Page_Theme_Setting::findForUri($key);
 
 		if ( ! $pageThemeSettings)
 		{
-			$pageThemeSettings = Page_Theme_Setting::where('uri', 'login')->first();
+			$pageThemeSettings = Page_Theme_Setting::findForUri('login');
 		}
 
 		if (isset($pageThemeSettings['page_background_image']))
@@ -617,8 +618,10 @@ if ( ! function_exists('t'))
 	function t($str, $att1 = '', $att2 = '', $att3 = '', $att4 = '')
 	{
 		$dbstr = addslashes($str);
-
-		$res = Language::where('lang_from', $dbstr)->where('lang', current_language())->limit(1)->first();
+		$language = current_language();
+		// A miss still creates the label and lets the next lookup read it from the database.
+		$res = RequestQueryMemo::remember(['translation', $language, $dbstr], static fn () =>
+			Language::where('lang_from', $dbstr)->where('lang', $language)->limit(1)->first());
 
 		if ( ! $res)
 		{
@@ -626,7 +629,7 @@ if ( ! function_exists('t'))
 			[
 				'lang_from'	=> $dbstr,
 				'lang_to'	=> '',
-				'lang'		=> current_language()
+				'lang'		=> $language
 			];
 
 			$response = Language::create($insert_lang);
@@ -668,9 +671,9 @@ if ( ! function_exists('site_config'))
 {
 	function site_config()
 	{
-		$site_config = Site_Config::find(1);
+		$site_config = RequestQueryMemo::remember(['site-config'], static fn () => Site_Config::find(1));
 
-		return $site_config;
+		return $site_config ? clone $site_config : null;
 	}
 }
 
@@ -735,8 +738,9 @@ if ( ! function_exists('get_avatar'))
 {
 	function get_avatar($avatar_type = 'frame', $border_type = 'circle', $size = 50)
 	{
-		$getDetailUser = Account::where('id', auth()->user()->id)->first();
-		$getDetailUserInformation = Account_Information::where('user_id', auth()->user()->id)->first();
+		$userId = auth()->user()->id;
+		$getDetailUser = RequestQueryMemo::remember(['avatar-account', $userId], static fn () => Account::where('id', $userId)->first());
+		$getDetailUserInformation = RequestQueryMemo::remember(['avatar-information', $userId], static fn () => Account_Information::where('user_id', $userId)->first());
 
 		$get_avatar_type = ($avatar_type == 'frame') ? 'border' : (($avatar_type == 'no_frame') ? 'border-0' : 'border');
 		$get_border_type = ($border_type == 'circle') ? 'rounded-circle' : (($border_type == 'square') ? 'rounded' : 'rounded-circle');
@@ -1016,6 +1020,12 @@ if ( ! function_exists('get_menus_with_category_v1'))
 {
 	function get_menus_with_category_v1()
 	{
+		$memoKey = [__FUNCTION__, auth()->id(), auth()->user()?->email];
+		if (($menu = RequestQueryMemo::get($memoKey)) !== null)
+		{
+			return $menu;
+		}
+
 		$output 			= [];
 		$categoryOutput 	= [];
 		$user 			= new Account();
@@ -1214,7 +1224,7 @@ if ( ! function_exists('get_menus_with_category_v1'))
 			}
 		}
 
-		return $categoryOutput;
+		return RequestQueryMemo::store($memoKey, $categoryOutput);
 	}
 }
 
@@ -1224,11 +1234,21 @@ if ( ! function_exists('get_menus_with_category_v2'))
 {
 	function get_menus_with_category_v2()
 	{
-		$output 			= [];
+		$memoKey = [__FUNCTION__, auth()->id(), auth()->user()?->email];
+		if (($menu = RequestQueryMemo::get($memoKey)) !== null)
+		{
+			return $menu;
+		}
+
+		$roleId = (new Account())->getCurrentUserRoleById();
+		if ($roleId === null)
+		{
+			return RequestQueryMemo::store($memoKey, []);
+		}
+
 		$categoryOutput 	= [];
-		$user 			= new Account();
 		$categoryMenu 	= Category_Menu_BE_JSON::where('menu_page', 'awesome_admin')->get();
-		$parentMenu 	= Parent_Menu_BE_JSON::where('menu_page', 'awesome_admin')->get();
+		$parentMenu 	= Parent_Menu_BE_JSON::awesomeAdminMenus();
 
 		// Menu list with category
 		$i11 = 0;
@@ -1253,12 +1273,15 @@ if ( ! function_exists('get_menus_with_category_v2'))
 							if (count($parentMenuVars_decode) > 0)
 							{
 								$i2 = 0;
+								[$placement, $readable] = Custom_Permissions::sidebarParentAccess(
+									$roleId, $value1['category_code'], $value1['category_code'], $parentMenuVars_decode,
+								);
 
 								foreach ($parentMenuVars_decode as $key3 => $value3) 
 								{
-									if ($value3['category_code'] == $value1['category_code'] || checkUserViewPageAccessPermissionForMenuV2($value1['category_code'], $value3['parent_code'], $value3['parent_link']) == true)
+									if (isset($placement[$key3]))
 									{
-										if (checkTotalAccessViewMenuPermissionForMenuV2($value1['category_code'], $value3['parent_code'], $value3['is_for_parent_menu']) > 0)
+										if (isset($readable[$key3]))
 										{
 											$categoryOutput['categorized'][$i11]['parent_menu'][$i2]['is_for_parent_menu'] 	= $value3['is_for_parent_menu'];
 											$categoryOutput['categorized'][$i11]['parent_menu'][$i2]['category_code'] 		= $value1['category_code'];
@@ -1273,6 +1296,7 @@ if ( ! function_exists('get_menus_with_category_v2'))
 										
 											if ($value3['is_for_parent_menu'] == 'parent')
 											{
+												$submenu = [];
 												$subMenu = Sub_Menu_BE_JSON::where('parent_code', $value3['parent_code'])->get();
 
 												if ($subMenu)
@@ -1287,10 +1311,13 @@ if ( ! function_exists('get_menus_with_category_v2'))
 														if (is_array($subMenuVars_decode) && count($subMenuVars_decode) > 0)
 														{
 															$i3 = 0;
+															$readableSubmenus = Custom_Permissions::sidebarSubmenuAccess(
+																$roleId, $value1['category_code'], $value4['parent_code'], $subMenuVars_decode,
+															);
 
 															foreach ($subMenuVars_decode as $key5 => $value5) 
 															{
-																if (checkUserViewPageAccessPermissionForMenuV2($value1['category_code'], $value4['parent_code'], $value5['submenu_link']) == true)
+																if (isset($readableSubmenus[$key5]))
 																{
 																	$submenu[$value4['parent_code']][$i3]['parent_code']			= $value4['parent_code'];
 																	$submenu[$value4['parent_code']][$i3]['submenu_code']			= $value5['submenu_code'];
@@ -1344,12 +1371,13 @@ if ( ! function_exists('get_menus_with_category_v2'))
 			if (count($parentMenuVars_decode) > 0)
 			{
 				$i2 = 0;
+				[$placement, $readable] = Custom_Permissions::sidebarParentAccess($roleId, null, '', $parentMenuVars_decode);
 
 				foreach ($parentMenuVars_decode as $key3 => $value3) 
 				{
-					if ($value3['category_code'] == '' || checkUserViewPageAccessPermissionForMenuV2(NULL, $value3['parent_code'], $value3['parent_link']) == true)
+					if (isset($placement[$key3]))
 					{
-						if (checkTotalAccessViewMenuPermissionForMenuV2(NULL, $value3['parent_code'], $value3['is_for_parent_menu']) > 0)
+						if (isset($readable[$key3]))
 						{
 							$categoryOutput['uncategorized'][$i12]['is_for_parent_menu'] 	= $value3['is_for_parent_menu'];
 							$categoryOutput['uncategorized'][$i12]['category_code'] 		= $value3['category_code'];
@@ -1364,6 +1392,7 @@ if ( ! function_exists('get_menus_with_category_v2'))
 						
 							if ($value3['is_for_parent_menu'] == 'parent')
 							{
+								$submenu = [];
 								$subMenu = Sub_Menu_BE_JSON::where('parent_code', $value3['parent_code'])->get();
 
 								if ($subMenu)
@@ -1378,10 +1407,13 @@ if ( ! function_exists('get_menus_with_category_v2'))
 										if (is_array($subMenuVars_decode) && count($subMenuVars_decode) > 0)
 										{
 											$i3 = 0;
+											$readableSubmenus = Custom_Permissions::sidebarSubmenuAccess(
+												$roleId, null, $value4['parent_code'], $subMenuVars_decode,
+											);
 
 											foreach ($subMenuVars_decode as $key5 => $value5) 
 											{
-												if (checkUserViewPageAccessPermissionForMenuV2(NULL, $value4['parent_code'], $value5['submenu_link']) == true)
+												if (isset($readableSubmenus[$key5]))
 												{
 													$submenu[$value4['parent_code']][$i3]['parent_code']			= $value4['parent_code'];
 													$submenu[$value4['parent_code']][$i3]['submenu_code']			= $value5['submenu_code'];
@@ -1422,7 +1454,7 @@ if ( ! function_exists('get_menus_with_category_v2'))
 			}
 		}
 
-		return $categoryOutput;
+		return RequestQueryMemo::store($memoKey, $categoryOutput);
 	}
 }
 
@@ -2585,7 +2617,7 @@ if ( ! function_exists('getStatusArticle'))
 {
 	function getStatusArticle($key)
 	{
-		$getData = Article_Status::where('code_name', $key)->first();
+		$getData = Article_Status::findByCode($key);
 
 		if ($getData)
 		{

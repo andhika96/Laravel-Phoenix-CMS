@@ -4,6 +4,7 @@ namespace App\Models\Awesome_Admin;
 
 // use Illuminate\Database\Eloquent\Model;
 
+use App\Support\RequestQueryMemo;
 use Carbon\Carbon;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -53,37 +54,56 @@ class Account extends Authenticatable
 
 	public function isAdmin(): bool
 	{
-		$user = $this->with('roles')->where('email', auth()->user()->email)->first();
+		$user = $this->currentAccountWithRoles();
 
 		return $user->hasRole(['Super Admin', 'Administrator']);
 	}
 
 	public function checkRole(): bool
 	{
-		$user = $this->with('roles')->where('email', auth()->user()->email)->first();
+		$user = $this->currentAccountWithRoles();
 
 		return $user->hasRole(['Super Admin', 'Administrator']);
 	}
 
 	public function checkPermission(): bool
 	{
-		$user = $this->with('roles')->where('email', auth()->user()->email)->first();
+		$user = $this->currentAccountWithRoles();
 
 		return $user->hasRole(['Super Admin', 'Administrator']);
 	}
 
 	public function getCurrentUserRoles()
 	{
-		$current_user_roles = Account::with('roles')->where('email', auth()->user()->email)->first();
+		$current_user_roles = (new self())->currentAccountWithRoles();
 
 		return $current_user_roles->getRoleNames();
 	}
 
 	public function getCurrentUserRoleById()
 	{
-		$current_user_roles = Account::with('roles')->where('email', auth()->user()->email)->first();
+		$current_user_roles = (new self())->currentAccountWithRoles();
 
-		return $current_user_roles->roles->first()->id;
+		return $current_user_roles?->roles->first()?->id;
+	}
+
+	private function currentAccountWithRoles(): ?self
+	{
+		$actor = auth()->user();
+		if ($actor === null)
+		{
+			return null;
+		}
+
+		$actorId = $actor instanceof self ? $actor->getKey() : null;
+		$identity = $actorId === null ? ['email', $actor->email] : ['id', $actorId];
+
+		return RequestQueryMemo::remember(
+			[static::class, $this->getConnectionName(), $this->getTable(), 'current-roles', $identity],
+			fn () => $actorId === null
+				? $this->with('roles')->where('email', $actor->email)->first()
+				: $this->with('roles')->whereKey($actorId)->first(),
+		);
 	}
 
 	public function getStatus(): BelongsTo

@@ -1,0 +1,210 @@
+storage 200 {
+  html: [ '16px', '"Times New Roman"', 900, 'rgb(0, 0, 0)' ],
+  body: [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    900,
+    'rgb(23, 21, 26)'
+  ],
+  '#ph-layout-right': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    900,
+    'rgb(23, 21, 26)'
+  ],
+  '.ph-nav-text': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    16,
+    'rgb(23, 21, 26)'
+  ],
+  '.ph-content': [
+    '16px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    106,
+    'rgb(23, 21, 26)'
+  ],
+  h1: [
+    '24px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    31,
+    'rgb(23, 21, 26)'
+  ],
+  h2: [
+    '18px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    23,
+    'rgb(23, 21, 26)'
+  ],
+  '.ph-content h4': null,
+  '.ph-content .form-control': [
+    '16px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    42,
+    'rgb(33, 37, 41)'
+  ],
+  '.ph-content .btn': [
+    '16px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    42,
+    'rgb(255, 255, 255)'
+  ],
+  '#storage-settings': [
+    '16px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    672,
+    'rgb(23, 21, 26)'
+  ],
+  '#storage-settings .btn': [
+    '16px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    42,
+    'rgb(255, 255, 255)'
+  ],
+  '#storage-search': [
+    '16px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    42,
+    'rgb(33, 37, 41)'
+  ]
+}
+themes 200 {
+  html: [ '16px', '"Times New Roman"', 900, 'rgb(0, 0, 0)' ],
+  body: [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    900,
+    'rgb(23, 21, 26)'
+  ],
+  '#ph-layout-right': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    900,
+    'rgb(23, 21, 26)'
+  ],
+  '.ph-nav-text': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    16,
+    'rgb(23, 21, 26)'
+  ],
+  '.ph-content': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    893,
+    'rgb(23, 21, 26)'
+  ],
+  h1: [
+    '28px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    34,
+    'rgb(23, 21, 26)'
+  ],
+  h2: [
+    '14px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    19,
+    'rgb(23, 21, 26)'
+  ],
+  '.ph-content h4': null,
+  '.ph-content .form-control': null,
+  '.ph-content .btn': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    34,
+    'rgb(108, 117, 125)'
+  ],
+  '#storage-settings': null,
+  '#storage-settings .btn': null,
+  '#storage-search': null
+}
+config 200 {
+  html: [ '16px', '"Times New Roman"', 900, 'rgb(0, 0, 0)' ],
+  body: [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    900,
+    'rgb(23, 21, 26)'
+  ],
+  '#ph-layout-right': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    900,
+    'rgb(23, 21, 26)'
+  ],
+  '.ph-nav-text': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    16,
+    'rgb(23, 21, 26)'
+  ],
+  '.ph-content': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    55,
+    'rgb(23, 21, 26)'
+  ],
+  h1: [
+    '20px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    0,
+    'rgb(23, 21, 26)'
+  ],
+  h2: null,
+  '.ph-content h4': [
+    '19.2px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    23,
+    'rgb(23, 21, 26)'
+  ],
+  '.ph-content .form-control': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    32,
+    'rgb(33, 37, 41)'
+  ],
+  '.ph-content .btn': [
+    '13px',
+    '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    28,
+    'rgb(108, 117, 125)'
+  ],
+  '#storage-settings': null,
+  '#storage-settings .btn': null,
+  '#storage-search': null
+}
+smtp 500 {
+  html: [
+    '16px',
+    'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+    900,
+    'rgb(0, 0, 0)'
+  ],
+  body: [
+    '16px',
+    'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+    4758,
+    'rgb(31, 41, 55)'
+  ],
+  '#ph-layout-right': null,
+  '.ph-nav-text': null,
+  '.ph-content': null,
+  h1: [
+    '18px',
+    'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+    28,
+    'rgb(79, 70, 229)'
+  ],
+  h2: [
+    '12px',
+    'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+    16,
+    'rgb(107, 114, 128)'
+  ],
+  '.ph-content h4': null,
+  '.ph-content .form-control': null,
+  '.ph-content .btn': null,
+  '#storage-settings': null,
+  '#storage-settings .btn': null,
+  '#storage-search': null
+}

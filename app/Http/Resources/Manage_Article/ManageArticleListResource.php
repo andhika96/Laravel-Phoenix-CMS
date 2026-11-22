@@ -22,7 +22,7 @@ class ManageArticleListResource extends JsonResource
 		$authorName = $author?->fullname ?: 'Unknown';
 		$getTitle = Str::limit((string) $this->title, 100, '...');
 		$getAuthorName = Str::limit($authorName, 25, '...');
-		$status = $this->getStatus ?: Article_Status::where('code_name', (string) $this->status)->first();
+		$status = $this->getStatus ?: Article_Status::findByCode((string) $this->status);
 	
 		return 
 		[

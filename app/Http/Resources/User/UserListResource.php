@@ -14,7 +14,7 @@ class UserListResource extends JsonResource
 	 */
 	public function toArray(Request $request): array
 	{
-		// return parent::toArray($request);
+		$status = $this->getStatus;
 	
 		return 
 		[
@@ -24,8 +24,8 @@ class UserListResource extends JsonResource
 			'username'			=> $this->username,
 			'fullname'			=> $this->fullname,
 			'status'			=> $this->status,
-			'status_formatted'	=> getStatusAccount($this->status),
-			'get_status'		=> $this->getStatus,
+			'status_formatted'	=> $status ? '<span class="'.$status->class_name.'">'.$status->name.'</span>' : null,
+			'get_status'		=> $status,
 			'roles'				=> $this->roles,
 			'role_name'			=> isset($this->roles[0]) ? $this->roles[0]['name'] : '',
 			'suspended_at'		=> $this->suspended_at,

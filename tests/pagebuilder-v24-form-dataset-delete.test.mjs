@@ -11,7 +11,7 @@ const controller = fs.readFileSync(
     "utf8",
 );
 const routes = fs.readFileSync(
-    new URL("../routes/experimentalFeaturesWebv2.php", import.meta.url),
+    new URL("../routes/web/route_pagebuilder_elementor_v24.php", import.meta.url),
     "utf8",
 );
 

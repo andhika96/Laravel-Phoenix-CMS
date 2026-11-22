@@ -53,9 +53,11 @@ class LegacyFileManagerRemovalTest extends TestCase
         $files = [
             base_path('bootstrap/app.php'),
             base_path('routes/api.php'),
-            base_path('routes/experimentalFeaturesWebv2.php'),
             base_path('routes/web.php'),
             base_path('routes/breadcrumbs.php'),
+            ...glob(base_path('routes/api/route_*.php')),
+            ...glob(base_path('routes/web/route_*.php')),
+            ...glob(base_path('routes/shared/route_*.php')),
             resource_path('views/awesome_admin/awesome_admin.blade.php'),
             database_path('seeders_new/CustomPermissionsSeeder.php'),
             database_path('seeders_new/MenuParentmenuJsonSeeder.php'),
@@ -84,6 +86,6 @@ class LegacyFileManagerRemovalTest extends TestCase
         }
 
         $this->assertFileExists(config_path('filemanager_v2.php'));
-        $this->assertFileExists(base_path('routes/filemanager_v2.php'));
+        $this->assertFileExists(base_path('routes/web/route_filemanager_v2.php'));
     }
 }

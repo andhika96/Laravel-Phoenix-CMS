@@ -2,6 +2,7 @@
 
 namespace App\Services\FileManagerV2;
 
+use App\Services\CmsStorage\StorageProfiles;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\Repository;
 use Illuminate\Filesystem\FilesystemAdapter;
@@ -109,6 +110,10 @@ class FileManagerV2Storage
     /** @param array<string, mixed> $profile */
     private function diskForProfile(array $profile): FilesystemAdapter
     {
+        if (isset($profile['cms_revision'])) {
+            return app(StorageProfiles::class)->disk($profile['cms_revision'], 'filemanager_v2/files');
+        }
+
         if (($profile['driver'] ?? null) === 'local') {
             $this->prepare();
 
@@ -166,7 +171,7 @@ class FileManagerV2Storage
     public function bootstrap(): array
     {
         $profiles = $this->bootstrapProfiles();
-        $default = $this->settings()['defaultStorage'];
+        $default = $this->defaultStorage();
         $upload = $this->uploadSettings();
 
         if (! collect($profiles)->contains('id', $default)) {
@@ -184,6 +189,18 @@ class FileManagerV2Storage
                 'retryAttempts' => $upload['retry_attempts'],
             ],
         ];
+    }
+
+    public function defaultStorage(): string
+    {
+        $state = app(StorageProfiles::class)->state();
+        if ($state['previous'] !== null || $state['active'] !== 'local') {
+            $revision = $state['active'];
+
+            return $state['revisions'][$revision]['id'] === 'local' ? 'local' : $revision;
+        }
+
+        return $this->settings()['defaultStorage'];
     }
 
     /** @return array<int, array<string, mixed>> */
@@ -215,7 +232,7 @@ class FileManagerV2Storage
     public function settings(): array
     {
         $stored = $this->storedSettings();
-        $connections = $this->configuredConnections();
+        $connections = $this->configuredConnections(includeCms: false);
         $default = (string) ($stored['default_storage'] ?? config('filemanager_v2.default_storage', 'local'));
         $enabledIds = collect($connections)
             ->filter(fn (array $connection): bool => ! empty($connection['enabled']))
@@ -247,7 +264,7 @@ class FileManagerV2Storage
     public function saveSettings(array $settings): array
     {
         $this->prepare();
-        $existing = $this->configuredConnections();
+        $existing = $this->configuredConnections(includeCms: false);
         $connections = [];
 
         foreach ($settings['connections'] as $connection) {
@@ -1250,6 +1267,7 @@ class FileManagerV2Storage
         $mime = $isDirectory ? null : ($item->mimeType() ?? $this->mimeFromName($path));
         $modified = $item->lastModified();
         $kind = $isDirectory ? 'folder' : $this->kind($mime);
+        $assetRoutes = request()->routeIs('api.v1.file_manager.*') ? 'api.v1.file_manager.assets.' : 'filemanager_v2.assets.';
 
         return [
             'id' => $storage . ':' . sha1($path),
@@ -1265,8 +1283,8 @@ class FileManagerV2Storage
             'extension' => strtoupper(pathinfo($path, PATHINFO_EXTENSION)),
             'modifiedAt' => $modified ? CarbonImmutable::createFromTimestamp($modified)->toIso8601String() : null,
             'modifiedLabel' => $modified ? CarbonImmutable::createFromTimestamp($modified)->diffForHumans() : '—',
-            'previewUrl' => $isDirectory || ! str_starts_with((string) $mime, 'image/') ? null : route('filemanager_v2.assets.preview', ['storage' => $storage, 'path' => $path]),
-            'downloadUrl' => $isDirectory ? null : route('filemanager_v2.assets.download', ['storage' => $storage, 'path' => $path]),
+            'previewUrl' => $isDirectory || ! str_starts_with((string) $mime, 'image/') ? null : route($assetRoutes.'preview', ['storage' => $storage, 'path' => $path]),
+            'downloadUrl' => $isDirectory ? null : route($assetRoutes.'download', ['storage' => $storage, 'path' => $path]),
         ];
     }
 
@@ -1393,7 +1411,7 @@ class FileManagerV2Storage
         }
     }
     /** @return array<string, array<string, mixed>> */
-    private function configuredConnections(): array
+    private function configuredConnections(bool $includeCms = true): array
     {
         $storedSettings = $this->storedSettings();
         $removedConnections = array_fill_keys(array_filter(
@@ -1412,6 +1430,22 @@ class FileManagerV2Storage
         foreach (($storedSettings['connections'] ?? []) as $id => $profile) {
             if (is_string($id) && is_array($profile) && ! isset($removedConnections[$id])) {
                 $connections[$id] = $this->normalizeConnectionProfile($id, [...($connections[$id] ?? []), ...$profile]);
+            }
+        }
+
+        if ($includeCms) {
+            $state = app(StorageProfiles::class)->state();
+            foreach ($state['activated'] as $revision => $used) {
+                $profile = $state['revisions'][$revision];
+                if ($profile['id'] === 'local') {
+                    continue;
+                }
+                $connections[$revision] = [
+                    ...$this->normalizeConnectionProfile($revision, $profile),
+                    'cms_revision' => $revision,
+                    'enabled' => true,
+                    'quota_bytes' => 0,
+                ];
             }
         }
 

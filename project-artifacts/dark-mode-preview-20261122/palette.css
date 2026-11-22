@@ -1,0 +1,216 @@
+html[data-dark-preview] {
+    color-scheme: dark;
+    --preview-bg: #101419;
+    --preview-rail: #111921;
+    --preview-panel: #192129;
+    --preview-raised: #222e39;
+    --preview-field: #121b23;
+    --preview-edge: #354755;
+    --preview-text: #ecf2f8;
+    --preview-muted: #aebdcb;
+    --preview-accent: #8dcef7;
+    --preview-ink: #102330;
+    --preview-active: color-mix(in srgb, var(--preview-accent) 15%, var(--preview-rail));
+}
+html[data-dark-preview="arunika_prism"] {
+    --preview-bg: #12141b;
+    --preview-rail: #171925;
+    --preview-panel: #1b202d;
+    --preview-raised: #262c3d;
+    --preview-field: #141922;
+    --preview-edge: #3a4560;
+    --preview-text: #eff1fb;
+    --preview-muted: #b6bfd7;
+    --preview-accent: #b5b6ff;
+    --preview-ink: #201d39;
+}
+html[data-dark-preview="arunika_lucent"] {
+    --preview-bg: #111615;
+    --preview-rail: #151e1b;
+    --preview-panel: #1b2622;
+    --preview-raised: #23342c;
+    --preview-field: #141d19;
+    --preview-edge: #394e46;
+    --preview-text: #ecf3ee;
+    --preview-muted: #b1c3ba;
+    --preview-accent: #94deb3;
+    --preview-ink: #142a20;
+}
+html[data-dark-preview="arunika_equinox"] {
+    --preview-bg: #0e1719;
+    --preview-rail: #122023;
+    --preview-panel: #18292d;
+    --preview-raised: #22363b;
+    --preview-field: #111d20;
+    --preview-edge: #35525a;
+    --preview-text: #edf7f6;
+    --preview-muted: #afc7c9;
+    --preview-accent: #83dccc;
+    --preview-ink: #122a29;
+}
+html[data-dark-preview="default"] {
+    --preview-bg: #171518;
+    --preview-rail: #201c21;
+    --preview-panel: #252128;
+    --preview-raised: #2e2932;
+    --preview-field: #1d191f;
+    --preview-edge: #4b414d;
+    --preview-text: #f3eff3;
+    --preview-muted: #c5b8c3;
+    --preview-accent: #faa696;
+    --preview-ink: #362021;
+}
+html[data-dark-preview="calm_green"] {
+    --preview-bg: #121710;
+    --preview-rail: #192017;
+    --preview-panel: #222a20;
+    --preview-raised: #2a3528;
+    --preview-field: #171e15;
+    --preview-edge: #435443;
+    --preview-text: #edf3e8;
+    --preview-muted: #bbc9b5;
+    --preview-accent: #c0dda9;
+    --preview-ink: #22301d;
+}
+
+html[data-dark-preview][data-bs-theme="dark"] {
+    --bs-body-bg: var(--preview-bg);
+    --bs-body-color: var(--preview-text);
+    --bs-secondary-color: var(--preview-muted);
+    --bs-secondary-bg: var(--preview-raised);
+    --bs-tertiary-bg: var(--preview-rail);
+    --bs-border-color: var(--preview-edge);
+    --bs-emphasis-color: var(--preview-text);
+    --bs-link-color: var(--preview-accent);
+    --bs-link-hover-color: var(--preview-text);
+    --ph-bg-body: var(--preview-bg);
+    --ph-bg-gradient: var(--preview-bg);
+    --ph-bg-sidebar-expanded: var(--preview-rail);
+    --ph-bg-panel: var(--preview-panel);
+    --ph-bg-card: var(--preview-panel);
+    --ph-bg-popover: var(--preview-raised);
+    --ph-bg-input: var(--preview-field);
+    --ph-bg-hover: var(--preview-raised);
+    --ph-content-bg: var(--preview-panel);
+    --ph-text-main: var(--preview-text);
+    --ph-text-muted: var(--preview-muted);
+    --ph-text-emphasis: var(--preview-accent);
+    --ph-theme-text-accessible: var(--preview-accent);
+    --ph-theme-primary-subtle: var(--preview-active);
+    --ph-border-color: var(--preview-edge);
+    --arv7-body-bg: var(--preview-bg);
+    --arv7-body-color: var(--preview-text);
+    --arv7-body-link-color: var(--preview-accent);
+    --arv7-sidebar-color: var(--preview-text);
+    --arv7-sidebar-text-brand-color: var(--preview-text);
+    --arv7-sidebar-bg: var(--preview-rail);
+    --arv7-sideheader-bg: var(--preview-rail);
+    --arv7-body-link-hover-color: var(--preview-text);
+    --arv7-body-link-focus-color: var(--preview-text);
+}
+
+html[data-dark-preview] body,
+html[data-dark-preview] :is(.ph-layout-right, .arv7-layout-side, .arv7-main, .arv7-container, .arv7-content-side) {
+    color: var(--preview-text);
+    background: var(--preview-bg) !important;
+}
+html[data-dark-preview] :is(.ph-sidebar, .arv7-sidebar, .ph-top-bar, .arv7-sideheader, .offcanvas) {
+    color: var(--preview-text) !important;
+    background: var(--preview-rail) !important;
+    border-color: var(--preview-edge) !important;
+}
+html[data-dark-preview] :is(.ph-sidebar, .ph-top-bar, .arv7-sidebar)::before,
+html[data-dark-preview] :is(.ph-sidebar, .ph-top-bar, .arv7-sidebar)::after {
+    background-image: none !important;
+    box-shadow: none !important;
+}
+html[data-dark-preview] :is(.ph-sidebar, .arv7-sidebar) {
+    border-inline-end: 1px solid var(--preview-edge);
+}
+html[data-dark-preview] :is(.ph-profile-menu-user, .ph-header-profile-toggle, .ph-btn-action-icon, .ph-sidebar-toggle, .ph-sidebar-user-card, .ph-sidebar-logout, .arv7-menu-footer a) {
+    color: var(--preview-text) !important;
+    background: var(--preview-panel) !important;
+    border-color: var(--preview-edge) !important;
+    box-shadow: none !important;
+}
+html[data-dark-preview] :is(.ph-sidebar-user-meta span, .ph-sidebar-logout span, .ph-header-welcome span, .ph-home-welcome span, .ph-search-shortcut, .arv7-title, .preview-nav-caption) {
+    color: var(--preview-muted) !important;
+}
+html[data-dark-preview] :is(.ph-top-bar, .arv7-sideheader) {
+    border-bottom: 1px solid var(--preview-edge);
+    box-shadow: none !important;
+}
+html[data-dark-preview] :is(.ph-content, .ph-section, .modal-content, .dropdown-menu, .ph-popover) {
+    background: var(--preview-panel) !important;
+    border: 1px solid var(--preview-edge);
+    box-shadow: none;
+    color: var(--preview-text) !important;
+}
+html[data-dark-preview] :is(.dropdown-menu, .modal-content) {
+    background: var(--preview-raised) !important;
+}
+html[data-dark-preview] :is(.ph-sidebar, .arv7-sidebar) :is(.list-group-item, .ph-aurora-sidebar-admin, .ph-sidebar-utility-button) {
+    background: transparent !important;
+    color: var(--preview-muted) !important;
+    border-color: transparent;
+}
+html[data-dark-preview] :is(.ph-sidebar, .arv7-sidebar) :is(.list-group-item:hover, .list-group-item.active, [aria-current="page"]) {
+    background: var(--preview-active) !important;
+    color: var(--preview-text) !important;
+    border-color: var(--preview-edge) !important;
+}
+html[data-dark-preview] :is(.ph-sidebar, .arv7-sidebar) [aria-current="page"] .fa-fw {
+    color: var(--preview-accent);
+}
+html[data-dark-preview] :is(.ph-content, .modal-content, .dropdown-menu) :is(.text-muted, .text-secondary, .form-text, .storage-muted, .storage-location) {
+    color: var(--preview-muted) !important;
+}
+html[data-dark-preview] :is(.ph-content, .arv7-content-side, .ph-layout-right) a:not(.btn) {
+    color: var(--preview-accent) !important;
+}
+html[data-dark-preview] .storage-summary {
+    border-inline-start: 2px solid var(--preview-accent);
+}
+html[data-dark-preview] .storage-icon {
+    color: var(--preview-accent);
+    background: var(--preview-active);
+    border-color: var(--preview-edge);
+}
+html[data-dark-preview] .storage-status i {
+    color: #8ed5a6;
+}
+html[data-dark-preview] :is(.form-control, .form-select, .ph-search-container, .arv7-content-side input[type="search"]) {
+    background-color: var(--preview-field) !important;
+    border-color: var(--preview-edge) !important;
+    color: var(--preview-text) !important;
+    box-shadow: none;
+}
+html[data-dark-preview] :is(input, textarea)::placeholder {
+    color: var(--preview-muted) !important;
+    opacity: 1;
+}
+html[data-dark-preview] :is(.ph-btn-theme, .btn-primary) {
+    background: var(--preview-accent) !important;
+    border-color: var(--preview-accent) !important;
+    color: var(--preview-ink) !important;
+    box-shadow: none;
+}
+html[data-dark-preview] :is(.ph-btn-theme, .btn-primary):hover {
+    background: color-mix(in srgb, var(--preview-accent) 85%, white) !important;
+}
+html[data-dark-preview] .btn-outline-secondary {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--preview-edge) 70%, var(--preview-muted));
+    color: var(--preview-text) !important;
+}
+html[data-dark-preview] .btn-outline-danger {
+    color: #ffb8ae !important;
+    border-color: #9e5e59;
+}
+html[data-dark-preview] :is(.btn-outline-secondary, .btn-outline-danger):hover {
+    background: var(--preview-raised) !important;
+}
+html[data-dark-preview] :is(.btn, a, input, select):focus-visible {
+    outline: 2px solid var(--preview-accent) !important;
+    outline-offset: 2px;
+}

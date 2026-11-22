@@ -1,0 +1,235 @@
+.storage-settings {
+    --storage-edge: var(--ph-border-color, var(--bs-border-color, currentColor));
+    --storage-muted: var(--ph-text-muted, var(--bs-secondary-color, inherit));
+    --storage-accent: var(--ph-theme-primary, var(--bs-primary));
+    --storage-control-height: max(2.125rem, 2.5em);
+    display: grid;
+    gap: 0.75rem;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.45;
+}
+
+.storage-settings .storage-panel {
+    min-width: 0;
+    padding: 0.875rem 1rem;
+}
+
+.storage-settings .storage-title-row,
+.storage-settings .storage-list-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+}
+
+.storage-settings h1,
+.storage-settings h2 {
+    color: inherit;
+    font-family: inherit;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.storage-settings h1 {
+    font-size: 1.5em;
+    margin-top: 0.2rem;
+}
+
+.storage-settings h2 {
+    font-size: 1.15em;
+}
+
+.storage-settings .storage-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.storage-settings .storage-back:hover {
+    text-decoration: underline;
+}
+
+.storage-settings .storage-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 1rem;
+    border-inline-start: 3px solid var(--storage-accent);
+}
+
+.storage-settings .storage-summary-item,
+.storage-settings .storage-profile-name {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    min-width: 0;
+}
+
+.storage-settings .storage-icon {
+    display: inline-grid;
+    flex: 0 0 1.875rem;
+    place-items: center;
+    min-height: 1.875rem;
+    border: 1px solid var(--storage-edge);
+    border-radius: 0.5rem;
+    font-size: 1em;
+    color: var(--storage-accent);
+}
+
+.storage-settings .storage-summary-item span,
+.storage-settings .storage-summary-item strong,
+.storage-settings .storage-profile-name span,
+.storage-settings .storage-status span {
+    display: block;
+}
+
+.storage-settings .storage-summary-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--storage-edge);
+}
+
+.storage-settings .storage-muted,
+.storage-settings .storage-location {
+    color: var(--storage-muted);
+}
+
+.storage-settings .storage-location,
+.storage-settings .storage-profile-name strong {
+    overflow-wrap: anywhere;
+}
+
+.storage-settings .storage-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+}
+
+.storage-settings .storage-profile {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) minmax(9rem, 12rem) minmax(0, 21rem);
+    align-items: center;
+    gap: 0.625rem 1rem;
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--storage-edge);
+}
+
+.storage-settings .storage-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.storage-settings .storage-test-button {
+    min-width: 9.2em;
+}
+
+.storage-settings .storage-test-button .spinner-border {
+    width: 0.9em;
+    height: 0.9em;
+}
+
+.storage-settings .storage-actions form {
+    margin: 0;
+}
+
+.storage-settings .storage-profile .storage-actions {
+    justify-content: flex-end;
+}
+
+.storage-settings .storage-status i {
+    color: var(--storage-accent);
+}
+
+.storage-settings .btn,
+.storage-settings .form-control,
+.storage-settings .form-select,
+.storage-settings .form-label {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.4;
+}
+
+.storage-settings .btn,
+.storage-settings .form-control,
+.storage-settings .form-select {
+    min-height: var(--storage-control-height);
+}
+
+.storage-settings .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.storage-settings .btn-outline-secondary:not(:hover):not(:active) {
+    color: inherit;
+}
+
+.storage-settings .form-label {
+    font-weight: 600;
+}
+
+.storage-settings :is(.btn, a, input, select):focus-visible {
+    outline: 2px solid var(--storage-accent);
+    outline-offset: 2px;
+}
+
+.storage-settings .storage-editor,
+.storage-settings .storage-fields {
+    display: grid;
+    gap: 1rem;
+}
+
+.storage-settings .storage-editor {
+    margin-top: 1rem;
+}
+
+.storage-settings .storage-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    min-width: 0;
+}
+
+.storage-settings .storage-form-note {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.storage-settings[v-cloak],
+.storage-settings [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 1250px) {
+    .storage-settings .storage-profile {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+
+    .storage-settings .storage-profile .storage-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 575px) {
+    .storage-settings {
+        --storage-control-height: max(44px, 2.75em);
+    }
+
+    .storage-settings .storage-summary,
+    .storage-settings .storage-profile,
+    .storage-settings .storage-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .storage-settings .storage-search {
+        width: 100%;
+    }
+}

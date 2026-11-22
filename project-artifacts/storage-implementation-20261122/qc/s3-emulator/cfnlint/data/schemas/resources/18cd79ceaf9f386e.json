@@ -1,0 +1,250 @@
+{
+ "additionalProperties": false,
+ "createOnlyProperties": [
+  "/properties/AccountName",
+  "/properties/Edition",
+  "/properties/AuthenticationMethod",
+  "/properties/ActiveDirectoryName",
+  "/properties/Realm",
+  "/properties/DirectoryId",
+  "/properties/AdminGroup",
+  "/properties/AuthorGroup",
+  "/properties/ReaderGroup",
+  "/properties/AdminProGroup",
+  "/properties/AuthorProGroup",
+  "/properties/ReaderProGroup",
+  "/properties/FirstName",
+  "/properties/LastName",
+  "/properties/EmailAddress",
+  "/properties/ContactNumber",
+  "/properties/IAMIdentityCenterInstanceArn"
+ ],
+ "description": "Resource Type definition for AWS::QuickSight::Account, which represents an Amazon QuickSight account subscription.",
+ "handlers": {
+  "create": {
+   "permissions": [
+    "quicksight:CreateAccountSubscription",
+    "quicksight:DescribeAccountSubscription",
+    "quicksight:UpdateAccountSettings",
+    "quicksight:DescribeAccountSettings",
+    "quicksight:Subscribe",
+    "quicksight:CheckAlias",
+    "iam:CreateServiceLinkedRole",
+    "ds:AuthorizeApplication",
+    "ds:CheckAlias",
+    "ds:CreateAlias",
+    "ds:CreateIdentityPoolDirectory",
+    "ds:DescribeDirectories",
+    "ds:UnauthorizeApplication",
+    "sso:DescribeApplication",
+    "sso:DescribeInstance",
+    "sso:CreateApplication",
+    "sso:PutApplicationAuthenticationMethod",
+    "sso:PutApplicationGrant",
+    "sso:DeleteApplication",
+    "sso:SearchGroups",
+    "sso:GetProfile",
+    "sso:CreateApplicationAssignment",
+    "sso:DeleteApplicationAssignment",
+    "sso:ListInstances",
+    "sso:ListApplicationAssignments",
+    "sso:DescribeRegisteredRegions",
+    "sso-directory:DescribeUser",
+    "sso-directory:DescribeGroup",
+    "identitystore:DescribeUser",
+    "identitystore:DescribeGroup",
+    "user-subscriptions:CreateClaim",
+    "user-subscriptions:UpdateClaim",
+    "organizations:DescribeOrganization",
+    "organizations:ListAWSServiceAccessForOrganization"
+   ]
+  },
+  "delete": {
+   "permissions": [
+    "quicksight:DeleteAccountSubscription",
+    "quicksight:DescribeAccountSubscription",
+    "quicksight:DescribeAccountSettings",
+    "sso:DescribeApplication",
+    "sso:DescribeInstance",
+    "sso:ListInstances",
+    "sso:ListApplicationAssignments",
+    "sso:DeleteApplicationAssignment",
+    "sso:DeleteApplication"
+   ]
+  },
+  "list": {
+   "permissions": [
+    "quicksight:DescribeAccountSubscription",
+    "quicksight:DescribeAccountSettings"
+   ]
+  },
+  "read": {
+   "permissions": [
+    "quicksight:DescribeAccountSubscription",
+    "quicksight:DescribeAccountSettings"
+   ]
+  },
+  "update": {
+   "permissions": [
+    "quicksight:UpdateAccountSettings",
+    "quicksight:DescribeAccountSettings",
+    "quicksight:DescribeAccountSubscription"
+   ]
+  }
+ },
+ "primaryIdentifier": [
+  "/properties/AwsAccountId"
+ ],
+ "properties": {
+  "AccountName": {
+   "description": "The name of the QuickSight account.",
+   "maxLength": 62,
+   "minLength": 1,
+   "pattern": "^(?!D-|d-)([\\da-zA-Z]+)([-]*[\\da-zA-Z])*$",
+   "type": "string"
+  },
+  "AccountSubscriptionStatus": {
+   "description": "The status of the account subscription.",
+   "type": "string"
+  },
+  "ActiveDirectoryName": {
+   "description": "The name of the Active Directory.",
+   "type": "string"
+  },
+  "AdminGroup": {
+   "description": "The admin group associated with the Active Directory.",
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "AdminProGroup": {
+   "description": "The admin pro group associated with the Active Directory.",
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "AuthenticationMethod": {
+   "description": "The authentication method for the QuickSight account.",
+   "enum": [
+    "IAM_AND_QUICKSIGHT",
+    "IAM_ONLY",
+    "ACTIVE_DIRECTORY",
+    "IAM_IDENTITY_CENTER"
+   ],
+   "type": "string"
+  },
+  "AuthorGroup": {
+   "description": "The author group associated with the Active Directory.",
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "AuthorProGroup": {
+   "description": "The author pro group associated with the Active Directory.",
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "AwsAccountId": {
+   "description": "The AWS account ID of the QuickSight account.",
+   "maxLength": 12,
+   "minLength": 12,
+   "pattern": "^[0-9]{12}$",
+   "type": "string"
+  },
+  "ContactNumber": {
+   "description": "The contact number for the QuickSight account.",
+   "type": "string"
+  },
+  "DirectoryId": {
+   "description": "The directory ID for Active Directory.",
+   "type": "string"
+  },
+  "Edition": {
+   "description": "The edition of QuickSight.",
+   "enum": [
+    "STANDARD",
+    "ENTERPRISE",
+    "ENTERPRISE_AND_Q"
+   ],
+   "type": "string"
+  },
+  "EmailAddress": {
+   "description": "The email address of the QuickSight account admin.",
+   "type": "string"
+  },
+  "FirstName": {
+   "description": "The first name of the QuickSight account admin.",
+   "type": "string"
+  },
+  "IAMIdentityCenterInstanceArn": {
+   "description": "The ARN of the IAM Identity Center instance.",
+   "type": "string"
+  },
+  "LastName": {
+   "description": "The last name of the QuickSight account admin.",
+   "type": "string"
+  },
+  "NotificationEmail": {
+   "description": "The email address for QuickSight notifications.",
+   "type": "string"
+  },
+  "ReaderGroup": {
+   "description": "The reader group associated with the Active Directory.",
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "ReaderProGroup": {
+   "description": "The reader pro group associated with the Active Directory.",
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "Realm": {
+   "description": "The realm for Active Directory.",
+   "type": "string"
+  },
+  "TerminationProtectionEnabled": {
+   "description": "A boolean value that determines whether the QuickSight account is protected from deletion. When true, DeleteAccountSubscription is blocked until it is set to false. A new subscription defaults to true.",
+   "type": "boolean"
+  }
+ },
+ "readOnlyProperties": [
+  "/properties/AwsAccountId",
+  "/properties/AccountSubscriptionStatus"
+ ],
+ "replacementStrategy": "delete_then_create",
+ "required": [
+  "AccountName",
+  "NotificationEmail",
+  "Edition"
+ ],
+ "tagging": {
+  "taggable": false
+ },
+ "typeName": "AWS::QuickSight::Account",
+ "writeOnlyProperties": [
+  "/properties/AuthenticationMethod",
+  "/properties/ActiveDirectoryName",
+  "/properties/Realm",
+  "/properties/DirectoryId",
+  "/properties/AdminGroup",
+  "/properties/AuthorGroup",
+  "/properties/ReaderGroup",
+  "/properties/AdminProGroup",
+  "/properties/AuthorProGroup",
+  "/properties/ReaderProGroup",
+  "/properties/FirstName",
+  "/properties/LastName",
+  "/properties/EmailAddress",
+  "/properties/ContactNumber",
+  "/properties/IAMIdentityCenterInstanceArn"
+ ]
+}

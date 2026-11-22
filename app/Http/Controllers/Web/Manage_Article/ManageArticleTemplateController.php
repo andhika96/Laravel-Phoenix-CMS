@@ -72,6 +72,17 @@ class ManageArticleTemplateController extends Controller
         return redirect()->back()->with('success', t('Article templates saved successfully'));
     }
 
+    public function settings(): mixed
+    {
+        $settings = ArticleTemplateSetting::current();
+
+        return response()->json([
+            'data' => $settings->only([
+                'archive_template', 'detail_template', 'archive_per_page', 'archive_template_options', 'detail_template_options',
+            ]),
+        ]);
+    }
+
     public function preview(Request $request, string $surface, string $template): mixed
     {
         abort_unless(in_array($surface, ['archive', 'detail'], true) && $this->catalog->isAllowed($surface, $template), 404);

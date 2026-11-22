@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\Base_API_Rev_Controller;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Manage_Event\EventOccurrenceResource;
 use App\Http\Resources\Manage_Event\EventRegistrationResource;
+use App\Http\Resources\Manage_Event\ManageEventEditResource;
 use App\Http\Resources\Manage_Event\ManageEventListResource;
 use App\Models\Event\Event;
 use App\Models\Event\EventOccurrence;
@@ -38,7 +39,8 @@ class Event_Controller extends Controller
     public function listData(Request $request): mixed
     {
         $result = Event::query()
-            ->with(['category', 'occurrences' => fn ($query) => $query->where('lifecycle_status', 'scheduled')->orderBy('starts_at')])
+            ->with(['category', 'occurrences' => fn ($query) => $query->select(['id', 'event_id', 'lifecycle_status', 'starts_at'])
+                ->where('lifecycle_status', 'scheduled')->orderBy('starts_at')])
             ->where('publication_status', 'published')
             ->where('visibility', 'public')
             ->when($request->filled('search'), fn ($query) => $query->where('title', 'like', '%'.$request->input('search').'%'))
@@ -52,10 +54,21 @@ class Event_Controller extends Controller
             ->respondOK($formatted, $formatted['total'] ? t('Data found') : t('No data found'), (bool) $formatted['total']);
     }
 
+    public function detailData(string $idOrSlug): ManageEventEditResource
+    {
+        $event = $this->publishedEvent($idOrSlug);
+        abort_unless($event, 404);
+        $event->load(['occurrences' => fn ($query) => $query
+            ->withCount(['registrations as confirmed_registrations_count' => fn ($registrations) => $registrations->where('status', 'confirmed')])
+            ->orderBy('starts_at')]);
+
+        return ManageEventEditResource::make($event);
+    }
+
     public function occurrence(string $occurrenceId): mixed
     {
         $occurrence = EventOccurrence::query()
-            ->with(['event', 'registrations'])
+            ->with(['registrations' => fn ($query) => $query->select(['occurrence_id', 'status'])->where('status', 'confirmed')])
             ->whereHas('event', fn ($query) => $query->where('publication_status', 'published')->where('visibility', 'public'))
             ->findOrFail($occurrenceId);
 
@@ -102,11 +115,14 @@ class Event_Controller extends Controller
 
     public function cancel(Request $request, string $occurrenceId): mixed
     {
+        $reason = $request->routeIs('api.v1.event.occurrences.cancel')
+            ? ($request->validate(['reason' => ['nullable', 'string', 'max:500']])['reason'] ?? null)
+            : $request->input('reason');
         try {
             $registration = $this->registrationService->cancel(
                 $this->publicOccurrence($occurrenceId),
                 Account::query()->findOrFail(auth()->id()),
-                $request->input('reason'),
+                $reason,
             );
 
             return response()->json([

@@ -1,0 +1,86 @@
+ M app/Helper/Common.php
+ M app/Helper/Helper.php
+ M app/Http/Controllers/Api/V2/FileManagerV2Controller.php
+ M app/Http/Controllers/Web/Account/Account_Controller.php
+ M app/Http/Controllers/Web/Article/ArticleFrontendController.php
+ M app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Config_Controller.php
+ M app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Role_Controller.php
+ M app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php
+ M app/Http/Controllers/Web/Event/Event_Controller.php
+ M app/Http/Controllers/Web/Homepage/Homepage_Controller.php
+ M app/Http/Controllers/Web/Manage_Article/ManageArticleTemplateController.php
+ M app/Http/Controllers/Web/Manage_Article/Manage_Article_Controller.php
+ M app/Http/Controllers/Web/Manage_CoverImage/Manage_CoverImage_Controller.php
+ M app/Http/Controllers/Web/Manage_Event/Manage_Event_Controller.php
+ M app/Http/Controllers/Web/Workflow/WorkflowController.php
+ M app/Http/Middleware/ArunaPermission.php
+ M app/Http/Requests/Article/EditCategoryRequest.php
+ M app/Http/Requests/Event/EventCategoryRequest.php
+ M app/Http/Resources/Manage_Article/ManageArticleListResource.php
+ M app/Http/Resources/Manage_Article/ManageArticleListWidgetResource.php
+ M app/Http/Resources/Manage_Event/EventOccurrenceResource.php
+ M app/Http/Resources/User/UserListResource.php
+ M app/Models/Article/Article_Status.php
+ M app/Models/Awesome_Admin/Account.php
+ M app/Models/Awesome_Admin/Custom_Permissions.php
+ M app/Models/Awesome_Admin/Page_Theme_Setting.php
+ M app/Models/Awesome_Admin/Parent_Menu_BE_JSON.php
+ M app/Providers/AppServiceProvider.php
+ M app/Services/FileManagerV2/FileManagerV2Storage.php
+ M app/Support/AuthThemeImages.php
+ M app/Support/PageBuilderElementor/ImageRenditionResolver.php
+ M app/Support/PageBuilderElementorV23/ImageRenditionResolver.php
+ M app/Support/PageBuilderElementorV24/ImageRenditionResolver.php
+ M public/.htaccess
+ M public/assets/plugins/ckfinder/config.php
+ M public/assets/plugins/ckfinder/core/connector/php/connector.php
+ M resources/views/awesome_admin/awesome_admin.blade.php
+ M routes/api.php
+ M routes/breadcrumbs.php
+ D routes/experimentalFeaturesWeb.php
+ D routes/experimentalFeaturesWebv2.php
+ D routes/filemanager_v2.php
+ D routes/pagebuilder_elementor_public.php
+ D routes/pagebuilder_elementor_v24.php
+ M routes/web.php
+ D routes/workflow.php
+ D storage/framework/testing/disks/public/ckfinder/events/ckfinder-source.jpg
+ D storage/framework/testing/disks/public/events/112026/date_06/3b30d3d8d2c65fa00641ab329967daf3.jpg
+ D storage/framework/testing/disks/public/events/112026/date_06/b1f8f0539d20fcc529ea6cec7195cf23_small.jpg
+ M tests/Feature/LegacyFileManagerRemovalTest.php
+ M tests/Feature/PageBuilderElementorV24AssetIsolationTest.php
+ M tests/Feature/PageBuilderElementorV24AutomaticCompiledNativeIsolationTest.php
+ M tests/Feature/PageBuilderElementorV24BaselineIsolationTest.php
+ M tests/pagebuilder-v23-form-dataset-delete.test.mjs
+ M tests/pagebuilder-v23-form-row-grid.test.mjs
+ M tests/pagebuilder-v24-form-dataset-delete.test.mjs
+ M tests/pagebuilder-v24-form-row-grid.test.mjs
+?? app/Http/Controllers/Api/v1/AccountController.php
+?? app/Http/Controllers/Api/v1/AdminDataController.php
+?? app/Http/Controllers/Api/v1/NotificationController.php
+?? app/Http/Controllers/Api/v1/PublicArticleController.php
+?? app/Http/Controllers/Web/Awesome_Admin/StorageSettingsController.php
+?? app/Http/Controllers/Web/CmsMediaController.php
+?? app/Http/Middleware/ApiArticlePayload.php
+?? app/Http/Middleware/ApiCoverImagePayload.php
+?? app/Http/Middleware/ApiMenuPermission.php
+?? app/Http/Middleware/ApiV1Json.php
+?? app/Models/Awesome_Admin/PassportClient.php
+?? app/Services/CmsStorage/
+?? app/Support/RequestQueryMemo.php
+?? database/migrations/2026_11_22_100000_create_cms_storage_settings.php
+?? docs/deployment/nginx-cms-media.conf
+?? project-artifacts/dark-mode-preview-20261122/
+?? project-artifacts/storage-implementation-20261122/
+?? project-artifacts/storage-integration-cards-preview-20261122/
+?? project-artifacts/storage-ui-ac-preview-20261122/
+?? project-artifacts/storage-ui-revamp-preview-20261122/
+?? public/assets/css/cms/storage-settings.css
+?? public/assets/js/vue3/manage_storage/
+?? resources/views/awesome_admin/awesome_admin_storage.blade.php
+?? routes/api/
+?? routes/shared/
+?? routes/web/
+?? storage/framework/testing/disks/cms-fm/
+?? storage/framework/testing/disks/cms-media-baseline/
+?? storage/framework/testing/disks/cms-media-profiles/

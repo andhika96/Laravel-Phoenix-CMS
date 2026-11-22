@@ -33,7 +33,7 @@ class Homepage_Controller extends Controller
 	public function listData(Request $request)
 	{
 		$api = new Base_API_Rev_Controller();
-		$result = Article::with(['getStatus'])->whereLike('title', '%'.$request->input('search').'%')
+		$result = Article::with(['getStatus', 'author:id,fullname'])->whereLike('title', '%'.$request->input('search').'%')
 											->where(function($query) use($request) 
 											{ 													
 												$query->whereLike('status', '%'.$request->input('filter_by_status').'%');

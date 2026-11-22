@@ -8,9 +8,11 @@ class EventOccurrenceResource extends JsonResource
 {
     public function toArray($request): array
     {
-        $confirmedCount = $this->relationLoaded('registrations')
-            ? $this->registrations->where('status', 'confirmed')->count()
-            : $this->registrations()->where('status', 'confirmed')->count();
+        $confirmedCount = match (true) {
+            isset($this->confirmed_registrations_count) => (int) $this->confirmed_registrations_count,
+            $this->relationLoaded('registrations') => $this->registrations->where('status', 'confirmed')->count(),
+            default => $this->registrations()->where('status', 'confirmed')->count(),
+        };
 
         return [
             'id' => $this->id,

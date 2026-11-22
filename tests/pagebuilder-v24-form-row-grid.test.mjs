@@ -14,7 +14,7 @@ const appPath = path.join(root, 'public/js/pagebuilder_elementor_v24/app.js');
 const runtimePath = path.join(root, 'resources/pagebuilder_elementor_v24/modules/widgets/pro/form/runtime.js');
 const bladePath = path.join(root, 'resources/pagebuilder_elementor_v24/modules/widgets/pro/form/frontend.blade.php');
 const editorShellPath = path.join(root, 'resources/views/pagebuilder_elementor_v24/editor_shell.blade.php');
-const routesPath = path.join(root, 'routes/experimentalFeaturesWebv2.php');
+const routesPath = path.join(root, 'routes/web/route_pagebuilder_elementor_v24.php');
 
 function loadDefinition() {
     const source = fs.readFileSync(definitionPath, 'utf8');

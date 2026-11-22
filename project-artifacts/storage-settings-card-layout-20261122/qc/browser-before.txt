@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: Storage Settings must render the approved profile and configuration tabs
+
+0 !== 2
+
+    at loadPreview (D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-settings-card-layout-20261122\capture.cjs:35:12)
+    at async D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-settings-card-layout-20261122\capture.cjs:198:25 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

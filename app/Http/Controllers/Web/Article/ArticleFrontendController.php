@@ -113,6 +113,8 @@ class ArticleFrontendController extends Controller
             // ponytail: use the latest four eligible articles until a popularity metric exists; add ranking only when product data supports it.
             $popularArticles = $this->publicArticleQuery
                 ->eligible()
+                ->withoutEagerLoads()
+                ->select(['id', 'uri', 'title', 'thumb_s', 'created_at'])
                 ->orderByDesc('created_at')
                 ->orderByDesc('id')
                 ->limit(4)
@@ -205,6 +207,7 @@ class ArticleFrontendController extends Controller
 
         $previous = $this->publicArticleQuery
             ->eligible()
+            ->without('author')
             ->where(function (Builder $query) use ($article, $createdAt): void {
                 $query->where('created_at', '<', $createdAt)
                     ->orWhere(function (Builder $tie) use ($article, $createdAt): void {
@@ -218,6 +221,7 @@ class ArticleFrontendController extends Controller
 
         $next = $this->publicArticleQuery
             ->eligible()
+            ->without('author')
             ->where(function (Builder $query) use ($article, $createdAt): void {
                 $query->where('created_at', '>', $createdAt)
                     ->orWhere(function (Builder $tie) use ($article, $createdAt): void {

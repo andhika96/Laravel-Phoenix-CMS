@@ -75,7 +75,7 @@ class FileManagerV2Controller extends Controller
             'collection' => ['nullable', 'in:all,recent,starred,shared'],
         ]);
 
-        $storage = $validated['storage'] ?? config('filemanager_v2.default_storage');
+        $storage = $validated['storage'] ?? $this->storage->defaultStorage();
 
         return response()->json(['data' => $this->storage->browse($storage, $validated['path'] ?? '', $validated)]);
     }
@@ -85,7 +85,7 @@ class FileManagerV2Controller extends Controller
         $validated = $request->validate([
             'storage' => ['nullable', 'string', 'max:40'],
         ]);
-        $storage = $validated['storage'] ?? config('filemanager_v2.default_storage');
+        $storage = $validated['storage'] ?? $this->storage->defaultStorage();
 
         return response()->json(['data' => $this->storage->folders($storage)]);
     }

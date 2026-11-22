@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 use App\Http\Controllers\Controller;
@@ -114,7 +114,7 @@ class Awesome_Admin_User_Controller extends Base_API_Rev_Controller
 				Account_Information::create(['user_id' => $insertDataToAccount->id]);
 
 				// Auto create folder for CKFinder
-				File::makeDirectory(storage_path('app/public/ckfinder/userfiles/'.$getDetailUser->uuid), 0755, true);
+				Storage::disk('public')->makeDirectory('ckfinder/userfiles/'.$getDetailUser->uuid);
 
 				DB::commit();
 

@@ -1,32 +1,28 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Middleware\ApiV1Json;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')
 	->name('api.v1.')
-	->namespace('App\Http\Controllers\Api\v1')
-	->group(function() 
+	->group(function()
 	{
-		Route::name('auth.')
-			->middleware(['guest'])
-			->prefix('auth')
-			->controller(Auth\Auth_Controller::class)
-			->group(function() 
-			{
-				Route::post('/login', 'authenticate')->name('login');
-				Route::post('/signup', 'signupProcess')->name('signup');
-			});
-
-		Route::name('cms.core.')
-		->middleware(['guest'])
-		->prefix('testing')
-		->group(function() 
-		{
-			Route::controller(\Testing\Testing_Controller::class)->group(function()
-			{
-				Route::get('/benchmark-db', 'benchmark')->name('testing.benchmark')->withoutMiddleware('throttle:api');
-				Route::get('/benchmark-db2', 'benchmark2')->name('testing.benchmark2')->withoutMiddleware('throttle:api');
-			});
+		Route::namespace('App\Http\Controllers\Api\v1')->group(function (): void {
+			require __DIR__.'/api/route_v1_auth.php';
+			require __DIR__.'/api/route_v1_testing.php';
 		});
-    });
+
+		Route::middleware([ApiV1Json::class.':api', 'checkSuspended'])->group(function (): void {
+			require __DIR__.'/api/route_v1_account.php';
+			require __DIR__.'/api/route_v1_dashboard.php';
+			require __DIR__.'/api/route_v1_notification.php';
+			require __DIR__.'/api/route_v1_article.php';
+			require __DIR__.'/api/route_v1_event.php';
+			require __DIR__.'/api/route_v1_manage_article.php';
+			require __DIR__.'/api/route_v1_manage_event.php';
+			require __DIR__.'/api/route_v1_manage_coverimage.php';
+			require __DIR__.'/api/route_v1_workflow.php';
+			require __DIR__.'/api/route_v1_awesome_admin.php';
+			require __DIR__.'/api/route_v1_file_manager.php';
+		});
+	});

@@ -26,26 +26,28 @@ class AuthThemeImages
         }
         $newPaths = [];
         try {
-            foreach ($files as $file) {
-                $path = $file->store('images/page_themes/auth/'.$page.'/'.$theme, 'public');
-                if (!$path) {
-                    throw new \RuntimeException('The image could not be stored.');
-                }
-                $newPaths[] = $path;
-            }
-            return DB::transaction(function () use ($page, $theme, $slot, $newPaths, $multiple) {
+            return DB::transaction(function () use ($page, $theme, $slot, $files, &$newPaths, $multiple) {
                 $setting = Page_Theme_Setting::where('uri', $page)->lockForUpdate()->firstOrFail();
                 $previous = self::paths($setting, $theme, $slot);
-                $paths = $multiple ? array_merge($previous, $newPaths) : $newPaths;
-                if (count($paths) > 6) {
+                if ($multiple && count($previous) + count($files) > 6) {
                     throw ValidationException::withMessages(['images' => 'A maximum of six avatar images is supported.']);
                 }
-                self::write($setting, $theme, $slot, $paths, $multiple);
                 if (!$multiple) {
-                    DB::afterCommit(fn () => self::deleteUnreferenced($previous));
+                    $remaining = clone $setting;
+                    self::fill($remaining, $theme, $slot, [], false);
+                    self::deleteUnreferenced($previous, $remaining);
                 }
+                foreach ($files as $file) {
+                    $path = $file->store('images/page_themes/auth/'.$page.'/'.$theme, 'public');
+                    if (!$path) {
+                        throw new \RuntimeException('The image could not be stored.');
+                    }
+                    $newPaths[] = $path;
+                }
+                $paths = $multiple ? array_merge($previous, $newPaths) : $newPaths;
+                self::write($setting, $theme, $slot, $paths, $multiple);
                 return self::result($paths);
-            }, 3);
+            });
         } catch (\Throwable $error) {
             self::deleteUnreferenced($newPaths);
             throw $error;
@@ -82,14 +84,20 @@ class AuthThemeImages
 
     private static function write(Page_Theme_Setting $setting, string $theme, string $slot, array $paths, bool $multiple): void
     {
+        self::fill($setting, $theme, $slot, $paths, $multiple);
+        $setting->save();
+    }
+
+    private static function fill(Page_Theme_Setting $setting, string $theme, string $slot, array $paths, bool $multiple): void
+    {
         $value = $multiple ? $paths : ($paths[0] ?? null);
         if (in_array($theme, AuthThemeCatalog::LEGACY, true)) {
-            $setting->update(['page_background_image' => $value]);
+            $setting->page_background_image = $value;
             return;
         }
         $options = $setting->page_theme_options ?? [];
         $options[$theme][$slot] = $value;
-        $setting->update(['page_theme_options' => $options]);
+        $setting->page_theme_options = $options;
     }
 
     private static function result(array $paths): array
@@ -97,14 +105,17 @@ class AuthThemeImages
         return ['success' => true, 'status' => 'success', 'paths' => $paths, 'urls' => array_map(AuthThemeCatalog::imageUrl(...), $paths)];
     }
 
-    public static function deleteUnreferenced(array $paths): void
+    public static function deleteUnreferenced(array $paths, ?Page_Theme_Setting $remaining = null): void
     {
         foreach ($paths as $path) {
             // Shared/older assets are retained; only this uploader's owned files may be removed.
             if (!AuthThemeCatalog::validImagePath($path) || !str_starts_with($path, 'images/page_themes/auth/')) {
                 continue;
             }
-            $referenced = Page_Theme_Setting::get()->contains(function ($setting) use ($path) {
+            $referenced = Page_Theme_Setting::get()->contains(function ($setting) use ($path, $remaining) {
+                if ($remaining !== null && $remaining->getKey() === $setting->getKey()) {
+                    $setting = $remaining;
+                }
                 if ($setting->page_background_image === $path) {
                     return true;
                 }
@@ -120,6 +131,9 @@ class AuthThemeImages
                 try {
                     Storage::disk('public')->delete($path);
                 } catch (\Throwable $error) {
+                    if ($remaining !== null) {
+                        throw $error;
+                    }
                     report($error);
                 }
             }

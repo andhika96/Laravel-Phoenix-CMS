@@ -1,0 +1,19 @@
+[Sun Nov 22 10:30:44 2026] PHP 8.4.16 Development Server (http://127.0.0.1:18733) started
+[Sun Nov 22 10:31:04 2026] 127.0.0.1:64236 Accepted
+[Sun Nov 22 10:31:05 2026] 127.0.0.1:64236 [500]: GET /assets/plugins/ckfinder/core/connector/php/connector.php?command=Init - Declaration of CKSource\CKFinder\ExceptionHandler::getSubscribedEvents() must be compatible with Symfony\Component\EventDispatcher\EventSubscriberInterface::getSubscribedEvents(): array in D:\Laragon\www\laravel-13-phoenix\public\assets\plugins\ckfinder\core\connector\php\vendor\cksource\ckfinder\src\CKSource\CKFinder\ExceptionHandler.php on line 129
+[Sun Nov 22 10:31:05 2026] 127.0.0.1:64236 Closing
+[Sun Nov 22 10:31:05 2026] 127.0.0.1:64237 Accepted
+[Sun Nov 22 10:31:05 2026] 127.0.0.1:64237 [500]: GET /assets/plugins/ckfinder/core/connector/php/connector.php?command=Init&type=Articles&langCode=en - Declaration of CKSource\CKFinder\ExceptionHandler::getSubscribedEvents() must be compatible with Symfony\Component\EventDispatcher\EventSubscriberInterface::getSubscribedEvents(): array in D:\Laragon\www\laravel-13-phoenix\public\assets\plugins\ckfinder\core\connector\php\vendor\cksource\ckfinder\src\CKSource\CKFinder\ExceptionHandler.php on line 129
+[Sun Nov 22 10:31:05 2026] 127.0.0.1:64237 Closing
+[Sun Nov 22 10:31:40 2026] 127.0.0.1:64275 Accepted
+[Sun Nov 22 10:31:40 2026] 127.0.0.1:64275 [400]: GET /assets/plugins/ckfinder/core/connector/php/connector.php?command=Init
+[Sun Nov 22 10:31:40 2026] 127.0.0.1:64275 Closing
+[Sun Nov 22 10:31:40 2026] 127.0.0.1:64276 Accepted
+[Sun Nov 22 10:31:40 2026] 127.0.0.1:64276 [200]: GET /assets/plugins/ckfinder/core/connector/php/connector.php?command=Init&type=Articles&langCode=en
+[Sun Nov 22 10:31:40 2026] 127.0.0.1:64276 Closing
+[Sun Nov 22 10:32:13 2026] 127.0.0.1:64304 Accepted
+[Sun Nov 22 10:32:14 2026] 127.0.0.1:64304 [200]: POST /assets/plugins/ckfinder/core/connector/php/connector.php?command=FileUpload&type=Articles&currentFolder=%2F
+[Sun Nov 22 10:32:14 2026] 127.0.0.1:64304 Closing
+[Sun Nov 22 10:32:14 2026] 127.0.0.1:64317 Accepted
+[Sun Nov 22 10:32:14 2026] 127.0.0.1:64317 [200]: POST /assets/plugins/ckfinder/core/connector/php/connector.php?command=DeleteFiles&type=Articles&currentFolder=%2F
+[Sun Nov 22 10:32:14 2026] 127.0.0.1:64317 Closing

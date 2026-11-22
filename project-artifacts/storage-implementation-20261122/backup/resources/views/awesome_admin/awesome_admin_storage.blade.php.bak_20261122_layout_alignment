@@ -1,0 +1,206 @@
+@extends('themes.'.custom_theme('cms'))
+
+@section('title', 'Storage Settings')
+
+@push('css')
+    <link rel="stylesheet" href="{{ asset('assets/css/cms/storage-settings.css') }}">
+@endpush
+
+@section('content')
+    <div class="storage-settings" id="storage-settings">
+        <header class="ph-content rounded storage-panel storage-title-row">
+            <div>
+                <a href="{{ route('cms.admin.awesome_admin') }}" class="storage-back">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Awesome Admin
+                </a>
+                <h1>Storage Settings</h1>
+            </div>
+            <a class="btn btn-primary" href="{{ route('cms.admin.awesome_admin.storage', ['edit' => 'new']) }}#storage-form">
+                <i class="fas fa-plus" aria-hidden="true"></i> Tambah profil
+            </a>
+        </header>
+
+        <section class="ph-content rounded storage-panel storage-summary" aria-label="Storage yang digunakan">
+            <div class="storage-summary-item">
+                <i class="fas fa-database storage-icon" aria-hidden="true"></i>
+                <div>
+                    <span class="storage-muted">Storage aktif</span>
+                    <strong>{{ $active['name'] }}</strong>
+                    <span class="storage-location">{{ $active['location'] }}</span>
+                </div>
+            </div>
+            <div class="storage-summary-item">
+                <i class="fas fa-history storage-icon" aria-hidden="true"></i>
+                <div>
+                    <span class="storage-muted">Storage sebelumnya</span>
+                    <strong>{{ $previous['name'] ?? 'Belum ada' }}</strong>
+                    @if ($previous)
+                        <span class="storage-location">{{ $previous['location'] }}</span>
+                    @endif
+                </div>
+            </div>
+            <p class="storage-summary-note storage-muted">Upload memakai storage aktif. Aset yang belum ada di sana dicari di storage sebelumnya.</p>
+        </section>
+
+        @if (session('storage_success'))
+            <div class="alert alert-success mb-0" role="status">{{ session('storage_success') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="alert alert-danger mb-0" role="alert">
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+        @if ($testResult = session('storage_test'))
+            @php($testProfile = collect($profiles)->firstWhere('id', $testResult['profile']))
+            <div class="alert {{ $testResult['passed'] ? 'alert-success' : 'alert-warning' }} mb-0" role="status">
+                <p class="mb-2"><strong>Test Connection {{ $testProfile['name'] ?? '' }}</strong>
+                    {{ $testResult['passed'] ? 'lulus.' : 'gagal. Periksa konfigurasi dan izin storage.' }}</p>
+                <ul class="storage-test-results mb-0">
+                    @foreach (['write' => 'Tulis', 'read' => 'Baca', 'delete' => 'Hapus'] as $step => $label)
+                        <li>{{ $label }} <strong>{{ ['passed' => 'lulus', 'failed' => 'gagal', 'pending' => 'belum dijalankan'][$testResult['steps'][$step]] }}</strong></li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        @if ($formOpen)
+            @php($driver = old('driver', $editing['driver'] ?? 'local'))
+            <section class="ph-content rounded storage-panel" id="storage-form" aria-labelledby="storage-form-title">
+                <h2 id="storage-form-title">{{ $editing ? 'Edit profil' : 'Tambah profil' }}</h2>
+                <form class="storage-editor" method="post" action="{{ $editing ? route('cms.admin.awesome_admin.storage.update', $editing['id']) : route('cms.admin.awesome_admin.storage.create') }}">
+                    @csrf
+                    @if ($editing)
+                        <input type="hidden" name="revision" value="{{ $editing['revision'] }}">
+                    @endif
+                    <div class="storage-fields">
+                        <div>
+                            <label class="form-label" for="storage-name">Nama profil</label>
+                            <input class="form-control" id="storage-name" name="name" required maxlength="80" value="{{ old('name', $editing['name'] ?? '') }}">
+                        </div>
+                        <div>
+                            <label class="form-label" for="storage-driver">Tipe storage</label>
+                            <select class="form-select" id="storage-driver" name="driver">
+                                <option value="local" @selected($driver === 'local')>Local Laravel</option>
+                                @if (($editing['id'] ?? null) !== 'local')
+                                    <option value="s3" @selected($driver === 's3')>S3</option>
+                                @endif
+                            </select>
+                        </div>
+                    </div>
+                    <fieldset class="storage-fields" id="storage-s3-fields" @disabled($driver !== 's3') @if ($driver !== 's3') hidden @endif>
+                        <div>
+                            <label class="form-label" for="storage-provider">Penyedia S3</label>
+                            <select class="form-select" id="storage-provider" name="provider" aria-describedby="storage-s3-help">
+                                @foreach ($providers as $provider => $label)
+                                    <option value="{{ $provider }}" @selected(old('provider', $editing['provider'] ?? 'aws') === $provider)>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label" for="storage-bucket">Bucket</label>
+                            <input class="form-control" id="storage-bucket" name="bucket" required maxlength="63" value="{{ old('bucket', $editing['bucket'] ?? '') }}">
+                        </div>
+                        <div>
+                            <label class="form-label" for="storage-region">Region</label>
+                            <input class="form-control" id="storage-region" name="region" required maxlength="40" value="{{ old('region', $editing['region'] ?? 'us-east-1') }}">
+                        </div>
+                        <div>
+                            <label class="form-label" for="storage-prefix">Prefix</label>
+                            <input class="form-control" id="storage-prefix" name="root" maxlength="120" value="{{ old('root', $editing['root'] ?? 'phoenix') }}">
+                        </div>
+                        <div>
+                            <label class="form-label" for="storage-access-key">Access key</label>
+                            <input class="form-control" type="password" id="storage-access-key" name="access_key" autocomplete="new-password" maxlength="200" aria-describedby="storage-s3-help">
+                        </div>
+                        <div>
+                            <label class="form-label" for="storage-secret-key">Secret key</label>
+                            <input class="form-control" type="password" id="storage-secret-key" name="secret_key" autocomplete="new-password" maxlength="250" aria-describedby="storage-s3-help">
+                        </div>
+                        <p class="storage-muted storage-form-note" id="storage-s3-help">
+                            Endpoint mengikuti konfigurasi server untuk penyedia ini.
+                            {{ !empty($editing['credentialsConfigured']) ? 'Kosongkan kedua key untuk memakai kredensial tersimpan pada bucket yang sama.' : 'Kosongkan kedua key untuk memakai kredensial server.' }}
+                        </p>
+                    </fieldset>
+                    <p class="storage-muted storage-form-note" id="storage-local-help" @if ($driver !== 'local') hidden @endif>
+                        {{ $editing ? $editing['location'] : 'Laravel menyediakan folder tersendiri untuk profil Local baru.' }}
+                    </p>
+                    <div class="storage-actions">
+                        <button class="btn btn-primary" type="submit">Simpan profil</button>
+                        <a class="btn btn-outline-secondary" href="{{ route('cms.admin.awesome_admin.storage') }}">Batal</a>
+                    </div>
+                </form>
+            </section>
+        @endif
+
+        <section class="ph-content rounded storage-panel" aria-labelledby="storage-profile-title">
+            <div class="storage-list-heading">
+                <h2 id="storage-profile-title">Profil storage</h2>
+                <label class="storage-search">
+                    <span class="visually-hidden">Cari profil storage</span>
+                    <input class="form-control" type="search" placeholder="Cari profil…" id="storage-search">
+                </label>
+            </div>
+            <ul class="storage-list">
+                @foreach ($profiles as $profile)
+                    <li class="storage-profile" data-storage-profile>
+                        <div class="storage-profile-name">
+                            <i class="fas {{ $profile['driver'] === 'local' ? 'fa-hdd' : 'fa-cloud' }} storage-icon" aria-hidden="true"></i>
+                            <div>
+                                <strong>{{ $profile['name'] }}</strong>
+                                <span class="storage-location">{{ $profile['location'] }}</span>
+                            </div>
+                        </div>
+                        <div class="storage-status">
+                            @if ($profile['active'])
+                                <strong><i class="fas fa-circle-check" aria-hidden="true"></i> Aktif</strong>
+                            @elseif ($profile['previous'])
+                                <strong>Sebelumnya</strong>
+                            @endif
+                            @if ($profile['pending'])
+                                <span class="storage-muted">Perubahan belum diterapkan</span>
+                            @endif
+                            @if (isset($profile['test']))
+                                <span class="storage-muted">{{ $profile['test']['passed'] ? 'Tes lulus' : 'Tes gagal' }} · {{ \Illuminate\Support\Carbon::parse($profile['test']['tested_at'])->timezone(config('app.timezone'))->format('d M Y H:i') }}</span>
+                            @else
+                                <span class="storage-muted">Belum dites</span>
+                            @endif
+                        </div>
+                        <div class="storage-actions">
+                            <a class="btn btn-outline-secondary" href="{{ route('cms.admin.awesome_admin.storage', ['edit' => $profile['id']]) }}#storage-form" aria-label="Edit {{ $profile['name'] }}">Edit</a>
+                            <form method="post" action="{{ route('cms.admin.awesome_admin.storage.test', $profile['id']) }}">
+                                @csrf
+                                <input type="hidden" name="revision" value="{{ $profile['revision'] }}">
+                                <button class="btn btn-outline-secondary" type="submit" data-busy="Menguji…" aria-label="Test Connection {{ $profile['name'] }}">Test Connection</button>
+                            </form>
+                            @if ((!$profile['active'] || $profile['pending']) && ($profile['test']['passed'] ?? false))
+                                <form method="post" action="{{ route('cms.admin.awesome_admin.storage.activate', $profile['id']) }}" data-confirm="Aktifkan {{ $profile['name'] }} untuk upload baru?">
+                                    @csrf
+                                    <input type="hidden" name="revision" value="{{ $profile['revision'] }}">
+                                    <input type="hidden" name="expected_active" value="{{ $active['revision'] }}">
+                                    <button class="btn btn-primary" type="submit" aria-label="Aktifkan {{ $profile['name'] }}">Aktifkan</button>
+                                </form>
+                            @endif
+                            @if ($profile['removable'])
+                                <form method="post" action="{{ route('cms.admin.awesome_admin.storage.remove', $profile['id']) }}" data-confirm="Hapus profil {{ $profile['name'] }}?">
+                                    @csrf
+                                    @method('DELETE')
+                                    <input type="hidden" name="revision" value="{{ $profile['revision'] }}">
+                                    <button class="btn btn-outline-danger" type="submit" aria-label="Hapus profil {{ $profile['name'] }}">Hapus</button>
+                                </form>
+                            @endif
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+            <p class="storage-muted mb-0" id="storage-search-empty" role="status" hidden>Profil tidak ditemukan.</p>
+        </section>
+    </div>
+@endsection
+
+@push('js')
+    <script src="{{ asset('assets/js/cms/storage-settings.js') }}" defer></script>
+@endpush

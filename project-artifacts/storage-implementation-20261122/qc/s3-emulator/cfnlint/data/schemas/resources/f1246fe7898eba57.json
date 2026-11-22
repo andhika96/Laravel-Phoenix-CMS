@@ -1,0 +1,349 @@
+{
+ "additionalIdentifiers": [
+  [
+   "/properties/TaskId"
+  ]
+ ],
+ "additionalProperties": false,
+ "createOnlyProperties": [
+  "/properties/S3Url",
+  "/properties/Protocol",
+  "/properties/Target",
+  "/properties/OtaMechanism",
+  "/properties/OtaType",
+  "/properties/OtaTargetQueryString",
+  "/properties/OtaTaskExecutionRetryConfig",
+  "/properties/OtaSchedulingConfig"
+ ],
+ "definitions": {
+  "OtaTaskExecutionRetryConfig": {
+   "additionalProperties": false,
+   "description": "The execution retry configuration for an over-the-air (OTA) task.",
+   "properties": {
+    "RetryConfigCriteria": {
+     "description": "The list of retry configuration criteria.",
+     "insertionOrder": false,
+     "items": {
+      "$ref": "#/definitions/RetryConfigCriteria"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  },
+  "OtaTaskSchedulingConfig": {
+   "additionalProperties": false,
+   "description": "The scheduling configuration for an over-the-air (OTA) task.",
+   "properties": {
+    "EndBehavior": {
+     "description": "Specifies the end behavior for all over-the-air (OTA) task executions after the task reaches the selected end time. If an end time is not selected when creating the task, then the end behavior does not apply.",
+     "enum": [
+      "STOP_ROLLOUT",
+      "CANCEL",
+      "FORCE_CANCEL"
+     ],
+     "type": "string"
+    },
+    "EndTime": {
+     "description": "The time an over-the-air (OTA) task will stop.",
+     "type": "string"
+    },
+    "MaintenanceWindows": {
+     "description": "The list of maintenance windows for the over-the-air (OTA) task scheduling configuration.",
+     "insertionOrder": false,
+     "items": {
+      "$ref": "#/definitions/ScheduleMaintenanceWindow"
+     },
+     "type": "array"
+    },
+    "StartTime": {
+     "description": "The time an over-the-air (OTA) task will start.",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "RetryConfigCriteria": {
+   "additionalProperties": false,
+   "description": "Structure representing one retry configuration criteria for an over-the-air (OTA) task.",
+   "properties": {
+    "FailureType": {
+     "description": "The over-the-air (OTA) retry criteria failure type.",
+     "enum": [
+      "FAILED",
+      "TIMED_OUT",
+      "ALL"
+     ],
+     "type": "string"
+    },
+    "MinNumberOfRetries": {
+     "description": "The number of retries allowed for a failure type for the over-the-air (OTA) task.",
+     "maximum": 10,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "ScheduleMaintenanceWindow": {
+   "additionalProperties": false,
+   "description": "A recurring maintenance window with a predetermined start time and duration for the rollout of the over-the-air (OTA) task.",
+   "properties": {
+    "DurationInMinutes": {
+     "description": "The duration of the maintenance window in minutes.",
+     "maximum": 1430,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "StartTime": {
+     "description": "The cron expression that determines the start time of the recurring maintenance window.",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "Tag": {
+   "additionalProperties": false,
+   "description": "A key-value pair to associate with the over-the-air (OTA) task.",
+   "properties": {
+    "Key": {
+     "description": "The tag's key.",
+     "maxLength": 128,
+     "minLength": 1,
+     "type": "string"
+    },
+    "Value": {
+     "description": "The tag's value.",
+     "maxLength": 256,
+     "minLength": 0,
+     "type": "string"
+    }
+   },
+   "required": [
+    "Key",
+    "Value"
+   ],
+   "type": "object"
+  },
+  "TaskProcessingDetails": {
+   "additionalProperties": false,
+   "description": "Details about the over-the-air (OTA) task process.",
+   "properties": {
+    "NumberOfCanceledThings": {
+     "description": "The number of canceled things in an over-the-air (OTA) task.",
+     "type": "integer"
+    },
+    "NumberOfFailedThings": {
+     "description": "The number of failed things in an over-the-air (OTA) task.",
+     "type": "integer"
+    },
+    "NumberOfInProgressThings": {
+     "description": "The number of in progress things in an over-the-air (OTA) task.",
+     "type": "integer"
+    },
+    "NumberOfQueuedThings": {
+     "description": "The number of queued things in an over-the-air (OTA) task.",
+     "type": "integer"
+    },
+    "NumberOfRejectedThings": {
+     "description": "The number of rejected things in an over-the-air (OTA) task.",
+     "type": "integer"
+    },
+    "NumberOfRemovedThings": {
+     "description": "The number of removed things in an over-the-air (OTA) task.",
+     "type": "integer"
+    },
+    "NumberOfSucceededThings": {
+     "description": "The number of succeeded things in an over-the-air (OTA) task.",
+     "type": "integer"
+    },
+    "NumberOfTimedOutThings": {
+     "description": "The number of timed out things in an over-the-air (OTA) task.",
+     "type": "integer"
+    },
+    "ProcessingTargets": {
+     "description": "The targets of the over-the-air (OTA) task.",
+     "insertionOrder": false,
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "type": "object"
+  }
+ },
+ "description": "Resource type definition for AWS::IoTManagedIntegrations::OtaTask. An over-the-air (OTA) task deploys a firmware update to targeted managed things through AWS IoT managed integrations.",
+ "handlers": {
+  "create": {
+   "permissions": [
+    "iotmanagedintegrations:CreateOtaTask",
+    "iotmanagedintegrations:TagResource",
+    "s3:GetObject"
+   ]
+  },
+  "delete": {
+   "permissions": [
+    "iotmanagedintegrations:DeleteOtaTask",
+    "iotmanagedintegrations:GetOtaTask",
+    "iotmanagedintegrations:ListTagsForResource"
+   ]
+  },
+  "list": {
+   "permissions": [
+    "iotmanagedintegrations:ListOtaTasks"
+   ]
+  },
+  "read": {
+   "permissions": [
+    "iotmanagedintegrations:GetOtaTask",
+    "iotmanagedintegrations:ListTagsForResource"
+   ]
+  },
+  "update": {
+   "permissions": [
+    "iotmanagedintegrations:UpdateOtaTask",
+    "iotmanagedintegrations:TagResource",
+    "iotmanagedintegrations:UntagResource",
+    "iotmanagedintegrations:ListTagsForResource"
+   ]
+  }
+ },
+ "primaryIdentifier": [
+  "/properties/Arn"
+ ],
+ "properties": {
+  "Arn": {
+   "description": "The Amazon Resource Name (ARN) of the over-the-air (OTA) task.",
+   "maxLength": 1011,
+   "minLength": 32,
+   "pattern": "^arn:[a-z-]+:iotmanagedintegrations:[0-9a-zA-Z-]+:[0-9]+:ota-task/[0-9a-zA-Z]+$",
+   "type": "string"
+  },
+  "CreatedAt": {
+   "description": "The timestamp value of when the over-the-air (OTA) task was created.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "Description": {
+   "description": "The description of the over-the-air (OTA) task.",
+   "maxLength": 256,
+   "minLength": 1,
+   "pattern": "^[0-9A-Za-z_\\- ]+$",
+   "type": "string"
+  },
+  "LastUpdatedAt": {
+   "description": "The timestamp value of when the over-the-air (OTA) task was last updated.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "OtaMechanism": {
+   "description": "The deployment mechanism for the over-the-air (OTA) task.",
+   "enum": [
+    "PUSH"
+   ],
+   "type": "string"
+  },
+  "OtaSchedulingConfig": {
+   "$ref": "#/definitions/OtaTaskSchedulingConfig"
+  },
+  "OtaTargetQueryString": {
+   "description": "The query string to add managed things to the thing group targeted by the over-the-air (OTA) task.",
+   "type": "string"
+  },
+  "OtaTaskExecutionRetryConfig": {
+   "$ref": "#/definitions/OtaTaskExecutionRetryConfig"
+  },
+  "OtaType": {
+   "description": "The frequency type for the over-the-air (OTA) task.",
+   "enum": [
+    "ONE_TIME",
+    "CONTINUOUS"
+   ],
+   "type": "string"
+  },
+  "Protocol": {
+   "description": "The connection protocol the over-the-air (OTA) task uses to update the device.",
+   "enum": [
+    "HTTP"
+   ],
+   "type": "string"
+  },
+  "S3Url": {
+   "description": "The URL to the Amazon S3 bucket where the over-the-air (OTA) task is stored.",
+   "maxLength": 1000,
+   "minLength": 1,
+   "type": "string"
+  },
+  "Status": {
+   "description": "The status of the over-the-air (OTA) task.",
+   "enum": [
+    "IN_PROGRESS",
+    "CANCELED",
+    "COMPLETED",
+    "DELETION_IN_PROGRESS",
+    "SCHEDULED"
+   ],
+   "type": "string"
+  },
+  "Tags": {
+   "description": "A set of key/value pairs that are used to manage the over-the-air (OTA) task.",
+   "insertionOrder": false,
+   "items": {
+    "$ref": "#/definitions/Tag"
+   },
+   "type": "array",
+   "uniqueItems": true
+  },
+  "Target": {
+   "description": "The managed things targeted by the over-the-air (OTA) task.",
+   "insertionOrder": false,
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "TaskConfigurationId": {
+   "description": "The identifier for the over-the-air (OTA) task configuration.",
+   "maxLength": 64,
+   "minLength": 1,
+   "pattern": "^[a-zA-Z0-9]*$",
+   "type": "string"
+  },
+  "TaskId": {
+   "description": "The unique identifier of the over-the-air (OTA) task.",
+   "maxLength": 200,
+   "minLength": 1,
+   "pattern": "^[A-Za-z0-9]+$",
+   "type": "string"
+  },
+  "TaskProcessingDetails": {
+   "$ref": "#/definitions/TaskProcessingDetails"
+  }
+ },
+ "readOnlyProperties": [
+  "/properties/Arn",
+  "/properties/TaskId",
+  "/properties/Status",
+  "/properties/CreatedAt",
+  "/properties/LastUpdatedAt",
+  "/properties/TaskProcessingDetails"
+ ],
+ "required": [
+  "S3Url",
+  "OtaType"
+ ],
+ "tagging": {
+  "cloudFormationSystemTags": true,
+  "permissions": [
+   "iotmanagedintegrations:TagResource",
+   "iotmanagedintegrations:UntagResource",
+   "iotmanagedintegrations:ListTagsForResource"
+  ],
+  "tagOnCreate": true,
+  "tagProperty": "/properties/Tags",
+  "tagUpdatable": true,
+  "taggable": true
+ },
+ "typeName": "AWS::IoTManagedIntegrations::OtaTask"
+}

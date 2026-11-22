@@ -646,12 +646,13 @@ class Awesome_Admin_Role_Controller extends Controller
 	public function listData()
 	{
 		$roles = Roles::get();
+		$accounts = $roles->isEmpty() ? collect() : Account::with('roles')->get(['id']);
 
 		$output = [];
 
 		foreach ($roles as $key => $value) 
 		{
-			$accountCount = Account::with('roles')->get()->filter(fn ($user) => $user->roles->where('name', $value['name'])->toArray())->count();
+			$accountCount = $accounts->filter(fn ($user) => $user->roles->where('name', $value['name'])->toArray())->count();
 
 			$output[$key]['id'] = $value['id'];
 			$output[$key]['name'] = $value['name'];

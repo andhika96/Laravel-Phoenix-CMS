@@ -1,0 +1,107 @@
+[
+  {
+    "source": "app/Providers/AppServiceProvider.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Providers/AppServiceProvider.php.bak_20261122_storage_switch",
+    "sha256": "0AF458AA7EC6CFF5A0A5782E0B4A548E82842A2E92B43CA41D61E9D3B693A064"
+  },
+  {
+    "source": "routes/web/route_assets.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/routes/web/route_assets.php.bak_20261122_storage_switch",
+    "sha256": "BF012006D5EAB10A3413E38A382B3807897174A6A0766D3EFADAC2E142DD6822"
+  },
+  {
+    "source": "routes/web/route_awesome_admin.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/routes/web/route_awesome_admin.php.bak_20261122_storage_switch",
+    "sha256": "AB60439044D1DD7B104F81D4CCA64C01AC859AF69779BF567FAD5970EF8F0C33"
+  },
+  {
+    "source": "public/.htaccess",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/public/.htaccess.bak_20261122_storage_switch",
+    "sha256": "42493EBC7BAD9B95A90363CAE9D46CA9934F2D5B4177088D7A08371D5A2623C7"
+  },
+  {
+    "source": "public/assets/plugins/ckfinder/config.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/public/assets/plugins/ckfinder/config.php.bak_20261122_storage_switch",
+    "sha256": "680E06F1215837CB3F1B61FB1AA030121641AED0D28CC0417B5E5059A04BCB2D"
+  },
+  {
+    "source": "public/assets/plugins/ckfinder/core/connector/php/connector.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/public/assets/plugins/ckfinder/core/connector/php/connector.php.bak_20261122_storage_switch",
+    "sha256": "A324D2A1946F61AEADC3F44BD60CEE1AEEE0D47936B186E2CB6E1C6F639D0176"
+  },
+  {
+    "source": "app/Services/FileManagerV2/FileManagerV2Storage.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Services/FileManagerV2/FileManagerV2Storage.php.bak_20261122_storage_switch",
+    "sha256": "6787E94A81D7BD8935BEA82C91790FEAC02AE90414CFF19DB41B85BCE8F2BFFE"
+  },
+  {
+    "source": "app/Http/Controllers/Api/V2/FileManagerV2Controller.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Http/Controllers/Api/V2/FileManagerV2Controller.php.bak_20261122_storage_switch",
+    "sha256": "14D3E4FCA21459DF0FDC74B7CF5612AE2A93851B43500C9BEC4D6F639A4722A9"
+  },
+  {
+    "source": "app/Http/Controllers/Web/Manage_Article/Manage_Article_Controller.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Http/Controllers/Web/Manage_Article/Manage_Article_Controller.php.bak_20261122_storage_switch",
+    "sha256": "8FECCC219BB99852C44ECFC27F543260AC4E1EAE5ED3AC55D46F7A229D82B354"
+  },
+  {
+    "source": "app/Http/Controllers/Web/Manage_Event/Manage_Event_Controller.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Http/Controllers/Web/Manage_Event/Manage_Event_Controller.php.bak_20261122_storage_switch",
+    "sha256": "E1FBA76396801DD7E1693374C3BF6D814732BA30BB70EE2753292AE923DA2E8E"
+  },
+  {
+    "source": "app/Http/Controllers/Web/Manage_CoverImage/Manage_CoverImage_Controller.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Http/Controllers/Web/Manage_CoverImage/Manage_CoverImage_Controller.php.bak_20261122_storage_switch",
+    "sha256": "F9A5B7FE7025FE21A53428C1585A945E44DAD2420F6F680E1A82DDC001888EC8"
+  },
+  {
+    "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Http/Controllers/Web/Account/Account_Controller.php.bak_20261122_storage_switch",
+    "sha256": "EEBACDACA50103832ED15D5ECA4CB94D38EBF00A73AD81696A37069A5D4CF379"
+  },
+  {
+    "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Config_Controller.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Config_Controller.php.bak_20261122_storage_switch",
+    "sha256": "7241801448712EB8934F72E0321493E3AD7016FBC5FAE8A2EE634422B291414C"
+  },
+  {
+    "source": "app/Helper/Helper.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Helper/Helper.php.bak_20261122_storage_switch",
+    "sha256": "C4E84406CF0C10475C23E6B777547EBF6D18982CD2C705D61FB7731E78E64395"
+  },
+  {
+    "source": "resources/views/awesome_admin/awesome_admin.blade.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/resources/views/awesome_admin/awesome_admin.blade.php.bak_20261122_storage_switch",
+    "sha256": "07143B6796E4C2C8B15E1C6BE7DEC92C7ADB33C545AADD19A7AA4ADF20F6B005"
+  },
+  {
+    "source": "resources/js/filemanager_v2/components/StorageSettingsModal.vue",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/resources/js/filemanager_v2/components/StorageSettingsModal.vue.bak_20261122_storage_switch",
+    "sha256": "2901A65660C30C01E72E488745EED18D78F0761FD25B324AB82A05671BA00756"
+  },
+  {
+    "source": "app/Support/PageBuilderElementor/ImageRenditionResolver.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Support/PageBuilderElementor/ImageRenditionResolver.php.bak_20261122_storage_switch",
+    "sha256": "F77C67CAC53C48FD898FC83789F6DF0F96EEAE20BE8A3BDC4AB35464526763F4"
+  },
+  {
+    "source": "app/Support/PageBuilderElementorV23/ImageRenditionResolver.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Support/PageBuilderElementorV23/ImageRenditionResolver.php.bak_20261122_storage_switch",
+    "sha256": "B9003BB941D831AE9CB14A9B350A2CDDA92D2C04816ED62A0D88B22B482B815F"
+  },
+  {
+    "source": "app/Support/PageBuilderElementorV24/ImageRenditionResolver.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Support/PageBuilderElementorV24/ImageRenditionResolver.php.bak_20261122_storage_switch",
+    "sha256": "E528E01BE60E46EC3A91B0051FE76ED574953AF57FE406CA7961C367B35D9653"
+  },
+  {
+    "source": "app/Support/AuthThemeImages.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Support/AuthThemeImages.php.bak_20261122_storage_switch",
+    "sha256": "651097047DE4CBEF1B2266D5E7602D86AF6D113E6CCDDCB8DC160DB42F323916"
+  },
+  {
+    "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php",
+    "backup": "project-artifacts/storage-implementation-20261122/backup/app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php.bak_20261122_storage_switch",
+    "sha256": "4362544E3D141C15D0D2F03E2013A2EF0637936346B00C6D74ADE845554065A0"
+  }
+]

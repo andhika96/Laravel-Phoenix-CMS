@@ -1,0 +1,131 @@
+{
+ "else": {
+  "else": {
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "ToPort": {
+        "enum": [
+         -1,
+         "-1"
+        ]
+       }
+      },
+      "required": [
+       "ToPort"
+      ]
+     },
+     "then": {
+      "properties": {
+       "FromPort": {
+        "enum": [
+         -1,
+         "-1"
+        ]
+       }
+      },
+      "required": [
+       "FromPort"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "FromPort": {
+        "enum": [
+         -1,
+         "-1"
+        ]
+       }
+      },
+      "required": [
+       "FromPort"
+      ]
+     },
+     "then": {
+      "properties": {
+       "ToPort": {
+        "enum": [
+         -1,
+         "-1"
+        ]
+       }
+      },
+      "required": [
+       "ToPort"
+      ]
+     }
+    }
+   ]
+  },
+  "if": {
+   "properties": {
+    "IpProtocol": {
+     "anyOf": [
+      {
+       "pattern": "^(?i)(icmp|1)$",
+       "type": [
+        "string",
+        "integer"
+       ]
+      },
+      {
+       "pattern": "^(?i)(icmpv6|58)$",
+       "type": [
+        "string",
+        "integer"
+       ]
+      }
+     ]
+    }
+   },
+   "required": [
+    "IpProtocol"
+   ]
+  },
+  "then": {
+   "if": {
+    "properties": {
+     "FromPort": {
+      "enum": [
+       -1,
+       "-1"
+      ]
+     }
+    },
+    "required": [
+     "FromPort"
+    ]
+   },
+   "then": {
+    "properties": {
+     "ToPort": {
+      "enum": [
+       -1,
+       "-1"
+      ]
+     }
+    },
+    "required": [
+     "ToPort"
+    ]
+   }
+  }
+ },
+ "if": {
+  "properties": {
+   "IpProtocol": {
+    "enum": [
+     -1,
+     "-1"
+    ]
+   }
+  },
+  "required": [
+   "IpProtocol"
+  ]
+ },
+ "then": {}
+}

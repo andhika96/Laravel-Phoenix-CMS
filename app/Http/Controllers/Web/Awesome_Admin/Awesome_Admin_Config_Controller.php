@@ -94,50 +94,37 @@ class Awesome_Admin_Config_Controller extends Controller
 		]);
 
 		$newLogoFile = null;
-		$oldLogoFile = null;
-		$deleteOldLogoAfterCommit = false;
 
 		// We use DB transaction for safety
 		DB::beginTransaction();	
 
 		try 
 		{
-			$getDetailSiteConfig = Site_Config::find(1);
+			$getDetailSiteConfig = Site_Config::query()->lockForUpdate()->find(1);
 
 			if ($getDetailSiteConfig)
 			{
-				$getRequest = $request->except('remove_site_logo');
+				$getRequest = $request->except(['remove_site_logo', 'site_logo', 'site_thumbnail']);
 				$getRequest['enable_ratelimit_login'] = $request->has('enable_ratelimit_login') ? 0 : 1;
 				$getRequest['enable_ratelimit_signup'] = $request->has('enable_ratelimit_signup') ? 0 : 1;
 
-				$oldLogoFile = $getDetailSiteConfig->site_logo;
-
 				if ($request->boolean('remove_site_logo'))
 				{
+					$this->deleteFile($getDetailSiteConfig->site_logo, 'site-logo');
 					$getRequest['site_logo'] = null;
-					$deleteOldLogoAfterCommit = ! empty($oldLogoFile);
 				}
 				elseif ($request->hasFile('site_logo'))
 				{
+					$this->deleteFile($getDetailSiteConfig->site_logo, 'site-logo');
 					$newLogoFile = $this->uploadFile($request->file('site_logo'), 'site-logo');
 					$getRequest['site_logo'] = $newLogoFile;
-					$deleteOldLogoAfterCommit = ! empty($oldLogoFile);
 				}
 
 				// If you upload a file we can detect
-				if ( ! empty($getRequest['file']))
+				if ($request->hasFile('file'))
 				{
-					// Automatic set and upload the file
-					if ( ! isset($getRequest['site_thumbnail']))
-					{
-						$getRequest['site_thumbnail'] = $this->upload_thumbnail($getRequest);
-					}
-
-					// Delete old image and replace with the above one
-					if (Storage::disk('public')->exists('thumbnail', $getDetailSiteConfig->site_thumbnail))
-					{
-						$this->deleteFile($getDetailSiteConfig->site_thumbnail, 'thumbnail');
-					}
+					$this->deleteFile($getDetailSiteConfig->site_thumbnail, 'thumbnail');
+					$getRequest['site_thumbnail'] = $this->upload_thumbnail($getRequest);
 				}
 
 				$getDetailSiteConfig->fill($getRequest);
@@ -147,11 +134,6 @@ class Awesome_Admin_Config_Controller extends Controller
 					// DB Commit if data successfully saved
 					DB::commit();
 
-					if ($deleteOldLogoAfterCommit)
-					{
-						$this->deleteFile($oldLogoFile, 'site-logo');
-					}
-				
 					if ($request->wantsJson()) 
 					{
 						if ($request->has('enable_ratelimit_login'))
@@ -205,11 +187,6 @@ class Awesome_Admin_Config_Controller extends Controller
 			if (DB::transactionLevel() > 0)
 			{
 				DB::rollBack();
-			}
-
-			if ($newLogoFile)
-			{
-				$this->deleteFile($newLogoFile, 'site-logo');
 			}
 
 			if ($request->wantsJson()) 

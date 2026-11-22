@@ -106,6 +106,7 @@ class Manage_Event_Controller extends Controller
 
         try {
             DB::transaction(function () use ($request, $event): void {
+                $event = Event::query()->lockForUpdate()->findOrFail($event->getKey());
                 $event->fill([
                     'uri' => $this->uniqueUri($request->input('uri') ?: $event->uri ?: $request->input('title'), $event->id),
                     'category_id' => $request->integer('category_id') ?: null,
@@ -123,9 +124,10 @@ class Manage_Event_Controller extends Controller
                     $this->deleteFile($event->thumb_s);
                     $this->deleteFile($event->thumb_l);
                     $event->fill($this->storeThumbnail($request->file('thumbnail')));
-                } elseif ($request->input('thumbnail_source') === 'ckfinder' && ($thumbnail = $this->storeCkfinderThumbnail($request->input('thumbnail_ckfinder_url')))) {
-                    $this->deleteFile($event->thumb_s);
-                    $this->deleteFile($event->thumb_l);
+                } elseif ($request->input('thumbnail_source') === 'ckfinder' && ($thumbnail = $this->storeCkfinderThumbnail(
+                    $request->input('thumbnail_ckfinder_url'),
+                    [$event->thumb_s, $event->thumb_l],
+                ))) {
                     $event->fill($thumbnail);
                 } elseif ($request->boolean('remove_thumbnail')) {
                     $this->deleteFile($event->thumb_s);
@@ -190,7 +192,9 @@ class Manage_Event_Controller extends Controller
 
     public function detailData(string $idOrSlug): mixed
     {
-        $event = $this->findEvent($idOrSlug)?->load(['category', 'occurrences' => fn ($query) => $query->orderBy('starts_at')]);
+        $event = $this->findEvent($idOrSlug)?->load(['occurrences' => fn ($query) => $query
+            ->withCount(['registrations as confirmed_registrations_count' => fn ($registrations) => $registrations->where('status', 'confirmed')])
+            ->orderBy('starts_at')]);
 
         if (! $event) {
             return response()->json(['success' => false, 'status' => 'failed', 'message' => t('Event not found')], 404);
@@ -219,7 +223,8 @@ class Manage_Event_Controller extends Controller
             default => ['updated_at', 'desc'],
         };
         $perPage = in_array((int) $request->input('per_page'), [5, 10, 15, 25, 50], true) ? (int) $request->input('per_page') : 15;
-        $result = $query->with(['category', 'occurrences' => fn ($query) => $query->orderBy('starts_at')])
+        $result = $query->with(['category', 'occurrences' => fn ($query) => $query
+            ->select(['id', 'event_id', 'lifecycle_status', 'starts_at'])->orderBy('starts_at')])
             ->when($request->filled('publication_status'), fn ($query) => $query->where('publication_status', $request->input('publication_status')))
             ->orderBy($column, $direction)->orderBy('id', $direction)->paginate($perPage);
 
@@ -258,7 +263,7 @@ class Manage_Event_Controller extends Controller
 
     public function updateCategory(EventCategoryRequest $request): mixed
     {
-        $category = EventCategory::query()->findOrFail($request->input('idOrSlug'));
+        $category = EventCategory::query()->findOrFail($request->route('idOrSlug') ?? $request->input('idOrSlug'));
         $category->update([
             'name' => $request->input('category_name'),
             'code' => $request->input('category_code') ?: Str::slug($request->input('category_name')),
@@ -290,7 +295,9 @@ class Manage_Event_Controller extends Controller
             'success' => true,
             'status' => 'success',
             'message' => t('Data found'),
-            'data' => EventOccurrenceResource::collection($event->occurrences()->with('registrations')->orderBy('starts_at')->get()),
+            'data' => EventOccurrenceResource::collection($event->occurrences()
+                ->with(['registrations' => fn ($query) => $query->select(['occurrence_id', 'status'])->where('status', 'confirmed')])
+                ->orderBy('starts_at')->get()),
         ]);
     }
 
@@ -403,17 +410,16 @@ class Manage_Event_Controller extends Controller
         $large = $folder.'/'.random_string('md5').'.'.$extension;
         $small = $folder.'/'.random_string('md5').'_small.'.$extension;
 
-        Storage::disk('public')->makeDirectory($folder);
-        $file->storeAs($folder, basename($large), 'public');
         $manager = new ImageManager(Driver::class);
         $image = $manager->read($file->getRealPath());
         $image->scale(width: 720);
-        $image->save(Storage::disk('public')->path($small));
+        $file->storeAs($folder, basename($large), 'public');
+        Storage::disk('public')->put($small, (string) $image->encodeByExtension($extension));
 
         return ['thumb_l' => $large, 'thumb_s' => $small];
     }
 
-    private function storeCkfinderThumbnail(?string $url): ?array
+    private function storeCkfinderThumbnail(?string $url, array $replacedPaths = []): ?array
     {
         $urlPath = parse_url(trim((string) $url), PHP_URL_PATH);
         $prefix = '/storage/ckfinder/events/';
@@ -435,13 +441,15 @@ class Manage_Event_Controller extends Controller
         $folder = 'events/'.date('mY').'/date_'.date('d');
         $large = $folder.'/'.random_string('md5').'.'.$extension;
         $small = $folder.'/'.random_string('md5').'_small.'.$extension;
-        $disk->makeDirectory($folder);
-        $disk->copy($source, $large);
-
+        $original = $disk->get($source);
         $manager = new ImageManager(Driver::class);
-        $image = $manager->read($disk->path($source));
+        $image = $manager->read($original);
         $image->scale(width: 720);
-        $image->save($disk->path($small));
+        foreach ($replacedPaths as $replacedPath) {
+            $this->deleteFile($replacedPath);
+        }
+        $disk->put($large, $original);
+        $disk->put($small, (string) $image->encodeByExtension($extension));
 
         return ['thumb_l' => $large, 'thumb_s' => $small];
     }

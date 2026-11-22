@@ -64,25 +64,20 @@ class Helper
     {
         // Check if Intervention Image is available
         if (class_exists('Intervention\Image\Laravel\Facades\Image')) {
-            return self::convertAndCompressWithIntervention($base64, $path, $filename, $ext, $maxFileSize);
+            return self::convertAndCompressWithIntervention($base64, $path, $filename, $maxFileSize);
         } else {
             // Fall back to original code
             return self::decodeBase64Original($base64, $path, $filename, $ext);
         }
     }
 
-    private static function convertAndCompressWithIntervention($base64, $path, $filename, $ext, $maxSize = 1)
+    private static function convertAndCompressWithIntervention($base64, $path, $filename, $maxSize = 1)
     {
-        $filetype = self::getFileType($base64);
-        $extension = $ext ?? explode('/', $filetype)[1];
         $newFilename = "{$filename}-" . date('YmdHis') . ".webp";
         $newPath = $path . '/' . $newFilename;
 
         $data = substr($base64, strpos($base64, ',') + 1);
         $data = base64_decode($data);
-
-        // Save the original image
-        Storage::put("public/{$newPath}", $data, 'public');
 
         // Convert the image to WebP format
         $image = \Intervention\Image\Laravel\Facades\Image::read($data);
@@ -91,19 +86,17 @@ class Helper
             $image->scale(width:2048, height:2048);
         }
     
-        $image->toWebp();
-
         // Compress the image until its size is below or equal to 1MB
         $maxFileSize = $maxSize * 1024 * 1024; // 1MB in bytes by default
         $quality = 100; // Initial quality
 
         do {
-            $image->save(storage_path("app/public/{$newPath}"), $quality);
-            $fileSize = filesize(storage_path("app/public/{$newPath}"));
+            $encoded = $image->toWebp($quality);
+            $fileSize = strlen((string) $encoded);
             $quality -= 5;
         } while ($fileSize > $maxFileSize && $quality >= 50);
 
-        Storage::delete("public/{$path}/{$filename}.{$extension}");
+        Storage::disk('public')->put($newPath, (string) $encoded);
 
         return $newFilename;
     }
@@ -123,7 +116,7 @@ class Helper
             $data = base64_decode($data);
 
             // Save the original image
-            Storage::put("public/{$newPath}", $data, 'public');
+            Storage::disk('public')->put($newPath, $data);
 
             return $newFilename;
         }

@@ -59,7 +59,7 @@ class PageBuilderElementorV24BaselineIsolationTest extends TestCase
             resource_path('views/pagebuilder_elementor_v24/editor_shell.blade.php'),
             resource_path('views/pagebuilder_elementor_v24/frontend_renderer.blade.php'),
             resource_path('views/emails/pagebuilder-elementor-v24-form-text.blade.php'),
-            base_path('routes/pagebuilder_elementor_v24.php'),
+            base_path('routes/web/route_pagebuilder_elementor_v24.php'),
         ] as $file) {
             $this->assertFileExists($file);
         }

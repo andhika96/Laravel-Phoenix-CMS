@@ -16,7 +16,7 @@ class EventCategoryRequest extends FormRequest
 
     public function rules(): array
     {
-        $categoryId = $this->input('idOrSlug') ?: $this->route('idOrSlug');
+        $categoryId = $this->route('idOrSlug') ?? $this->input('idOrSlug');
 
         return [
             'category_name' => ['required', 'string', 'max:64', Rule::unique('event_categories', 'name')->ignore($categoryId)],

@@ -196,6 +196,12 @@ Breadcrumbs::for('awesome_admin.smtp', function (BreadcrumbTrail $trail)
 	$trail->push(t('STMP Settings'), route('cms.admin.awesome_admin.smtp'));
 });
 
+Breadcrumbs::for('awesome_admin.storage', function (BreadcrumbTrail $trail): void
+{
+	$trail->parent('awesome_admin');
+	$trail->push(t('Storage Settings'), route('cms.admin.awesome_admin.storage'));
+});
+
 // Awesome Admin > Language
 Breadcrumbs::for('awesome_admin.language', function (BreadcrumbTrail $trail) 
 {

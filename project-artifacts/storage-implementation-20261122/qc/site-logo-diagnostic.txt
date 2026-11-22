@@ -1,0 +1,27 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+{#3064
+  +"success": false
+  +"status": "failed"
+  +"message": "SQLSTATE[HY000]: General error: 1 no such column: updated_at (Connection: sqlite, Database: D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-implementation-20261122\qc\browser-fixture.sqlite, SQL: update "site_config" set "site_logo" = site-logo_6b0263f71bf59.png, "site_logo_width_value" = 72, "enable_ratelimit_login" = 1, "enable_ratelimit_signup" = 1, "updated_at" = 2026-11-22 10:39:35 where "id" = 1)"
+} // vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:1924
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.350, Memory: 74.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\SiteLogoFixtureTest::test_admin_can_upload_resize_and_remove_the_site_logo
+Expected response status code [200] but received 500.
+Failed asserting that 500 is identical to 200.
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:16
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-implementation-20261122\qc\SiteLogoFixtureTest.php:59
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 1[0m[37;41m, Failures: 1[0m[37;41m.[0m

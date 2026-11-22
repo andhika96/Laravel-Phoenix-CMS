@@ -155,6 +155,13 @@ class WorkflowController extends Controller
         abort_unless($request->user()->hasRole(['Super Admin', 'Administrator']) || (int) $workflow->created_by === (int) $request->user()->getKey(), 403);
     }
 
+    public function show(Request $request, Workflow $workflow)
+    {
+        $this->authorizeOwner($request, $workflow);
+
+        return response()->json(['data' => $workflow]);
+    }
+
     private function checkRevision(Workflow $workflow, int $revision): void
     {
         abort_if($workflow->status === 'archived', 409, 'Workflow sudah diarsipkan.');

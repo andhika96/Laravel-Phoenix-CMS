@@ -1,0 +1,435 @@
+.ac-storage,
+.ac-dialog {
+    --ac-line: var(--ph-border-color, var(--bs-border-color));
+    --ac-muted: var(--ph-text-muted, var(--bs-secondary-color));
+    --ac-accent: var(--ph-theme-primary, var(--bs-primary));
+    --ac-accent-text: var(--ph-theme-text-accessible, var(--bs-primary-text-emphasis));
+    --ac-tint: color-mix(in srgb, var(--ac-accent) 8%, transparent);
+    --ac-control: max(34px, 2.5em);
+    font: inherit;
+}
+
+.ac-storage[v-cloak] {
+    display: none !important;
+}
+
+.ac-storage .ac-breadcrumb {
+    margin-bottom: 0.65rem;
+}
+
+.ac-storage .ac-breadcrumb .breadcrumb {
+    margin-bottom: 0;
+}
+
+.ac-storage :is(.ac-toolbar, .ac-card-title) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+}
+
+.ac-storage .ac-page-heading {
+    min-height: 2.875rem;
+    margin-bottom: 0.75rem;
+}
+
+.ac-storage :is(h1, h2, h3) {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+}
+
+.ac-storage h1 {
+    font-size: 1.55em;
+}
+
+.ac-storage h2 {
+    font-size: 1.15em;
+}
+
+.ac-storage :is(.btn, .nav-link, .dropdown-item, .table, .form-control, .form-select) {
+    font-size: inherit;
+}
+
+.ac-storage :is(.btn, .form-control, .form-select) {
+    min-height: var(--ac-control);
+}
+
+.ac-storage :is(.btn, input, select, .nav-link):focus-visible {
+    outline: 2px solid var(--ac-accent);
+    outline-offset: 2px;
+}
+
+.ac-storage .ac-panel {
+    min-width: 0;
+    padding: 0.875rem 1rem;
+}
+
+.ac-muted {
+    color: var(--ac-muted);
+    overflow-wrap: anywhere;
+}
+
+.ac-storage .ac-panel + .ac-panel {
+    margin-top: 0.75rem;
+}
+
+.ac-record {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.ac-record-value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ac-record-value :is(strong, .ac-path),
+.ac-test-date {
+    display: block;
+}
+
+.ac-provider {
+    flex: 0 0 2rem;
+    display: inline-grid;
+    place-items: center;
+    min-height: 2rem;
+    border-radius: 0.42rem;
+    border: 1px solid var(--ac-line);
+    background: var(--ph-bg-input, var(--bs-body-bg));
+    color: var(--ac-accent-text);
+}
+
+.ac-role {
+    display: inline-block;
+    padding: 0.12rem 0.45rem;
+    border-radius: 0.35rem;
+    color: inherit;
+    background: var(--bs-secondary-bg);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ac-role-active {
+    color: var(--ac-accent-text);
+    background: color-mix(in srgb, var(--ac-accent) 14%, transparent);
+}
+
+.ac-storage .ac-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-top: 0.7rem;
+}
+
+.ac-storage .ac-flow:not(:has(.ac-flow-marker)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ac-storage .ac-connection {
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--ac-line);
+    border-radius: 0.55rem;
+}
+
+.ac-storage .ac-connection-active {
+    background: var(--ac-tint);
+    border-color: color-mix(in srgb, var(--ac-accent) 36%, var(--ac-line));
+}
+
+.ac-storage .ac-card-title {
+    min-height: 1.5rem;
+}
+
+.ac-storage .ac-flow-marker {
+    display: grid;
+    place-content: center;
+    gap: 0.35rem;
+    min-width: 4.5rem;
+    text-align: center;
+    color: var(--ac-muted);
+    line-height: 1.25;
+}
+
+.ac-storage .ac-flow-marker i {
+    color: var(--ac-accent-text);
+}
+
+.ac-storage .ac-connection-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.625rem;
+    border-top: 1px solid var(--ac-line);
+    padding-top: 0.65rem;
+}
+
+.ac-storage .ac-connection-actions,
+.ac-storage .ac-switch-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.ac-storage :is(.storage-actions, .ac-connection-actions, .ac-switch-actions) .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.ac-storage .btn-outline-secondary:not(:hover):not(:active):not(:disabled) {
+    color: inherit;
+}
+
+.ac-storage .ac-search {
+    position: relative;
+    flex: 0 1 13rem;
+    margin: 0;
+}
+
+.ac-storage .ac-search i {
+    position: absolute;
+    inset-inline-start: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ac-muted);
+    pointer-events: none;
+}
+
+.ac-storage .ac-search .form-control {
+    padding-inline-start: 2rem;
+}
+
+.ac-storage .ac-table-area {
+    margin-top: 0.6rem;
+}
+
+.ac-storage .ac-profile-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: inherit;
+    --bs-table-border-color: var(--ac-line);
+    margin: 0;
+}
+
+.ac-storage .ac-profile-table thead {
+    background: color-mix(in srgb, var(--bs-body-bg) 95%, currentColor);
+}
+
+.ac-storage .ac-profile-table :is(td, th) {
+    padding: 0.625rem;
+}
+
+.ac-storage .ac-profile-table tbody th {
+    width: 44%;
+    font-weight: inherit;
+}
+
+.ac-storage .ac-profile-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.ac-storage .ac-table-test {
+    min-width: 9rem;
+}
+
+.ac-test-status {
+    font-weight: 600;
+}
+
+.ac-storage .storage-actions {
+    display: grid;
+    grid-template-columns: max-content max-content var(--ac-control);
+    justify-content: end;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.ac-storage .storage-options {
+    width: var(--ac-control);
+    padding-inline: 0.45rem;
+}
+
+.ac-storage .storage-test-button {
+    min-width: 9em;
+}
+
+.ac-storage .ac-empty {
+    padding: 0.65rem 0 0.2rem;
+    border-top: 1px solid var(--ac-line);
+}
+
+.ac-storage .ac-nav {
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--ac-line);
+}
+
+.ac-storage .ac-nav .nav-link {
+    padding: 0.4rem 0.15rem 0.55rem;
+    color: var(--ac-muted);
+}
+
+.ac-storage .ac-nav .nav-link.active {
+    color: var(--ac-accent-text);
+    border-bottom-color: var(--ac-accent);
+}
+
+.ac-storage .ac-form-intro {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0.7rem;
+}
+
+.ac-storage .ac-settings-grid {
+    margin: 0;
+}
+
+.ac-storage .ac-setting-row {
+    display: grid;
+    grid-template-columns: minmax(10.5rem, 0.62fr) minmax(0, 1.38fr);
+    gap: 0.5rem 1.15rem;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--ac-line);
+}
+
+.ac-storage .ac-setting-row dd {
+    margin: 0;
+}
+
+.ac-storage .ac-switch-setting {
+    align-items: start;
+}
+
+.ac-storage .ac-switch-setting h3 {
+    margin-bottom: 0.25rem;
+}
+
+.ac-storage .ac-destination {
+    max-width: 34rem;
+}
+
+.ac-destination .ac-form-label,
+.ac-dialog .ac-form-label {
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.ac-target-details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.625rem;
+    margin-top: 0.5rem;
+}
+
+.ac-storage .ac-switch-actions {
+    justify-content: flex-end;
+    margin-top: 0.65rem;
+}
+
+.ac-dialog .storage-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.ac-dialog .storage-form-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--bs-secondary-color);
+}
+
+@media (min-width: 900px) and (max-width: 1280px) {
+    .ac-storage .ac-connection-footer {
+        align-items: start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 767px) {
+    .ac-storage .ac-flow,
+    .ac-storage .ac-flow:not(:has(.ac-flow-marker)),
+    .ac-storage .ac-setting-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ac-storage .ac-flow-marker {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+    }
+
+    .ac-storage .ac-flow-break {
+        display: none;
+    }
+
+    .ac-storage .ac-flow-marker i {
+        transform: rotate(90deg);
+    }
+
+    .ac-storage .ac-profile-table tbody,
+    .ac-storage .ac-profile-table :is(tr, td, th) {
+        display: block;
+    }
+
+    .ac-storage .ac-profile-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .ac-storage .ac-profile-table tbody tr {
+        border-top: 1px solid var(--ac-line);
+        padding: 0.35rem 0;
+    }
+
+    .ac-storage .ac-profile-table tbody :is(td, th) {
+        width: auto;
+        padding: 0.3rem 0;
+        border: 0;
+    }
+
+    .ac-storage .storage-actions {
+        justify-content: start;
+    }
+}
+
+@media (max-width: 575px) {
+    .ac-storage {
+        --ac-control: max(44px, 2.75em);
+    }
+
+    .ac-storage .ac-panel {
+        padding: 0.75rem;
+    }
+
+    .ac-storage .ac-search {
+        flex-basis: 100%;
+    }
+
+    .ac-storage .ac-connection-footer {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .ac-dialog .storage-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

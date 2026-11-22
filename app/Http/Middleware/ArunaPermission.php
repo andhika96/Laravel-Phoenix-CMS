@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 use App\Models\Awesome_Admin\Account;
 use App\Models\Awesome_Admin\Roles;
 use App\Models\Awesome_Admin\Sub_Menu_JSON;
+use App\Models\Awesome_Admin\Parent_Menu_BE_JSON;
 use App\Models\Awesome_Admin\Parent_Menu_JSON;
 use App\Models\Awesome_Admin\Category_Menu_JSON;
 use App\Models\Awesome_Admin\Custom_Permissions;
@@ -31,7 +32,6 @@ class ArunaPermission
 		$userAccount 		= new Account();
 		$getPreviousURI 	= trim(url()->previousPath(), '/');
 		$getCurrentURI 		= Route::current()->uri();
-		$getCurrentRole 	= $userAccount->getCurrentUserRoles()[0];
 		$getEachCurrentURI	= explode("/", $getCurrentURI);
 
 		// $customPermissionsWithPreviousURI2 = Custom_Permissions::where('role_id', $userAccount->getCurrentUserRoleById())->where('menu_link', $getPreviousURI)->first();
@@ -40,6 +40,7 @@ class ArunaPermission
 
 		if (site_config()->management_menu == 'v1')
 		{
+			$getCurrentRole = $userAccount->getCurrentUserRoles()[0];
 			$parentMenu = Parent_Menu_JSON::where('menu_page', 'awesome_admin')->get();
 
 			foreach ($parentMenu as $key0 => $value0) 
@@ -244,6 +245,9 @@ class ArunaPermission
 		}
 		elseif (site_config()->management_menu == 'v2')
 		{
+			$roleId = $userAccount->getCurrentUserRoleById();
+			abort_if($roleId === null, 403);
+
 			/*
 			 * Checking value permission is submit data or not
 			 * if permission is submit data we process first to get previous url
@@ -254,7 +258,7 @@ class ArunaPermission
 			// if ($permission == strtolower('submit data') && $permission == strtolower('edit data'))
 			if ($permission == 'add data' || $permission == 'edit data' || $permission == 'delete data')
 			{
-				$customPermissionsWithPreviousURI = Custom_Permissions::where('role_id', $userAccount->getCurrentUserRoleById())->where('menu_link', $getPreviousURI)->first();
+				$customPermissionsWithPreviousURI = Custom_Permissions::where('role_id', $roleId)->where('menu_link', $getPreviousURI)->first();
 
 				if ($customPermissionsWithPreviousURI)
 				{
@@ -315,7 +319,7 @@ class ArunaPermission
 			}
 			else
 			{
-				$customPermissions = Custom_Permissions::where('role_id', $userAccount->getCurrentUserRoleById())->where('menu_link', $getCurrentURI)->first();
+				$customPermissions = Custom_Permissions::where('role_id', $roleId)->where('menu_link', $getCurrentURI)->first();
 
 				if ($customPermissions)
 				{
@@ -340,7 +344,12 @@ class ArunaPermission
 							return abort(403);
 						}
 					}
-				}				
+				}
+				elseif ($permission === 'read data' && in_array($request->method(), ['GET', 'HEAD'], true)
+					&& Parent_Menu_BE_JSON::hasAwesomeAdminLink($getCurrentURI))
+				{
+					abort(403);
+				}
 			}
 		}
 		

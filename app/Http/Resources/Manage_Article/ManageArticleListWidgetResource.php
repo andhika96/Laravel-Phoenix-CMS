@@ -21,7 +21,9 @@ class ManageArticleListWidgetResource extends JsonResource
 		$maxLengthTitle 		= 100;
 		$maxLengthAuthorName	= 25;
 		$getTitle 				= (strlen($this->title) > $maxLengthTitle) ? substr($this->title, 0, $maxLengthTitle).'...' : $this->title;
-		$getAuthorName 			= (strlen(get_user($this->user_id)['fullname']) > $maxLengthAuthorName) ? substr(get_user($this->user_id)['fullname'], 0, $maxLengthAuthorName).'...' : get_user($this->user_id)['fullname'];
+		$author 				= $this->relationLoaded('author') ? $this->author : get_user($this->user_id);
+		$authorName 			= $author['fullname'];
+		$getAuthorName 			= (strlen($authorName) > $maxLengthAuthorName) ? substr($authorName, 0, $maxLengthAuthorName).'...' : $authorName;
 		$getFullUrlThumbS		= ($this->thumb_s !== null && Storage::disk('public')->exists($this->thumb_s)) ? url($this->getImageURL($this->thumb_s)) : null;
 		$getFullUrlThumbL		= ($this->thumb_l !== null && Storage::disk('public')->exists($this->thumb_l)) ? url($this->getImageURL($this->thumb_l)) : null;
 	

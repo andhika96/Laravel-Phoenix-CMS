@@ -1,0 +1,31 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.340, Memory: 66.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\ThemeManagerTest::test_prism_is_the_default_cms_theme_after_mosaic_cleanup
+Failed asserting that a row in the table [theme_settings] matches the attributes {
+    "id": 1,
+    "theme_code": "arunika_prism",
+    "theme_name": "Arunika Prism"
+}.
+
+Found similar results: [
+    {
+        "id": 1,
+        "theme_code": "arunika_aurora",
+        "theme_name": "Arunika Aurora"
+    }
+].
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithDatabase.php:51
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:54
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 1[0m[37;41m, Failures: 1[0m[37;41m.[0m

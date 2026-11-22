@@ -39,7 +39,7 @@ class PageBuilderElementorV24AutomaticCompiledNativeIsolationTest extends TestCa
 
     public function test_route_is_v24_scoped_and_analysis_is_read_only(): void
     {
-        $routes = (string) file_get_contents(base_path('routes/pagebuilder_elementor_v24.php'));
+        $routes = (string) file_get_contents(base_path('routes/web/route_pagebuilder_elementor_v24.php'));
         $this->assertStringContainsString('/compiled-native/automatic/analyze', $routes);
         $this->assertStringNotContainsString('pagebuilder_elementor_v23', strtolower($routes));
     }

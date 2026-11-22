@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: Every storage card must have an activation switch
+
+0 !== 6
+
+    at load (D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-settings-card-toggle-20261122\card-toggle.cjs:27:12)
+    at async D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-settings-card-toggle-20261122\card-toggle.cjs:185:25 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 6,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

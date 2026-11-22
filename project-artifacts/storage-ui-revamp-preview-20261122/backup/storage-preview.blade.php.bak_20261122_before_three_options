@@ -1,0 +1,199 @@
+@extends('themes.'.custom_theme('cms'))
+
+@section('title', t('Storage Settings'))
+
+@pushonce('css')
+    <link rel="stylesheet" href="{{ asset('__storage_preview/storage-preview.css') }}">
+@endpushonce
+
+@section('content')
+    <div id="ph-app-storage-settings" class="storage-settings"
+        data-storage="{{ json_encode($storage, JSON_THROW_ON_ERROR) }}"
+        data-storage-url="{{ route('cms.admin.awesome_admin.storage.create') }}" v-cloak>
+        @include('components.notice-toast')
+
+        <div class="mb-3">{{ Breadcrumbs::render('awesome_admin.storage') }}</div>
+
+        <div class="ph-content rounded storage-panel">
+            <header class="storage-toolbar">
+                <h1>{{ t('Storage Settings') }}</h1>
+                <button class="btn ph-btn-theme" type="button" ref="addButton" v-on:click="openEditor(null, $event)" :disabled="busy !== null">
+                    <i class="fas fa-plus" aria-hidden="true"></i> Tambah profil
+                </button>
+            </header>
+
+            <section class="storage-summary" aria-label="Storage yang digunakan">
+                <div class="storage-connection">
+                    <i class="fas fa-database storage-icon" aria-hidden="true"></i>
+                    <div>
+                        <span class="storage-muted">Storage aktif</span>
+                        <strong v-text="storage.active.name"></strong>
+                        <span class="storage-location" v-text="storage.active.location"></span>
+                    </div>
+                </div>
+                <div class="storage-connection">
+                    <i class="fas fa-history storage-icon" aria-hidden="true"></i>
+                    <div>
+                        <span class="storage-muted">Storage sebelumnya</span>
+                        <strong v-text="storage.previous?.name || 'Belum ada'"></strong>
+                        <span class="storage-location" v-if="storage.previous" v-text="storage.previous.location"></span>
+                    </div>
+                </div>
+                <p class="storage-muted storage-summary-note">Upload baru masuk ke storage aktif. File yang belum ada di sana dicari di storage sebelumnya.</p>
+            </section>
+
+            <section class="storage-profiles" aria-labelledby="storage-profile-title">
+                <div class="storage-toolbar">
+                    <h2 id="storage-profile-title">Profil storage</h2>
+                    <label class="storage-search">
+                        <span class="visually-hidden">Cari profil storage</span>
+                        <input class="form-control" type="search" placeholder="Cari profil…" ref="profileSearch" v-model="search">
+                    </label>
+                </div>
+                <ul class="storage-list">
+                    <li class="storage-profile" v-for="profile in visibleProfiles" :key="profile.id" :data-profile="profile.id">
+                        <div class="storage-connection">
+                            <i class="fas storage-icon" :class="profile.driver === 'local' ? 'fa-hdd' : 'fa-cloud'" aria-hidden="true"></i>
+                            <div>
+                                <strong v-text="profile.name"></strong>
+                                <span class="storage-location" v-text="profile.location"></span>
+                            </div>
+                        </div>
+                        <div class="storage-status">
+                            <strong class="storage-active" v-if="profile.active"><i class="fas fa-check-circle" aria-hidden="true"></i> Aktif</strong>
+                            <strong v-else-if="profile.previous">Sebelumnya</strong>
+                            <span class="storage-muted" v-if="profile.pending">Perubahan belum diterapkan</span>
+                            <span class="storage-muted" v-text="profile.test ? testStatus(profile.test) : 'Belum dites'"></span>
+                        </div>
+                        <div class="storage-actions">
+                            <button class="btn btn-outline-secondary storage-test-button" type="button" v-on:click="testConnection(profile)"
+                                :aria-label="'Test Connection ' + profile.name" :aria-busy="isTesting(profile)" :disabled="busy !== null">
+                                <span v-if="isTesting(profile)" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                                @{{ isTesting(profile) ? 'Menguji…' : 'Test Connection' }}
+                            </button>
+                            <button class="btn btn-outline-secondary" type="button" v-on:click="openEditor(profile, $event)"
+                                :aria-label="'Edit ' + profile.name" :disabled="busy !== null">Edit</button>
+                            <div class="dropdown" v-if="canActivate(profile) || profile.removable">
+                                <button class="btn btn-outline-secondary storage-options" type="button" data-bs-toggle="dropdown"
+                                    :aria-label="'Opsi ' + profile.name" aria-expanded="false" :disabled="busy !== null">
+                                    <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li v-if="canActivate(profile)">
+                                        <button class="dropdown-item" type="button" v-on:click="openConfirmation('activate', profile, $event)">
+                                            <i class="far fa-check-circle fa-fw me-1" aria-hidden="true"></i> Aktifkan profil
+                                        </button>
+                                    </li>
+                                    <li v-if="profile.removable">
+                                        <button class="dropdown-item text-danger" type="button" v-on:click="openConfirmation('remove', profile, $event)">
+                                            <i class="far fa-trash-alt fa-fw me-1" aria-hidden="true"></i> Hapus profil
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <p class="storage-muted mb-0" role="status" v-if="!visibleProfiles.length">Profil tidak ditemukan.</p>
+            </section>
+        </div>
+
+        <teleport to="body">
+            <div class="modal fade storage-dialog" ref="editorModal" tabindex="-1" aria-labelledby="storage-editor-title" aria-hidden="true">
+                <div class="modal-dialog ph-modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                    <form class="modal-content" v-if="draft" v-on:submit.prevent="saveProfile" :aria-busy="busy?.action === 'save'">
+                        <div class="modal-header">
+                            <h2 class="modal-title" id="storage-editor-title" v-text="draft.id ? 'Edit profil storage' : 'Tambah profil storage'"></h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup" :disabled="busy !== null"></button>
+                        </div>
+                        <div class="modal-body">
+                            <fieldset class="storage-fields" :disabled="busy !== null">
+                                <div>
+                                    <label class="form-label" for="storage-name">Nama profil</label>
+                                    <input class="form-control" id="storage-name" ref="profileName" name="name" v-model.trim="draft.name" required maxlength="80">
+                                </div>
+                                <div>
+                                    <label class="form-label" for="storage-driver">Tipe storage</label>
+                                    <select class="form-select" id="storage-driver" v-model="draft.driver">
+                                        <option value="local">Local Laravel</option>
+                                        <option value="s3" v-if="draft.id !== 'local'">S3</option>
+                                    </select>
+                                </div>
+                            </fieldset>
+                            <fieldset class="storage-fields mt-3" v-if="draft.driver === 's3'" :disabled="busy !== null">
+                                <div>
+                                    <label class="form-label" for="storage-provider">Penyedia S3</label>
+                                    <select class="form-select" id="storage-provider" v-model="draft.provider">
+                                        <option v-for="(label, provider) in storage.providers" :key="provider" :value="provider" v-text="label"></option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="storage-bucket">Bucket</label>
+                                    <input class="form-control" id="storage-bucket" v-model.trim="draft.bucket" required maxlength="63">
+                                </div>
+                                <div>
+                                    <label class="form-label" for="storage-region">Region</label>
+                                    <input class="form-control" id="storage-region" v-model.trim="draft.region" required maxlength="40">
+                                </div>
+                                <div>
+                                    <label class="form-label" for="storage-prefix">Prefix</label>
+                                    <input class="form-control" id="storage-prefix" v-model.trim="draft.root" maxlength="120">
+                                </div>
+                                <div>
+                                    <label class="form-label" for="storage-access-key">Access key</label>
+                                    <input class="form-control" type="password" id="storage-access-key" v-model="draft.access_key" autocomplete="new-password" maxlength="200" aria-describedby="storage-s3-help">
+                                </div>
+                                <div>
+                                    <label class="form-label" for="storage-secret-key">Secret key</label>
+                                    <input class="form-control" type="password" id="storage-secret-key" v-model="draft.secret_key" autocomplete="new-password" maxlength="250" aria-describedby="storage-s3-help">
+                                </div>
+                                <p class="storage-muted storage-form-note" id="storage-s3-help">
+                                    Endpoint mengikuti konfigurasi server. @{{ draft.credentialsConfigured
+                                        ? 'Kosongkan kedua key untuk memakai kredensial tersimpan pada bucket yang sama.'
+                                        : 'Kosongkan kedua key untuk memakai kredensial server.' }}
+                                </p>
+                            </fieldset>
+                            <p class="storage-muted mt-3 mb-0" v-else>
+                                @{{ draft.location || 'Laravel menyediakan folder tersendiri untuk profil Local baru.' }}
+                            </p>
+                        </div>
+                        <div class="modal-footer storage-actions">
+                            <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal" :disabled="busy !== null">Batal</button>
+                            <button class="btn ph-btn-theme" type="submit" :disabled="busy !== null">
+                                <span v-if="busy?.action === 'save'" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                                @{{ busy?.action === 'save' ? 'Menyimpan…' : 'Simpan profil' }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="modal fade storage-dialog" ref="confirmationModal" tabindex="-1" aria-labelledby="storage-confirmation-title"
+                aria-describedby="storage-confirmation-text" aria-hidden="true">
+                <div class="modal-dialog ph-modal-dialog modal-dialog-centered">
+                    <form class="modal-content" v-if="confirmation" v-on:submit.prevent="confirmChange">
+                        <div class="modal-header">
+                            <h2 class="modal-title" id="storage-confirmation-title" v-text="confirmation.action === 'activate' ? 'Aktifkan profil storage' : 'Hapus profil storage'"></h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup" :disabled="busy !== null"></button>
+                        </div>
+                        <div class="modal-body" id="storage-confirmation-text">
+                            <p class="mb-0" v-if="confirmation.action === 'activate'"><strong>@{{ confirmation.profile.name }}</strong> akan dipakai untuk upload baru. Aset yang belum tersedia akan dicari di storage sebelumnya.</p>
+                            <p class="mb-0" v-else>Hapus konfigurasi <strong>@{{ confirmation.profile.name }}</strong> dari daftar profil?</p>
+                        </div>
+                        <div class="modal-footer storage-actions">
+                            <button class="btn btn-outline-secondary" type="button" ref="cancelConfirmation" data-bs-dismiss="modal" :disabled="busy !== null">Batal</button>
+                            <button class="btn" :class="confirmation.action === 'activate' ? 'ph-btn-theme' : 'btn-danger'" type="submit" :disabled="busy !== null">
+                                <span v-if="busy" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                                @{{ confirmation.action === 'activate' ? 'Aktifkan' : 'Hapus profil' }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </teleport>
+    </div>
+@endsection
+
+@pushonce('js')
+    <script src="{{ asset('__storage_preview/storage-preview.js') }}"></script>
+@endpushonce

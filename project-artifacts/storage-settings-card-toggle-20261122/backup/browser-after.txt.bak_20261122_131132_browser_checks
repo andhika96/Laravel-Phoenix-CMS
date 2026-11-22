@@ -1,0 +1,10 @@
+locator.tap: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#ph-app-storage-settings').getByRole('article').filter({ has: locator('#ph-app-storage-settings').getByRole('heading', { name: 'Local Laravel', exact: true }) }).locator('.storage-profile-switch')
+
+    at D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-settings-card-toggle-20261122\card-toggle.cjs:196:62 {
+  log: [
+    "  - waiting for locator('#ph-app-storage-settings').getByRole('article').filter({ has: locator('#ph-app-storage-settings').getByRole('heading', { name: 'Local Laravel', exact: true }) }).locator('.storage-profile-switch')"
+  ],
+  name: 'TimeoutError'
+}

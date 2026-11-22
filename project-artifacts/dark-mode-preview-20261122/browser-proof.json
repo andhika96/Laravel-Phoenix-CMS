@@ -1,0 +1,251 @@
+{
+  "layouts": [
+    {
+      "skin": "arunika_aurora",
+      "name": "Arunika Aurora",
+      "before": {
+        "text": "rgb(247, 246, 248)",
+        "muted": "rgb(170, 166, 176)",
+        "panel": "rgb(36, 35, 40)",
+        "action": "rgb(255, 255, 255)",
+        "fill": "rgb(29, 161, 242)",
+        "placeholder": "rgba(222, 226, 230, 0.75)",
+        "input": "rgb(33, 37, 41)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 14.48,
+          "muted": 6.53,
+          "action": 2.83,
+          "placeholder": 11.85
+        }
+      },
+      "after": {
+        "text": "rgb(236, 242, 248)",
+        "muted": "rgb(174, 189, 203)",
+        "panel": "rgb(25, 33, 41)",
+        "action": "rgb(16, 35, 48)",
+        "fill": "rgb(141, 206, 247)",
+        "placeholder": "rgb(174, 189, 203)",
+        "input": "rgb(18, 27, 35)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 14.43,
+          "muted": 8.48,
+          "action": 9.43,
+          "placeholder": 9.07
+        }
+      },
+      "errors": []
+    },
+    {
+      "skin": "arunika_prism",
+      "name": "Arunika Prism",
+      "before": {
+        "text": "rgb(247, 246, 248)",
+        "muted": "rgb(170, 166, 176)",
+        "panel": "rgb(32, 33, 32)",
+        "action": "rgb(255, 255, 255)",
+        "fill": "rgb(108, 92, 231)",
+        "placeholder": "rgba(222, 226, 230, 0.75)",
+        "input": "rgb(33, 37, 41)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 15,
+          "muted": 6.76,
+          "action": 4.86,
+          "placeholder": 11.85
+        }
+      },
+      "after": {
+        "text": "rgb(239, 241, 251)",
+        "muted": "rgb(182, 191, 215)",
+        "panel": "rgb(27, 32, 45)",
+        "action": "rgb(32, 29, 57)",
+        "fill": "rgb(181, 182, 255)",
+        "placeholder": "rgb(182, 191, 215)",
+        "input": "rgb(20, 25, 34)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 14.44,
+          "muted": 8.85,
+          "action": 8.56,
+          "placeholder": 9.58
+        }
+      },
+      "errors": []
+    },
+    {
+      "skin": "arunika_lucent",
+      "name": "Arunika Lucent",
+      "before": {
+        "text": "rgb(240, 250, 245)",
+        "muted": "rgb(179, 188, 182)",
+        "panel": "rgb(32, 34, 33)",
+        "action": "rgb(255, 255, 255)",
+        "fill": "rgb(31, 166, 117)",
+        "placeholder": "rgba(222, 226, 230, 0.75)",
+        "input": "rgb(32, 34, 33)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 15.01,
+          "muted": 8.22,
+          "action": 3.1,
+          "placeholder": 12.29
+        }
+      },
+      "after": {
+        "text": "rgb(236, 243, 238)",
+        "muted": "rgb(177, 195, 186)",
+        "panel": "rgb(27, 38, 34)",
+        "action": "rgb(20, 42, 32)",
+        "fill": "rgb(148, 222, 179)",
+        "placeholder": "rgb(177, 195, 186)",
+        "input": "rgb(20, 29, 25)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 13.82,
+          "muted": 8.45,
+          "action": 9.67,
+          "placeholder": 9.34
+        }
+      },
+      "errors": []
+    },
+    {
+      "skin": "arunika_equinox",
+      "name": "Arunika Equinox",
+      "before": {
+        "text": "rgb(245, 255, 252)",
+        "muted": "rgb(169, 192, 187)",
+        "panel": "rgba(3, 53, 50, 0.78)",
+        "action": "rgb(255, 255, 255)",
+        "fill": "rgb(15, 118, 110)",
+        "placeholder": "rgb(169, 192, 187)",
+        "input": "rgba(255, 255, 255, 0.035)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 13.21,
+          "muted": 7.02,
+          "action": 5.47,
+          "placeholder": 1.92
+        }
+      },
+      "after": {
+        "text": "rgb(237, 247, 246)",
+        "muted": "rgb(175, 199, 201)",
+        "panel": "rgb(24, 41, 45)",
+        "action": "rgb(18, 42, 41)",
+        "fill": "rgb(131, 220, 204)",
+        "placeholder": "rgb(175, 199, 201)",
+        "input": "rgb(17, 29, 32)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 13.8,
+          "muted": 8.49,
+          "action": 9.41,
+          "placeholder": 9.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "skin": "default",
+      "name": "Default",
+      "before": {
+        "text": "rgb(255, 255, 255)",
+        "muted": "rgba(222, 226, 230, 0.75)",
+        "panel": "rgb(54, 57, 61)",
+        "action": "rgb(222, 226, 230)",
+        "fill": "rgba(0, 0, 0, 0)",
+        "placeholder": "rgba(222, 226, 230, 0.75)",
+        "input": "rgb(33, 37, 41)",
+        "font": "14.5px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 11.61,
+          "muted": 8.91,
+          "action": 16.13,
+          "placeholder": 11.85
+        }
+      },
+      "after": {
+        "text": "rgb(243, 239, 243)",
+        "muted": "rgb(197, 184, 195)",
+        "panel": "rgb(37, 33, 40)",
+        "action": "rgb(54, 32, 33)",
+        "fill": "rgb(250, 166, 150)",
+        "placeholder": "rgb(197, 184, 195)",
+        "input": "rgb(29, 25, 31)",
+        "font": "14.5px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 13.91,
+          "muted": 8.3,
+          "action": 7.91,
+          "placeholder": 9.1
+        }
+      },
+      "errors": []
+    },
+    {
+      "skin": "calm_green",
+      "name": "Calm Green",
+      "before": {
+        "text": "rgb(255, 255, 255)",
+        "muted": "rgba(222, 226, 230, 0.75)",
+        "panel": "rgb(54, 57, 61)",
+        "action": "rgb(222, 226, 230)",
+        "fill": "rgba(0, 0, 0, 0)",
+        "placeholder": "rgba(222, 226, 230, 0.75)",
+        "input": "rgb(33, 37, 41)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 11.61,
+          "muted": 8.91,
+          "action": 16.13,
+          "placeholder": 11.85
+        }
+      },
+      "after": {
+        "text": "rgb(237, 243, 232)",
+        "muted": "rgb(187, 201, 181)",
+        "panel": "rgb(34, 42, 32)",
+        "action": "rgb(34, 48, 29)",
+        "fill": "rgb(192, 221, 169)",
+        "placeholder": "rgb(187, 201, 181)",
+        "input": "rgb(23, 30, 21)",
+        "font": "13px",
+        "lateralOverflow": false,
+        "statusColumnOffset": 0,
+        "ratios": {
+          "text": 13.09,
+          "muted": 8.55,
+          "action": 9.38,
+          "placeholder": 9.84
+        }
+      },
+      "errors": []
+    }
+  ],
+  "mobileErrors": []
+}

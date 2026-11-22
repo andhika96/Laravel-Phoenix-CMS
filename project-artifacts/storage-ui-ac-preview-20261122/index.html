@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview Panel Koneksi dan Tab Konfigurasi</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        background: #f4f7fa;
+        color: #172532;
+        font: 0.875rem/1.55 system-ui, sans-serif;
+    }
+    main { max-width: 1250px; margin: 1.25rem auto; padding: 0 1rem; }
+    .heading, .controls, .links { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .heading, .toolbar { justify-content: space-between; }
+    h1 { margin: 0; font-size: 1.25rem; }
+    p { margin: .25rem 0 0; color: #455563; }
+    a, button { font: inherit; }
+    a { color: #175782; }
+    button, .interactive {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.625rem;
+        padding: .3rem .65rem;
+        border: 1px solid #c4cfda;
+        border-radius: .375rem;
+        background: #fff;
+        color: #183d5b;
+        text-decoration: none;
+    }
+    button { cursor: pointer; }
+    button[aria-pressed="true"] { border-color: #2782bd; background: #eaf6ff; font-weight: 650; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #2782bd; outline-offset: 2px; }
+    .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        padding: .65rem;
+        margin-top: .875rem;
+        border: 1px solid #d6dee7;
+        border-radius: .5rem;
+        background: #fff;
+    }
+    figure { margin: .75rem 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid #d6dee7; border-radius: .5rem; }
+    figure[data-device="mobile"] img { max-width: 390px; margin-inline: auto; }
+    figcaption { margin-top: .45rem; color: #455563; }
+    .links { gap: .45rem 1rem; }
+</style>
+<main>
+    <header class="heading">
+        <div>
+            <h1>Preview Storage Settings</h1>
+            <p>Bandingkan revisi Panel Koneksi dan Tab Konfigurasi pada tema Aurora.</p>
+        </div>
+        <a class="interactive" id="sandbox" href="http://127.0.0.1:18736/awesome_admin/storage?layout=connections">Coba di sandbox lokal</a>
+    </header>
+    <div class="toolbar">
+        <div class="controls" aria-label="Pilih desain">
+            <button type="button" data-design="connections" aria-pressed="true">A · Panel Koneksi</button>
+            <button type="button" data-design="tabs" aria-pressed="false">C · Tab Konfigurasi</button>
+        </div>
+        <div class="controls" aria-label="Pilih ukuran layar">
+            <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
+        </div>
+    </div>
+    <figure data-device="desktop">
+        <a id="full" href="images/connections-desktop.png">
+            <img id="capture" alt="Preview A, Panel Koneksi di desktop" src="images/connections-desktop.png">
+        </a>
+        <figcaption id="description" aria-live="polite">Storage aktif dan fallback terhubung dalam satu panel. Profil lain dikelola dari daftar di bawah.</figcaption>
+    </figure>
+    <footer class="links">
+        <a href="images/tabs-profiles-desktop.png">Daftar profil opsi C</a>
+        <a href="images/connections-modal.png">Modal ganti storage</a>
+        <a href="images/tabs-notice.png">Toast Test Connection</a>
+        <a href="../storage-ui-revamp-preview-20261122/images/cards-desktop.png">B · Kartu Profil sebelumnya</a>
+    </footer>
+</main>
+<script>
+    const designs = {
+        connections: ['A, Panel Koneksi', 'Storage aktif dan fallback terhubung dalam satu panel. Profil lain dikelola dari daftar di bawah.'],
+        tabs: ['C, Tab Konfigurasi', 'Pengaturan switch disusun per baris. Daftar profil tersedia lewat tab tersendiri.'],
+    };
+    let design = 'connections';
+    let device = 'desktop';
+    document.querySelector('.toolbar').addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        design = button.dataset.design || design;
+        device = button.dataset.device || device;
+        const file = 'images/' + design + '-' + device + '.png';
+        document.querySelector('figure').dataset.device = device;
+        document.getElementById('capture').src = file;
+        document.getElementById('capture').alt = 'Preview ' + designs[design][0] + ' di ' + device;
+        document.getElementById('full').href = file;
+        document.getElementById('description').textContent = designs[design][1];
+        document.getElementById('sandbox').href = 'http://127.0.0.1:18736/awesome_admin/storage?layout=' + design;
+        document.querySelectorAll('.toolbar button').forEach(control => {
+            control.setAttribute('aria-pressed', String(control.dataset.design === design || control.dataset.device === device));
+        });
+    });
+</script>
+</html>

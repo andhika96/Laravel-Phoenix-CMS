@@ -1,0 +1,182 @@
+{
+ "additionalIdentifiers": [
+  [
+   "/properties/AppBundleArn",
+   "/properties/App",
+   "/properties/TenantId"
+  ]
+ ],
+ "additionalProperties": false,
+ "createOnlyProperties": [
+  "/properties/AppBundleArn",
+  "/properties/App",
+  "/properties/TenantId",
+  "/properties/IngestionType"
+ ],
+ "definitions": {
+  "Tag": {
+   "additionalProperties": false,
+   "description": "A key-value pair to associate with a resource.",
+   "properties": {
+    "Key": {
+     "description": "Tag key.",
+     "maxLength": 128,
+     "minLength": 1,
+     "type": "string"
+    },
+    "Value": {
+     "description": "Tag value.",
+     "maxLength": 256,
+     "minLength": 0,
+     "type": "string"
+    }
+   },
+   "required": [
+    "Key",
+    "Value"
+   ],
+   "type": "object"
+  }
+ },
+ "description": "Creates a data ingestion for an application using AppFabric.",
+ "handlers": {
+  "create": {
+   "permissions": [
+    "appfabric:CreateIngestion",
+    "appfabric:GetIngestion",
+    "appfabric:TagResource",
+    "appfabric:ListTagsForResource"
+   ]
+  },
+  "delete": {
+   "permissions": [
+    "appfabric:GetIngestion",
+    "appfabric:DeleteIngestion",
+    "appfabric:ListTagsForResource"
+   ]
+  },
+  "list": {
+   "handlerSchema": {
+    "properties": {
+     "AppBundleArn": {
+      "maxLength": 1011,
+      "minLength": 1,
+      "pattern": "^arn:.+$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "AppBundleArn"
+    ]
+   },
+   "permissions": [
+    "appfabric:ListIngestions"
+   ]
+  },
+  "read": {
+   "permissions": [
+    "appfabric:GetIngestion",
+    "appfabric:ListTagsForResource"
+   ]
+  },
+  "update": {
+   "permissions": [
+    "appfabric:GetIngestion",
+    "appfabric:TagResource",
+    "appfabric:UntagResource",
+    "appfabric:ListTagsForResource"
+   ]
+  }
+ },
+ "primaryIdentifier": [
+  "/properties/Arn"
+ ],
+ "properties": {
+  "App": {
+   "description": "The name of the application.",
+   "maxLength": 255,
+   "minLength": 1,
+   "type": "string"
+  },
+  "AppBundleArn": {
+   "description": "The Amazon Resource Name (ARN) of the app bundle for the ingestion.",
+   "maxLength": 1011,
+   "minLength": 1,
+   "pattern": "^arn:.+$",
+   "type": "string"
+  },
+  "Arn": {
+   "description": "The Amazon Resource Name (ARN) of the ingestion.",
+   "maxLength": 1011,
+   "minLength": 1,
+   "pattern": "^arn:.+$",
+   "type": "string"
+  },
+  "CreatedAt": {
+   "description": "The timestamp of when the ingestion was created.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "IngestionType": {
+   "description": "The type of the ingestion.",
+   "enum": [
+    "auditLog"
+   ],
+   "type": "string"
+  },
+  "State": {
+   "description": "The status of the ingestion.",
+   "enum": [
+    "enabled",
+    "disabled"
+   ],
+   "type": "string"
+  },
+  "Tags": {
+   "description": "A map of the key-value pairs of the tag or tags to assign to the resource.",
+   "insertionOrder": false,
+   "items": {
+    "$ref": "#/definitions/Tag"
+   },
+   "maxItems": 50,
+   "minItems": 0,
+   "type": "array"
+  },
+  "TenantId": {
+   "description": "The ID of the application tenant.",
+   "maxLength": 1024,
+   "minLength": 1,
+   "type": "string"
+  },
+  "UpdatedAt": {
+   "description": "The timestamp of when the ingestion was last updated.",
+   "format": "date-time",
+   "type": "string"
+  }
+ },
+ "readOnlyProperties": [
+  "/properties/Arn",
+  "/properties/State",
+  "/properties/CreatedAt",
+  "/properties/UpdatedAt"
+ ],
+ "required": [
+  "AppBundleArn",
+  "App",
+  "TenantId",
+  "IngestionType"
+ ],
+ "tagging": {
+  "cloudFormationSystemTags": false,
+  "permissions": [
+   "appfabric:TagResource",
+   "appfabric:UntagResource",
+   "appfabric:ListTagsForResource"
+  ],
+  "tagOnCreate": true,
+  "tagProperty": "/properties/Tags",
+  "tagUpdatable": true,
+  "taggable": true
+ },
+ "typeName": "AWS::AppFabric::Ingestion"
+}

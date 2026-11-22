@@ -28,7 +28,7 @@ class EditCategoryRequest extends FormRequest
 
 		$data = [];
 
-		$data['category_name'] = [ ['required'], Rule::unique('article_categories', 'name')->ignore($this->idOrSlug) ];
+		$data['category_name'] = [ ['required'], Rule::unique('article_categories', 'name')->ignore($this->route('idOrSlug') ?? $this->idOrSlug) ];
 		$data['category_status'] = 'required';
 
 		return $data;

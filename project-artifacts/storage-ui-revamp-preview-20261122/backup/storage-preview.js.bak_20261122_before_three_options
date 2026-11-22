@@ -1,0 +1,204 @@
+const StorageSettingsApp = Vue.createApp(
+{
+	data()
+	{
+		const root = document.getElementById('ph-app-storage-settings');
+
+		return {
+			storage: JSON.parse(root.dataset.storage),
+			storageUrl: root.dataset.storageUrl,
+			search: '',
+			draft: null,
+			confirmation: null,
+			editorTrigger: null,
+			confirmationTrigger: null,
+			busy: null,
+			responseStatusToast: 'ph-callout-success',
+			responseMessageAfterSubmit: '',
+			isArrayMessageAfterSubmit: false,
+		};
+	},
+	computed:
+	{
+		visibleProfiles()
+		{
+			const term = this.search.trim().toLocaleLowerCase();
+
+			return this.storage.profiles.filter((profile) =>
+				[profile.name, profile.location, profile.driver].some((value) => value.toLocaleLowerCase().includes(term))
+			);
+		},
+	},
+	mounted()
+	{
+		const { editorModal, confirmationModal } = this.$refs;
+		editorModal.addEventListener('shown.bs.modal', () => this.$refs.profileName?.focus());
+		confirmationModal.addEventListener('shown.bs.modal', () => this.$refs.cancelConfirmation?.focus());
+		editorModal.addEventListener('hide.bs.modal', this.preventBusyDismiss);
+		confirmationModal.addEventListener('hide.bs.modal', this.preventBusyDismiss);
+		editorModal.addEventListener('hidden.bs.modal', () =>
+		{
+			this.draft = null;
+			this.restoreFocus(this.editorTrigger);
+			this.editorTrigger = null;
+		});
+		confirmationModal.addEventListener('hidden.bs.modal', () =>
+		{
+			this.confirmation = null;
+			this.restoreFocus(this.confirmationTrigger);
+			this.confirmationTrigger = null;
+		});
+
+		if (this.storage.edit === 'new')
+		{
+			this.openEditor();
+		}
+		else if (this.storage.edit)
+		{
+			this.openEditor(this.storage.profiles.find((profile) => profile.id === this.storage.edit));
+		}
+	},
+	methods:
+	{
+		openEditor(profile, event)
+		{
+			this.editorTrigger = event?.currentTarget ?? this.$refs.addButton;
+			this.draft = {
+				provider: 'aws', bucket: '', region: 'us-east-1', root: 'phoenix',
+				name: '', driver: 'local', ...profile, access_key: '', secret_key: '',
+			};
+			this.$nextTick(() => bootstrap.Modal.getOrCreateInstance(this.$refs.editorModal).show());
+		},
+		preventBusyDismiss(event)
+		{
+			if (this.busy !== null)
+			{
+				event.preventDefault();
+			}
+		},
+		restoreFocus(trigger)
+		{
+			(trigger?.isConnected ? trigger : this.$refs.profileSearch)?.focus({ preventScroll: true });
+		},
+		canActivate(profile)
+		{
+			return (!profile.active || profile.pending) && profile.test?.passed;
+		},
+		isTesting(profile)
+		{
+			return this.busy?.action === 'test' && this.busy.id === profile.id;
+		},
+		stepStatus(step)
+		{
+			return { passed: 'lulus', failed: 'gagal', pending: 'belum dijalankan' }[step];
+		},
+		showNotice(status, message)
+		{
+			this.responseStatusToast = status === 'success' ? 'ph-callout-success' : 'ph-callout-danger';
+			this.responseMessageAfterSubmit = message;
+			this.isArrayMessageAfterSubmit = Array.isArray(message);
+
+			this.$nextTick(() => bootstrap.Toast.getOrCreateInstance(this.$refs.noticeToast).show());
+		},
+		testStatus(test)
+		{
+			const date = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(test.tested_at));
+
+			return (test.passed ? 'Tes lulus' : 'Tes gagal') + ' · ' + date;
+		},
+		saveProfile()
+		{
+			const { id, name, driver, revision, provider, bucket, region, root, access_key, secret_key } = this.draft;
+			const payload = { name, driver, revision };
+			if (driver === 's3')
+			{
+				Object.assign(payload, { provider, bucket, region, root, access_key, secret_key });
+			}
+
+			return this.submitStorage('save', id, payload);
+		},
+		testConnection(profile)
+		{
+			return this.submitStorage('test', profile.id, { revision: profile.revision });
+		},
+		openConfirmation(action, profile, event)
+		{
+			this.confirmationTrigger = event.currentTarget.closest('.dropdown').querySelector('[data-bs-toggle="dropdown"]');
+			this.confirmation = { action, profile };
+			this.$nextTick(() => bootstrap.Modal.getOrCreateInstance(this.$refs.confirmationModal).show());
+		},
+		confirmChange()
+		{
+			const { action, profile } = this.confirmation;
+
+			return this.submitStorage(action, profile.id, {
+				revision: profile.revision, expected_active: this.storage.active.revision,
+			});
+		},
+		async submitStorage(action, id, data)
+		{
+			if (this.busy !== null)
+			{
+				return;
+			}
+			this.busy = { action, id };
+			const resource = id ? '/' + encodeURIComponent(id) : '';
+			const operation = ['test', 'activate'].includes(action) ? '/' + action : '';
+			let modalToClose = null;
+			try
+			{
+				const response = await axios(
+				{
+					url: this.storageUrl + resource + operation,
+					method: action === 'remove' ? 'delete' : 'post',
+					headers: {
+						'Accept': 'application/json',
+						'X-Requested-With': 'XMLHttpRequest',
+						'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+					},
+					data,
+				});
+
+				this.storage = response.data.data;
+				if (action === 'test')
+				{
+					const test = this.storage.profiles.find((profile) => profile.id === id).test;
+					const steps = Object.entries({ write: 'Tulis', read: 'Baca', delete: 'Hapus' })
+						.map(([step, label]) => label + ' ' + this.stepStatus(test.steps[step]))
+						.join(' · ');
+					this.showNotice(test.passed ? 'success' : 'failed', [response.data.message, steps]);
+				}
+				else
+				{
+					this.showNotice('success', response.data.message);
+					modalToClose = action === 'save' ? this.$refs.editorModal : this.$refs.confirmationModal;
+				}
+			}
+			catch (error)
+			{
+				const status = error.response?.status;
+				const data = error.response?.data;
+				let message = data?.errors ? Object.values(data.errors).flat()[0] : data?.message;
+				if (status === 401 || status === 419)
+				{
+					message = 'Sesi sudah berakhir. Muat ulang halaman dan login kembali.';
+				}
+				else if (!message || status >= 500)
+				{
+					message = 'Permintaan storage gagal. Coba lagi.';
+				}
+				this.showNotice('failed', message);
+			}
+			finally
+			{
+				this.busy = null;
+				if (modalToClose)
+				{
+					bootstrap.Modal.getInstance(modalToClose)?.hide();
+				}
+			}
+		},
+	},
+});
+
+StorageSettingsApp.mount('#ph-app-storage-settings');

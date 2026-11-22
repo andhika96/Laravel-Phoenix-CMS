@@ -40,11 +40,9 @@ $config = array();
  * force CKFinder local backend root to Laravel storage/app/public/ckfinder
  * so it does not depend on public/storage symlink.
  */
-$ckfinderStorageRoot = rtrim(str_replace('public\\assets\\plugins\\ckfinder', '', __DIR__), "\\/")
-    . DIRECTORY_SEPARATOR . 'storage'
-    . DIRECTORY_SEPARATOR . 'app'
-    . DIRECTORY_SEPARATOR . 'public'
-    . DIRECTORY_SEPARATOR . 'ckfinder';
+$ckfinderStorageRoot = function_exists('storage_path')
+    ? storage_path('app/public/ckfinder')
+    : dirname(__DIR__, 4).'/storage/app/public/ckfinder';
 
 /*============================ Enable PHP Connector HERE ==============================*/
 // https://ckeditor.com/docs/ckfinder/ckfinder3-php/configuration.html#configuration_options_authentication
@@ -90,11 +88,15 @@ $config['images'] = array(
 
 $config['defaultBackend'] = 'default';
 
-// Local
 $config['backends'][] = array(
     'name'                  => 'default',
-    'adapter'               => 'local',
+    'adapter'               => 'cms-media',
     'baseUrl'               => '/storage/ckfinder/',
+);
+
+$config['backends'][] = array(
+    'name'                  => 'ckfinder-private',
+    'adapter'               => 'local',
     'root'                  => $ckfinderStorageRoot,
     'chmodFiles'            => 0644,
     'chmodFolders'          => 0755,
@@ -105,7 +107,7 @@ $config['backends'][] = array(
 // https://ckeditor.com/docs/ckfinder/ckfinder3-php/configuration.html#configuration_options_privateDir
 
 $config['privateDir'] = array(
-    'backend'   => $config['defaultBackend'],
+    'backend'   => 'ckfinder-private',
     'tags'      => '.ckfinder/tags',
     'logs'      => '.ckfinder/logs',
     'cache'     => '.ckfinder/cache',

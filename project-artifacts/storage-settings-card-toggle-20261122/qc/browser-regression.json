@@ -1,0 +1,97 @@
+{
+  "url": "http://127.0.0.1:18739/awesome_admin/storage",
+  "engine": "Chrome 158.0.8127.36",
+  "screens": [
+    {
+      "viewport": 1440,
+      "profileFont": "13px",
+      "controlFonts": [
+        "13px"
+      ],
+      "minControlHeight": 34,
+      "columns": 3,
+      "horizontalOverflow": false,
+      "cardSpacing": {
+        "headerToLocation": 16,
+        "labelToPath": 3,
+        "locationToStatus": 14,
+        "statusToDivider": 14,
+        "dividerToButton": 11
+      }
+    },
+    {
+      "viewport": 1024,
+      "profileFont": "14px",
+      "controlFonts": [
+        "14px"
+      ],
+      "minControlHeight": 35,
+      "columns": 2,
+      "horizontalOverflow": false,
+      "cardSpacing": {
+        "headerToLocation": 16,
+        "labelToPath": 3,
+        "locationToStatus": 14,
+        "statusToDivider": 14,
+        "dividerToButton": 11
+      }
+    },
+    {
+      "viewport": 390,
+      "profileFont": "13.45px",
+      "controlFonts": [
+        "13.45px"
+      ],
+      "minControlHeight": 44,
+      "columns": 1,
+      "horizontalOverflow": false,
+      "cardSpacing": {
+        "headerToLocation": 16,
+        "labelToPath": 3,
+        "locationToStatus": 14,
+        "statusToDivider": 14,
+        "dividerToButton": 11
+      }
+    },
+    {
+      "viewport": 320,
+      "profileFont": "13.1px",
+      "controlFonts": [
+        "13.1px"
+      ],
+      "minControlHeight": 44,
+      "columns": 1,
+      "horizontalOverflow": false,
+      "cardSpacing": {
+        "headerToLocation": 16,
+        "labelToPath": 3,
+        "locationToStatus": 14,
+        "statusToDivider": 14,
+        "dividerToButton": 11
+      }
+    }
+  ],
+  "mobileForm": {
+    "horizontalOverflow": false,
+    "fieldsSideBySide": false,
+    "scrollable": true,
+    "formFont": "14px",
+    "groupFonts": [
+      "14px"
+    ]
+  },
+  "navigations": [],
+  "pageErrors": [],
+  "verified": [
+    "Actual route, Phoenix Aurora layout, breadcrumbs and Vue rendering",
+    "Aligned location, test status and action rows at all measured widths",
+    "Local and S3 filters, combined search, empty state",
+    "Native detail, add, edit and confirmation modals, Escape and focus restoration",
+    "CMS inset form panels, grouped S3 fields, and scrollable single-column mobile form",
+    "Real AJAX Test Connection for Local Laravel with progress and shared Phoenix Notice",
+    "Keyboard tabs, active and previous storage, failed profile blocks activation, canceled confirmation",
+    "Actual create, update, remove, server validation and confirmation in the isolated sandbox",
+    "S3 emulator failure and success, pending active revision, activation, and S3 to Local switch",
+    "Legacy edit links open the matching modal; missing profiles still return 404"
+  ]
+}

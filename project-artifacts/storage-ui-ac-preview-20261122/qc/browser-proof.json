@@ -1,0 +1,59 @@
+{
+  "results": [
+    {
+      "layout": "connections",
+      "desktop": {
+        "pageFont": 13,
+        "controls": [
+          13
+        ],
+        "minButtonHeight": 34,
+        "overflow": false
+      },
+      "mobile": {
+        "pageFont": 13.45,
+        "controls": [
+          13.45
+        ],
+        "minButtonHeight": 44,
+        "overflow": false
+      },
+      "breadcrumbs": true,
+      "modalAndFocus": true,
+      "errors": []
+    },
+    {
+      "layout": "tabs",
+      "desktop": {
+        "pageFont": 13,
+        "controls": [
+          13
+        ],
+        "minButtonHeight": 34,
+        "overflow": false
+      },
+      "mobile": {
+        "pageFont": 13.45,
+        "controls": [
+          13.45
+        ],
+        "minButtonHeight": 44,
+        "overflow": false
+      },
+      "breadcrumbs": true,
+      "modalAndFocus": true,
+      "errors": []
+    }
+  ],
+  "passes": [
+    "profile search",
+    "keyboard tabs",
+    "failed test blocks activation",
+    "switch confirmation and cancel",
+    "Phoenix shared toast",
+    "asynchronous local Test Connection",
+    "scroll and focus preserved"
+  ],
+  "mainNavigations": 0,
+  "source": "actual Aurora layout with isolated profiles"
+}

@@ -310,6 +310,8 @@ class Manage_Article_Controller extends Controller
 
 				try
 				{
+					$getArticleData = Article::query()->lockForUpdate()->findOrFail($getArticleData->getKey());
+
 					if ($request->input('uri'))
 					{
 						$slug = strtolower($request->input('uri'));
@@ -378,10 +380,11 @@ class Manage_Article_Controller extends Controller
 						
 						$new_data['thumb_s'] ??= $this->uploadThumbnailSmall($request->file('thumbnail'));
 					}
-					elseif ($request->input('thumbnail_source') === 'ckfinder' && ($thumbnail = $this->storeCkfinderThumbnail($request->input('thumbnail_ckfinder_url'))))
+					elseif ($request->input('thumbnail_source') === 'ckfinder' && ($thumbnail = $this->storeCkfinderThumbnail(
+						$request->input('thumbnail_ckfinder_url'),
+						[$getArticleData->thumb_l, $getArticleData->thumb_s],
+					)))
 					{
-						$this->deleteFile($getArticleData->thumb_l);
-						$this->deleteFile($getArticleData->thumb_s);
 						$new_data['thumb_l'] ??= $thumbnail['thumb_l'];
 						$new_data['thumb_s'] ??= $thumbnail['thumb_s'];
 					}
@@ -469,7 +472,7 @@ class Manage_Article_Controller extends Controller
 	public function updateCategory(EditCategoryRequest $request)
 	{
 		// $getCategoryData = Article_Categories::find($idOrSlug);
-		$getCategoryData = Article_Categories::find($request->input('idOrSlug'));
+		$getCategoryData = Article_Categories::find($request->route('idOrSlug') ?? $request->input('idOrSlug'));
 
 		if ($getCategoryData)
 		{
@@ -566,8 +569,12 @@ class Manage_Article_Controller extends Controller
         if (!$status) {
             throw \Illuminate\Validation\ValidationException::withMessages(['changeStatus' => t('Status artikel tidak valid.')]);
         }
-        DB::transaction(function () use ($input, $status) {
-            $articles = Article::whereIn('id', $input['getSelected'])->lockForUpdate()->get();
+        DB::transaction(function () use ($input, $status, $request) {
+            $query = Article::whereIn('id', $input['getSelected']);
+            if ($request->routeIs('api.v1.manage_article.bulk_update') && !$request->user()->hasAnyRole(['Super Admin', 'Administrator'])) {
+                $query->where('user_id', $request->user()->getKey());
+            }
+            $articles = $query->lockForUpdate()->get();
             if ($articles->count() !== count($input['getSelected'])) {
                 throw \Illuminate\Validation\ValidationException::withMessages(['getSelected' => t('Pilihan artikel sudah berubah. Muat ulang daftar.')]);
             }
@@ -986,6 +993,9 @@ class Manage_Article_Controller extends Controller
             'page' => ['nullable', 'integer', 'min:1'],
         ]);
         $query = Article::query();
+        if ($request->routeIs('api.v1.manage_article.index') && !$request->user()->hasAnyRole(['Super Admin', 'Administrator'])) {
+            $query->where('user_id', $request->user()->getKey());
+        }
         if (filled($input['search'] ?? null)) $query->whereLike('title', '%'.$input['search'].'%');
         if (filled($input['filter_by_category'] ?? null)) $query->where('category_id', $input['filter_by_category']);
         if (filled($input['filter_by_scheduled'] ?? null)) $query->where('scheduled', $input['filter_by_scheduled']);
@@ -1156,7 +1166,7 @@ class Manage_Article_Controller extends Controller
 		}
 	}
 
-	protected function storeCkfinderThumbnail(?string $url): ?array
+	protected function storeCkfinderThumbnail(?string $url, array $replacedPaths = []): ?array
 	{
 		$urlPath = parse_url(trim((string) $url), PHP_URL_PATH);
 		$prefix = '/storage/ckfinder/articles/';
@@ -1181,13 +1191,16 @@ class Manage_Article_Controller extends Controller
 		$folder = 'articles/'.date('mY').'/date_'.date('d');
 		$large = $folder.'/'.random_string('md5').'.'.$extension;
 		$small = $folder.'/'.random_string('md5').'_small.'.$extension;
-		$disk->makeDirectory($folder);
-		$disk->copy($source, $large);
-
+		$original = $disk->get($source);
 		$manager = new ImageManager(Driver::class);
-		$image = $manager->read($disk->path($source));
+		$image = $manager->read($original);
 		$image->scale(width: 720);
-		$image->save($disk->path($small));
+		foreach ($replacedPaths as $replacedPath)
+		{
+			$this->deleteFile($replacedPath);
+		}
+		$disk->put($large, $original);
+		$disk->put($small, (string) $image->encodeByExtension($extension));
 
 		return ['thumb_l' => $large, 'thumb_s' => $small];
 	}
@@ -1223,8 +1236,7 @@ class Manage_Article_Controller extends Controller
 			$image 		= $manager->read($file);
 			$image->scale(width: 720);
 
-			$realPath = public_path('storage/'.$path).'/'.$fileName;
-			$resultUpload = $image->save($realPath);
+			Storage::disk('public')->put($path.'/'.$fileName, (string) $image->encodeByExtension($file->getClientOriginalExtension()));
 
 			return $path.'/'.$fileName;
 		}

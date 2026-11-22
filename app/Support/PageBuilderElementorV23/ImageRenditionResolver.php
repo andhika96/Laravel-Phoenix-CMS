@@ -2,6 +2,8 @@
 
 namespace App\Support\PageBuilderElementorV23;
 
+use App\Services\CmsStorage\MediaAdapter;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
 use Throwable;
@@ -20,12 +22,15 @@ final class ImageRenditionResolver
 
     private array $sourceRoots;
 
+    private bool $useStorageProfiles;
+
     private string $outputRoot;
 
     private string $outputUrlPrefix;
 
     public function __construct(?array $sourceRoots = null, ?string $outputRoot = null, ?string $outputUrlPrefix = null)
     {
+        $this->useStorageProfiles = $sourceRoots === null;
         $this->sourceRoots = $sourceRoots ?? [
             'storage' => storage_path('app/public'),
             '' => public_path(),
@@ -56,25 +61,26 @@ final class ImageRenditionResolver
             }
         }
 
-        $sourcePath = $this->sourcePath($url);
-        if ($sourcePath === null || @getimagesize($sourcePath) === false) {
-            return $url;
-        }
-
-        $extension = strtolower((string) pathinfo($sourcePath, PATHINFO_EXTENSION));
-        $extension = $extension === 'jpeg' ? 'jpg' : $extension;
-        if (! in_array($extension, ['jpg', 'png', 'gif', 'webp'], true)) {
-            return $url;
-        }
-
         try {
+            $remote = null;
+            $sourcePath = $this->sourcePath($url, $remote);
+            if ($sourcePath === null || ($remote === null && @getimagesize($sourcePath) === false)) {
+                return $url;
+            }
+
+            $extension = strtolower((string) pathinfo($sourcePath, PATHINFO_EXTENSION));
+            $extension = $extension === 'jpeg' ? 'jpg' : $extension;
+            if (! in_array($extension, ['jpg', 'png', 'gif', 'webp'], true)) {
+                return $url;
+            }
+
             $this->ensureOutputDirectory();
             $width = $isCustom ? $width : self::SIZES[$size];
             $height = $isCustom ? $height : null;
             $fingerprint = implode('|', [
                 $sourcePath,
-                (string) filemtime($sourcePath),
-                (string) filesize($sourcePath),
+                $remote === null ? (string) filemtime($sourcePath) : (string) $remote->checksum($sourcePath),
+                $remote === null ? (string) filesize($sourcePath) : (string) $remote->size($sourcePath),
                 $size,
                 (string) $width,
                 (string) $height,
@@ -84,9 +90,16 @@ final class ImageRenditionResolver
             $destination = rtrim($this->outputRoot, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.$filename;
 
             if (! is_file($destination)) {
-                $temporary = $destination.'.tmp';
+                if ($remote !== null && $remote->size($sourcePath) > 25 * 1024 * 1024) {
+                    return $url;
+                }
+
+                $temporary = tempnam($this->outputRoot, 'render-');
+                if ($temporary === false) {
+                    return $url;
+                }
                 $manager = new ImageManager(new Driver());
-                $image = $manager->read($sourcePath);
+                $image = $manager->read($remote === null ? $sourcePath : $remote->get($sourcePath));
                 $scaled = $isCustom
                     ? ($width !== null && $height !== null
                         ? $image->coverDown($width, $height)
@@ -112,7 +125,7 @@ final class ImageRenditionResolver
         }
     }
 
-    private function sourcePath(string $url): ?string
+    private function sourcePath(string $url, ?FilesystemAdapter &$remote): ?string
     {
         $raw = trim($url);
         if ($raw === '' || str_contains($raw, "\0") || str_contains($raw, '\\') || str_starts_with($raw, '//')) {
@@ -130,7 +143,29 @@ final class ImageRenditionResolver
             return null;
         }
 
-        $relative = implode(DIRECTORY_SEPARATOR, $segments);
+        $normalized = implode('/', $segments);
+        if ($this->useStorageProfiles && str_starts_with($normalized, 'storage/')) {
+            $key = substr($normalized, strlen('storage/'));
+            if (MediaAdapter::manages($key)) {
+                if (!MediaAdapter::validPublicPath($key)) {
+                    return null;
+                }
+                $disk = (new MediaAdapter())->readDisk($key);
+                if ($disk === null) {
+                    return null;
+                }
+                if ($disk->getConfig()['driver'] === 's3') {
+                    $remote = $disk;
+
+                    return $key;
+                }
+                $root = realpath($disk->path(''));
+                $candidate = realpath($disk->path($key));
+
+                return $root !== false && $candidate !== false && is_file($candidate) && $this->isContained($candidate, $root)
+                    ? $candidate : null;
+            }
+        }
 
         foreach ($this->sourceRoots as $prefix => $root) {
             $normalizedPrefix = trim(str_replace('\\', '/', (string) $prefix), '/');

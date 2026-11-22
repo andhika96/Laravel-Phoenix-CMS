@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: [[77,172,208],[94,172,208]]
+    at layoutMetrics (D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-settings-card-layout-20261122\capture.cjs:98:16)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async Promise.all (index 1)
+    at async D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-settings-card-layout-20261122\capture.cjs:359:25 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
