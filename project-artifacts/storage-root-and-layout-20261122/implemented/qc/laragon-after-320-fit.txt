@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: {"width":320,"breadcrumbAbove":true,"searchInline":true,"searchWidth":125,"tabFilterGap":20,"tabsOnOneLine":true,"filterWidth":72,"filterAligned":false,"shortUnderline":true,"overflow":false,"cards":[{"row":318,"pathTop":392,"connectionTop":456,"switchTarget":44,"overflow":false}]}
+    at verifyPage (D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\implemented\verify-storage-ui.cjs:109:12)
+    at async D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\implemented\verify-storage-ui.cjs:191:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -1,0 +1,96 @@
+.profile-preview-koneksi.storage-profile {
+    --storage-card-padding: 1.125rem;
+}
+
+.profile-preview-koneksi .storage-profile-heading {
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: var(--storage-card-padding) var(--storage-card-padding) 0.75rem;
+}
+
+.profile-preview-koneksi .storage-profile-title {
+    align-self: start;
+    gap: 0.3rem;
+    padding-top: 0.125rem;
+}
+
+.profile-preview-koneksi .storage-profile-meta {
+    gap: 0.3rem 0.5rem;
+}
+
+.profile-preview-koneksi .storage-profile-body {
+    justify-content: flex-start;
+    padding: 0 var(--storage-card-padding) 0.75rem;
+}
+
+.profile-preview-koneksi .profile-preview-location-line {
+    gap: 0.625rem;
+    padding: 0.45rem 0 0;
+}
+
+.profile-preview-koneksi .profile-preview-location-value .storage-location {
+    color: var(--storage-ink);
+    font-size: 0.95em;
+}
+
+.profile-preview-koneksi .profile-preview-location-line .storage-details-button {
+    text-align: end;
+    padding-inline-end: 0.25rem;
+}
+
+.profile-preview-koneksi .profile-preview-connection {
+    min-height: 4rem;
+    gap: 0.65rem;
+    padding: 0.65rem 0.75rem;
+}
+
+.profile-preview-koneksi .storage-test {
+    gap: 0.25rem;
+}
+
+@media (max-width: 575px) {
+    .storage-preview-tabbar {
+        column-gap: 1.25rem;
+    }
+
+    .storage-preview-tabbar .storage-preview-filter {
+        min-width: 4.5rem;
+    }
+
+    .profile-preview-koneksi.storage-profile {
+        --storage-card-padding: 1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .profile-preview-koneksi.storage-profile {
+        --storage-card-padding: 0.75rem;
+    }
+
+    .profile-preview-koneksi .profile-preview-location-value .storage-location {
+        word-break: break-all;
+    }
+
+    .profile-preview-koneksi .profile-preview-connection {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.3rem 0.55rem;
+        padding-inline: 0.6rem;
+    }
+
+    .profile-preview-koneksi .profile-preview-connection .storage-test {
+        display: contents;
+    }
+
+    .profile-preview-koneksi .storage-test-result {
+        grid-area: 1 / 1;
+    }
+
+    .profile-preview-koneksi .storage-test time {
+        grid-column: 1 / -1;
+    }
+
+    .profile-preview-koneksi .profile-preview-connection .storage-test-button {
+        grid-area: 1 / 2;
+    }
+}

@@ -25,16 +25,6 @@ const StorageSettingsApp = Vue.createApp(
 	},
 	computed:
 	{
-		filters()
-		{
-			const profiles = this.storage.profiles;
-
-			return [
-				{ value: '', label: 'Semua profil', count: profiles.length },
-				{ value: 'local', label: 'Local Laravel', count: profiles.filter(profile => profile.driver === 'local').length },
-				{ value: 's3', label: 'S3', count: profiles.filter(profile => profile.driver === 's3').length },
-			];
-		},
 		visibleProfiles()
 		{
 			const term = this.search.trim().toLocaleLowerCase();

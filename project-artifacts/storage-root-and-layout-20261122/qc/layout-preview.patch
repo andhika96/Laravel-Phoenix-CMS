@@ -1,0 +1,129 @@
+diff --git a/public/assets/css/cms/storage-settings.css b/public/assets/css/cms/storage-settings.css
+index 3a3e101e7..f237aa671 100644
+--- a/public/assets/css/cms/storage-settings.css
++++ b/public/assets/css/cms/storage-settings.css
+@@ -84,9 +84,15 @@ .storage-tabs .nav-link.active {
+     border-bottom-color: var(--storage-accent);
+ }
+ 
+-.storage-section-heading {
+-    padding: 1.35rem 0 1.1rem;
+-    border-bottom: 1px solid var(--storage-border);
++.storage-settings .storage-pane {
++    --storage-pane-padding: clamp(0.875rem, 1.45vw, 1.25rem);
++    --bs-card-border-radius: 0.75rem;
++    --bs-card-cap-padding-x: var(--storage-pane-padding);
++    --bs-card-cap-padding-y: 1rem;
++    --bs-card-spacer-x: var(--storage-pane-padding);
++    --bs-card-spacer-y: var(--storage-pane-padding);
++    --bs-card-cap-bg: var(--storage-neutral-surface);
++    margin-top: 1.25rem;
+ }
+ 
+ .storage-search {
+@@ -112,7 +118,6 @@ .storage-catalog {
+     grid-template-columns: minmax(8.5rem, 9.25rem) minmax(0, 1fr);
+     align-items: start;
+     gap: 1.4rem;
+-    padding: 1.15rem 0 1.75rem;
+ }
+ 
+ .storage-filter {
+@@ -409,8 +414,14 @@ .storage-setting h3 {
+     margin-bottom: 0.35rem;
+ }
+ 
++.storage-setting:first-child {
++    padding-top: 0;
++}
++
+ .storage-setting:last-child {
+     align-items: start;
++    padding-bottom: 0;
++    border-bottom: 0;
+ }
+ 
+ .storage-destination {
+@@ -439,6 +450,13 @@ .storage-dialog legend {
+     font-size: inherit;
+ }
+ 
++@media (min-width: 768px) and (max-width: 1199px) {
++    .storage-catalog {
++        grid-template-columns: 8rem minmax(0, 1fr);
++        gap: 1.1rem;
++    }
++}
++
+ @media (max-width: 767px) {
+     .storage-catalog,
+     .storage-setting {
+@@ -466,7 +484,6 @@ @media (max-width: 575px) {
+     }
+ 
+     .storage-section-heading {
+-        padding-top: 1rem;
+         gap: 0.65rem;
+     }
+ 
+diff --git a/resources/views/awesome_admin/awesome_admin_storage.blade.php b/resources/views/awesome_admin/awesome_admin_storage.blade.php
+index 2b3bba3f6..25c0855f8 100644
+--- a/resources/views/awesome_admin/awesome_admin_storage.blade.php
++++ b/resources/views/awesome_admin/awesome_admin_storage.blade.php
+@@ -34,8 +34,8 @@
+             </button>
+         </div>
+ 
+-        <section id="storage-profiles" role="tabpanel" aria-labelledby="storage-tab-profiles" v-show="selectedTab === 'profiles'">
+-            <div class="storage-section-heading">
++        <section class="card storage-pane" id="storage-profiles" role="tabpanel" aria-labelledby="storage-tab-profiles" v-show="selectedTab === 'profiles'">
++            <header class="card-header storage-section-heading">
+                 <div>
+                     <h2>Profil penyimpanan</h2>
+                     <p class="storage-muted mb-0">Uji koneksi profil sebelum mengaktifkannya.</p>
+@@ -45,9 +45,9 @@
+                     <input class="form-control" id="storage-search" type="search" v-model="search" ref="profileSearch"
+                         aria-label="Cari profil" placeholder="Cari profil…">
+                 </div>
+-            </div>
++            </header>
+ 
+-            <div class="storage-catalog">
++            <div class="card-body storage-catalog">
+                 <div class="storage-filter" role="group" aria-label="Filter tipe storage">
+                     <button type="button" class="btn storage-filter-button" v-for="filter in filters" :key="filter.value"
+                         :aria-pressed="filterDriver === filter.value" v-on:click="filterDriver = filter.value">
+@@ -120,14 +120,14 @@
+             </div>
+         </section>
+ 
+-        <section id="storage-active" role="tabpanel" aria-labelledby="storage-tab-active" v-show="selectedTab === 'active'">
+-            <div class="storage-section-heading">
++        <section class="card storage-pane" id="storage-active" role="tabpanel" aria-labelledby="storage-tab-active" v-show="selectedTab === 'active'">
++            <header class="card-header storage-section-heading">
+                 <div>
+                     <h2>Konfigurasi penyimpanan</h2>
+                     <p class="storage-muted mb-0">Atur tujuan upload dan lokasi untuk mencari file yang sudah ada.</p>
+                 </div>
+-            </div>
+-            <div class="storage-configuration">
++            </header>
++            <div class="card-body storage-configuration">
+                 <div class="storage-setting">
+                     <div>
+                         <h3>Storage aktif</h3>
+diff --git a/resources/views/awesome_admin/storage/editor.blade.php b/resources/views/awesome_admin/storage/editor.blade.php
+index d99180c32..4480b4fe7 100644
+--- a/resources/views/awesome_admin/storage/editor.blade.php
++++ b/resources/views/awesome_admin/storage/editor.blade.php
+@@ -44,7 +44,9 @@
+                                     </div>
+                                     <div class="col-12 col-sm-6">
+                                         <label class="form-label" for="storage-prefix">Prefix</label>
+-                                        <input class="form-control font-size-inherit" id="storage-prefix" v-model.trim="draft.root" maxlength="120">
++                                        <input class="form-control font-size-inherit" id="storage-prefix" v-model.trim="draft.root"
++                                            maxlength="120" aria-describedby="storage-prefix-help">
++                                        <p class="form-text mb-0" id="storage-prefix-help">Kosongkan untuk memakai root bucket.</p>
+                                     </div>
+                                 </div>
+                                 <p class="form-text mt-2 mb-0" id="storage-s3-endpoint">Endpoint mengikuti konfigurasi server.</p>

@@ -1,0 +1,80 @@
+.storage-preview-toolbar {
+    margin-block: 1rem;
+    padding: 1rem;
+}
+
+.storage-preview-toolbar .storage-heading {
+    margin: 0;
+}
+
+.storage-preview-toolbar .storage-heading h1 {
+    font-size: 1.5em;
+}
+
+.storage-preview-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 0.85rem;
+}
+
+.storage-preview-controls .storage-tabs {
+    flex: none;
+    --bs-nav-underline-gap: 1rem;
+}
+
+.storage-preview-controls .storage-search {
+    flex: 0 1 32%;
+    min-width: 10rem;
+    margin-inline-start: auto;
+}
+
+.storage-preview-controls .storage-preview-filter {
+    width: clamp(9.75rem, 18%, 14rem);
+}
+
+.storage-preview-panel > .storage-section-heading {
+    display: block;
+    padding: 1rem;
+    background-color: var(--storage-neutral-surface);
+}
+
+.storage-preview-panel > .storage-catalog {
+    display: block;
+    padding: 1rem;
+}
+
+.storage-preview-panel > .storage-configuration {
+    box-sizing: border-box;
+    padding: 0 1rem;
+}
+
+.storage-preview-panel .storage-setting:last-child {
+    border-bottom: 0;
+}
+
+@media (max-width: 767px) {
+    .storage-preview-controls {
+        flex-wrap: wrap;
+        column-gap: 0.625rem;
+    }
+
+    .storage-preview-controls .storage-tabs {
+        flex-basis: 100%;
+    }
+
+    .storage-preview-controls .storage-preview-filter {
+        flex: 0 1 calc(50% - 0.3125rem);
+    }
+
+    .storage-preview-controls .storage-search {
+        flex: 1 1 calc(50% - 0.3125rem);
+        min-width: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .storage-preview-toolbar .storage-heading h1 {
+        font-size: 1.35em;
+    }
+}

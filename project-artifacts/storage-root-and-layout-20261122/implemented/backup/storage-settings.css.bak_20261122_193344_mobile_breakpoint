@@ -1,0 +1,551 @@
+.storage-settings,
+.storage-dialog {
+    --storage-ink: var(--ph-text-main, var(--bs-body-color));
+    --storage-muted: var(--ph-text-muted, var(--bs-secondary-color));
+    --storage-border: var(--ph-border-color, var(--bs-border-color));
+    --storage-accent: var(--ph-theme-primary, var(--bs-primary));
+    --storage-accent-ink: color-mix(in srgb, var(--storage-accent) 42%, var(--storage-ink));
+    --storage-accent-surface: var(--ph-theme-primary-subtle, color-mix(in srgb, var(--storage-accent) 11%, transparent));
+    --storage-neutral-surface: color-mix(in srgb, var(--storage-ink) 5%, transparent);
+    --storage-control: max(34px, 2.5em);
+    font: inherit;
+}
+
+.storage-settings[v-cloak] {
+    display: none !important;
+}
+
+.storage-breadcrumb .breadcrumb {
+    margin-bottom: 0;
+}
+
+.storage-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-block: 1rem;
+    padding: 1rem;
+}
+
+.storage-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-inline-start: auto;
+    min-width: 0;
+}
+
+.storage-heading-actions .btn {
+    flex: none;
+    white-space: nowrap;
+}
+
+.storage-panel {
+    padding: 1rem;
+}
+
+.storage-tabbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1rem;
+}
+
+.storage-settings :is(h1, h2, h3) {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.storage-settings .storage-heading h1 {
+    font-size: 1.5em;
+}
+
+.storage-settings h2 {
+    margin-bottom: 0.32rem;
+    font-size: 1.17em;
+}
+
+.storage-muted,
+.storage-location {
+    color: var(--storage-muted);
+    overflow-wrap: anywhere;
+}
+
+.storage-settings :is(.btn, .nav-link, .form-control, .form-select) {
+    min-height: var(--storage-control);
+    font-size: inherit;
+}
+
+.storage-settings :is(.btn, .nav-link, .form-control, .form-select):focus-visible {
+    outline: 2px solid var(--storage-accent);
+    outline-offset: 2px;
+}
+
+.storage-tabs {
+    --bs-nav-underline-gap: 1rem;
+    --bs-nav-underline-link-active-color: var(--storage-accent-ink);
+    --bs-nav-underline-border-width: 2px;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    border-bottom: 1px solid var(--storage-border);
+}
+
+.storage-tabs .nav-link {
+    margin-bottom: -1px;
+    padding: 0.54rem 0.1rem;
+    color: var(--storage-muted);
+}
+
+.storage-tabs .nav-link.active {
+    color: var(--storage-accent-ink);
+    border-bottom-color: var(--storage-accent);
+}
+
+.storage-section-heading {
+    padding: 1rem;
+    background-color: var(--storage-neutral-surface);
+    border-bottom: 1px solid var(--storage-border);
+}
+
+.storage-search {
+    position: relative;
+    flex: 0 1 14rem;
+    min-width: 0;
+}
+
+.storage-search i {
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    top: 50%;
+    color: var(--storage-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.storage-search .form-control {
+    padding-inline-start: 2.05rem;
+}
+
+.storage-filter {
+    flex: 0 1 12rem;
+    min-width: 0;
+}
+
+.storage-grid-area {
+    container: storage-profile-grid / inline-size;
+    min-width: 0;
+}
+
+.storage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+@container storage-profile-grid (min-width: 520px) {
+    .storage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container storage-profile-grid (min-width: 795px) {
+    .storage-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.storage-profile {
+    --storage-card-padding: 1.125rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-width: 0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--storage-ink) 5%, transparent);
+}
+
+@supports (grid-template-rows: subgrid) {
+    .storage-profile {
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+}
+
+.storage-profile-active {
+    border-color: color-mix(in srgb, var(--storage-accent) 60%, var(--storage-border));
+}
+
+.storage-profile-heading,
+.storage-destination-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.storage-profile-heading {
+    align-items: flex-start;
+    padding: var(--storage-card-padding) var(--storage-card-padding) 0.75rem;
+}
+
+.storage-profile-title {
+    flex: 1;
+    display: grid;
+    gap: 0.3rem;
+    padding-block-start: 0.125rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.storage-profile-title h2 {
+    margin: 0;
+    font-size: 1.11em;
+}
+
+.storage-profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.5rem;
+}
+
+.storage-profile-switch {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.storage-profile-switch .form-check-input {
+    inline-size: 2.375rem;
+    block-size: 1.25rem;
+    float: none;
+    margin: 0;
+    border-width: 1px;
+    cursor: inherit;
+}
+
+.storage-profile-switch .form-check-input:not(:checked) {
+    background-color: var(--bs-secondary-bg);
+    border-color: color-mix(in srgb, var(--storage-ink) 44%, var(--bs-secondary-bg)) !important;
+}
+
+.storage-profile-switch:has([aria-disabled="true"]) {
+    cursor: default;
+}
+
+.storage-profile-switch [aria-disabled="true"]:not(:checked) {
+    opacity: 0.65;
+}
+
+.storage-provider {
+    display: inline-grid;
+    flex: 0 0 2.35rem;
+    place-items: center;
+    height: 2.35rem;
+    border-radius: 0.55rem;
+    background: var(--storage-neutral-surface);
+    color: var(--storage-ink);
+    font-size: 1.1em;
+}
+
+.storage-provider-s3 {
+    background: var(--storage-accent-surface);
+    color: var(--storage-accent-ink);
+}
+
+.storage-profile .storage-provider {
+    flex-basis: 2.65rem;
+    height: 2.65rem;
+    border-radius: 0.7rem;
+}
+
+.storage-role {
+    padding: 0.18rem 0.48rem;
+    border-radius: 2rem;
+    background: var(--storage-neutral-surface);
+    color: var(--storage-ink);
+    font-size: 0.91em;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.storage-role-active {
+    color: var(--storage-accent-ink);
+    background: var(--storage-accent-surface);
+}
+
+.storage-profile-body {
+    min-width: 0;
+    padding: 0 var(--storage-card-padding) 0.75rem;
+}
+
+.storage-profile-location {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.625rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--storage-border);
+}
+
+.storage-profile-location > i {
+    color: var(--storage-muted);
+}
+
+.storage-location {
+    color: var(--storage-ink);
+}
+
+.storage-profile-location .storage-location {
+    display: block;
+    font-family: var(--bs-font-monospace);
+    font-size: 0.95em;
+    line-height: 1.45;
+}
+
+.storage-profile-location .storage-location + .text-warning-emphasis {
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.storage-profile-location .storage-details-button {
+    padding-inline: 0.45rem 0.25rem;
+    white-space: nowrap;
+    color: var(--storage-accent-ink);
+    font-weight: 650;
+}
+
+.storage-profile-location .storage-details-button:hover {
+    background: var(--storage-neutral-surface);
+}
+
+.storage-details-button i {
+    font-size: 0.82em;
+}
+
+.storage-profile-connection {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 4rem;
+    margin: 0 var(--storage-card-padding) var(--storage-card-padding);
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--storage-border);
+    border-radius: 0.55rem;
+    background: color-mix(in srgb, var(--storage-ink) 3%, var(--bs-body-bg));
+}
+
+.storage-test {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.storage-test-result {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+}
+
+.storage-test time {
+    padding-inline-start: 1.2em;
+    font-size: 0.93em;
+}
+
+.storage-profile-connection .storage-test-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding-inline: 0.6rem;
+    border-color: var(--storage-border);
+    background: var(--bs-body-bg);
+    white-space: nowrap;
+}
+
+.storage-profile-connection .storage-test-button:hover {
+    background: var(--storage-accent-surface);
+    color: var(--storage-accent-ink);
+}
+
+.storage-empty {
+    padding: 2rem 1rem;
+    border: 1px dashed var(--storage-border);
+    border-radius: 0.55rem;
+    text-align: center;
+}
+
+.storage-empty i {
+    margin-bottom: 0.6rem;
+    color: var(--storage-muted);
+}
+
+.storage-configuration {
+    max-width: 55rem;
+}
+
+.storage-setting {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 0.65rem 1.15rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--storage-border);
+}
+
+.storage-setting h3 {
+    margin-bottom: 0.35rem;
+}
+
+.storage-setting:last-child {
+    align-items: start;
+    border-bottom: 0;
+}
+
+.storage-destination {
+    max-width: 25rem;
+}
+
+.storage-switch-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.4rem;
+    margin-top: 0.75rem;
+}
+
+.storage-details-fields {
+    display: grid;
+    grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr);
+    gap: 0.65rem 0.85rem;
+    margin: 1rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--storage-border);
+}
+
+.storage-details-fields dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.storage-dialog legend {
+    font-size: inherit;
+}
+
+@media (max-width: 767px) {
+    .storage-heading-with-search .storage-heading-actions {
+        flex-basis: 100%;
+    }
+
+    .storage-heading-actions .storage-search {
+        flex: 1 1 14rem;
+        max-width: 14rem;
+    }
+
+    .storage-setting {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    .storage-settings {
+        --storage-control: max(44px, 2.75em);
+    }
+
+    .storage-tabbar {
+        column-gap: 1.25rem;
+    }
+
+    .storage-filter {
+        min-width: 4.5rem;
+    }
+
+    .storage-profile {
+        --storage-card-padding: 1rem;
+    }
+
+    .storage-grid {
+        gap: 1.125rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .storage-settings .storage-heading h1 {
+        font-size: 1.35em;
+    }
+
+    .storage-panel {
+        padding: 0.625rem;
+    }
+
+    .storage-tabs {
+        --bs-nav-underline-gap: 0.35rem;
+    }
+
+    .storage-settings .storage-tabs .nav-link {
+        padding-inline: 0.04rem;
+        /* Keep both tabs and the filter on one row despite the theme's mobile font override. */
+        font-size: min(0.94em, 12px) !important;
+    }
+
+    .storage-tabbar .storage-filter {
+        padding-inline: 0.375rem 1rem;
+        background-position: right 0.25rem center;
+        background-size: 9px 8px;
+        font-size: 0.87em;
+        text-overflow: ellipsis;
+    }
+
+    .storage-profile {
+        --storage-card-padding: 0.75rem;
+    }
+
+    .storage-profile .storage-provider {
+        flex-basis: 2.2rem;
+        height: 2.2rem;
+    }
+
+    .storage-profile-location .storage-location {
+        word-break: break-all;
+    }
+
+    .storage-profile-connection {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.3rem 0.55rem;
+        padding-inline: 0.6rem;
+    }
+
+    .storage-test {
+        display: contents;
+    }
+
+    .storage-test-result {
+        grid-area: 1 / 1;
+    }
+
+    .storage-test time {
+        grid-column: 1 / -1;
+    }
+
+    .storage-profile-connection .storage-test-button {
+        grid-area: 1 / 2;
+    }
+}

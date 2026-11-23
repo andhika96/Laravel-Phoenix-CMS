@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: {"width":390,"breadcrumbAbove":true,"searchInline":true,"searchWidth":189,"tabFilterGap":20,"tabsOnOneLine":false,"filterWidth":156,"filterAligned":true,"shortUnderline":true,"overflow":false,"cards":[{"row":386,"pathTop":466,"connectionTop":530,"switchTarget":44,"overflow":false},{"row":632,"pathTop":711,"connectionTop":775,"switchTarget":44,"overflow":false},{"row":877,"pathTop":952,"connectionTop":1016,"switchTarget":44,"overflow":false},{"row":1118,"pathTop":1194,"connectionTop":1258,"switchTarget":44,"overflow":false},{"row":1360,"pathTop":1435,"connectionTop":1499,"switchTarget":44,"overflow":false},{"row":1601,"pathTop":1676,"connectionTop":1740,"switchTarget":44,"overflow":false}]}
+    at verifyPage (D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\implemented\verify-storage-ui.cjs:109:12)
+    at async D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\implemented\verify-storage-ui.cjs:191:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

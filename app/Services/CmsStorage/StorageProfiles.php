@@ -104,12 +104,13 @@ final class StorageProfiles
             if ($profile['driver'] === 's3') {
                 $provider = $input['provider'];
                 $bucket = $input['bucket'];
+                $root = array_key_exists('root', $input) ? ($input['root'] ?? '') : 'phoenix';
                 $canReuseKeys = ($old['provider'] ?? null) === $provider && ($old['bucket'] ?? null) === $bucket;
                 $profile += [
                     'provider' => $provider,
                     'bucket' => $bucket,
                     'region' => $input['region'],
-                    'root' => trim($input['root'] ?? 'phoenix', '/'),
+                    'root' => trim($root, '/'),
                     'access_key' => filled($input['access_key'] ?? null) ? Crypt::encryptString($input['access_key']) : ($canReuseKeys ? ($old['access_key'] ?? null) : null),
                     'secret_key' => filled($input['secret_key'] ?? null) ? Crypt::encryptString($input['secret_key']) : ($canReuseKeys ? ($old['secret_key'] ?? null) : null),
                 ];

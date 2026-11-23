@@ -1,0 +1,39 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[41;37mF[0m[41;37mF[0m.....[41;37mF[0m.                                                           9 / 9 (100%)
+
+Time: 00:02.372, Memory: 98.00 MB
+
+There were 3 failures:
+
+1) StorageRootPrefixTest::test_empty_prefix_from_storage_form_uses_bucket_root_and_keeps_fallback
+Expected response status code [200] but received 419.
+Failed asserting that 419 is identical to 200.
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:16
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\StorageRootPrefixTest.php:73
+
+2) StorageRootPrefixTest::test_absent_prefix_uses_existing_default_and_html_save_can_clear_custom_prefix
+Expected response status code [200] but received 419.
+Failed asserting that 419 is identical to 200.
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:16
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\StorageRootPrefixTest.php:129
+
+3) Tests\Feature\CmsMediaStorageTest::test_storage_settings_routes_protect_mutation_and_hide_secrets_on_validation_error
+Expected response status code [201, 301, 302, 303, 307, 308] but received 419.
+Failed asserting that false is true.
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:208
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\qc\CmsMediaStorageTest.php:140
+
+[37;41mFAILURES![0m
+[37;41mTests: 9[0m[37;41m, Assertions: 58[0m[37;41m, Failures: 3[0m[37;41m.[0m

@@ -1,0 +1,24 @@
+{
+  "restored": [
+    {
+      "source": "D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\awesome_admin\\awesome_admin_storage.blade.php",
+      "sha256": "426CC66019C0ABFEFA712E2032630C45126AA1477D612B44DAF69483928E8C01",
+      "matchesOriginal": true
+    },
+    {
+      "source": "D:\\Laragon\\www\\laravel-13-phoenix\\public\\assets\\css\\cms\\storage-settings.css",
+      "sha256": "76D9612AED258EBD397CD70F7BC9CDF07B4A4C135C846ECBEADB2C3788959A1A",
+      "matchesOriginal": true
+    },
+    {
+      "source": "D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\awesome_admin\\storage\\editor.blade.php",
+      "sha256": "7AAFCA3BD97CCE7F9C4EA448FD4AFC810844E8AE401206270A162020E6191117",
+      "matchesOriginal": true
+    }
+  ],
+  "protectedFilesMatch": true,
+  "gitDiffCheck": "pass",
+  "status": [
+    " M app/Services/CmsStorage/StorageProfiles.php"
+  ]
+}

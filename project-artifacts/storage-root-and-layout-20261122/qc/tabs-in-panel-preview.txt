@@ -1,0 +1,10 @@
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#ph-app-storage-settings').getByRole('tabpanel', { name: 'Profil storage' }).getByRole('article').first() to be visible
+
+    at D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\manage-users-header-preview.cjs:119:103 {
+  log: [
+    "  - waiting for locator('#ph-app-storage-settings').getByRole('tabpanel', { name: 'Profil storage' }).getByRole('article').first() to be visible"
+  ],
+  name: 'TimeoutError'
+}

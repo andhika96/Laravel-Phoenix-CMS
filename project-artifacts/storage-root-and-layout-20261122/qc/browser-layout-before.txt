@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: A separate panel header is required
+
+0 !== 1
+
+    at measure (D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\layout-check.cjs:31:12)
+    at async D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\layout-check.cjs:72:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: The profile filter must be a select in the panel tab bar.
+
+0 !== 1
+
+    at verifyPage (D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\implemented\verify-storage-ui.cjs:94:12)
+    at async D:\Laragon\www\laravel-13-phoenix\project-artifacts\storage-root-and-layout-20261122\implemented\verify-storage-ui.cjs:189:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

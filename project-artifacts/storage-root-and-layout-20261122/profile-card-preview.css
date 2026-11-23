@@ -1,0 +1,253 @@
+.profile-preview.storage-profile {
+    --storage-card-padding: 1rem;
+    border-radius: 0.75rem;
+    overflow: clip;
+}
+
+.profile-preview.storage-profile-active {
+    border-color: color-mix(in srgb, var(--storage-accent) 60%, var(--storage-border));
+}
+
+.profile-preview .storage-profile-heading {
+    align-items: center;
+}
+
+.profile-preview .storage-profile-title {
+    gap: 0.24rem;
+    padding: 0;
+}
+
+.profile-preview .storage-profile-title h3 {
+    font-size: 1.11em;
+}
+
+.profile-preview .storage-provider {
+    flex-basis: 2.65rem;
+    height: 2.65rem;
+    border-radius: 0.7rem;
+}
+
+.profile-preview .storage-role {
+    border-radius: 2rem;
+}
+
+.profile-preview .storage-profile-body {
+    min-width: 0;
+    padding: 0.9rem var(--storage-card-padding);
+}
+
+.profile-preview .storage-location {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.profile-preview .storage-location + .text-warning-emphasis {
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.profile-preview .storage-profile-actions {
+    gap: 0.5rem;
+    padding: 0.7rem var(--storage-card-padding);
+}
+
+.profile-preview .storage-profile-actions .btn {
+    min-width: 0;
+    padding-inline: 0.6rem;
+}
+
+.profile-preview-ringkasan .profile-preview-path {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: start;
+}
+
+.profile-preview-ringkasan .profile-preview-path > i {
+    margin-top: 0.22rem;
+    color: var(--storage-muted);
+}
+
+.profile-preview-ringkasan .profile-preview-path .storage-location {
+    margin-top: 0.18rem;
+    font-weight: 550;
+}
+
+.profile-preview-ringkasan .storage-profile-body {
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.profile-preview-ringkasan .storage-test-result {
+    padding: 0.2rem 0.5rem;
+    border-radius: 2rem;
+    background: var(--storage-neutral-surface);
+}
+
+.profile-preview-ringkasan .storage-test-result.text-success-emphasis {
+    background: var(--bs-success-bg-subtle);
+}
+
+.profile-preview-ringkasan .storage-test-result.text-danger-emphasis {
+    background: var(--bs-danger-bg-subtle);
+}
+
+.profile-preview-ringkasan .storage-profile-actions {
+    background: color-mix(in srgb, var(--storage-ink) 2%, transparent);
+}
+
+.profile-preview-ringkasan .storage-test-button:not(:hover):not(:focus-visible) {
+    border-color: transparent;
+}
+
+.profile-preview-ringkasan .storage-details-button {
+    background: var(--bs-body-bg);
+    border-color: var(--storage-border);
+}
+
+.profile-preview-detail .storage-profile-heading {
+    padding-bottom: 0.75rem;
+    background: color-mix(in srgb, var(--storage-ink) 3%, transparent);
+    border-bottom: 1px solid var(--storage-border);
+}
+
+.profile-preview-detail .profile-preview-facts {
+    gap: 0.6rem;
+    margin: 0;
+}
+
+.profile-preview-facts > div {
+    display: grid;
+    grid-template-columns: minmax(3.625rem, 24%) minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: baseline;
+}
+
+.profile-preview-facts > div + div {
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--storage-border);
+}
+
+.profile-preview-facts dt {
+    color: var(--storage-muted);
+    font-weight: 500;
+}
+
+.profile-preview-facts dd {
+    min-width: 0;
+    margin: 0;
+}
+
+.profile-preview-detail .storage-test {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.18rem;
+}
+
+.profile-preview-detail .storage-profile-actions {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1fr);
+}
+
+.profile-preview-detail .storage-profile-actions .btn {
+    justify-content: center;
+    padding-inline: 0.3rem;
+    white-space: nowrap;
+}
+
+.profile-preview-detail .storage-details-button {
+    background: var(--storage-accent-surface);
+}
+
+.profile-preview-koneksi .storage-profile-heading {
+    padding-top: var(--storage-card-padding);
+}
+
+.profile-preview-koneksi .storage-profile-body {
+    justify-content: center;
+    padding-block: 0.55rem 0.65rem;
+}
+
+.profile-preview-location-line {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    border-top: 1px solid var(--storage-border);
+    padding-top: 0.4rem;
+}
+
+.profile-preview-location-line > i {
+    color: var(--storage-muted);
+}
+
+.profile-preview-location-value {
+    min-width: 0;
+}
+
+.profile-preview-location-value .storage-location {
+    color: var(--storage-muted);
+    font-family: var(--bs-font-monospace);
+    font-size: 0.93em;
+    line-height: 1.45;
+}
+
+.profile-preview-location-line .storage-details-button {
+    padding-inline: 0.45rem;
+    white-space: nowrap;
+    border-color: transparent;
+    color: var(--storage-accent-ink);
+    font-weight: 650;
+}
+
+.profile-preview-location-line .storage-details-button:hover {
+    background: var(--storage-neutral-surface);
+}
+
+.profile-preview-koneksi .profile-preview-connection {
+    flex-wrap: nowrap;
+    margin: 0 var(--storage-card-padding) var(--storage-card-padding);
+    padding: 0.65rem 0.7rem;
+    border: 1px solid var(--storage-border);
+    border-radius: 0.55rem;
+    background: color-mix(in srgb, var(--storage-ink) 3%, var(--bs-body-bg));
+}
+
+.profile-preview-connection .storage-test {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.profile-preview-connection .storage-test time {
+    padding-inline-start: 1.2em;
+    white-space: normal;
+}
+
+.profile-preview-connection .storage-test-button {
+    flex: none;
+    background: var(--bs-body-bg);
+    white-space: nowrap;
+}
+
+.profile-preview-connection .storage-test-button:hover {
+    background: var(--storage-accent-surface);
+    color: var(--storage-accent-ink);
+}
+
+@media (max-width: 360px) {
+    .profile-preview.storage-profile {
+        --storage-card-padding: 0.75rem;
+    }
+
+    .profile-preview .storage-provider {
+        flex-basis: 2.2rem;
+        height: 2.2rem;
+    }
+
+    .profile-preview-koneksi .profile-preview-connection {
+        padding-inline: 0.5rem;
+    }
+}

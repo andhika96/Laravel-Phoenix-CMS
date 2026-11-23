@@ -1,0 +1,143 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require(process.argv[2]);
+
+const origin = 'http://127.0.0.1:18741';
+const storagePath = '/awesome_admin/storage';
+const stylesheet = fs.readFileSync(path.join(__dirname, 'manage-users-header-preview.css'), 'utf8');
+
+function previewMarkup(markup) {
+    const heading = markup.match(/<header class="storage-heading">[\s\S]*?<\/header>/)?.[0];
+    const tabs = markup.match(/<div class="nav nav-underline storage-tabs"[\s\S]*?<\/div>/)?.[0];
+    const search = markup.match(/<div class="storage-search">[\s\S]*?<\/div>/)?.[0];
+    const sidebarFilter = markup.match(/<div class="storage-filter"[\s\S]*?<\/div>/)?.[0];
+    assert.ok(heading && tabs && search && sidebarFilter, 'Use the original Storage Settings view as the preview base.');
+    assert.ok(!markup.includes('storage-pane'), 'The app is serving a previous preview rather than the restored view.');
+
+    const searchControl = search
+        .replace('class="storage-search"', 'class="storage-search" v-show="selectedTab === \'profiles\'"')
+        .replace('class="form-control"', 'class="form-control bg-body-tertiary"');
+    const toolbar = `
+        <div class="ph-content rounded storage-preview-toolbar">
+            ${heading}
+            <div class="storage-preview-controls">
+                ${tabs}
+                <select class="form-select storage-preview-filter" aria-label="Filter tipe storage"
+                    v-show="selectedTab === 'profiles'" v-model="filterDriver">
+                    <option v-for="filter in filters" :key="filter.value" :value="filter.value"
+                        v-text="filter.label + ' (' + filter.count + ')'"></option>
+                </select>
+                ${searchControl}
+            </div>
+        </div>`;
+
+    return markup
+        .replace('</head>', () => '<style>' + stylesheet + '</style></head>')
+        .replace(tabs, '')
+        .replace(search, '')
+        .replace(sidebarFilter, '')
+        .replace(heading, () => toolbar)
+        .replace(/<section id="(storage-profiles|storage-active)"/g, '<section class="ph-content rounded storage-preview-panel" id="$1"');
+}
+
+async function capture(page, file) {
+    await page.screenshot({ path: path.join(__dirname, 'images', file + '.png'), animations: 'disabled' });
+}
+
+async function measure(view) {
+    return view.evaluate(root => {
+        const get = (selector) => root.querySelector(selector);
+        const bounds = (element) => element.getBoundingClientRect();
+        const breadcrumb = bounds(get('.storage-breadcrumb'));
+        const toolbar = get('.storage-preview-toolbar');
+        const heading = bounds(get('.storage-heading'));
+        const controls = bounds(get('.storage-preview-controls'));
+        const panelGap = bounds(get('.storage-preview-panel:not([style*="display: none"])')).top - bounds(toolbar).bottom;
+        return {
+            width: innerWidth,
+            breadcrumbOutside: breadcrumb.bottom < bounds(toolbar).top,
+            controlsGap: Math.round(controls.top - heading.bottom),
+            panelGap: Math.round(panelGap),
+            toolbarBorder: parseFloat(getComputedStyle(toolbar).borderTopWidth),
+            overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        };
+    });
+}
+
+(async () => {
+    const browser = await chromium.launch({ executablePath: process.argv[3], headless: true });
+    try {
+        const results = [];
+        for (const [width, height] of [[1600, 970], [1024, 800], [390, 844], [320, 740]]) {
+            const page = await browser.newPage({
+                viewport: { width, height },
+                isMobile: width < 600,
+                hasTouch: width < 600,
+                reducedMotion: 'reduce',
+                timezoneId: 'Asia/Jakarta',
+            });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.addInitScript(() => {
+                localStorage.setItem('theme', 'light');
+                localStorage.setItem('theme-color', '#667085');
+            });
+            await page.route('**/*', async route => {
+                const request = route.request();
+                const url = new URL(request.url());
+                if (url.origin !== origin || !['GET', 'HEAD'].includes(request.method())) return route.abort();
+                if (url.pathname !== storagePath || !request.isNavigationRequest()) return route.continue();
+                const response = await route.fetch();
+                assert.equal(response.status(), 200);
+                return route.fulfill({ response, body: previewMarkup(await response.text()) });
+            });
+            assert.equal((await page.goto(origin + storagePath)).status(), 200);
+            const view = page.locator('#ph-app-storage-settings');
+            await view.getByRole('heading', { name: 'Profil penyimpanan' }).waitFor();
+            assert.equal(await view.getByRole('tablist').count(), 1);
+            assert.equal(await view.getByRole('searchbox', { name: 'Cari profil' }).count(), 1);
+            if (width === 1600) await page.locator('#sidebar-toggle[aria-expanded="true"]').click();
+            await page.evaluate(() => document.fonts.ready);
+
+            const metrics = await measure(view);
+            assert.ok(metrics.breadcrumbOutside && metrics.controlsGap >= 12 &&
+                metrics.panelGap >= 12 && metrics.toolbarBorder >= 1 && !metrics.overflow, JSON.stringify(metrics));
+            if (width === 1600) await capture(page, 'header-preview-desktop');
+            if (width === 390) await capture(page, 'header-preview-mobile');
+
+            const profiles = view.getByRole('tabpanel', { name: 'Profil storage' });
+            const filter = view.getByRole('combobox', { name: 'Filter tipe storage' });
+            const search = view.getByRole('searchbox', { name: 'Cari profil' });
+            assert.equal(await profiles.getByRole('article').count(), 6);
+            await filter.selectOption('local');
+            assert.equal(await profiles.getByRole('article').count(), 3);
+            await search.fill('not-a-profile');
+            await profiles.getByText('Profil tidak ditemukan').waitFor();
+            await search.clear();
+            await filter.selectOption('');
+            await view.getByRole('tab', { name: 'Konfigurasi aktif' }).click();
+            await view.getByRole('tabpanel', { name: 'Konfigurasi aktif' }).getByText('Storage sebelumnya', { exact: true }).waitFor();
+            assert.equal(await filter.isVisible(), false);
+            assert.equal(await search.isVisible(), false);
+            if (width === 1600) await capture(page, 'header-preview-configuration');
+            await view.getByRole('button', { name: 'Tambah profil', exact: true }).click();
+            const modal = page.getByRole('dialog', { name: 'Tambah profil storage' });
+            await modal.waitFor();
+            await modal.getByRole('button', { name: 'Batal', exact: true }).click();
+            await modal.waitFor({ state: 'hidden' });
+            assert.deepEqual(errors, []);
+            results.push(metrics);
+            await page.close();
+        }
+
+        const proof = { previewOnly: true, fixtureStorage: true, browser: browser.version(), results };
+        fs.writeFileSync(path.join(__dirname, 'qc', 'manage-users-header-preview.json'), JSON.stringify(proof, null, 2));
+        console.log(JSON.stringify(proof, null, 2));
+    } finally {
+        await browser.close();
+    }
+})().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});
