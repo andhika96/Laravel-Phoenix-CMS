@@ -1,0 +1,64 @@
+- iframe [ref=e2]:
+  - region "Preview pengaturan Hero Slider" [ref=f1e3]:
+    - generic [ref=f1e9]:
+      - strong [ref=f1e10]: Phoenix
+      - text: PAGE BUILDER 2.4
+    - generic [ref=f1e11]:
+      - complementary "Widget settings" [ref=f1e12]:
+        - generic [ref=f1e13]:
+          - heading "Hero Slider" [level=2] [ref=f1e14]
+          - text: Widget settings
+        - generic [ref=f1e15]: Content
+        - generic [ref=f1e16]:
+          - generic [ref=f1e17]:
+            - generic [ref=f1e18]: Media Slides
+            - strong [ref=f1e19]: MGS5 EV
+          - generic [ref=f1e20]:
+            - generic [ref=f1e21]: Video Provider
+            - generic [ref=f1e22]: Local / Direct HTML5
+          - group "Video per device" [ref=f1e23]:
+            - generic [ref=f1e25]:
+              - generic [ref=f1e26]:
+                - radio "Desktop" [ref=f1e27]
+                - generic [ref=f1e28]: Desktop
+              - generic [ref=f1e29]:
+                - radio "Mobile" [checked] [ref=f1e30]
+                - generic [ref=f1e31]: Mobile
+            - generic [ref=f1e32]:
+              - generic [ref=f1e33]:
+                - checkbox "Use separate mobile video" [checked] [ref=f1e34]
+                - generic [ref=f1e35]: Use separate mobile video
+              - generic [ref=f1e36]:
+                - generic [ref=f1e37]: Video URL
+                - generic [ref=f1e38]:
+                  - textbox "Video URL" [ref=f1e39]: mgs5ev-mobile.mp4
+                  - button "Media Library" [ref=f1e40]
+              - paragraph [ref=f1e41]: Jika kosong, Mobile memakai video Desktop.
+          - group [ref=f1e42]:
+            - generic "Poster Images" [ref=f1e43]
+          - group [ref=f1e44]:
+            - generic "Responsive Position" [ref=f1e45]
+            - option "Left" [selected]
+            - option "Center"
+            - option "Right"
+      - generic "Canvas preview" [ref=f1e46]:
+        - generic [ref=f1e47]:
+          - generic [ref=f1e48]: Canvas
+          - group "Viewport canvas" [ref=f1e49]:
+            - generic [ref=f1e50]:
+              - radio "Desktop" [ref=f1e51]
+              - generic [ref=f1e52]: Desktop
+            - generic [ref=f1e53]:
+              - radio "Tablet" [ref=f1e54]
+              - generic [ref=f1e55]: Tablet
+            - generic [ref=f1e56]:
+              - radio "Mobile" [checked] [ref=f1e57]
+              - generic [ref=f1e58]: Mobile
+        - generic [ref=f1e59]:
+          - generic [ref=f1e62]:
+            - strong [ref=f1e63]: MGS5 EV
+            - generic [ref=f1e64]: Because Everyone Matters
+            - generic [ref=f1e65]: Learn More
+          - generic [ref=f1e66]:
+            - text: Video Mobile
+            - strong [ref=f1e67]: mgs5ev-mobile.mp4

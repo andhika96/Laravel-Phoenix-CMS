@@ -330,6 +330,11 @@
                     $isVideo = $slide['mediaType'] === 'video';
                     $provider = $slide['videoProvider'];
                     $mediaSrc = $isVideo ? $videoUrl($provider, $slide['videoUrl']) : '';
+                    $mobileMediaSrc = '';
+                    if ($mediaSrc !== '' && $provider === 'self_hosted' && ($slide['videoMobileEnabled'] ?? false) === true && is_string($slide['videoUrlMobile'] ?? null)) {
+                        $mobileMediaSrc = $safeMedia($slide['videoUrlMobile']);
+                        if ($mobileMediaSrc === $mediaSrc) $mobileMediaSrc = '';
+                    }
                     $isIframe = $isVideo && in_array($provider, ['youtube', 'vimeo', 'dailymotion', 'embed'], true);
                     $durationSupported = $isVideo && $provider === 'self_hosted' && $mediaSrc !== '';
                     $poster = $slide['videoPoster'];
@@ -364,7 +369,12 @@
                             @if($isIframe)
                                 <iframe src="{{ e($mediaSrc) }}" title="{{ e($slide['title'] ?: 'Hero slider video') }}" loading="{{ !$lazyLoad || $index === 0 ? 'eager' : 'lazy' }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen data-hero-video data-video-provider="{{ $provider }}" data-video-id="{{ e($extractId($provider, $slide['videoUrl'])) }}"></iframe>
                             @else
-                                <video src="{{ e($mediaSrc) }}" @if($poster !== '') poster="{{ e($poster) }}" @endif playsinline preload="metadata" @if($muted) muted @endif @if($slide['videoLoop'] || $videoLoop) loop @endif @if($videoControls === 'provider') controls @endif data-hero-video data-video-provider="self_hosted"></video>
+                                <video @if($mobileMediaSrc === '')src="{{ e($mediaSrc) }}" @endif @if($poster !== '') poster="{{ e($poster) }}" @endif playsinline preload="metadata" @if($muted) muted @endif @if($slide['videoLoop'] || $videoLoop) loop @endif @if($videoControls === 'provider') controls @endif data-hero-video data-video-provider="self_hosted">
+                                    @if($mobileMediaSrc !== '')
+                                        <source media="(max-width: 767px)" src="{{ $mobileMediaSrc }}">
+                                        <source src="{{ $mediaSrc }}">
+                                    @endif
+                                </video>
                             @endif
                             @if($poster !== '' && $isIframe)<div class="pb-hero-slider__poster" data-hero-slider-poster style="background-image:url('{{ e($poster) }}')" aria-hidden="true"></div>@endif
                             @if($videoControls === 'custom' && $provider !== 'embed')

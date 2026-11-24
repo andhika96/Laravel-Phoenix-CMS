@@ -275,3 +275,90 @@ test('Hero Slider pauses inactive native video and resumes the preserved current
     assert.equal(firstVideo.currentTime, 12);
     await Promise.resolve();
 });
+
+test('Hero Slider reloads a responsive video at the mobile breakpoint and preserves play intent', async () => {
+    window.innerWidth = 768;
+    const video = Object.assign(node(), {
+        tagName: 'VIDEO',
+        paused: true,
+        currentTime: 0,
+        loadCalls: 0,
+        playCalls: 0,
+        querySelector: (selector) => selector === 'source[media]' ? node() : null,
+        load() { this.loadCalls++; this.currentTime = 0; this.paused = true; },
+        play() { this.playCalls++; this.paused = false; return Promise.resolve(); },
+    });
+    const slide = node();
+    slide.querySelector = (selector) => selector.includes('data-hero-video') ? video : null;
+    const { root } = sliderRoot({ autoplay: false }, [slide]);
+    runtime.initHeroSlider(root);
+    await new Promise(setImmediate);
+
+    const resize = windowListeners.get('resize');
+    window.innerWidth = 900;
+    resize();
+    assert.equal(video.loadCalls, 0, 'tablet changes must not reload the desktop video');
+
+    video.paused = false;
+    video.currentTime = 12;
+    window.innerWidth = 767;
+    resize();
+    await new Promise(setImmediate);
+    assert.equal(video.loadCalls, 1);
+    assert.equal(video.playCalls, 1);
+    assert.equal(video.currentTime, 0, 'different cuts start from the beginning');
+
+    video.paused = true;
+    window.innerWidth = 768;
+    resize();
+    await new Promise(setImmediate);
+    assert.equal(video.loadCalls, 2);
+    assert.equal(video.playCalls, 1, 'a paused video remains paused after switching sources');
+    window.innerWidth = 1280;
+});
+
+test('Hero Slider keeps waiting for the selected video to end after resizing', async (t) => {
+    const timers = new Set();
+    const progressTimers = new Set();
+    const register = (set) => () => {
+        const token = {};
+        set.add(token);
+        return token;
+    };
+    t.mock.method(window, 'setTimeout', register(timers));
+    t.mock.method(window, 'clearTimeout', (token) => timers.delete(token));
+    t.mock.method(window, 'setInterval', register(progressTimers));
+    t.mock.method(window, 'clearInterval', (token) => progressTimers.delete(token));
+    window.innerWidth = 768;
+    t.after(() => { window.innerWidth = 1280; });
+
+    const video = Object.assign(node(), {
+        tagName: 'VIDEO',
+        paused: true,
+        querySelector: (selector) => selector === 'source[media]' ? node() : null,
+        load() { this.paused = true; },
+        play() { this.paused = false; return Promise.resolve(); },
+        pause() { this.paused = true; },
+    });
+    const videoSlide = node({ 'data-video-autoplay': 'true' });
+    videoSlide.querySelector = (selector) => selector.includes('data-hero-video') ? video : null;
+    const imageSlide = node();
+    const { root, progress } = sliderRoot({ autoplay: true, videoDurationMode: 'duration' }, [videoSlide, imageSlide]);
+    const progressBar = node();
+    progress.querySelector = () => progressBar;
+    runtime.initHeroSlider(root);
+    await new Promise(setImmediate);
+
+    assert.equal(timers.size, 0);
+    assert.equal(progressTimers.size, 1);
+    window.innerWidth = 767;
+    windowListeners.get('resize')();
+    await new Promise(setImmediate);
+
+    assert.equal(timers.size, 0, 'the interval must not advance an active video');
+    assert.equal(progressTimers.size, 1, 'the progress indicator is restarted only once');
+    assert.equal(videoSlide.getAttribute('aria-hidden'), 'false');
+    video.dispatch('ended');
+    assert.equal(imageSlide.getAttribute('aria-hidden'), 'false');
+    assert.equal(timers.size, 1, 'the image slide restarts the interval');
+});

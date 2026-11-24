@@ -14,7 +14,7 @@
                         </template>
                         <template v-else>
                             <iframe v-if="isIframe(slide)" :src="videoUrl(slide)" :title="slide.title||'Hero slider video'" :loading="settings.lazyLoad===false?'eager':'lazy'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen data-hero-video :data-video-provider="slide.videoProvider" :data-video-id="extractId(slide.videoProvider,slide.videoUrl)"></iframe>
-                            <video v-else :src="safeMedia(slide.videoUrl)" :poster="posterUrl(slide) || null" playsinline preload="metadata" :muted="settings.videoMutedAutoplay || slide.videoMuted" :controls="settings.videoControls==='provider'" :loop="settings.videoLoop || slide.videoLoop" data-hero-video data-video-provider="self_hosted"></video>
+                            <video v-else :src="nativeVideoUrl(slide) || null" :poster="posterUrl(slide) || null" playsinline preload="metadata" :muted="settings.videoMutedAutoplay || slide.videoMuted" :controls="settings.videoControls==='provider'" :loop="settings.videoLoop || slide.videoLoop" data-hero-video data-video-provider="self_hosted"></video>
                             <div v-if="posterUrl(slide)" class="pb-hero-slider__poster" :style="{backgroundImage:'url('+posterUrl(slide)+')'}" aria-hidden="true"></div>
                             <div v-if="settings.videoControls!=='provider' && slide.videoProvider!=='embed'" class="pb-hero-slider__video-controls" data-hero-video-controls>
                                 <button type="button" data-hero-video-control="play" aria-label="Play video"><i class="fas fa-play" aria-hidden="true"></i></button>
@@ -101,6 +101,13 @@ export default {
         arrowIconClass(role) { return String(this.settings[role + 'ArrowIcon'] || (role === 'previous' ? 'fas fa-chevron-left' : 'fas fa-chevron-right')).trim(); },
         arrowIconSvgData(role) { const source = String(this.settings[role + 'ArrowIconSvg'] || '').trim(); return source.startsWith('<svg') ? 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(source) : ''; },
         posterUrl(slide) { return this.safeMedia(slide.videoPoster); },
+        nativeVideoUrl(slide) {
+            const desktop = this.safeMedia(slide.videoUrl);
+            if (desktop && slide.videoMobileEnabled === true && this.responsiveDevice === 'mobile') {
+                return this.safeMedia(slide.videoUrlMobile) || desktop;
+            }
+            return desktop;
+        },
         extractId(provider, value) { const raw = String(value || '').trim(); if (provider === 'youtube') { const match = raw.match(/(?:youtu\.be\/|[?&]v=|embed\/)([^?&/]+)/i); return match ? match[1] : raw; } if (provider === 'vimeo') { const match = raw.match(/(?:video\/|vimeo\.com\/)(\d+)/i); return match ? match[1] : raw.replace(/\D+/g, ''); } if (provider === 'dailymotion') { const match = raw.match(/(?:video\/|dai\.ly\/)([^_?&/]+)/i); return match ? match[1] : raw; } return ''; },
         isIframe(slide) { return ['youtube', 'vimeo', 'dailymotion', 'embed'].includes(String(slide.videoProvider || '')); },
         videoUrl(slide) { const provider = String(slide.videoProvider || 'self_hosted'); const raw = this.safeMedia(slide.videoUrl); if (provider === 'self_hosted' || provider === 'embed') return raw; const id = this.extractId(provider, raw); if (!id) return raw; if (provider === 'youtube') return 'https://' + (this.settings.videoPrivacyMode ? 'www.youtube-nocookie.com' : 'www.youtube.com') + '/embed/' + encodeURIComponent(id) + '?enablejsapi=1&playsinline=1&rel=0'; if (provider === 'vimeo') return 'https://player.vimeo.com/video/' + encodeURIComponent(id) + '?api=1&autopause=0&playsinline=1'; return 'https://www.dailymotion.com/embed/video/' + encodeURIComponent(id) + '?api=postMessage'; },

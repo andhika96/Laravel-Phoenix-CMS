@@ -1,0 +1,357 @@
+<div id="phoenix-hero-preview" class="viz-dotted-background">
+  <section class="hero-window" aria-label="Preview pengaturan Hero Slider">
+    <div class="hero-topbar">
+      <div class="hero-brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div><strong>Phoenix</strong><small>PAGE BUILDER 2.4</small></div>
+    </div>
+
+    <div class="hero-workspace">
+      <aside class="hero-sidebar" aria-label="Widget settings">
+        <div class="hero-sidebar-head">
+          <h2>Hero Slider</h2>
+          <span>Widget settings</span>
+        </div>
+        <div class="hero-content-tab">Content</div>
+
+        <div class="hero-settings">
+          <div class="hero-slide-heading">
+            <span>Media Slides</span>
+            <strong>MGS5 EV</strong>
+          </div>
+          <div class="hero-provider">
+            <span>Video Provider</span>
+            <span>Local / Direct HTML5</span>
+          </div>
+
+          <fieldset class="hero-sources">
+            <legend>Video per device</legend>
+            <div class="hero-segments hero-source-segments">
+              <label><input type="radio" name="hero-source" value="desktop"><span>Desktop</span></label>
+              <label><input type="radio" name="hero-source" value="mobile" checked><span>Mobile</span></label>
+            </div>
+            <div data-source-panel="desktop" hidden>
+              <label class="hero-field-label" for="hero-desktop-file">Video URL</label>
+              <div class="hero-source-row">
+                <input id="hero-desktop-file" type="text" value="mgs5ev-desktop.mp4" spellcheck="false">
+                <button type="button" class="hero-media-button" data-pick="desktop" aria-controls="hero-desktop-library" aria-expanded="false">Media Library</button>
+              </div>
+              <div id="hero-desktop-library" class="hero-library" hidden>
+                <button type="button" data-sample="desktop">mgs5ev-desktop.mp4</button>
+              </div>
+              <p class="hero-help">Dipakai di Desktop dan Tablet.</p>
+            </div>
+
+            <div data-source-panel="mobile">
+              <label class="hero-toggle">
+                <input id="hero-mobile-override" type="checkbox" checked>
+                <span>Use separate mobile video</span>
+              </label>
+              <div id="hero-mobile-fields">
+                <label class="hero-field-label" for="hero-mobile-file">Video URL</label>
+                <div class="hero-source-row">
+                  <input id="hero-mobile-file" type="text" value="mgs5ev-mobile.mp4" spellcheck="false" aria-describedby="hero-mobile-help">
+                  <button type="button" class="hero-media-button" data-pick="mobile" aria-controls="hero-mobile-library" aria-expanded="false">Media Library</button>
+                </div>
+                <div id="hero-mobile-library" class="hero-library" hidden>
+                  <button type="button" data-sample="mobile">mgs5ev-mobile.mp4</button>
+                </div>
+              </div>
+              <p id="hero-mobile-help" class="hero-help">Jika kosong, Mobile memakai video Desktop.</p>
+            </div>
+          </fieldset>
+
+          <details class="hero-details">
+            <summary>Poster Images</summary>
+            <div class="hero-details-body hero-poster-fields">
+              <label>Desktop<input type="text" placeholder="Poster Image URL" spellcheck="false"></label>
+              <label>Tablet<input type="text" placeholder="Tablet Poster URL" spellcheck="false"></label>
+              <label>Mobile<input type="text" placeholder="Mobile Poster URL" spellcheck="false"></label>
+            </div>
+          </details>
+
+          <details class="hero-details">
+            <summary>Responsive Position</summary>
+            <div class="hero-details-body">
+              <div class="hero-position-top"><strong>Content Group</strong><span id="hero-position-device">Mobile</span></div>
+              <div role="group" aria-label="Anchor Point" class="hero-anchor-control">
+                <span>Anchor Point</span>
+                <div class="hero-anchor">
+                  <button type="button" data-anchor="top-left" aria-label="Top left" aria-pressed="false"></button>
+                  <button type="button" data-anchor="top-center" aria-label="Top center" aria-pressed="false"></button>
+                  <button type="button" data-anchor="top-right" aria-label="Top right" aria-pressed="false"></button>
+                  <button type="button" data-anchor="center-left" aria-label="Center left" aria-pressed="false"></button>
+                  <button type="button" data-anchor="center-center" aria-label="Center" aria-pressed="false"></button>
+                  <button type="button" data-anchor="center-right" aria-label="Center right" aria-pressed="false"></button>
+                  <button type="button" data-anchor="bottom-left" aria-label="Bottom left" aria-pressed="true"></button>
+                  <button type="button" data-anchor="bottom-center" aria-label="Bottom center" aria-pressed="false"></button>
+                  <button type="button" data-anchor="bottom-right" aria-label="Bottom right" aria-pressed="false"></button>
+                </div>
+              </div>
+              <label class="hero-range">
+                <span>Horizontal (X)<output id="hero-position-x-label">8%</output></span>
+                <input id="hero-position-x" type="range" min="0" max="100" value="8">
+              </label>
+              <label class="hero-range">
+                <span>Vertical (Y)<output id="hero-position-y-label">88%</output></span>
+                <input id="hero-position-y" type="range" min="0" max="100" value="88">
+              </label>
+              <label class="hero-range">
+                <span>Content Width<output id="hero-position-width-label">84%</output></span>
+                <input id="hero-position-width" type="range" min="20" max="100" value="84">
+              </label>
+              <label class="hero-align">Alignment
+                <select id="hero-position-align">
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+              </label>
+            </div>
+          </details>
+        </div>
+      </aside>
+
+      <div class="hero-canvas" aria-label="Canvas preview">
+        <div class="hero-canvas-bar">
+          <span>Canvas</span>
+          <div class="hero-segments hero-view-segments" role="group" aria-label="Viewport canvas">
+            <label><input type="radio" name="hero-viewport" value="desktop"><span>Desktop</span></label>
+            <label><input type="radio" name="hero-viewport" value="tablet"><span>Tablet</span></label>
+            <label><input type="radio" name="hero-viewport" value="mobile" checked><span>Mobile</span></label>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <div id="hero-artboard" class="hero-artboard" data-viewport="mobile" data-video="mobile">
+            <div class="hero-scene">
+              <img class="hero-car" src="__CAR_DATA__" alt="">
+              <div id="hero-copy" class="hero-copy">
+                <strong>MGS5 EV</strong>
+                <span>Because Everyone Matters</span>
+                <span class="hero-example-cta">Learn More</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-readout" aria-live="polite" aria-atomic="true">
+            <span id="hero-active-source">Video Mobile</span>
+            <strong id="hero-active-file">mgs5ev-mobile.mp4</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  #phoenix-hero-preview {
+    color-scheme: light dark;
+    --p-bg: light-dark(#ffffff, #181a26);
+    --p-secondary: light-dark(#f4f6fb, #212435);
+    --p-canvas: light-dark(#eef1f8, #151823);
+    --p-ink: light-dark(#192138, #f0f1fb);
+    --p-muted: light-dark(#51617b, #b4bdd3);
+    --p-line: light-dark(#dce3f0, #373e56);
+    --p-purple: light-dark(#4e40cb, #b0a8ff);
+    --p-soft: light-dark(#efedff, #2e2a50);
+    --p-on-media: #fff;
+    font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif;
+    color: var(--p-ink);
+    padding: 10px;
+  }
+  #phoenix-hero-preview *, #phoenix-hero-preview *::before, #phoenix-hero-preview *::after { box-sizing: border-box; }
+  #phoenix-hero-preview [hidden] { display: none !important; }
+  #phoenix-hero-preview fieldset, #phoenix-hero-preview h2, #phoenix-hero-preview p { margin: 0; }
+  #phoenix-hero-preview button, #phoenix-hero-preview input, #phoenix-hero-preview select { color: inherit; font: inherit; }
+  #phoenix-hero-preview :focus-visible { outline: 2px solid var(--p-purple); outline-offset: 2px; }
+  #phoenix-hero-preview .hero-window { background: var(--p-bg); border: 1px solid var(--p-line); border-radius: 14px; overflow: hidden; }
+  #phoenix-hero-preview .hero-topbar { display: flex; align-items: center; gap: 11px; padding: 12px 16px; border-bottom: 1px solid var(--p-line); }
+  #phoenix-hero-preview .hero-topbar strong { display: block; font-size: 15px; font-weight: 700; }
+  #phoenix-hero-preview .hero-topbar small { color: var(--p-muted); font-size: 10px; letter-spacing: .14em; }
+  #phoenix-hero-preview .hero-brand-mark { display: grid; gap: 2px; grid-template: 1fr 1fr / 1fr 1fr; width: 35px; height: 35px; padding: 9px; border-radius: 10px; background: linear-gradient(145deg,#6654f7,#3c2cb4); }
+  #phoenix-hero-preview .hero-brand-mark span { border-radius: 1px; background: #fff; }
+  #phoenix-hero-preview .hero-brand-mark span:first-child { grid-row: span 2; opacity: .76; }
+  #phoenix-hero-preview .hero-workspace { display: grid; grid-template-columns: minmax(276px, 340px) minmax(0, 1fr); }
+  #phoenix-hero-preview .hero-sidebar { border-right: 1px solid var(--p-line); min-width: 0; }
+  #phoenix-hero-preview .hero-sidebar-head { padding: 13px 16px 10px; }
+  #phoenix-hero-preview .hero-sidebar-head h2 { font-size: 17px; line-height: 1.35; }
+  #phoenix-hero-preview .hero-sidebar-head span { color: var(--p-muted); font-size: 12px; }
+  #phoenix-hero-preview .hero-content-tab { border-bottom: 1px solid var(--p-line); color: var(--p-purple); font-size: 13px; font-weight: 650; }
+  #phoenix-hero-preview .hero-content-tab::after { content: ""; display: block; height: 2px; width: 64px; margin: 6px 0 0 9px; background: var(--p-purple); border-radius: 2px 2px 0 0; }
+  #phoenix-hero-preview .hero-content-tab { padding: 4px 0 0 16px; }
+  #phoenix-hero-preview .hero-content-tab::after { margin-left: -6px; }
+  #phoenix-hero-preview .hero-settings { display: grid; gap: 10px; padding: 13px 14px 15px; }
+  #phoenix-hero-preview .hero-slide-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+  #phoenix-hero-preview .hero-slide-heading span, #phoenix-hero-preview .hero-provider span:first-child { color: var(--p-muted); }
+  #phoenix-hero-preview .hero-provider { display: flex; flex-wrap: wrap; gap: 3px 10px; justify-content: space-between; padding: 9px 10px; background: var(--p-secondary); border-radius: 7px; font-size: 12px; }
+  #phoenix-hero-preview .hero-sources { display: grid; gap: 10px; min-width: 0; border: 1px solid var(--p-line); border-radius: 9px; padding: 10px; }
+  #phoenix-hero-preview .hero-sources legend { color: var(--p-ink); padding-inline: 4px; font-size: 13px; font-weight: 650; }
+  #phoenix-hero-preview .hero-segments { display: flex; gap: 2px; border: 1px solid var(--p-line); border-radius: 8px; background: var(--p-secondary); padding: 2px; }
+  #phoenix-hero-preview .hero-segments label { position: relative; flex: 1; display: block; min-width: 0; }
+  #phoenix-hero-preview .hero-segments input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+  #phoenix-hero-preview .hero-segments span { display: grid; place-items: center; min-height: 31px; padding: 1px 8px; border-radius: 6px; font-size: 12px; font-weight: 550; white-space: nowrap; }
+  #phoenix-hero-preview .hero-segments input:checked + span { background: var(--p-bg); color: var(--p-purple); box-shadow: 0 0 0 1px var(--p-line); font-weight: 700; }
+  #phoenix-hero-preview .hero-segments input:focus-visible + span { outline: 2px solid var(--p-purple); outline-offset: -1px; }
+  #phoenix-hero-preview .hero-toggle { min-height: 32px; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  #phoenix-hero-preview .hero-toggle input { margin: 0; inline-size: 16px; block-size: 16px; accent-color: var(--p-purple); }
+  #phoenix-hero-preview .hero-field-label, #phoenix-hero-preview .hero-align { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; }
+  #phoenix-hero-preview .hero-source-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 5px; }
+  #phoenix-hero-preview .hero-source-row input, #phoenix-hero-preview .hero-align select, #phoenix-hero-preview .hero-poster-fields input { width: 100%; border: 1px solid var(--p-line); background: var(--p-bg); border-radius: 6px; min-height: 35px; padding: 5px 8px; font-size: 12px; }
+  #phoenix-hero-preview .hero-source-row input { flex: 1 1 128px; min-width: 0; }
+  #phoenix-hero-preview .hero-media-button, #phoenix-hero-preview .hero-library button { border: 1px solid var(--p-line); background: var(--p-secondary); border-radius: 6px; min-height: 35px; padding: 5px 8px; font-size: 12px; font-weight: 600; }
+  #phoenix-hero-preview .hero-media-button:hover, #phoenix-hero-preview .hero-library button:hover { background: var(--p-soft); color: var(--p-purple); }
+  #phoenix-hero-preview .hero-library { padding: 5px 0 0; }
+  #phoenix-hero-preview .hero-help { margin-top: 6px; color: var(--p-muted); font-size: 12px; }
+  #phoenix-hero-preview .hero-details { border: 1px solid var(--p-line); border-radius: 8px; font-size: 12px; }
+  #phoenix-hero-preview .hero-details summary { min-height: 36px; padding: 8px 10px; font-weight: 600; }
+  #phoenix-hero-preview .hero-details[open] summary { border-bottom: 1px solid var(--p-line); }
+  #phoenix-hero-preview .hero-details-body { display: grid; gap: 11px; padding: 11px 10px 12px; }
+  #phoenix-hero-preview .hero-position-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #phoenix-hero-preview .hero-position-top span { color: var(--p-purple); font-weight: 650; }
+  #phoenix-hero-preview .hero-anchor-control { display: grid; gap: 5px; }
+  #phoenix-hero-preview .hero-anchor { display: grid; grid-template-columns: repeat(3, 31px); grid-auto-rows: 31px; gap: 2px; }
+  #phoenix-hero-preview .hero-anchor button { border: 1px solid var(--p-line); background: var(--p-bg); border-radius: 4px; display: grid; place-items: center; padding: 0; }
+  #phoenix-hero-preview .hero-anchor button::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--p-muted); }
+  #phoenix-hero-preview .hero-anchor button[aria-pressed="true"] { background: var(--p-soft); border-color: var(--p-purple); }
+  #phoenix-hero-preview .hero-anchor button[aria-pressed="true"]::after { background: var(--p-purple); }
+  #phoenix-hero-preview .hero-range { display: grid; gap: 2px; }
+  #phoenix-hero-preview .hero-range span { display: flex; justify-content: space-between; gap: 8px; }
+  #phoenix-hero-preview .hero-range output { font-variant-numeric: tabular-nums; color: var(--p-purple); }
+  #phoenix-hero-preview .hero-range input { width: 100%; height: 24px; margin: 0; accent-color: var(--p-purple); }
+  #phoenix-hero-preview .hero-align select, #phoenix-hero-preview .hero-poster-fields input { margin-top: 3px; }
+  #phoenix-hero-preview .hero-canvas { min-width: 0; display: flex; flex-direction: column; background: var(--p-canvas); }
+  #phoenix-hero-preview .hero-canvas-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 10px; min-height: 49px; padding: 7px 11px; background: var(--p-secondary); border-bottom: 1px solid var(--p-line); font-size: 12px; font-weight: 600; }
+  #phoenix-hero-preview .hero-view-segments { max-width: 100%; }
+  #phoenix-hero-preview .hero-view-segments span { min-height: 26px; }
+  #phoenix-hero-preview .hero-stage { display: grid; justify-items: center; align-content: center; flex: 1; min-width: 0; padding: 14px 10px 16px; background-image: radial-gradient(var(--p-line) 1px, transparent 1px); background-size: 13px 13px; }
+  #phoenix-hero-preview .hero-artboard { width: 100%; max-width: var(--hero-width, 640px); border: 2px solid var(--p-purple); border-radius: 6px; padding: 2px; background: var(--p-bg); }
+  #phoenix-hero-preview .hero-artboard[data-viewport="tablet"] { --hero-width: 312px; }
+  #phoenix-hero-preview .hero-artboard[data-viewport="mobile"] { --hero-width: 222px; }
+  #phoenix-hero-preview .hero-scene { position: relative; overflow: hidden; aspect-ratio: var(--hero-frame, 16/9); isolation: isolate; container-type: inline-size; border-radius: 2px; background: radial-gradient(ellipse at 74% 42%,#476f87 0%,transparent 63%),linear-gradient(153deg,#122737,#182435 49%,#0b1020); color: var(--p-on-media); }
+  #phoenix-hero-preview .hero-artboard[data-video="mobile"] .hero-scene { background: radial-gradient(ellipse at 58% 35%,#53758a 0%,transparent 62%),linear-gradient(153deg,#172939,#172839 50%,#0b1020); }
+  #phoenix-hero-preview .hero-artboard[data-viewport="tablet"] .hero-scene { --hero-frame: 4/3; }
+  #phoenix-hero-preview .hero-artboard[data-viewport="mobile"] .hero-scene { --hero-frame: 4/5; }
+  #phoenix-hero-preview .hero-scene::before { content: ""; position: absolute; z-index: -1; inset: 59% 0 0; background: linear-gradient(#111b2a68,#0c121e 70%); border-top: 1px solid #e9edff24; }
+  #phoenix-hero-preview .hero-car { position: absolute; top: 50%; right: 0; display: block; width: 70%; transform: translateY(-50%); filter: drop-shadow(0 7px 8px #080a16c0); }
+  #phoenix-hero-preview .hero-artboard[data-viewport="mobile"] .hero-car { right: 3%; top: 40%; width: 94%; }
+  #phoenix-hero-preview .hero-copy { position: absolute; display: grid; gap: 3px; align-content: end; text-shadow: 0 1px 4px #101622; }
+  #phoenix-hero-preview .hero-copy strong { font-size: clamp(15px, 6cqw, 32px); font-weight: 750; line-height: 1.1; }
+  #phoenix-hero-preview .hero-copy > span { font-size: clamp(11px, 3.5cqw, 15px); }
+  #phoenix-hero-preview .hero-copy .hero-example-cta { justify-self: var(--caption-justify, start); display: block; max-width: 100%; width: max-content; margin-top: 3px; border: 1px solid #ffffffad; border-radius: 99px; padding: 3px 9px; font-size: 11px; }
+  #phoenix-hero-preview .hero-readout { width: 100%; min-width: 0; text-align: center; margin-top: 9px; overflow-wrap: anywhere; color: var(--p-muted); font-size: 12px; }
+  #phoenix-hero-preview .hero-readout strong { display: block; margin-top: 1px; color: var(--p-ink); font-size: 12px; font-weight: 650; }
+  @media (max-width: 660px) {
+    #phoenix-hero-preview { padding: 4px; }
+    #phoenix-hero-preview .hero-workspace { grid-template-columns: minmax(0, 1fr); }
+    #phoenix-hero-preview .hero-sidebar { border-right: 0; border-bottom: 1px solid var(--p-line); }
+  }
+  @media (pointer: coarse) {
+    #phoenix-hero-preview .hero-segments span, #phoenix-hero-preview .hero-toggle, #phoenix-hero-preview .hero-details summary, #phoenix-hero-preview .hero-source-row input, #phoenix-hero-preview .hero-media-button, #phoenix-hero-preview .hero-library button { min-height: 44px; }
+    #phoenix-hero-preview .hero-source-row input, #phoenix-hero-preview .hero-align select, #phoenix-hero-preview .hero-poster-fields input { font-size: 16px; }
+    #phoenix-hero-preview .hero-anchor { grid-template-columns: repeat(3, 44px); grid-auto-rows: 44px; }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('phoenix-hero-preview');
+    const sourcePanels = [...root.querySelectorAll('[data-source-panel]')];
+    const mobileOverride = root.querySelector('#hero-mobile-override');
+    const mobileFields = root.querySelector('#hero-mobile-fields');
+    const mobileHelp = root.querySelector('#hero-mobile-help');
+    const artboard = root.querySelector('#hero-artboard');
+    const caption = root.querySelector('#hero-copy');
+    const sourceLabel = root.querySelector('#hero-active-source');
+    const sourceFile = root.querySelector('#hero-active-file');
+    const positionDevice = root.querySelector('#hero-position-device');
+    const anchorButtons = [...root.querySelectorAll('[data-anchor]')];
+    const playbackFields = {
+      desktop: root.querySelector('#hero-desktop-file'),
+      mobile: root.querySelector('#hero-mobile-file')
+    };
+    const positionFields = Object.fromEntries(['x', 'y', 'width', 'align'].map(key => [key, root.querySelector('#hero-position-' + key)]));
+    const outputLabels = Object.fromEntries(['x', 'y', 'width'].map(key => [key, root.querySelector('#hero-position-' + key + '-label')]));
+    const defaultPosition = {
+      desktop: { anchor: 'bottom-left', x: 8, y: 86, width: 70, align: 'left' },
+      tablet: { anchor: 'bottom-left', x: 8, y: 86, width: 74, align: 'left' },
+      mobile: { anchor: 'bottom-left', x: 8, y: 88, width: 84, align: 'left' }
+    };
+    const presets = Object.fromEntries(Object.entries(defaultPosition).map(([key, value]) => [key, { ...value }]));
+    const deviceLabels = { desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' };
+    const horizontalOffsets = { left: 0, center: -50, right: -100 };
+    const verticalOffsets = { top: 0, center: -50, bottom: -100 };
+    const alignments = { left: 'start', center: 'center', right: 'end' };
+    const pickerButtons = [...root.querySelectorAll('[data-pick]')];
+
+    function activeChoice(name) {
+      return root.querySelector('input[name="' + name + '"]:checked').value;
+    }
+
+    function setPicker(button, expanded) {
+      button.setAttribute('aria-expanded', String(expanded));
+      root.querySelector('#hero-' + button.dataset.pick + '-library').hidden = !expanded;
+    }
+
+    function syncSourcePanels() {
+      const selectedSource = activeChoice('hero-source');
+      sourcePanels.forEach(panel => { panel.hidden = panel.dataset.sourcePanel !== selectedSource; });
+      mobileFields.hidden = !mobileOverride.checked;
+      mobileHelp.textContent = mobileOverride.checked
+        ? 'Jika kosong, Mobile memakai video Desktop.'
+        : 'Mobile memakai video Desktop.';
+    }
+
+    function syncCanvas() {
+      const viewport = activeChoice('hero-viewport');
+      const mobileFile = playbackFields.mobile.value.trim();
+      const usesMobileFile = viewport === 'mobile' && mobileOverride.checked && mobileFile !== '';
+      const resolvedSource = usesMobileFile ? mobileFile : playbackFields.desktop.value.trim();
+      artboard.dataset.viewport = viewport;
+      artboard.dataset.video = usesMobileFile ? 'mobile' : 'desktop';
+      sourceLabel.textContent = usesMobileFile ? 'Video Mobile' : (viewport === 'desktop' ? 'Video Desktop' : 'Video Desktop di ' + deviceLabels[viewport]);
+      sourceFile.textContent = resolvedSource ? resolvedSource.split(/[\\/]/).pop().split(/[?#]/)[0] : 'Video URL belum diisi';
+      const preset = presets[viewport];
+      const [vertical, horizontal] = preset.anchor.split('-');
+      caption.style.left = preset.x + '%';
+      caption.style.top = preset.y + '%';
+      caption.style.width = preset.width + '%';
+      caption.style.textAlign = preset.align;
+      caption.style.transform = 'translate(' + horizontalOffsets[horizontal] + '%, ' + verticalOffsets[vertical] + '%)';
+      caption.style.setProperty('--caption-justify', alignments[preset.align]);
+      positionDevice.textContent = deviceLabels[viewport];
+      anchorButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.anchor === preset.anchor)));
+      Object.entries(positionFields).forEach(([key, field]) => { field.value = preset[key]; });
+      Object.entries(outputLabels).forEach(([key, output]) => { output.value = preset[key] + '%'; });
+    }
+
+    root.querySelectorAll('input[name="hero-source"]').forEach(control => {
+      control.addEventListener('change', () => { pickerButtons.forEach(button => setPicker(button, false)); syncSourcePanels(); });
+    });
+    root.querySelectorAll('input[name="hero-viewport"]').forEach(control => control.addEventListener('change', syncCanvas));
+    Object.values(playbackFields).forEach(field => field.addEventListener('input', syncCanvas));
+    mobileOverride.addEventListener('change', () => {
+      if (!mobileOverride.checked) setPicker(root.querySelector('[data-pick="mobile"]'), false);
+      syncSourcePanels();
+      syncCanvas();
+    });
+    anchorButtons.forEach(button => button.addEventListener('click', () => {
+      presets[activeChoice('hero-viewport')].anchor = button.dataset.anchor;
+      syncCanvas();
+    }));
+    Object.entries(positionFields).forEach(([key, field]) => {
+      field.addEventListener('input', () => {
+        presets[activeChoice('hero-viewport')][key] = field.value;
+        syncCanvas();
+      });
+    });
+    pickerButtons.forEach(button => button.addEventListener('click', () => setPicker(button, button.getAttribute('aria-expanded') !== 'true')));
+    root.querySelectorAll('[data-sample]').forEach(sample => sample.addEventListener('click', () => {
+      const device = sample.dataset.sample;
+      playbackFields[device].value = sample.textContent.trim();
+      const trigger = root.querySelector('[data-pick="' + device + '"]');
+      setPicker(trigger, false);
+      trigger.focus();
+      syncCanvas();
+    }));
+    syncSourcePanels();
+    syncCanvas();
+  })();
+</script>

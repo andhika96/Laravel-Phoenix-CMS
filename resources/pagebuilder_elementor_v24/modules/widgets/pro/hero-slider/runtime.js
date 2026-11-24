@@ -180,6 +180,9 @@ function initHeroSlider(root) {
 		const dots = Array.from(root.querySelectorAll(':scope [data-hero-index]'));
 		const progress = root.querySelector(':scope [data-hero-slider-progress]');
 		const states = slides.map(function (slide) { return { slide, media: slide.querySelector(':scope [data-hero-video]'), adapter: null, resumeTime: 0, status: 'ready', muted: slide.getAttribute('data-video-muted') !== 'false', durationSupported: slide.getAttribute('data-video-duration-supported') === 'true' }; });
+		const responsiveVideos = states.filter(({ media }) => media?.tagName === 'VIDEO' && media.querySelector?.('source[media]'));
+		const usesMobileVideo = () => Number(window.innerWidth || document.documentElement?.clientWidth || 0) <= 767;
+		let mobileVideoViewport = usesMobileVideo();
 		let active = 0;
 		let timer = 0;
 		let progressTimer = 0;
@@ -313,6 +316,28 @@ function initHeroSlider(root) {
 			startProgress();
 			timer = window.setTimeout(function () { goTo(nextIndex(), 'interval'); }, intervalDuration());
 		}
+		function syncResponsiveVideos() {
+			const isMobile = usesMobileVideo();
+			if (isMobile === mobileVideoViewport) return;
+			mobileVideoViewport = isMobile;
+			responsiveVideos.forEach(function (state) {
+				const isActive = state === states[active];
+				const shouldResume = isActive && !state.media.paused && !state.media.ended;
+				state.resumeTime = 0;
+				state.durationSupported = true;
+				state.media.load();
+				markStatus(state, 'ready');
+				if (!isActive) return;
+				if (!shouldResume) {
+					waitingForDuration = false;
+					return;
+				}
+				if (waitingForDuration) { stopTimer(); startProgress(); }
+				state.media.play()?.catch(function (error) {
+					if (error?.name !== 'AbortError' && state === states[active]) scheduleInterval();
+				});
+			});
+		}
 		function prepareActive() {
 			const state = states[active];
 			if (!state?.media) { scheduleInterval(); updateHeight(); return; }
@@ -419,7 +444,7 @@ function initHeroSlider(root) {
 		root.addEventListener('pointerdown', function (event) { if (config.drag === false) return; pointerStart = { x: event.clientX || 0, y: event.clientY || 0 }; root.setPointerCapture?.(event.pointerId); });
 		root.addEventListener('pointerup', function (event) { if (!pointerStart || config.drag === false) return; const dx = (event.clientX || 0) - pointerStart.x; const dy = (event.clientY || 0) - pointerStart.y; const distance = direction() === 'vertical' ? dy : dx; pointerStart = null; if (Math.abs(distance) >= 35) goTo(distance < 0 ? nextIndex() : previousIndex(), 'drag'); });
 		slides.forEach(function (slide, slideIndex) { slide.querySelectorAll?.('img').forEach(function (image) { image.addEventListener?.('load', updateHeight); }); slide.querySelectorAll?.('video').forEach(function (video) { video.addEventListener?.('loadedmetadata', updateHeight); }); syncPoster(states[slideIndex]); });
-		window.addEventListener('resize', function () { render(active); if (!waitingForDuration) scheduleInterval(); }, { passive: true });
+		window.addEventListener('resize', function () { syncResponsiveVideos(); render(active); if (!waitingForDuration) scheduleInterval(); }, { passive: true });
 		root.setAttribute('tabindex', root.getAttribute('tabindex') || '0');
 		bindControls(); render(0); prepareActive(); if (!waitingForDuration) scheduleInterval();
 	}

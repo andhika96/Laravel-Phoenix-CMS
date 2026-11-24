@@ -33,10 +33,34 @@
                                         </template>
                                         <template v-else>
                                             <div class="pb-form-group"><label class="pb-form-label">Video Provider</label><select class="pb-select" v-model="slide.videoProvider"><option value="self_hosted">Local / Direct HTML5</option><option value="youtube">YouTube</option><option value="vimeo">Vimeo</option><option value="dailymotion">Dailymotion</option><option value="embed">Generic Embed</option></select></div>
-                                            <MediaField label="Video URL" :value="slide.videoUrl" :has-picker="slide.videoProvider==='self_hosted'" @input="slide.videoUrl=$event" @choose="chooseMedia(slide,'videoUrl','Choose video')" />
-                                            <MediaField label="Poster Image" :value="slide.videoPoster" :has-picker="true" @input="slide.videoPoster=$event" @choose="chooseMedia(slide,'videoPoster','Choose poster image')" />
-                                            <MediaField label="Tablet Poster URL" :value="slide.videoPosterTablet" :has-picker="true" @input="slide.videoPosterTablet=$event" @choose="chooseMedia(slide,'videoPosterTablet','Choose tablet poster')" />
-                                            <MediaField label="Mobile Poster URL" :value="slide.videoPosterMobile" :has-picker="true" @input="slide.videoPosterMobile=$event" @choose="chooseMedia(slide,'videoPosterMobile','Choose mobile poster')" />
+                                            <fieldset v-if="slide.videoProvider==='self_hosted'" class="pb-hero-slider-video-sources">
+                                                <legend class="pb-form-label">Video per device</legend>
+                                                <div class="pb-btn-group pb-hero-slider-video-devices" role="group" aria-label="Video source device">
+                                                    <button type="button" class="pb-seg-btn" :class="{active:videoSourceDevice==='desktop'}" :aria-pressed="videoSourceDevice==='desktop'" @click="videoSourceDevice='desktop'">Desktop</button>
+                                                    <button type="button" class="pb-seg-btn" :class="{active:videoSourceDevice==='mobile'}" :aria-pressed="videoSourceDevice==='mobile'" @click="videoSourceDevice='mobile'">Mobile</button>
+                                                </div>
+                                                <ToggleField v-if="videoSourceDevice==='mobile'" :id="'hero-slider-mobile-video-'+slide.id" label="Use separate mobile video" v-model="slide.videoMobileEnabled" />
+                                                <MediaField
+                                                    v-if="videoSourceDevice==='desktop' || slide.videoMobileEnabled"
+                                                    label="Video URL"
+                                                    :value="slide[videoSourceKey]"
+                                                    :has-picker="true"
+                                                    @input="slide[videoSourceKey]=$event"
+                                                    @choose="chooseMedia(slide,videoSourceKey,'Choose '+videoSourceDevice+' video')"
+                                                />
+                                                <p class="pb-form-note" v-if="videoSourceDevice==='desktop'">Desktop and Tablet use this video.</p>
+                                                <p class="pb-form-note" v-else-if="slide.videoMobileEnabled">Uses the Desktop video when the URL is empty.</p>
+                                                <p class="pb-form-note" v-else>Mobile uses the Desktop video.</p>
+                                            </fieldset>
+                                            <MediaField v-else label="Video URL" :value="slide.videoUrl" @input="slide.videoUrl=$event" />
+                                            <details class="pb-hero-slider-subsection pb-hero-slider-video-posters">
+                                                <summary>Poster Images</summary>
+                                                <div class="pb-hero-slider-subsection__body">
+                                                    <MediaField label="Poster Image" :value="slide.videoPoster" :has-picker="true" @input="slide.videoPoster=$event" @choose="chooseMedia(slide,'videoPoster','Choose poster image')" />
+                                                    <MediaField label="Tablet Poster URL" :value="slide.videoPosterTablet" :has-picker="true" @input="slide.videoPosterTablet=$event" @choose="chooseMedia(slide,'videoPosterTablet','Choose tablet poster')" />
+                                                    <MediaField label="Mobile Poster URL" :value="slide.videoPosterMobile" :has-picker="true" @input="slide.videoPosterMobile=$event" @choose="chooseMedia(slide,'videoPosterMobile','Choose mobile poster')" />
+                                                </div>
+                                            </details>
                                             <div class="pb-form-group"><label class="pb-form-label">Video Autoplay</label><select class="pb-select" v-model="slide.videoAutoplay"><option value="inherit">Inherit global</option><option value="on">On</option><option value="off">Off</option></select></div>
                                             <div class="pb-form-group"><label class="pb-form-label">Aspect Ratio</label><select class="pb-select" v-model="slide.videoAspectRatio"><option v-for="ratio in ratios" :key="ratio" :value="ratio">{{ratio}}</option></select></div>
                                             <ToggleField :id="'hero-slider-loop-'+slide.id" label="Loop Video" v-model="slide.videoLoop" />
@@ -307,7 +331,7 @@ export default {
     components: { ToggleField, ColorField, SizeControl, ScalarControl, MediaField, IconPicker, ResponsiveChoice, ResponsiveSelect, SidesControl, PositionEditor, PaginationPlacementControl },
     props: { node: { type: Object, required: true }, editor: { type: Object, required: true } },
     data() { return {
-        expandedSlideId: '', expandedButtonId: '', selectedPositionTargets: {},
+        expandedSlideId: '', expandedButtonId: '', selectedPositionTargets: {}, videoSourceDevice: 'desktop',
         ratios: ['16/9', '4/3', '1/1', '3/2', '21/9', '9/16', '4/5'],
         directionOptions: [{ value: 'horizontal', label: 'Horizontal', icon: 'fas fa-arrows-alt-h' }, { value: 'vertical', label: 'Vertical', icon: 'fas fa-arrows-alt-v' }],
         arrowPositionOptions: [{ value: 'inside', label: 'Inside' }, { value: 'outside', label: 'Outside' }],
@@ -322,6 +346,7 @@ export default {
         settings() { return this.node.settings || (this.node.settings = {}); },
         slides() { return Array.isArray(this.settings.slides) ? this.settings.slides : (this.settings.slides = []); },
         currentDevice() { return this.editor.responsiveDevice || 'desktop'; },
+        videoSourceKey() { return this.videoSourceDevice === 'mobile' ? 'videoUrlMobile' : 'videoUrl'; },
         navigationMode: {
             get() { if (this.settings.arrows && this.settings.pagination) return 'arrows_dots'; if (this.settings.arrows) return 'arrows'; if (this.settings.pagination) return 'dots'; return 'none'; },
             set(value) { this.settings.arrows = value === 'arrows_dots' || value === 'arrows'; this.settings.pagination = value === 'arrows_dots' || value === 'dots'; },
@@ -330,7 +355,7 @@ export default {
     mounted() { if (!this.slides.length) this.addSlide(); if (!this.expandedSlideId && this.slides[0]) this.expandedSlideId = this.slides[0].id; },
     methods: {
         toggleSlide(id) { this.expandedSlideId = this.expandedSlideId === id ? '' : id; },
-        newSlide(index) { const source = this.slides[0] ? JSON.parse(JSON.stringify(this.slides[0])) : { positioningMode: 'grouped', contentOrder: ['title', 'subtitle', 'buttons'], showTitle: true, showSubtitle: true, showButtons: true, titleTag: 'h2', subtitleTag: 'p', groupAnchor: 'bottom-left', groupX: '8%', groupY: '86%', groupWidth: '70%', groupAlign: 'left', buttonDirection: 'row', buttonAlign: 'left', buttonGap: '10px', buttonWrap: true, styleOverride: false }; return { ...source, id: 'hero-slider-slide-' + Date.now() + '-' + index, mediaType: 'image', imageSource: 'ckfinder', imageUrl: '', imageUrlTablet: '', imageUrlMobile: '', imageAlt: '', imageLayout: 'cover', imageLayoutTablet: '', imageLayoutMobile: '', videoProvider: 'self_hosted', videoUrl: '', videoPoster: '', videoPosterTablet: '', videoPosterMobile: '', videoAutoplay: 'inherit', videoLoop: false, videoControls: true, videoMuted: true, videoResume: true, videoAspectRatio: '16/9', title: '', subtitle: '', buttons: [], styleOverride: false }; },
+        newSlide(index) { const source = this.slides[0] ? JSON.parse(JSON.stringify(this.slides[0])) : { positioningMode: 'grouped', contentOrder: ['title', 'subtitle', 'buttons'], showTitle: true, showSubtitle: true, showButtons: true, titleTag: 'h2', subtitleTag: 'p', groupAnchor: 'bottom-left', groupX: '8%', groupY: '86%', groupWidth: '70%', groupAlign: 'left', buttonDirection: 'row', buttonAlign: 'left', buttonGap: '10px', buttonWrap: true, styleOverride: false }; return { ...source, id: 'hero-slider-slide-' + Date.now() + '-' + index, mediaType: 'image', imageSource: 'ckfinder', imageUrl: '', imageUrlTablet: '', imageUrlMobile: '', imageAlt: '', imageLayout: 'cover', imageLayoutTablet: '', imageLayoutMobile: '', videoProvider: 'self_hosted', videoUrl: '', videoMobileEnabled: false, videoUrlMobile: '', videoPoster: '', videoPosterTablet: '', videoPosterMobile: '', videoAutoplay: 'inherit', videoLoop: false, videoControls: true, videoMuted: true, videoResume: true, videoAspectRatio: '16/9', title: '', subtitle: '', buttons: [], styleOverride: false }; },
         addSlide() { if (this.slides.length >= 30) return; const slide = this.newSlide(this.slides.length + 1); this.slides.push(slide); this.expandedSlideId = slide.id; },
         duplicateSlide(index) { if (this.slides.length >= 30) return; const copy = JSON.parse(JSON.stringify(this.slides[index])); copy.id = 'hero-slider-slide-' + Date.now(); this.slides.splice(index + 1, 0, copy); this.expandedSlideId = copy.id; },
         removeSlide(index) { if (this.slides.length <= 1) return; const removed = this.slides.splice(index, 1)[0]; if (this.expandedSlideId === removed?.id) this.expandedSlideId = this.slides[Math.max(0, index - 1)]?.id || ''; },
@@ -378,6 +403,11 @@ export default {
 .pb-hero-slider-settings .pb-media-field.has-action{display:flex}
 .pb-hero-slider-settings .pb-media-field.has-action input{border-radius:6px 0 0 6px!important}
 .pb-hero-slider-settings .pb-media-field.has-action button{width:46px;border:1px solid var(--line);border-left:0;border-radius:0 6px 6px 0;background:#fff;color:var(--primary,#6979f8);cursor:pointer}
+.pb-hero-slider-video-sources { min-width: 0; margin: 0 0 10px; padding: 8px; border: 1px solid var(--line); border-radius: 7px; }
+.pb-hero-slider-video-sources legend { padding: 0 4px; }
+.pb-hero-slider-video-devices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 10px; }
+.pb-hero-slider-video-sources .pb-form-note { margin: 0; }
+.pb-hero-slider-settings .pb-hero-slider-video-posters { margin-bottom: 10px; }
 .pb-hero-slider-settings .pb-hero-slider-add-button{margin-top:8px;border:0;background:transparent;color:var(--primary,#6979f8);cursor:pointer}
 .pb-hero-slider-settings .pb-hero-slider-add-button:disabled{cursor:not-allowed;opacity:.45}
 .pb-hero-slider-settings .pb-form-note{font-size:12px;line-height:1.4;color:var(--muted)}

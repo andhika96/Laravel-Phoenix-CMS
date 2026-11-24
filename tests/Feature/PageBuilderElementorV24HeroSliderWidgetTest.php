@@ -232,4 +232,49 @@ class PageBuilderElementorV24HeroSliderWidgetTest extends TestCase
         $this->assertStringContainsString('data-hero-image-layout="natural"', $html);
         $this->assertStringContainsString('&amp;quot;imageLayout&amp;quot;:&amp;quot;natural&amp;quot;', $html);
     }
+
+    public function test_frontend_renderer_selects_the_mobile_video_only_below_the_tablet_breakpoint(): void
+    {
+        $html = $this->renderVideoSlide([
+            'videoMobileEnabled' => true,
+            'videoUrlMobile' => '/assets/hero-mobile.mp4',
+        ]);
+
+        $this->assertMatchesRegularExpression('/<video (?!src=)[^>]*>/', $html);
+        $this->assertStringContainsString('<source media="(max-width: 767px)" src="/assets/hero-mobile.mp4">', $html);
+        $this->assertStringContainsString('<source src="/assets/hero-desktop.mp4">', $html);
+    }
+
+    public function test_frontend_renderer_keeps_the_desktop_source_for_legacy_disabled_or_invalid_overrides(): void
+    {
+        foreach ([
+            [],
+            ['videoMobileEnabled' => false, 'videoUrlMobile' => '/assets/unused-mobile.mp4'],
+            ['videoMobileEnabled' => true, 'videoUrlMobile' => ''],
+            ['videoMobileEnabled' => true, 'videoUrlMobile' => 'javascript:alert(1)'],
+        ] as $overrides) {
+            $html = $this->renderVideoSlide($overrides);
+            $this->assertStringContainsString('<video src="/assets/hero-desktop.mp4"', $html);
+            $this->assertStringNotContainsString('<source media=', $html);
+            $this->assertStringNotContainsString('unused-mobile.mp4', $html);
+            $this->assertStringNotContainsString('javascript:alert(1)', $html);
+        }
+    }
+
+    private function renderVideoSlide(array $overrides): string
+    {
+        $slide = array_replace([
+            'mediaType' => 'video',
+            'videoProvider' => 'self_hosted',
+            'videoUrl' => '/assets/hero-desktop.mp4',
+        ], $overrides);
+
+        return $this->pageBuilderV24ModuleView($this->pageBuilderV24Module('hero_slider'), [
+            'node' => [
+                'id' => 'hero-slider-video-source',
+                'type' => 'hero_slider',
+                'settings' => ['slides' => [$slide]],
+            ],
+        ])->render();
+    }
 }

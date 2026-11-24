@@ -69,6 +69,8 @@ assert.ok(Array.isArray(defaults.slides) && defaults.slides.length >= 2);
 assert.equal(defaults.slides[0].mediaType, 'image');
 assert.equal(defaults.slides[0].imageLayout, 'cover');
 assert.equal(defaults.slides[0].videoAutoplay, 'inherit');
+assert.equal(defaults.slides[0].videoMobileEnabled, false);
+assert.equal(defaults.slides[0].videoUrlMobile, '');
 assert.equal(defaults.slides[0].positioningMode, 'grouped');
 assert.equal(defaults.slides[0].titleTag, 'h2');
 assert.equal(defaults.slides[0].subtitleTag, 'p');
@@ -131,6 +133,8 @@ const normalizedNode = widget.normalize({
             { id: 'image', mediaType: 'image', imageUrl: '/hero.webp', imageLayout: 'unsupported', imageLayoutTablet: 'natural', imageLayoutMobile: 'unsupported' },
             { id: 'youtube', mediaType: 'video', videoProvider: 'youtube', videoUrl: 'https://youtu.be/demo123' },
             { id: 'unknown', mediaType: 'video', videoProvider: 'unknown-provider', videoUrl: 'https://example.com/embed/demo' },
+            { id: 'native', mediaType: 'video', videoProvider: 'self_hosted', videoUrl: '/desktop.mp4', videoMobileEnabled: true, videoUrlMobile: ' /mobile.mp4 ' },
+            { id: 'native-off', mediaType: 'video', videoProvider: 'self_hosted', videoUrl: '/desktop.mp4', videoMobileEnabled: false, videoUrlMobile: '/mobile.mp4' },
         ],
     },
 });
@@ -138,10 +142,14 @@ assert.equal(normalizedNode.settings.direction, 'horizontal', 'invalid direction
 assert.equal(normalizedNode.settings.videoDurationMode, 'interval', 'invalid duration mode must use interval fallback');
 assert.equal(normalizedNode.settings.slides[1].videoAutoplay, 'inherit');
 assert.equal(normalizedNode.settings.slides[2].videoProvider, 'embed', 'unknown providers must use generic embed fallback');
+assert.equal(normalizedNode.settings.slides[3].videoMobileEnabled, true);
+assert.equal(normalizedNode.settings.slides[3].videoUrlMobile, '/mobile.mp4');
+assert.equal(normalizedNode.settings.slides[4].videoMobileEnabled, false);
+assert.equal(normalizedNode.settings.slides[4].videoUrlMobile, '/mobile.mp4', 'turning the mobile source off retains its configured URL');
 assert.equal(normalizedNode.settings.slides[0].imageLayout, 'cover');
 assert.equal(normalizedNode.settings.slides[0].imageLayoutTablet, 'natural');
 assert.equal(normalizedNode.settings.slides[0].imageLayoutMobile, '');
-assert.equal(normalizedNode.settings.slides.length, 3);
+assert.equal(normalizedNode.settings.slides.length, 5);
 assert.equal(normalizedNode.settings.position, 'default', 'Advanced Position must default to shared Default');
 assert.equal(normalizedNode.settings.horizontalOrientation, 'left');
 assert.equal(normalizedNode.settings.verticalOrientation, 'top');
