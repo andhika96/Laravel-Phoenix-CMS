@@ -1,0 +1,465 @@
+{
+  "browser": "152.0.7977.8",
+  "actual": {
+    "desktop": {
+      "viewport": [
+        1440,
+        800
+      ],
+      "mode": "sticky",
+      "classes": [
+        "navbar",
+        "navbar-expand-lg",
+        "ph-fe-header",
+        "ph-fe-header-animated",
+        "ph-fe-header-configured",
+        "ph-fe-header-inner-bg",
+        "ph-fe-header-position-sticky",
+        "ph-fe-header-transparent-start",
+        "ph-fe-layout-logo-left",
+        "ph-fe-layout-menu-left",
+        "ph-fe-link-shape-default",
+        "ph-header"
+      ],
+      "attributes": [
+        "active",
+        false
+      ],
+      "scroll": false,
+      "top": 0,
+      "styles": {
+        "outer": [
+          "rgba(0, 0, 0, 0)",
+          "none"
+        ],
+        "inner": [
+          "rgba(0, 0, 0, 0)",
+          "10px 24px",
+          "18px",
+          "0px",
+          "0px"
+        ],
+        "brand": "rgb(255, 255, 255)",
+        "normal": "rgb(255, 255, 255)",
+        "minimumHeight": "76px"
+      },
+      "variables": {
+        "--ph-fe-container-margin-after-scroll-bottom": "0px",
+        "--ph-fe-container-margin-after-scroll-left": "0px",
+        "--ph-fe-container-margin-after-scroll-right": "0px",
+        "--ph-fe-container-margin-after-scroll-top": "0px",
+        "--ph-fe-container-margin-bottom": "0px",
+        "--ph-fe-container-margin-left": "0px",
+        "--ph-fe-container-margin-right": "0px",
+        "--ph-fe-container-margin-top": "0px",
+        "--ph-fe-header-background": "#ffffff",
+        "--ph-fe-header-height": "76px",
+        "--ph-fe-header-padding": "10px 24px 10px 24px",
+        "--ph-fe-header-radius": "18px 18px 18px 18px",
+        "--ph-fe-header-text": "#101828",
+        "--ph-fe-link-active": "#e01d24",
+        "--ph-fe-link-active-border": "#e01d24",
+        "--ph-fe-link-active-text": "#ffffff",
+        "--ph-fe-link-color": "#273142",
+        "--ph-fe-link-focus": "#c4121a",
+        "--ph-fe-link-focus-border": "#c4121a",
+        "--ph-fe-link-focus-text": "#ffffff",
+        "--ph-fe-link-hover": "#e01d24",
+        "--ph-fe-link-hover-border": "#e01d24",
+        "--ph-fe-link-hover-text": "#ffffff",
+        "--ph-fe-link-radius": "0px 0px 0px 0px",
+        "--ph-fe-link-shadow": "none",
+        "--ph-fe-scrolled-background": "#ffffff",
+        "--ph-fe-sticky-offset-top": "0px",
+        "--ph-fe-transparent-active": "#e01d24",
+        "--ph-fe-transparent-active-border": "#e01d24",
+        "--ph-fe-transparent-active-text": "#ffffff",
+        "--ph-fe-transparent-focus": "#e01d24",
+        "--ph-fe-transparent-focus-border": "#e01d24",
+        "--ph-fe-transparent-focus-text": "#ffffff",
+        "--ph-fe-transparent-header-text": "#ffffff",
+        "--ph-fe-transparent-hover": "#e01d24",
+        "--ph-fe-transparent-hover-border": "#e01d24",
+        "--ph-fe-transparent-hover-text": "#ffffff",
+        "--ph-fe-transparent-link-color": "#ffffff"
+      }
+    },
+    "page": {
+      "route": "/home",
+      "backgroundBehindBrand": [
+        {
+          "tag": "A",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none"
+        },
+        {
+          "tag": "DIV",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none"
+        },
+        {
+          "tag": "HEADER",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none"
+        },
+        {
+          "tag": "BODY",
+          "background": "rgb(255, 255, 255)",
+          "image": "none"
+        },
+        {
+          "tag": "HTML",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none"
+        }
+      ],
+      "scrollable": 0,
+      "activeMenuCount": 0,
+      "slider": true
+    },
+    "mobile": {
+      "viewport": [
+        430,
+        750
+      ],
+      "mode": "sticky",
+      "classes": [
+        "navbar",
+        "navbar-expand-lg",
+        "ph-fe-header",
+        "ph-fe-header-animated",
+        "ph-fe-header-configured",
+        "ph-fe-header-inner-bg",
+        "ph-fe-header-position-sticky",
+        "ph-fe-header-transparent-start",
+        "ph-fe-layout-logo-left",
+        "ph-fe-layout-menu-left",
+        "ph-fe-link-shape-default",
+        "ph-header"
+      ],
+      "attributes": [
+        "active",
+        false
+      ],
+      "scroll": false,
+      "top": 0,
+      "styles": {
+        "outer": [
+          "rgba(0, 0, 0, 0)",
+          "none"
+        ],
+        "inner": [
+          "rgba(0, 0, 0, 0)",
+          "10px 24px",
+          "18px",
+          "0px",
+          "0px"
+        ],
+        "brand": "rgb(255, 255, 255)",
+        "normal": "rgb(255, 255, 255)",
+        "minimumHeight": "76px"
+      },
+      "variables": {
+        "--ph-fe-container-margin-after-scroll-bottom": "0px",
+        "--ph-fe-container-margin-after-scroll-left": "0px",
+        "--ph-fe-container-margin-after-scroll-right": "0px",
+        "--ph-fe-container-margin-after-scroll-top": "0px",
+        "--ph-fe-container-margin-bottom": "0px",
+        "--ph-fe-container-margin-left": "0px",
+        "--ph-fe-container-margin-right": "0px",
+        "--ph-fe-container-margin-top": "0px",
+        "--ph-fe-header-background": "#ffffff",
+        "--ph-fe-header-height": "76px",
+        "--ph-fe-header-padding": "10px 24px 10px 24px",
+        "--ph-fe-header-radius": "18px 18px 18px 18px",
+        "--ph-fe-header-text": "#101828",
+        "--ph-fe-link-active": "#e01d24",
+        "--ph-fe-link-active-border": "#e01d24",
+        "--ph-fe-link-active-text": "#ffffff",
+        "--ph-fe-link-color": "#273142",
+        "--ph-fe-link-focus": "#c4121a",
+        "--ph-fe-link-focus-border": "#c4121a",
+        "--ph-fe-link-focus-text": "#ffffff",
+        "--ph-fe-link-hover": "#e01d24",
+        "--ph-fe-link-hover-border": "#e01d24",
+        "--ph-fe-link-hover-text": "#ffffff",
+        "--ph-fe-link-radius": "0px 0px 0px 0px",
+        "--ph-fe-link-shadow": "none",
+        "--ph-fe-scrolled-background": "#ffffff",
+        "--ph-fe-sticky-offset-top": "0px",
+        "--ph-fe-transparent-active": "#e01d24",
+        "--ph-fe-transparent-active-border": "#e01d24",
+        "--ph-fe-transparent-active-text": "#ffffff",
+        "--ph-fe-transparent-focus": "#e01d24",
+        "--ph-fe-transparent-focus-border": "#e01d24",
+        "--ph-fe-transparent-focus-text": "#ffffff",
+        "--ph-fe-transparent-header-text": "#ffffff",
+        "--ph-fe-transparent-hover": "#e01d24",
+        "--ph-fe-transparent-hover-border": "#e01d24",
+        "--ph-fe-transparent-hover-text": "#ffffff",
+        "--ph-fe-transparent-link-color": "#ffffff"
+      }
+    },
+    "mobileMenuOpens": true
+  },
+  "comparisons": [
+    {
+      "name": "Logo left, menu left",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Logo left, menu center",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Logo left, menu right",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Logo center, menu left",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Logo center, menu center",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Logo center, menu right",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Logo right, menu left",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Logo right, menu center",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Logo right, menu right",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Container layout",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Fluid layout",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Background follows container true",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Background follows container false",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Background follows container true",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Height px",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Height %",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Height em",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Height rem",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Height pt",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerRadius CSS for all four sides",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerRadius Tablet unit and local device selector",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerRadius Mobile unit and local device selector",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerRadius Desktop profile restored",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerPadding CSS for all four sides",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerPadding Tablet unit and local device selector",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerPadding Mobile unit and local device selector",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerPadding Desktop profile restored",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "navRadius CSS for all four sides",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "navRadius Tablet unit and local device selector",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "navRadius Mobile unit and local device selector",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "navRadius Desktop profile restored",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "containerMarginTop displayed",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "containerMarginRight displayed",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "containerMarginBottom displayed",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "containerMarginLeft displayed",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "containerMargin Tablet unit and local device selector",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "containerMargin Mobile unit and local device selector",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "containerMargin Desktop profile restored",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Leaf Forward",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Leaf Reverse",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Default link shape",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerBg",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "headerText",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "linkColor",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "scrolledBg",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Sticky Offset",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Transparent Auto",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Transparent Custom Text",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Transparent Custom Hover",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Transparent Custom Focus",
+      "pass": true,
+      "differences": []
+    },
+    {
+      "name": "Transparent Custom Active",
+      "pass": true,
+      "differences": []
+    }
+  ],
+  "errors": [],
+  "auditScrollExtensions": 3,
+  "failure": "page.waitForFunction: Timeout 30000ms exceeded."
+}

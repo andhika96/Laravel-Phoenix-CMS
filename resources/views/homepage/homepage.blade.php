@@ -30,5 +30,7 @@
 		</div>
 	</div>
 
-	<x-phoenix-slider uri="homepage2" slug="homepage2"></x-phoenix-slider>
+	<div data-frontend-header-hero data-frontend-header-first-section>
+		<x-phoenix-slider uri="homepage2" slug="homepage2"></x-phoenix-slider>
+	</div>
 @endsection

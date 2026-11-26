@@ -1,0 +1,180 @@
+{
+  "run": "slider-firefox-timed",
+  "browser": "firefox 160.0.1",
+  "errors": [],
+  "pages": {
+    "trackpad": {
+      "before": {
+        "moves": 0,
+        "cancel": 0,
+        "end": 0,
+        "events": [],
+        "current": 0,
+        "trackHeight": 450,
+        "scroll": 0
+      },
+      "after": {
+        "moves": 2,
+        "cancel": 0,
+        "end": 2,
+        "events": [
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 12,
+            "time": 2620
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 30,
+            "time": 2725
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 48,
+            "time": 2767
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 45,
+            "time": 2829
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 40,
+            "time": 2873
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 37,
+            "time": 2940
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 31,
+            "time": 2980
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 25,
+            "time": 3078
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 22,
+            "time": 3249
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 19,
+            "time": 3283
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 16,
+            "time": 3319
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 13,
+            "time": 3503
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 11,
+            "time": 3566
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 9,
+            "time": 3632
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 7,
+            "time": 3700
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 6,
+            "time": 3771
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 5,
+            "time": 3803
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 4,
+            "time": 3833
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 3,
+            "time": 3870
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 3,
+            "time": 3900
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 2,
+            "time": 3933
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 2,
+            "time": 3967
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 1,
+            "time": 4000
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 1,
+            "time": 4023
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 1,
+            "time": 4042
+          }
+        ],
+        "current": 2,
+        "trackHeight": 450,
+        "scroll": 0
+      }
+    }
+  },
+  "differences": [],
+  "failure": "AssertionError [ERR_ASSERTION]: trackpad slide moves\n\n2 !== 1\n\n    at stage (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-slider-20261126/verify-slider.mjs:161:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-slider-20261126/verify-slider.mjs:201:5"
+}

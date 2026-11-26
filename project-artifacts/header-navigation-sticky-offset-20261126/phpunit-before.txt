@@ -1,0 +1,23 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[41;37mF[0m[41;37mF[0m                                                                  2 / 2 (100%)
+
+Time: 00:00.040, Memory: 56.00 MB
+
+There were 2 failures:
+
+1) Tests\Unit\FrontendHeaderNavigationConfigNormalizerTest::test_legacy_settings_inherit_the_initial_margin_after_scroll_per_device
+Failed asserting that null is identical to '0px'.
+
+D:\Laragon\www\laravel-13-phoenix\tests\Unit\FrontendHeaderNavigationConfigNormalizerTest.php:108
+
+2) Tests\Unit\FrontendHeaderNavigationConfigNormalizerTest::test_sticky_offset_and_scrolled_margins_are_normalized_independently
+Failed asserting that null is identical to '12px'.
+
+D:\Laragon\www\laravel-13-phoenix\tests\Unit\FrontendHeaderNavigationConfigNormalizerTest.php:135
+
+[37;41mFAILURES![0m
+[37;41mTests: 2[0m[37;41m, Assertions: 2[0m[37;41m, Failures: 2[0m[37;41m, Warnings: 2[0m[37;41m.[0m

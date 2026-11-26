@@ -1,0 +1,35 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[41;37mF[0m[41;37mF[0m                                                                  2 / 2 (100%)
+
+Time: 00:00.009, Memory: 44.00 MB
+
+There were 2 failures:
+
+1) Tests\Unit\FrontendHeaderNavigationConfigNormalizerTest::test_background_blur_is_off_by_default_for_new_and_existing_settings
+Failed asserting that null is identical to Array &0 [
+    'before_scroll' => Array &1 [
+        'enabled' => false,
+        'intensity' => 12,
+    ],
+    'after_scroll' => Array &2 [
+        'enabled' => false,
+        'intensity' => 12,
+    ],
+].
+
+D:\Laragon\www\laravel-13-phoenix\tests\Unit\FrontendHeaderNavigationConfigNormalizerTest.php:30
+
+2) Tests\Unit\FrontendHeaderNavigationConfigNormalizerTest::test_background_blur_intensity_is_bounded_and_saved_independently_for_each_scroll_state
+Failed asserting that null is identical to Array &0 [
+    'enabled' => true,
+    'intensity' => 7,
+].
+
+D:\Laragon\www\laravel-13-phoenix\tests\Unit\FrontendHeaderNavigationConfigNormalizerTest.php:47
+
+[37;41mFAILURES![0m
+[37;41mTests: 2[0m[37;41m, Assertions: 2[0m[37;41m, Failures: 2[0m[37;41m.[0m

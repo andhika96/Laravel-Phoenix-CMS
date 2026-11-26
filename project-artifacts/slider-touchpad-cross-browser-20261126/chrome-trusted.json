@@ -1,0 +1,253 @@
+{
+  "name": "chrome",
+  "phase": "trusted",
+  "cases": [
+    {
+      "name": "native loop and immediate reverse",
+      "start": 3,
+      "expected": [
+        0,
+        2
+      ],
+      "trace": {
+        "moves": [
+          0,
+          2
+        ],
+        "wheel": [
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 32,
+            "time": 1779
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 44,
+            "time": 1814
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 23,
+            "time": 1846
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 15,
+            "time": 1879
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 7,
+            "time": 1913
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 3,
+            "time": 1946
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 1,
+            "time": 1979
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -24,
+            "time": 2014
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -36,
+            "time": 2046
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -19,
+            "time": 2080
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -8,
+            "time": 2113
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -3,
+            "time": 2149
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -1,
+            "time": 2181
+          }
+        ],
+        "transitionrun": 2,
+        "transitionend": 2,
+        "transitioncancel": 0,
+        "frames": 61,
+        "blankFrames": 0,
+        "initialScroll": 0,
+        "finalScroll": 0
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "native fast swipes then reverse",
+      "start": 1,
+      "expected": [
+        1,
+        2,
+        1
+      ],
+      "trace": {
+        "moves": [
+          1,
+          2,
+          1
+        ],
+        "wheel": [
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 32,
+            "time": 3317
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 44,
+            "time": 3351
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 23,
+            "time": 3381
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 15,
+            "time": 3415
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 7,
+            "time": 3450
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 3,
+            "time": 3481
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 1,
+            "time": 3515
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 28,
+            "time": 3551
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 40,
+            "time": 3584
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 19,
+            "time": 3617
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 6,
+            "time": 3648
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 3,
+            "time": 3681
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": 1,
+            "time": 3717
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -24,
+            "time": 3748
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -36,
+            "time": 3781
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -19,
+            "time": 3817
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -8,
+            "time": 3848
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -3,
+            "time": 3881
+          },
+          {
+            "trusted": true,
+            "mode": 0,
+            "delta": -1,
+            "time": 3914
+          }
+        ],
+        "transitionrun": 3,
+        "transitionend": 3,
+        "transitioncancel": 0,
+        "frames": 85,
+        "blankFrames": 0,
+        "initialScroll": 0,
+        "finalScroll": 0
+      },
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "errors": [],
+  "version": "158.0.8127.38",
+  "http": 200
+}

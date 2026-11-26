@@ -1,0 +1,85 @@
+{
+  "run": "firefox-retry",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {
+    "home": {
+      "viewport": [
+        1440,
+        450
+      ],
+      "scroll": 0,
+      "mode": "fixed",
+      "afterScroll": false,
+      "heroTop": 0,
+      "heroAtTop": true,
+      "contentTop": null,
+      "headerTop": 0,
+      "boxTop": 16,
+      "boxBottom": 92,
+      "background": "rgb(255, 255, 255)",
+      "height": 92,
+      "spacer": 92,
+      "marginTop": "16px",
+      "margins": [
+        "1rem",
+        "0rem",
+        "0rem",
+        "0rem"
+      ]
+    },
+    "homeScrolled": {
+      "viewport": [
+        1440,
+        398
+      ],
+      "scroll": 45,
+      "mode": "fixed",
+      "afterScroll": true,
+      "heroTop": 0,
+      "heroAtTop": true,
+      "contentTop": null,
+      "headerTop": 0,
+      "boxTop": 16,
+      "boxBottom": 92,
+      "background": "rgb(255, 255, 255)",
+      "height": 92,
+      "spacer": 92,
+      "marginTop": "16px",
+      "margins": [
+        "1rem",
+        "0rem",
+        "0rem",
+        "0rem"
+      ]
+    },
+    "article": {
+      "viewport": [
+        1440,
+        398
+      ],
+      "scroll": 0,
+      "mode": "fixed",
+      "afterScroll": false,
+      "heroTop": null,
+      "heroAtTop": null,
+      "contentTop": 92,
+      "headerTop": 0,
+      "boxTop": 16,
+      "boxBottom": 92,
+      "background": "rgb(255, 255, 255)",
+      "height": 92,
+      "spacer": 92,
+      "marginTop": "16px",
+      "margins": [
+        "1rem",
+        "0rem",
+        "0rem",
+        "0rem"
+      ]
+    }
+  },
+  "differences": [],
+  "margins": {},
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    '1rem',\n+   '0rem',\n+   '0rem',\n+   '0rem'\n-   '0.5rem',\n-   '0.25rem',\n-   '0.75rem'\n  ]\n\n    at file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-home-hero-overlay-20261126/verify-firefox.mjs:233:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}

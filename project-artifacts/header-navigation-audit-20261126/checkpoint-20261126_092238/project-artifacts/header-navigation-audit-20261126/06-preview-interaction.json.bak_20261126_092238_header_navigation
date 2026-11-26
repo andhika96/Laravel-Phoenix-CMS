@@ -1,0 +1,39 @@
+{
+  "original": {
+    "expanded": "false",
+    "toggle": "dropdown",
+    "childItems": 2
+  },
+  "firstClick": {
+    "expanded": "false",
+    "toggle": "dropdown",
+    "childItems": 2
+  },
+  "originalStillConnected": false,
+  "secondClick": {
+    "expanded": "true",
+    "toggle": "dropdown",
+    "childItems": 2
+  },
+  "afterEscape": {
+    "expanded": "false",
+    "toggle": "dropdown",
+    "childItems": 2
+  },
+  "bootstrap": true,
+  "heights": [
+    {
+      "percentage": 10,
+      "rendered": 60,
+      "viewport": 994,
+      "css": "10%"
+    },
+    {
+      "percentage": 30,
+      "rendered": 60,
+      "viewport": 994,
+      "css": "30%"
+    }
+  ],
+  "errors": []
+}

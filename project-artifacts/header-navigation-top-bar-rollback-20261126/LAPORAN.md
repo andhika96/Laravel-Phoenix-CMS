@@ -1,0 +1,11 @@
+# Rollback top bar di Live Preview
+
+26 November 2026 · Laravel 13 Phoenix · Laragon
+
+Top bar awalnya ditambahkan sebagai simulasi untuk membandingkan Sticky dan Fixed. Salinan tepat sebelum implementasi UI/UX tanggal 26 November pukul 10.55 menunjukkan checkbox tanpa `checked` dan `simulation.checked = false` ketika preview dimuat. Audit berikutnya sempat mengambil aturan dari versi sebelum renderer bersama dan menyalakan simulasi saat halaman dibuka. [Laporan penambahan simulasi](../header-navigation-sticky-offset-20261126/LAPORAN.md) · [Bukti sebelum audit](../header-navigation-full-reaudit-20261126/preview-rollback-before.json)
+
+`public/assets/js/awesome-admin-header-navigation-fullscreen.js` kini kembali membuka preview tanpa simulasi. Opsi **Preview options → Simulate a scrolling top bar** menampilkan bar 80 px dengan gaya sebelum implementasi UI/UX saat dipilih. `public/assets/css/header-navigation/awesome-admin-header-navigation-preview.css` menghapus tampilan top bar yang ditambahkan selama audit. Kedua file dicadangkan dan hash salinannya diverifikasi. [Manifest backup](source-backup-20261126_121357/manifest.json)
+
+Firefox 160.0.1 memverifikasi pembukaan tanpa top bar, hero hutan, Journal, simulasi manual, Sticky di 55 px dan Fixed di 0 px pada scroll 25 px, Sticky Offset 17 px setelah menempel, Stay, Reset, mode tablet dan mobile, serta `/home` dengan setelan tersimpan. Pembanding source mengonfirmasi bahwa nilai awal checkbox, reset saat iframe dimuat, dan gaya simulasi cocok dengan backup sebelum implementasi UI/UX. Sintaks JavaScript dan `git diff --check` lulus. Pengujian runtime ini memakai Firefox lokal. [Hasil](firefox/firefox-results.json) · [Kanvas saat dibuka](firefox/desktop-initial.png)
+
+Penelusuran membaca kedua source aktif, backup pre-UI pukul 10.55, dan hasil audit sebelumnya. Memori `E:\AI\Memories` yang dicek mencakup handoff Header Navigation tanggal 15, 16, dan 20 Oktober. Graphify dipakai dalam mode baca saja dengan `graphify query 'headerPreviewTopBar headerPreviewSimulation Sticky Offset awesome-admin-header-navigation-fullscreen' --budget 700` untuk menemukan JavaScript dan Blade terkait. Kronologi dikonfirmasi dari snapshot dan laporan implementasi.

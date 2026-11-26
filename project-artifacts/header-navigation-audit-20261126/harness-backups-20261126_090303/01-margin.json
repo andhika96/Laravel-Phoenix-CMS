@@ -1,0 +1,779 @@
+{
+  "preview": {
+    "status": 200,
+    "items": [
+      {
+        "label": "Manage Articles",
+        "hasDropdown": false,
+        "dropdownType": "none",
+        "hasArrow": true
+      },
+      {
+        "label": "Manage Cover Image",
+        "hasDropdown": false,
+        "dropdownType": "none",
+        "hasArrow": true
+      },
+      {
+        "label": "File Manager",
+        "hasDropdown": false,
+        "dropdownType": "none",
+        "hasArrow": true
+      },
+      {
+        "label": "About Us",
+        "hasDropdown": true,
+        "dropdownType": "bootstrap",
+        "hasArrow": true
+      }
+    ]
+  },
+  "activeBefore": true,
+  "initialMargin": {
+    "top": "0px",
+    "right": "0px",
+    "bottom": "0px",
+    "left": "0px",
+    "unit": "px",
+    "linked": true,
+    "mode": "desktop",
+    "preview_device": "desktop",
+    "responsive": {
+      "all": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px",
+        "unit": "px",
+        "linked": true
+      },
+      "desktop": null,
+      "tablet": null,
+      "mobile": null
+    }
+  },
+  "initialBehavior": {
+    "position": "sticky",
+    "transparent_before_scroll": true,
+    "transparent_color_mode": "custom",
+    "animate_on_scroll": true,
+    "uses_scrolled_background": true
+  },
+  "initialLayout": {
+    "logo_position": "left",
+    "menu_position": "left",
+    "container": "container",
+    "background_follows_container": true,
+    "logo_between_menu": false
+  },
+  "publicCurrent": {
+    "status": 200,
+    "atTop": {
+      "headerExists": false
+    },
+    "afterScroll": {
+      "headerExists": false
+    }
+  },
+  "measurements": [
+    {
+      "device": "desktop",
+      "behavior": "fixed",
+      "background": "container",
+      "atTop": {
+        "scroll": 0,
+        "maxScroll": 451,
+        "position": "sticky",
+        "scrolled": false,
+        "headerTop": 24,
+        "headerHeight": 76,
+        "containerTop": 24,
+        "containerBottom": 0,
+        "containerLeft": 62,
+        "containerRight": 46,
+        "heroTop": 116,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgba(0, 0, 0, 0)"
+        },
+        "scrollCondition": "0"
+      },
+      "afterScroll": {
+        "scroll": 220,
+        "maxScroll": 451,
+        "position": "sticky",
+        "scrolled": true,
+        "headerTop": 0,
+        "headerHeight": 76,
+        "containerTop": 0,
+        "containerBottom": 0,
+        "containerLeft": 62,
+        "containerRight": 46,
+        "heroTop": -104,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "50"
+      },
+      "configMargin": {
+        "top": "24px",
+        "right": "32px",
+        "bottom": "16px",
+        "left": "48px",
+        "unit": "px",
+        "linked": false
+      }
+    },
+    {
+      "device": "desktop",
+      "behavior": "sticky",
+      "background": "container",
+      "atTop": {
+        "scroll": 0,
+        "maxScroll": 451,
+        "position": "sticky",
+        "scrolled": false,
+        "headerTop": 24,
+        "headerHeight": 76,
+        "containerTop": 24,
+        "containerBottom": 0,
+        "containerLeft": 62,
+        "containerRight": 46,
+        "heroTop": 116,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgba(0, 0, 0, 0)"
+        },
+        "scrollCondition": "0"
+      },
+      "afterScroll": {
+        "scroll": 220,
+        "maxScroll": 451,
+        "position": "sticky",
+        "scrolled": true,
+        "headerTop": 0,
+        "headerHeight": 76,
+        "containerTop": 0,
+        "containerBottom": 0,
+        "containerLeft": 62,
+        "containerRight": 46,
+        "heroTop": -104,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "50"
+      },
+      "configMargin": {
+        "top": "24px",
+        "right": "32px",
+        "bottom": "16px",
+        "left": "48px",
+        "unit": "px",
+        "linked": false
+      }
+    },
+    {
+      "device": "desktop",
+      "behavior": "stay",
+      "background": "container",
+      "atTop": {
+        "scroll": 0,
+        "maxScroll": 451,
+        "position": "relative",
+        "scrolled": false,
+        "headerTop": 24,
+        "headerHeight": 76,
+        "containerTop": 24,
+        "containerBottom": 0,
+        "containerLeft": 62,
+        "containerRight": 46,
+        "heroTop": 116,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "0"
+      },
+      "afterScroll": {
+        "scroll": 220,
+        "maxScroll": 451,
+        "position": "relative",
+        "scrolled": false,
+        "headerTop": -196,
+        "headerHeight": 76,
+        "containerTop": -196,
+        "containerBottom": 0,
+        "containerLeft": 62,
+        "containerRight": 46,
+        "heroTop": -104,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "50"
+      },
+      "configMargin": {
+        "top": "24px",
+        "right": "32px",
+        "bottom": "16px",
+        "left": "48px",
+        "unit": "px",
+        "linked": false
+      }
+    },
+    {
+      "device": "tablet",
+      "behavior": "fixed",
+      "background": "container",
+      "atTop": {
+        "scroll": 0,
+        "maxScroll": 601,
+        "position": "sticky",
+        "scrolled": false,
+        "headerTop": 24,
+        "headerHeight": 76,
+        "containerTop": 24,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": 116,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgba(0, 0, 0, 0)"
+        },
+        "scrollCondition": "0"
+      },
+      "afterScroll": {
+        "scroll": 220,
+        "maxScroll": 601,
+        "position": "sticky",
+        "scrolled": true,
+        "headerTop": 0,
+        "headerHeight": 76,
+        "containerTop": 0,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": -104,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "50"
+      },
+      "configMargin": {
+        "top": "24px",
+        "right": "32px",
+        "bottom": "16px",
+        "left": "48px",
+        "unit": "px",
+        "linked": false
+      }
+    },
+    {
+      "device": "tablet",
+      "behavior": "sticky",
+      "background": "container",
+      "atTop": {
+        "scroll": 0,
+        "maxScroll": 601,
+        "position": "sticky",
+        "scrolled": false,
+        "headerTop": 24,
+        "headerHeight": 76,
+        "containerTop": 24,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": 116,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgba(0, 0, 0, 0)"
+        },
+        "scrollCondition": "0"
+      },
+      "afterScroll": {
+        "scroll": 220,
+        "maxScroll": 601,
+        "position": "sticky",
+        "scrolled": true,
+        "headerTop": 0,
+        "headerHeight": 76,
+        "containerTop": 0,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": -104,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "50"
+      },
+      "configMargin": {
+        "top": "24px",
+        "right": "32px",
+        "bottom": "16px",
+        "left": "48px",
+        "unit": "px",
+        "linked": false
+      }
+    },
+    {
+      "device": "tablet",
+      "behavior": "stay",
+      "background": "container",
+      "atTop": {
+        "scroll": 0,
+        "maxScroll": 601,
+        "position": "relative",
+        "scrolled": false,
+        "headerTop": 24,
+        "headerHeight": 76,
+        "containerTop": 24,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": 116,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "0"
+      },
+      "afterScroll": {
+        "scroll": 220,
+        "maxScroll": 601,
+        "position": "relative",
+        "scrolled": false,
+        "headerTop": -196,
+        "headerHeight": 76,
+        "containerTop": -196,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": -104,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "50"
+      },
+      "configMargin": {
+        "top": "24px",
+        "right": "32px",
+        "bottom": "16px",
+        "left": "48px",
+        "unit": "px",
+        "linked": false
+      }
+    },
+    {
+      "device": "mobile",
+      "behavior": "fixed",
+      "background": "container",
+      "atTop": {
+        "scroll": 0,
+        "maxScroll": 922,
+        "position": "sticky",
+        "scrolled": false,
+        "headerTop": 24,
+        "headerHeight": 76,
+        "containerTop": 24,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": 116,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgba(0, 0, 0, 0)"
+        },
+        "scrollCondition": "0"
+      },
+      "afterScroll": {
+        "scroll": 220,
+        "maxScroll": 922,
+        "position": "sticky",
+        "scrolled": true,
+        "headerTop": 0,
+        "headerHeight": 76,
+        "containerTop": 0,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": -104,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "50"
+      },
+      "configMargin": {
+        "top": "24px",
+        "right": "32px",
+        "bottom": "16px",
+        "left": "48px",
+        "unit": "px",
+        "linked": false
+      }
+    },
+    {
+      "device": "mobile",
+      "behavior": "sticky",
+      "background": "container",
+      "atTop": {
+        "scroll": 0,
+        "maxScroll": 922,
+        "position": "sticky",
+        "scrolled": false,
+        "headerTop": 24,
+        "headerHeight": 76,
+        "containerTop": 24,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": 116,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgba(0, 0, 0, 0)"
+        },
+        "scrollCondition": "0"
+      },
+      "afterScroll": {
+        "scroll": 220,
+        "maxScroll": 922,
+        "position": "sticky",
+        "scrolled": true,
+        "headerTop": 0,
+        "headerHeight": 76,
+        "containerTop": 0,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": -104,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "50"
+      },
+      "configMargin": {
+        "top": "24px",
+        "right": "32px",
+        "bottom": "16px",
+        "left": "48px",
+        "unit": "px",
+        "linked": false
+      }
+    },
+    {
+      "device": "mobile",
+      "behavior": "stay",
+      "background": "container",
+      "atTop": {
+        "scroll": 0,
+        "maxScroll": 922,
+        "position": "relative",
+        "scrolled": false,
+        "headerTop": 24,
+        "headerHeight": 76,
+        "containerTop": 24,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": 116,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "0"
+      },
+      "afterScroll": {
+        "scroll": 220,
+        "maxScroll": 922,
+        "position": "relative",
+        "scrolled": false,
+        "headerTop": -196,
+        "headerHeight": 76,
+        "containerTop": -196,
+        "containerBottom": 0,
+        "containerLeft": 58,
+        "containerRight": 42,
+        "heroTop": -104,
+        "computed": {
+          "top": "24px",
+          "bottom": "16px",
+          "cssLeft": "48px",
+          "cssRight": "32px"
+        },
+        "backgrounds": {
+          "header": "rgba(0, 0, 0, 0)",
+          "container": "rgb(255, 255, 255)"
+        },
+        "scrollCondition": "50"
+      },
+      "configMargin": {
+        "top": "24px",
+        "right": "32px",
+        "bottom": "16px",
+        "left": "48px",
+        "unit": "px",
+        "linked": false
+      }
+    }
+  ],
+  "fullBackground": {
+    "atTop": {
+      "scroll": 0,
+      "maxScroll": 451,
+      "position": "sticky",
+      "scrolled": false,
+      "headerTop": 24,
+      "headerHeight": 76,
+      "containerTop": 24,
+      "containerBottom": 0,
+      "containerLeft": 62,
+      "containerRight": 46,
+      "heroTop": 116,
+      "computed": {
+        "top": "24px",
+        "bottom": "16px",
+        "cssLeft": "48px",
+        "cssRight": "32px"
+      },
+      "backgrounds": {
+        "header": "rgba(0, 0, 0, 0)",
+        "container": "rgba(0, 0, 0, 0)"
+      },
+      "scrollCondition": "0"
+    },
+    "afterScroll": {
+      "scroll": 220,
+      "maxScroll": 451,
+      "position": "sticky",
+      "scrolled": true,
+      "headerTop": 0,
+      "headerHeight": 76,
+      "containerTop": 0,
+      "containerBottom": 0,
+      "containerLeft": 62,
+      "containerRight": 46,
+      "heroTop": -104,
+      "computed": {
+        "top": "24px",
+        "bottom": "16px",
+        "cssLeft": "48px",
+        "cssRight": "32px"
+      },
+      "backgrounds": {
+        "header": "rgb(255, 255, 255)",
+        "container": "rgba(0, 0, 0, 0)"
+      },
+      "scrollCondition": "50"
+    }
+  },
+  "flowRootExperiment": {
+    "beforeOverrideTop": {
+      "scroll": 0,
+      "maxScroll": 451,
+      "position": "sticky",
+      "scrolled": false,
+      "headerTop": 24,
+      "headerHeight": 76,
+      "containerTop": 24,
+      "containerBottom": 0,
+      "containerLeft": 62,
+      "containerRight": 46,
+      "heroTop": 116,
+      "computed": {
+        "top": "24px",
+        "bottom": "16px",
+        "cssLeft": "48px",
+        "cssRight": "32px"
+      },
+      "backgrounds": {
+        "header": "rgba(0, 0, 0, 0)",
+        "container": "rgba(0, 0, 0, 0)"
+      },
+      "scrollCondition": "0"
+    },
+    "beforeOverrideScrolled": {
+      "scroll": 220,
+      "maxScroll": 451,
+      "position": "sticky",
+      "scrolled": true,
+      "headerTop": 0,
+      "headerHeight": 76,
+      "containerTop": 0,
+      "containerBottom": 0,
+      "containerLeft": 62,
+      "containerRight": 46,
+      "heroTop": -104,
+      "computed": {
+        "top": "24px",
+        "bottom": "16px",
+        "cssLeft": "48px",
+        "cssRight": "32px"
+      },
+      "backgrounds": {
+        "header": "rgba(0, 0, 0, 0)",
+        "container": "rgb(255, 255, 255)"
+      },
+      "scrollCondition": "50"
+    },
+    "afterOverrideTop": {
+      "scroll": 0,
+      "maxScroll": 451,
+      "position": "sticky",
+      "scrolled": false,
+      "headerTop": 0,
+      "headerHeight": 116,
+      "containerTop": 24,
+      "containerBottom": 16,
+      "containerLeft": 62,
+      "containerRight": 46,
+      "heroTop": 116,
+      "computed": {
+        "top": "24px",
+        "bottom": "16px",
+        "cssLeft": "48px",
+        "cssRight": "32px"
+      },
+      "backgrounds": {
+        "header": "rgba(0, 0, 0, 0)",
+        "container": "rgba(0, 0, 0, 0)"
+      },
+      "scrollCondition": "0"
+    },
+    "afterOverrideScrolled": {
+      "scroll": 220,
+      "maxScroll": 451,
+      "position": "sticky",
+      "scrolled": true,
+      "headerTop": 0,
+      "headerHeight": 116,
+      "containerTop": 24,
+      "containerBottom": 16,
+      "containerLeft": 62,
+      "containerRight": 46,
+      "heroTop": -104,
+      "computed": {
+        "top": "24px",
+        "bottom": "16px",
+        "cssLeft": "48px",
+        "cssRight": "32px"
+      },
+      "backgrounds": {
+        "header": "rgba(0, 0, 0, 0)",
+        "container": "rgb(255, 255, 255)"
+      },
+      "scrollCondition": "50"
+    }
+  },
+  "savesIntercepted": 0,
+  "errors": []
+}

@@ -1,0 +1,194 @@
+{
+  "run": "header-firefox-final",
+  "browser": "firefox 160.0.1",
+  "errors": [],
+  "pages": {
+    "fixed": {
+      "draftTop": {
+        "viewport": [
+          1440,
+          338
+        ],
+        "scroll": 0,
+        "after": false,
+        "mode": "fixed",
+        "headerTop": 0,
+        "boxTop": 16,
+        "width": 1116,
+        "x": 166,
+        "variables": [
+          "16px",
+          "28px",
+          "12px",
+          "36px"
+        ],
+        "margin": "16px",
+        "color": "rgb(255, 230, 154)",
+        "testScroll": false
+      },
+      "homeTop": {
+        "viewport": [
+          1440,
+          338
+        ],
+        "scroll": 0,
+        "after": false,
+        "mode": "fixed",
+        "headerTop": 0,
+        "boxTop": 16,
+        "width": 1116,
+        "x": 166,
+        "variables": [
+          "16px",
+          "28px",
+          "12px",
+          "36px"
+        ],
+        "margin": "16px",
+        "color": "rgb(255, 230, 154)",
+        "testScroll": false
+      },
+      "draftScrolled": {
+        "viewport": [
+          1440,
+          338
+        ],
+        "scroll": 90,
+        "after": true,
+        "mode": "fixed",
+        "headerTop": 0,
+        "boxTop": 6,
+        "width": 1148,
+        "x": 150,
+        "variables": [
+          "6px",
+          "12px",
+          "4px",
+          "20px"
+        ],
+        "margin": "6px",
+        "color": "rgb(25, 95, 50)",
+        "testScroll": false
+      },
+      "homeScrolled": {
+        "viewport": [
+          1440,
+          338
+        ],
+        "scroll": 90,
+        "after": true,
+        "mode": "fixed",
+        "headerTop": 0,
+        "boxTop": 6,
+        "width": 1148,
+        "x": 150,
+        "variables": [
+          "6px",
+          "12px",
+          "4px",
+          "20px"
+        ],
+        "margin": "6px",
+        "color": "rgb(25, 95, 50)",
+        "testScroll": false
+      },
+      "saveStatus": "Saved to database"
+    },
+    "sticky": {
+      "draftTop": {
+        "viewport": [
+          1440,
+          338
+        ],
+        "scroll": 0,
+        "after": false,
+        "mode": "sticky",
+        "headerTop": 12,
+        "boxTop": 32,
+        "width": 1116,
+        "x": 164,
+        "variables": [
+          "20px",
+          "30px",
+          "14px",
+          "34px"
+        ],
+        "margin": "20px",
+        "color": "rgb(170, 231, 255)",
+        "testScroll": false
+      },
+      "homeTop": {
+        "viewport": [
+          1440,
+          338
+        ],
+        "scroll": 0,
+        "after": false,
+        "mode": "sticky",
+        "headerTop": 12,
+        "boxTop": 32,
+        "width": 1116,
+        "x": 164,
+        "variables": [
+          "20px",
+          "30px",
+          "14px",
+          "34px"
+        ],
+        "margin": "20px",
+        "color": "rgb(170, 231, 255)",
+        "testScroll": false
+      },
+      "draftScrolled": {
+        "viewport": [
+          1440,
+          338
+        ],
+        "scroll": 90,
+        "after": true,
+        "mode": "sticky",
+        "headerTop": 12,
+        "boxTop": 20,
+        "width": 1142,
+        "x": 152,
+        "variables": [
+          "8px",
+          "16px",
+          "5px",
+          "22px"
+        ],
+        "margin": "8px",
+        "color": "rgb(101, 50, 169)",
+        "testScroll": false
+      },
+      "homeScrolled": {
+        "viewport": [
+          1440,
+          338
+        ],
+        "scroll": 90,
+        "after": true,
+        "mode": "sticky",
+        "headerTop": 12,
+        "boxTop": 20,
+        "width": 1142,
+        "x": 152,
+        "variables": [
+          "8px",
+          "16px",
+          "5px",
+          "22px"
+        ],
+        "margin": "8px",
+        "color": "rgb(101, 50, 169)",
+        "testScroll": false
+      },
+      "saveStatus": "Saved to database"
+    }
+  },
+  "differences": [],
+  "originalRow": "Original row verified, including config and timestamps.",
+  "passed": true,
+  "restored": "Original row verified, including config and timestamps.",
+  "restoredEditor": true
+}

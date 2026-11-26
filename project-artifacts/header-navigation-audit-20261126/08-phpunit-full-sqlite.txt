@@ -1,0 +1,75 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+...............................................................  63 / 869 (  7%)
+............................................................... 126 / 869 ( 14%)
+............[31;1mE[0m
+
+Time: 00:19.522, Memory: 104.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\Article\ArticleMinimalReadingListFilterTest::test_category_mode_select_and_button_list_are_mutually_exclusive
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\minimal-reading-list.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListFilterTest.php:40
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\header-navigation-audit-20261126\compiled-views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListFilterTest.php:40
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\header-navigation-audit-20261126\compiled-views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListFilterTest.php:40
+
+[37;41mERRORS![0m
+[37;41mTests: 139[0m[37;41m, Assertions: 598[0m[37;41m, Errors: 1[0m[37;41m.[0m

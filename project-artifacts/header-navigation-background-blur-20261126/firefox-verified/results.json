@@ -1,0 +1,383 @@
+{
+  "run": "firefox-verified",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {
+    "fixed": {
+      "mobile": false,
+      "saveStatus": "Saved to database",
+      "dbStatus": "Audit save verified.",
+      "prevTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 0,
+        "isAfter": false,
+        "animated": true,
+        "position": "fixed",
+        "headerBlur": "blur(7px)",
+        "containerBlur": "none",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(255, 255, 255, 0.6)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        "margins": [
+          "16px",
+          "0px"
+        ],
+        "box": [
+          16,
+          14,
+          1412,
+          76
+        ]
+      },
+      "prevScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 100,
+        "isAfter": true,
+        "animated": true,
+        "position": "fixed",
+        "headerBlur": "blur(21px)",
+        "containerBlur": "none",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(0, 22, 32, 0.533)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        "margins": [
+          "1px",
+          "1px"
+        ],
+        "box": [
+          1,
+          15,
+          1410,
+          76
+        ]
+      },
+      "homeTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 0,
+        "isAfter": false,
+        "animated": true,
+        "position": "fixed",
+        "headerBlur": "blur(7px)",
+        "containerBlur": "none",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(255, 255, 255, 0.6)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        "margins": [
+          "16px",
+          "0px"
+        ],
+        "box": [
+          16,
+          14,
+          1412,
+          76
+        ]
+      },
+      "homeScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 100,
+        "isAfter": true,
+        "animated": true,
+        "position": "fixed",
+        "headerBlur": "blur(21px)",
+        "containerBlur": "none",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(0, 22, 32, 0.533)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        "margins": [
+          "1px",
+          "1px"
+        ],
+        "box": [
+          1,
+          15,
+          1410,
+          76
+        ]
+      },
+      "homeBelowThreshold": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 24,
+        "isAfter": false,
+        "animated": true,
+        "position": "fixed",
+        "headerBlur": "blur(7px)",
+        "containerBlur": "none",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(255, 255, 255, 0.6)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        "margins": [
+          "16px",
+          "0px"
+        ],
+        "box": [
+          16,
+          14,
+          1412,
+          76
+        ]
+      }
+    },
+    "sticky": {
+      "mobile": false,
+      "saveStatus": "Saved to database",
+      "dbStatus": "Audit save verified.",
+      "prevTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 0,
+        "isAfter": false,
+        "animated": false,
+        "position": "sticky",
+        "headerBlur": "none",
+        "containerBlur": "blur(10px)",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(0, 0, 0, 0)",
+          "rgba(255, 255, 255, 0.6)"
+        ],
+        "margins": [
+          "16px",
+          "0px"
+        ],
+        "box": [
+          16,
+          14,
+          1412,
+          76
+        ]
+      },
+      "prevScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 100,
+        "isAfter": true,
+        "animated": false,
+        "position": "sticky",
+        "headerBlur": "none",
+        "containerBlur": "blur(20px)",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(0, 0, 0, 0)",
+          "rgba(255, 255, 255, 0.6)"
+        ],
+        "margins": [
+          "1px",
+          "1px"
+        ],
+        "box": [
+          1,
+          15,
+          1410,
+          76
+        ]
+      },
+      "homeTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 0,
+        "isAfter": false,
+        "animated": false,
+        "position": "sticky",
+        "headerBlur": "none",
+        "containerBlur": "blur(10px)",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(0, 0, 0, 0)",
+          "rgba(255, 255, 255, 0.6)"
+        ],
+        "margins": [
+          "16px",
+          "0px"
+        ],
+        "box": [
+          16,
+          14,
+          1412,
+          76
+        ]
+      },
+      "homeScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 100,
+        "isAfter": true,
+        "animated": false,
+        "position": "sticky",
+        "headerBlur": "none",
+        "containerBlur": "blur(20px)",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(0, 0, 0, 0)",
+          "rgba(255, 255, 255, 0.6)"
+        ],
+        "margins": [
+          "1px",
+          "1px"
+        ],
+        "box": [
+          1,
+          15,
+          1410,
+          76
+        ]
+      },
+      "homeBelowThreshold": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "scroll": 24,
+        "isAfter": false,
+        "animated": false,
+        "position": "sticky",
+        "headerBlur": "none",
+        "containerBlur": "blur(10px)",
+        "parentBlur": [
+          "none",
+          "none"
+        ],
+        "linkFilter": "none",
+        "background": [
+          "rgba(0, 0, 0, 0)",
+          "rgba(255, 255, 255, 0.6)"
+        ],
+        "margins": [
+          "16px",
+          "0px"
+        ],
+        "box": [
+          16,
+          14,
+          1412,
+          76
+        ]
+      }
+    }
+  },
+  "differences": [],
+  "originalRow": "Original row verified, including config and timestamps.",
+  "original": {
+    "before_scroll": {
+      "enabled": false,
+      "intensity": 12
+    },
+    "after_scroll": {
+      "enabled": false,
+      "intensity": 12
+    }
+  },
+  "questions": {
+    "topBar": {
+      "fixed": {
+        "bar": [
+          0,
+          80
+        ],
+        "header": [
+          0,
+          92
+        ],
+        "overlap": true
+      },
+      "sticky": {
+        "bar": [
+          0,
+          80
+        ],
+        "header": [
+          80,
+          172
+        ],
+        "overlap": false
+      },
+      "stay": {
+        "bar": [
+          0,
+          80
+        ],
+        "header": [
+          80,
+          172
+        ],
+        "overlap": false
+      }
+    },
+    "inactiveShowsBaseNavigation": true
+  },
+  "liveChangesBeforeSave": true,
+  "lastStep": "sticky measuring /home",
+  "failure": "Error: The homepage slider did not load\n    at waitFor (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-background-blur-20261126/verify-firefox-retry.mjs:91:11)\n    at async openHome (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-background-blur-20261126/verify-firefox-retry.mjs:152:5)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-background-blur-20261126/verify-firefox-retry.mjs:429:5",
+  "restored": "Original row verified, including config and timestamps.",
+  "restoredEditor": true,
+  "restoredHome": true
+}

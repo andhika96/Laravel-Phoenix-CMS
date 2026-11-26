@@ -1,0 +1,39 @@
+{
+  "run": "before-fix",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {
+    "fixed": {
+      "top": {
+        "background": "rgb(255, 255, 255)",
+        "painted": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "blur": "none",
+        "textFilter": "none",
+        "after": false,
+        "animated": true,
+        "scroll": 0
+      },
+      "after": {
+        "background": "rgb(255, 255, 255)",
+        "painted": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "blur": "blur(32px)",
+        "textFilter": "none",
+        "after": true,
+        "animated": true,
+        "scroll": 70
+      }
+    }
+  },
+  "differences": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected alpha 191, got 255 with rgb(255, 255, 255)\n    at checkSample (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-blur-appearance-20261126/verify-firefox.mjs:208:12)\n    at file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-blur-appearance-20261126/verify-firefox.mjs:258:5\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}

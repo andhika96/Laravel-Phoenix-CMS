@@ -1,0 +1,1228 @@
+{
+  "browser": "152.0.7977.8",
+  "baseline": {
+    "/home": {
+      "atTop": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 0,
+          "maxScroll": 552
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-transparent-start ph-fe-header-animated ph-fe-link-shape-default",
+        "position": "sticky",
+        "scrolled": false,
+        "top": 0,
+        "bottom": 92,
+        "containerTop": 8,
+        "innerTop": 8,
+        "innerBottom": 8,
+        "headerPaddingTop": "8px",
+        "containerLeft": 60,
+        "containerRight": 60,
+        "containerWidth": 1320,
+        "margins": [
+          "0px",
+          "60px",
+          "0px",
+          "60px"
+        ],
+        "marginVars": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgba(0, 0, 0, 0)",
+        "backdrop": "none",
+        "nextElement": null,
+        "nextTop": null,
+        "heading": null
+      },
+      "afterScroll": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 220,
+          "maxScroll": 552
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-transparent-start ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "sticky",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 92,
+        "containerTop": 8,
+        "innerTop": 8,
+        "innerBottom": 8,
+        "headerPaddingTop": "8px",
+        "containerLeft": 60,
+        "containerRight": 60,
+        "containerWidth": 1320,
+        "margins": [
+          "0px",
+          "60px",
+          "0px",
+          "60px"
+        ],
+        "marginVars": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(255, 255, 255)",
+        "backdrop": "blur(12px)",
+        "nextElement": null,
+        "nextTop": null,
+        "heading": null
+      }
+    },
+    "/article": {
+      "atTop": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 0,
+          "maxScroll": 609
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-transparent-start ph-fe-header-animated ph-fe-link-shape-default",
+        "position": "sticky",
+        "scrolled": false,
+        "top": 0,
+        "bottom": 92,
+        "containerTop": 8,
+        "innerTop": 8,
+        "innerBottom": 8,
+        "headerPaddingTop": "8px",
+        "containerLeft": 60,
+        "containerRight": 60,
+        "containerWidth": 1320,
+        "margins": [
+          "0px",
+          "60px",
+          "0px",
+          "60px"
+        ],
+        "marginVars": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgba(0, 0, 0, 0)",
+        "backdrop": "none",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": 92,
+        "heading": {
+          "top": 183,
+          "bottom": 214.3
+        }
+      },
+      "afterScroll": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 220,
+          "maxScroll": 609
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-transparent-start ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "sticky",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 92,
+        "containerTop": 8,
+        "innerTop": 8,
+        "innerBottom": 8,
+        "headerPaddingTop": "8px",
+        "containerLeft": 60,
+        "containerRight": 60,
+        "containerWidth": 1320,
+        "margins": [
+          "0px",
+          "60px",
+          "0px",
+          "60px"
+        ],
+        "marginVars": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(255, 255, 255)",
+        "backdrop": "blur(12px)",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -128,
+        "heading": {
+          "top": -37,
+          "bottom": -5.7
+        }
+      }
+    }
+  },
+  "variants": {
+    "stay": {
+      "atTop": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 0,
+          "maxScroll": 2565
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-stay ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg  ph-fe-header-animated ph-fe-link-shape-default",
+        "position": "relative",
+        "scrolled": false,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 8,
+        "containerRight": -8,
+        "containerWidth": 1440,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 8, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(170, 187, 204)",
+        "backdrop": "none",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": 148,
+        "heading": {
+          "top": 239,
+          "bottom": 270.3
+        }
+      },
+      "afterScroll": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 220,
+          "maxScroll": 2565
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-stay ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg  ph-fe-header-animated ph-fe-link-shape-default",
+        "position": "relative",
+        "scrolled": false,
+        "top": -220,
+        "bottom": -72,
+        "containerTop": -188,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 8,
+        "containerRight": -8,
+        "containerWidth": 1440,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 8, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(170, 187, 204)",
+        "backdrop": "none",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -72,
+        "heading": {
+          "top": 19,
+          "bottom": 50.3
+        }
+      }
+    },
+    "fixed": {
+      "atTop": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 0,
+          "maxScroll": 2417
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-fixed ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg  ph-fe-header-animated ph-fe-link-shape-default",
+        "position": "fixed",
+        "scrolled": false,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 8,
+        "containerRight": -8,
+        "containerWidth": 1440,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 8, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(170, 187, 204)",
+        "backdrop": "none",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": 0,
+        "heading": {
+          "top": 91,
+          "bottom": 122.3
+        }
+      },
+      "afterScroll": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 220,
+          "maxScroll": 2417
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-fixed ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "fixed",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 8,
+        "containerRight": -8,
+        "containerWidth": 1440,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 8, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(17, 34, 51)",
+        "backdrop": "blur(12px)",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -220,
+        "heading": {
+          "top": -129,
+          "bottom": -97.7
+        }
+      }
+    },
+    "sticky": {
+      "atTop": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 0,
+          "maxScroll": 2565
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg  ph-fe-header-animated ph-fe-link-shape-default",
+        "position": "sticky",
+        "scrolled": false,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 8,
+        "containerRight": -8,
+        "containerWidth": 1440,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 8, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(170, 187, 204)",
+        "backdrop": "none",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": 148,
+        "heading": {
+          "top": 239,
+          "bottom": 270.3
+        }
+      },
+      "afterScroll": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 220,
+          "maxScroll": 2565
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "sticky",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 8,
+        "containerRight": -8,
+        "containerWidth": 1440,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 8, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(17, 34, 51)",
+        "backdrop": "blur(12px)",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -72,
+        "heading": {
+          "top": 19,
+          "bottom": 50.3
+        }
+      }
+    }
+  },
+  "profiles": [
+    {
+      "name": "tablet",
+      "initial": {
+        "active": true,
+        "window": {
+          "width": 820,
+          "scroll": 0,
+          "maxScroll": 3016
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg  ph-fe-header-animated ph-fe-link-shape-default",
+        "position": "sticky",
+        "scrolled": false,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 0,
+        "containerRight": 0,
+        "containerWidth": 820,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "none",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(170, 187, 204)",
+        "backdrop": "none",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": 148,
+        "heading": {
+          "top": 217.3,
+          "bottom": 248.6
+        }
+      },
+      "scrolled": {
+        "active": true,
+        "window": {
+          "width": 820,
+          "scroll": 220,
+          "maxScroll": 3016
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "sticky",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 0,
+        "containerRight": 0,
+        "containerWidth": 820,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "none",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(17, 34, 51)",
+        "backdrop": "blur(12px)",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -72,
+        "heading": {
+          "top": -2.7,
+          "bottom": 28.6
+        }
+      },
+      "withMediaOnly": {
+        "active": true,
+        "window": {
+          "width": 820,
+          "scroll": 208,
+          "maxScroll": 3004
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "sticky",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 136,
+        "containerTop": 25,
+        "innerTop": 25,
+        "innerBottom": 19,
+        "headerPaddingTop": "8px",
+        "containerLeft": 0,
+        "containerRight": 0,
+        "containerWidth": 820,
+        "margins": [
+          "17px",
+          "0px",
+          "11px",
+          "0px"
+        ],
+        "marginVars": [
+          "17px",
+          "28px",
+          "11px",
+          "45px"
+        ],
+        "transform": "none",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(17, 34, 51)",
+        "backdrop": "blur(12px)",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -72,
+        "heading": {
+          "top": -2.7,
+          "bottom": 28.6
+        }
+      }
+    },
+    {
+      "name": "mobile",
+      "initial": {
+        "active": true,
+        "window": {
+          "width": 430,
+          "scroll": 0,
+          "maxScroll": 5847
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg  ph-fe-header-animated ph-fe-link-shape-default",
+        "position": "sticky",
+        "scrolled": false,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 0,
+        "containerRight": 0,
+        "containerWidth": 430,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "none",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(170, 187, 204)",
+        "backdrop": "none",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": 148,
+        "heading": {
+          "top": 207.8,
+          "bottom": 235.4
+        }
+      },
+      "scrolled": {
+        "active": true,
+        "window": {
+          "width": 430,
+          "scroll": 220,
+          "maxScroll": 5847
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "sticky",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 0,
+        "containerRight": 0,
+        "containerWidth": 430,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "none",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(17, 34, 51)",
+        "backdrop": "blur(12px)",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -72,
+        "heading": {
+          "top": -12.2,
+          "bottom": 15.4
+        }
+      },
+      "withMediaOnly": {
+        "active": true,
+        "window": {
+          "width": 430,
+          "scroll": 200,
+          "maxScroll": 5827
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "sticky",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 128,
+        "containerTop": 20,
+        "innerTop": 20,
+        "innerBottom": 16,
+        "headerPaddingTop": "8px",
+        "containerLeft": 0,
+        "containerRight": 0,
+        "containerWidth": 430,
+        "margins": [
+          "12px",
+          "0px",
+          "8px",
+          "0px"
+        ],
+        "marginVars": [
+          "12px",
+          "16px",
+          "8px",
+          "24px"
+        ],
+        "transform": "none",
+        "radius": "3px 4px 5px 6px",
+        "padding": "1px 2px 3px 4px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(17, 34, 51)",
+        "backdrop": "blur(12px)",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -72,
+        "heading": {
+          "top": -12.2,
+          "bottom": 15.4
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Real frontend article applies stored Sticky and after-scroll state",
+      "pass": true,
+      "actual": {
+        "atTop": {
+          "active": true,
+          "window": {
+            "width": 1440,
+            "scroll": 0,
+            "maxScroll": 609
+          },
+          "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-transparent-start ph-fe-header-animated ph-fe-link-shape-default",
+          "position": "sticky",
+          "scrolled": false,
+          "top": 0,
+          "bottom": 92,
+          "containerTop": 8,
+          "innerTop": 8,
+          "innerBottom": 8,
+          "headerPaddingTop": "8px",
+          "containerLeft": 60,
+          "containerRight": 60,
+          "containerWidth": 1320,
+          "margins": [
+            "0px",
+            "60px",
+            "0px",
+            "60px"
+          ],
+          "marginVars": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "radius": "18px",
+          "padding": "10px 24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "containerBackground": "rgba(0, 0, 0, 0)",
+          "backdrop": "none",
+          "nextElement": "ph-app-article-frontend",
+          "nextTop": 92,
+          "heading": {
+            "top": 183,
+            "bottom": 214.3
+          }
+        },
+        "afterScroll": {
+          "active": true,
+          "window": {
+            "width": 1440,
+            "scroll": 220,
+            "maxScroll": 609
+          },
+          "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-transparent-start ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+          "position": "sticky",
+          "scrolled": true,
+          "top": 0,
+          "bottom": 92,
+          "containerTop": 8,
+          "innerTop": 8,
+          "innerBottom": 8,
+          "headerPaddingTop": "8px",
+          "containerLeft": 60,
+          "containerRight": 60,
+          "containerWidth": 1320,
+          "margins": [
+            "0px",
+            "60px",
+            "0px",
+            "60px"
+          ],
+          "marginVars": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "radius": "18px",
+          "padding": "10px 24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "containerBackground": "rgb(255, 255, 255)",
+          "backdrop": "blur(12px)",
+          "nextElement": "ph-app-article-frontend",
+          "nextTop": -128,
+          "heading": {
+            "top": -37,
+            "bottom": -5.7
+          }
+        }
+      }
+    },
+    {
+      "name": "Frontend stay uses relative and expected scroll state",
+      "pass": true,
+      "actual": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 220,
+          "maxScroll": 2565
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-stay ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg  ph-fe-header-animated ph-fe-link-shape-default",
+        "position": "relative",
+        "scrolled": false,
+        "top": -220,
+        "bottom": -72,
+        "containerTop": -188,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 8,
+        "containerRight": -8,
+        "containerWidth": 1440,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 8, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(170, 187, 204)",
+        "backdrop": "none",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -72,
+        "heading": {
+          "top": 19,
+          "bottom": 50.3
+        }
+      }
+    },
+    {
+      "name": "Frontend stay keeps configured vertical margins",
+      "pass": true,
+      "actual": {
+        "before": 32,
+        "after": 32,
+        "bottom": 24
+      }
+    },
+    {
+      "name": "Frontend fixed uses fixed and expected scroll state",
+      "pass": true,
+      "actual": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 220,
+          "maxScroll": 2417
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-fixed ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "fixed",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 8,
+        "containerRight": -8,
+        "containerWidth": 1440,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 8, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(17, 34, 51)",
+        "backdrop": "blur(12px)",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -220,
+        "heading": {
+          "top": -129,
+          "bottom": -97.7
+        }
+      }
+    },
+    {
+      "name": "Frontend fixed keeps configured vertical margins",
+      "pass": true,
+      "actual": {
+        "before": 32,
+        "after": 32,
+        "bottom": 24
+      }
+    },
+    {
+      "name": "Frontend sticky uses sticky and expected scroll state",
+      "pass": true,
+      "actual": {
+        "active": true,
+        "window": {
+          "width": 1440,
+          "scroll": 220,
+          "maxScroll": 2565
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-animated ph-fe-link-shape-default is-scrolled",
+        "position": "sticky",
+        "scrolled": true,
+        "top": 0,
+        "bottom": 148,
+        "containerTop": 32,
+        "innerTop": 32,
+        "innerBottom": 24,
+        "headerPaddingTop": "8px",
+        "containerLeft": 8,
+        "containerRight": -8,
+        "containerWidth": 1440,
+        "margins": [
+          "24px",
+          "0px",
+          "16px",
+          "0px"
+        ],
+        "marginVars": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "transform": "matrix(1, 0, 0, 1, 8, 0)",
+        "radius": "18px",
+        "padding": "10px 24px",
+        "background": "rgba(0, 0, 0, 0)",
+        "containerBackground": "rgb(17, 34, 51)",
+        "backdrop": "blur(12px)",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": -72,
+        "heading": {
+          "top": 19,
+          "bottom": 50.3
+        }
+      }
+    },
+    {
+      "name": "Frontend sticky keeps configured vertical margins",
+      "pass": true,
+      "actual": {
+        "before": 32,
+        "after": 32,
+        "bottom": 24
+      }
+    },
+    {
+      "name": "Fixed header reserves the same initial space as Stay",
+      "pass": false,
+      "actual": {
+        "fixedHeaderBottom": 148,
+        "fixedContentTop": 0,
+        "stayContentTop": 148,
+        "fixedHeading": {
+          "top": 91,
+          "bottom": 122.3
+        },
+        "stayHeading": {
+          "top": 239,
+          "bottom": 270.3
+        }
+      }
+    },
+    {
+      "name": "Fluid frontend applies equal horizontal margins to both sides",
+      "pass": false,
+      "actual": {
+        "left": 0,
+        "right": 0,
+        "width": 1440,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      }
+    },
+    {
+      "name": "Fluid frontend applies asymmetric horizontal margins to both sides",
+      "pass": false,
+      "actual": {
+        "left": 8,
+        "right": -8
+      }
+    },
+    {
+      "name": "Frontend tablet picks the persisted device values over desktop inline variables",
+      "pass": false,
+      "actual": {
+        "expectedTop": "17px",
+        "before": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "withMediaOnly": [
+          "17px",
+          "28px",
+          "11px",
+          "45px"
+        ],
+        "radius": "18px",
+        "radiusMediaOnly": "18px",
+        "paddingMediaOnly": "10px 24px"
+      }
+    },
+    {
+      "name": "Frontend tablet applies horizontal margins",
+      "pass": false,
+      "actual": {
+        "left": 0,
+        "right": 0,
+        "transform": "none"
+      }
+    },
+    {
+      "name": "Frontend mobile picks the persisted device values over desktop inline variables",
+      "pass": false,
+      "actual": {
+        "expectedTop": "12px",
+        "before": [
+          "24px",
+          "32px",
+          "16px",
+          "48px"
+        ],
+        "withMediaOnly": [
+          "12px",
+          "16px",
+          "8px",
+          "24px"
+        ],
+        "radius": "18px",
+        "radiusMediaOnly": "3px 4px 5px 6px",
+        "paddingMediaOnly": "1px 2px 3px 4px"
+      }
+    },
+    {
+      "name": "Frontend mobile applies horizontal margins",
+      "pass": false,
+      "actual": {
+        "left": 0,
+        "right": 0,
+        "transform": "none"
+      }
+    },
+    {
+      "name": "Frontend recognizes any zero-alpha after-scroll color and removes blur",
+      "pass": false,
+      "actual": {
+        "backdrop": "blur(12px)",
+        "background": "rgba(17, 34, 51, 0)",
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-animated ph-fe-link-shape-default is-scrolled"
+      }
+    },
+    {
+      "name": "Frontend suppresses transparent start for Stay and animation off as in preview",
+      "pass": false,
+      "actual": {
+        "before": "rgba(0, 0, 0, 0)",
+        "after": "rgba(0, 0, 0, 0)",
+        "height": 568,
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-stay ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-transparent-start  ph-fe-link-shape-default"
+      }
+    },
+    {
+      "name": "Inactive setting renders the base frontend header",
+      "pass": true,
+      "actual": {
+        "active": false,
+        "window": {
+          "width": 1440,
+          "scroll": 0,
+          "maxScroll": 2474
+        },
+        "classes": "navbar navbar-expand-lg ph-header ph-fe-header bg-body-tertiary",
+        "position": "relative",
+        "scrolled": false,
+        "top": 0,
+        "bottom": 57,
+        "containerTop": 8,
+        "innerTop": 8,
+        "innerBottom": 9,
+        "headerPaddingTop": "8px",
+        "containerLeft": 60,
+        "containerRight": 60,
+        "containerWidth": 1320,
+        "margins": [
+          "0px",
+          "60px",
+          "0px",
+          "60px"
+        ],
+        "marginVars": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "transform": "none",
+        "radius": "0px",
+        "padding": "0px 12px",
+        "background": "rgb(248, 249, 250)",
+        "containerBackground": "rgba(0, 0, 0, 0)",
+        "backdrop": "none",
+        "nextElement": "ph-app-article-frontend",
+        "nextTop": 57,
+        "heading": {
+          "top": 148,
+          "bottom": 179.3
+        }
+      }
+    },
+    {
+      "name": "Frontend boxed layout, center logo split and Leaf Reverse are rendered",
+      "pass": true,
+      "actual": {
+        "brandCenter": 728,
+        "containerCenter": 728,
+        "splitBefore": 1,
+        "radius": "4px 20px",
+        "centerBlockedByLink": false
+      }
+    },
+    {
+      "name": "Current page link activates its color and shadow",
+      "pass": false,
+      "actual": {
+        "href": "/home",
+        "pathname": "/home",
+        "ariaCurrent": null,
+        "className": "nav-link ph-fe-link",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "Frontend Normal, Hover and Focus colors apply to the real menu link",
+      "pass": true,
+      "actual": {
+        "normal": {
+          "text": "rgb(39, 49, 66)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgba(0, 0, 0, 0)"
+        },
+        "hover": {
+          "text": "rgb(255, 255, 255)",
+          "background": "rgb(224, 29, 36)",
+          "border": "rgb(224, 29, 36)"
+        },
+        "focus": {
+          "text": "rgb(255, 255, 255)",
+          "background": "rgb(196, 18, 26)",
+          "border": "rgb(196, 18, 26)"
+        }
+      }
+    },
+    {
+      "name": "Frontend Bootstrap dropdown opens and closes",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Frontend Bootstrap dropdown closes with Escape",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Frontend Mega dropdown opens and closes",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Frontend Mega dropdown closes with Escape",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Public mobile hamburger opens navigation",
+      "pass": true,
+      "actual": null
+    }
+  ],
+  "errors": [
+    "Splide is not defined",
+    "Splide is not defined",
+    "Splide is not defined"
+  ]
+}

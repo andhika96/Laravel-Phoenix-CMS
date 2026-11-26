@@ -1,0 +1,155 @@
+{
+  "run": "slider-firefox-final",
+  "browser": "firefox 160.0.1",
+  "errors": [],
+  "pages": {
+    "trackpad": {
+      "before": {
+        "moves": 0,
+        "cancel": 0,
+        "end": 0,
+        "events": [],
+        "current": 0,
+        "trackHeight": 450,
+        "scroll": 0
+      },
+      "after": {
+        "moves": 2,
+        "cancel": 0,
+        "end": 2,
+        "events": [
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 12
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 30
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 48
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 45
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 40
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 37
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 31
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 25
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 22
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 19
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 16
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 13
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 11
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 9
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 7
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 6
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 5
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 4
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 3
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 3
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 2
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 2
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 1
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 1
+          },
+          {
+            "mode": 0,
+            "trusted": true,
+            "delta": 1
+          }
+        ],
+        "current": 2,
+        "trackHeight": 450,
+        "scroll": 0
+      }
+    }
+  },
+  "differences": [],
+  "failure": "AssertionError [ERR_ASSERTION]: trackpad slide moves\n\n2 !== 1\n\n    at stage (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-slider-20261126/verify-slider.mjs:161:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-slider-20261126/verify-slider.mjs:201:5"
+}

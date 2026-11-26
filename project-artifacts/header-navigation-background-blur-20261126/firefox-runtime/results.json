@@ -1,0 +1,61 @@
+{
+  "run": "firefox-runtime",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {},
+  "differences": [],
+  "originalRow": "Original row verified, including config and timestamps.",
+  "original": {
+    "before_scroll": {
+      "enabled": false,
+      "intensity": 12
+    },
+    "after_scroll": {
+      "enabled": false,
+      "intensity": 12
+    }
+  },
+  "questions": {
+    "topBar": {
+      "fixed": {
+        "bar": [
+          0,
+          80
+        ],
+        "header": [
+          0,
+          92
+        ],
+        "overlap": true
+      },
+      "sticky": {
+        "bar": [
+          0,
+          80
+        ],
+        "header": [
+          80,
+          172
+        ],
+        "overlap": false
+      },
+      "stay": {
+        "bar": [
+          0,
+          80
+        ],
+        "header": [
+          80,
+          172
+        ],
+        "overlap": false
+      }
+    },
+    "inactiveShowsBaseNavigation": true
+  },
+  "liveChangesBeforeSave": true,
+  "failure": "Error: script.evaluate timed out\n    at Timeout._onTimeout (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-background-blur-20261126/verify-firefox.mjs:71:20)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)",
+  "restored": "Original row verified, including config and timestamps.",
+  "restoredEditor": true,
+  "restoredHome": true
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Header Navigation · Sticky and Stay Preview</title>
+    <link rel="stylesheet" href="preview-content.css">
+    <link rel="stylesheet" href="preview.css">
+    <script src="preview.js" defer></script>
+</head>
+<body>
+    <header class="editor-topbar">
+        <h1>Header Navigation</h1>
+        <span>Interactive preview</span>
+    </header>
+
+    <main class="editor-workspace">
+        <aside class="inspector" aria-label="Header navigation settings">
+            <div class="inspector-tabs" role="tablist" aria-label="Header settings">
+                <button type="button" id="layout-tab" role="tab" aria-controls="layout-panel" aria-selected="true">Layout</button>
+                <button type="button" id="behavior-tab" role="tab" aria-controls="behavior-panel" aria-selected="false" tabindex="-1">Behavior</button>
+            </div>
+
+            <div class="inspector-body">
+                <section id="layout-panel" role="tabpanel" aria-labelledby="layout-tab">
+                    <h2 class="section-heading">Arrangement</h2>
+                    <label class="switch-row">
+                        <input id="background-follows-container" type="checkbox" role="switch" checked>
+                        <span>Background follows container</span>
+                    </label>
+                    <fieldset id="outer-settings" class="property-divider">
+                        <legend>Outer header background</legend>
+                        <div class="segmented">
+                            <label><input type="radio" name="outer" value="match" checked><span>Match first section</span></label>
+                            <label><input type="radio" name="outer" value="custom"><span>Custom color</span></label>
+                        </div>
+                        <div id="match-color-row" class="color-row">
+                            <span>First section color</span>
+                            <output id="match-color" class="color-value" aria-live="polite">
+                                <span id="match-swatch" class="color-swatch" aria-hidden="true"></span>
+                                <span id="match-hex">#152822</span>
+                            </output>
+                        </div>
+                        <label id="custom-color-row" class="color-row" hidden>
+                            <span>Outer color</span>
+                            <span class="color-value">
+                                <input type="color" id="custom-color" value="#000000">
+                                <output id="custom-hex" for="custom-color">#000000</output>
+                            </span>
+                        </label>
+                    </fieldset>
+                </section>
+
+                <section id="behavior-panel" role="tabpanel" aria-labelledby="behavior-tab" hidden>
+                    <h2 class="section-heading">Scroll behavior</h2>
+                    <fieldset>
+                        <legend class="visually-hidden">Scroll behavior</legend>
+                        <div class="segmented">
+                            <label><input type="radio" name="behavior" value="sticky" checked><span>Sticky</span></label>
+                            <label><input type="radio" name="behavior" value="stay"><span>Stay</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="property-divider">
+                        <legend>Header placement</legend>
+                        <div class="segmented">
+                            <label><input type="radio" name="placement" value="above" checked><span>Above content</span></label>
+                            <label><input type="radio" name="placement" value="overlay"><span>Overlay content</span></label>
+                        </div>
+                        <p id="placement-help" class="setting-help">The first section starts below the header.</p>
+                    </fieldset>
+                    <label id="sticky-offset-row" class="offset-row property-divider">
+                        <span>Sticky Offset</span>
+                        <span class="unit-field">
+                            <input id="sticky-offset" type="number" min="0" max="120" step="1" value="0">
+                            <span aria-hidden="true">px</span>
+                        </span>
+                    </label>
+                </section>
+            </div>
+        </aside>
+
+        <section class="preview-pane" aria-labelledby="preview-title">
+            <div class="preview-toolbar">
+                <div class="preview-copy">
+                    <h2 id="preview-title">Preview</h2>
+                    <p id="preview-size" aria-live="polite">Desktop · 1440px</p>
+                </div>
+                <div class="preview-tools">
+                    <div class="device-options" role="group" aria-label="Preview device">
+                        <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+                        <button type="button" data-device="tablet" aria-pressed="false">Tablet</button>
+                        <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
+                    </div>
+                    <details class="preview-options" id="preview-options">
+                        <summary>Preview options</summary>
+                        <div class="preview-options-panel">
+                            <label>First section
+                                <select id="first-section">
+                                    <option value="hero">Hero banner</option>
+                                    <option value="page">Page content</option>
+                                </select>
+                            </label>
+                            <label>Scroll position
+                                <select id="scroll-position">
+                                    <option value="top">Page top</option>
+                                    <option value="scrolled">After scroll</option>
+                                </select>
+                            </label>
+                            <button type="button" id="reset-preview">Reset scroll</button>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div id="preview-stage" class="preview-stage">
+                <div id="preview-viewport" class="preview-viewport" role="region" aria-label="Scrollable page preview" tabindex="0">
+                    <div id="preview-document" class="preview-document" data-behavior="sticky" data-placement="above" data-container="true" data-first-section="hero">
+                        <div class="outer-background" aria-hidden="true"></div>
+                        <header id="site-header" class="site-header">
+                            <div class="site-header-container">
+                                <span class="site-brand"><span class="site-mark" aria-hidden="true">PH</span> Phoenix CMS</span>
+                                <nav class="site-menu" aria-label="Sample navigation">
+                                    <span class="site-link is-active">Manage Articles</span>
+                                    <span class="site-link">Manage Cover Image</span>
+                                    <span class="site-link">File Manager</span>
+                                    <span class="site-link">About Us <span class="chevron" aria-hidden="true"></span></span>
+                                </nav>
+                                <span class="site-action">Get started</span>
+                            </div>
+                        </header>
+
+                        <div class="preview-content">
+                            <section id="preview-hero" class="header-preview-hero" aria-labelledby="hero-heading">
+                                <h2 id="hero-heading">Room for bigger ideas.</h2>
+                                <p>Clear navigation helps visitors find what they need. Preview your header changes on this sample page.</p>
+                            </section>
+
+                            <section class="header-preview-journal-section" aria-labelledby="preview-journal-heading">
+                                <div class="header-preview-journal">
+                                    <div class="header-preview-journal-intro">
+                                        <span class="header-preview-kicker">The journal</span>
+                                        <h2 id="preview-journal-heading">A little space for inspiration.</h2>
+                                        <p>Thoughtful ideas, fresh perspectives, and small details that make a difference.</p>
+                                    </div>
+
+                                    <article class="header-preview-feature">
+                                        <div>
+                                            <span class="header-preview-kicker">Featured story · 5 min read</span>
+                                            <h3>Good ideas need room to grow.</h3>
+                                            <p>A quieter pace can bring a clearer perspective. Sometimes the best place to begin is with a little less noise and a little more curiosity.</p>
+                                            <p>Take a moment to notice what matters. Leave space for the next possibility.</p>
+                                        </div>
+                                        <img src="assets/forest.jpg" alt="Sunlight filtering through a quiet green forest" width="560" height="240">
+                                    </article>
+
+                                    <section class="header-preview-notes" aria-labelledby="preview-notes-heading">
+                                        <h3 id="preview-notes-heading">Latest notes</h3>
+                                        <article class="header-preview-note">
+                                            <span class="header-preview-note-number" aria-hidden="true">01</span>
+                                            <div>
+                                                <h4>The beauty of keeping things simple</h4>
+                                                <p>Find clarity by giving the essentials a little more room.</p>
+                                            </div>
+                                            <span class="header-preview-note-meta">Design · 3 min read</span>
+                                        </article>
+                                        <article class="header-preview-note">
+                                            <span class="header-preview-note-number" aria-hidden="true">02</span>
+                                            <div>
+                                                <h4>Small details, lasting impressions</h4>
+                                                <p>A considered detail can make a clearer perspective.</p>
+                                            </div>
+                                            <span class="header-preview-note-meta">Perspective · 4 min read</span>
+                                        </article>
+                                        <article class="header-preview-note">
+                                            <span class="header-preview-note-number" aria-hidden="true">03</span>
+                                            <div>
+                                                <h4>A fresh perspective starts here</h4>
+                                                <p>Stay curious about familiar places and the possibilities ahead.</p>
+                                            </div>
+                                            <span class="header-preview-note-meta">Inspiration · 3 min read</span>
+                                        </article>
+                                    </section>
+
+                                    <footer class="header-preview-journal-footer">
+                                        <strong>Phoenix CMS</strong>
+                                        <span>Made for ideas worth sharing.</span>
+                                        <small>Sample preview content</small>
+                                    </footer>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

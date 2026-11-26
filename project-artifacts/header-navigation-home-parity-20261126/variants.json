@@ -1,0 +1,1982 @@
+{
+  "browser": "152.0.7977.8",
+  "connection": "sqlite::memory:",
+  "samples": [
+    {
+      "name": "fixed-saved-settings",
+      "addedSpace": false,
+      "previewTop": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 1007,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "0px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "afterScrollMargin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 0,
+          "gapInsideHeader": 0,
+          "boxBottom": 76,
+          "width": 1180,
+          "leftGutter": 130,
+          "rightGutter": 130,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeTop": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 144,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "0px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "afterScrollMargin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 8,
+          "gapInsideHeader": 8,
+          "boxBottom": 84,
+          "width": 1320,
+          "leftGutter": 60,
+          "rightGutter": 60,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      },
+      "previewAfter": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 1007,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "0px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "afterScrollMargin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 0,
+          "gapInsideHeader": 0,
+          "boxBottom": 76,
+          "width": 1180,
+          "leftGutter": 130,
+          "rightGutter": 130,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeAfter": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 144,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "0px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "afterScrollMargin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 8,
+          "gapInsideHeader": 8,
+          "boxBottom": 84,
+          "width": 1320,
+          "leftGutter": 60,
+          "rightGutter": 60,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgba(0, 0, 0, 0.3)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      }
+    },
+    {
+      "name": "fixed-inherit-px",
+      "addedSpace": false,
+      "previewTop": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 1035,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 16,
+          "gapInsideHeader": 16,
+          "boxBottom": 92,
+          "width": 1180,
+          "leftGutter": 134,
+          "rightGutter": 126,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeTop": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 172,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 24,
+          "gapInsideHeader": 24,
+          "boxBottom": 100,
+          "width": 1320,
+          "leftGutter": 64,
+          "rightGutter": 56,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      },
+      "previewAfter": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 1035,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 16,
+          "gapInsideHeader": 16,
+          "boxBottom": 92,
+          "width": 1180,
+          "leftGutter": 134,
+          "rightGutter": 126,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeAfter": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 172,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 24,
+          "gapInsideHeader": 24,
+          "boxBottom": 100,
+          "width": 1320,
+          "leftGutter": 64,
+          "rightGutter": 56,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgba(0, 0, 0, 0.3)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      }
+    },
+    {
+      "name": "fixed-custom-px",
+      "addedSpace": false,
+      "previewTop": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 1035,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "12px",
+        "customAfterScroll": true,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 16,
+          "gapInsideHeader": 16,
+          "boxBottom": 92,
+          "width": 1180,
+          "leftGutter": 134,
+          "rightGutter": 126,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeTop": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 172,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "12px",
+        "customAfterScroll": true,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 24,
+          "gapInsideHeader": 24,
+          "boxBottom": 100,
+          "width": 1320,
+          "leftGutter": 64,
+          "rightGutter": 56,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      },
+      "previewAfter": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 1017,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "12px",
+        "customAfterScroll": true,
+        "margin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "afterScrollMargin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 6,
+          "gapInsideHeader": 6,
+          "boxBottom": 82,
+          "width": 1180,
+          "leftGutter": 134,
+          "rightGutter": 126,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "6px",
+          "marginBottom": "4px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeAfter": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 154,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "fixed",
+        "stickyOffset": "12px",
+        "customAfterScroll": true,
+        "margin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "afterScrollMargin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 14,
+          "gapInsideHeader": 14,
+          "boxBottom": 90,
+          "width": 1320,
+          "leftGutter": 64,
+          "rightGutter": 56,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "6px",
+          "marginBottom": "4px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgba(0, 0, 0, 0.3)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      }
+    },
+    {
+      "name": "sticky-saved-settings",
+      "addedSpace": false,
+      "previewTop": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 1007,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "0px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "afterScrollMargin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 0,
+          "gapInsideHeader": 0,
+          "boxBottom": 76,
+          "width": 1180,
+          "leftGutter": 130,
+          "rightGutter": 130,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeTop": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 144,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "0px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "afterScrollMargin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 8,
+          "gapInsideHeader": 8,
+          "boxBottom": 84,
+          "width": 1320,
+          "leftGutter": 60,
+          "rightGutter": 60,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      },
+      "previewAfter": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 1007,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "0px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "afterScrollMargin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 0,
+          "gapInsideHeader": 0,
+          "boxBottom": 76,
+          "width": 1180,
+          "leftGutter": 130,
+          "rightGutter": 130,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeAfter": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 144,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "0px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "afterScrollMargin": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "geometry": {
+          "headerTop": 0,
+          "boxTop": 8,
+          "gapInsideHeader": 8,
+          "boxBottom": 84,
+          "width": 1320,
+          "leftGutter": 60,
+          "rightGutter": 60,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgba(0, 0, 0, 0.3)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      }
+    },
+    {
+      "name": "sticky-inherit-px",
+      "addedSpace": false,
+      "previewTop": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 1035,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 28,
+          "gapInsideHeader": 16,
+          "boxBottom": 104,
+          "width": 1180,
+          "leftGutter": 134,
+          "rightGutter": 126,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeTop": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 172,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 36,
+          "gapInsideHeader": 24,
+          "boxBottom": 112,
+          "width": 1320,
+          "leftGutter": 64,
+          "rightGutter": 56,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      },
+      "previewAfter": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 1035,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 28,
+          "gapInsideHeader": 16,
+          "boxBottom": 104,
+          "width": 1180,
+          "leftGutter": 134,
+          "rightGutter": 126,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeAfter": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 172,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 36,
+          "gapInsideHeader": 24,
+          "boxBottom": 112,
+          "width": 1320,
+          "leftGutter": 64,
+          "rightGutter": 56,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgba(0, 0, 0, 0.3)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      }
+    },
+    {
+      "name": "sticky-custom-px",
+      "addedSpace": false,
+      "previewTop": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 1035,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": true,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 28,
+          "gapInsideHeader": 16,
+          "boxBottom": 104,
+          "width": 1180,
+          "leftGutter": 134,
+          "rightGutter": 126,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeTop": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 172,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": true,
+        "margin": {
+          "top": "16px",
+          "right": "28px",
+          "bottom": "12px",
+          "left": "36px"
+        },
+        "afterScrollMargin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 36,
+          "gapInsideHeader": 24,
+          "boxBottom": 112,
+          "width": 1320,
+          "leftGutter": 64,
+          "rightGutter": 56,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "16px",
+          "marginBottom": "12px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      },
+      "previewAfter": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 1017,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": true,
+        "margin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "afterScrollMargin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 18,
+          "gapInsideHeader": 6,
+          "boxBottom": 94,
+          "width": 1180,
+          "leftGutter": 134,
+          "rightGutter": 126,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "6px",
+          "marginBottom": "4px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeAfter": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 154,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": true,
+        "margin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "afterScrollMargin": {
+          "top": "6px",
+          "right": "12px",
+          "bottom": "4px",
+          "left": "20px"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 26,
+          "gapInsideHeader": 14,
+          "boxBottom": 102,
+          "width": 1320,
+          "leftGutter": 64,
+          "rightGutter": 56,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "6px",
+          "marginBottom": "4px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgba(0, 0, 0, 0.3)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      }
+    },
+    {
+      "name": "sticky-inherit-em",
+      "addedSpace": false,
+      "previewTop": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 1033,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "1em",
+          "right": "2em",
+          "bottom": "1em",
+          "left": "2em"
+        },
+        "afterScrollMargin": {
+          "top": "1em",
+          "right": "2em",
+          "bottom": "1em",
+          "left": "2em"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 25,
+          "gapInsideHeader": 13,
+          "boxBottom": 101,
+          "width": 1180,
+          "leftGutter": 130,
+          "rightGutter": 130,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "13px",
+          "marginBottom": "13px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeTop": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 0,
+          "max": 176,
+          "after": false,
+          "animated": false
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "1em",
+          "right": "2em",
+          "bottom": "1em",
+          "left": "2em"
+        },
+        "afterScrollMargin": {
+          "top": "1em",
+          "right": "2em",
+          "bottom": "1em",
+          "left": "2em"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 36,
+          "gapInsideHeader": 24,
+          "boxBottom": 112,
+          "width": 1320,
+          "leftGutter": 60,
+          "rightGutter": 60,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "16px",
+          "marginBottom": "16px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgba(0, 0, 0, 0)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(255, 255, 255)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      },
+      "previewAfter": {
+        "path": "/awesome_admin/header-navigation/preview-page",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 1033,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "1em",
+          "right": "2em",
+          "bottom": "1em",
+          "left": "2em"
+        },
+        "afterScrollMargin": {
+          "top": "1em",
+          "right": "2em",
+          "bottom": "1em",
+          "left": "2em"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 25,
+          "gapInsideHeader": 13,
+          "boxBottom": 101,
+          "width": 1180,
+          "leftGutter": 130,
+          "rightGutter": 130,
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "13px",
+          "marginBottom": "13px",
+          "maxWidth": "none",
+          "fontSize": "13px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(21, 40, 34)",
+          "bodyImage": "forest",
+          "normal": {
+            "link": "Manage Cover Image",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Manage Articles"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgb(21, 40, 34)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "PH Phoenix CMS"
+        }
+      },
+      "homeAfter": {
+        "path": "/home",
+        "viewport": {
+          "width": 1440,
+          "height": 398,
+          "clientWidth": 1440
+        },
+        "scroll": {
+          "y": 120,
+          "max": 176,
+          "after": true,
+          "animated": true
+        },
+        "active": true,
+        "mode": "sticky",
+        "stickyOffset": "12px",
+        "customAfterScroll": false,
+        "margin": {
+          "top": "1em",
+          "right": "2em",
+          "bottom": "1em",
+          "left": "2em"
+        },
+        "afterScrollMargin": {
+          "top": "1em",
+          "right": "2em",
+          "bottom": "1em",
+          "left": "2em"
+        },
+        "geometry": {
+          "headerTop": 12,
+          "boxTop": 36,
+          "gapInsideHeader": 24,
+          "boxBottom": 112,
+          "width": 1320,
+          "leftGutter": 60,
+          "rightGutter": 60,
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "marginTop": "16px",
+          "marginBottom": "16px",
+          "maxWidth": "1320px",
+          "fontSize": "16px",
+          "containerClass": "container ph-fe-header-container"
+        },
+        "colors": {
+          "header": "rgba(0, 0, 0, 0)",
+          "box": "rgb(255, 255, 255)",
+          "body": "rgb(255, 255, 255)",
+          "bodyImage": "none",
+          "normal": {
+            "link": "Plain menu",
+            "color": "rgb(39, 49, 66)"
+          },
+          "normalToken": "#273142",
+          "transparentToken": "#ffffff",
+          "active": [
+            "Home"
+          ],
+          "hitBackgrounds": [
+            "rgba(0, 0, 0, 0)",
+            "rgb(255, 255, 255)",
+            "rgba(0, 0, 0, 0.3)"
+          ]
+        },
+        "samples": {
+          "topBar": false,
+          "brand": "Phoenix QA"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "saveRequests": 0
+}

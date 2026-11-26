@@ -1,0 +1,223 @@
+{
+  "pixels": [
+    {
+      "device": "desktop",
+      "width": 1440,
+      "height": 898,
+      "equal": false,
+      "previewHash": "cd74bc8cfd7fd289a3d80ebc43c416b13398561e194bdfa9b644e1cd5581ffe1",
+      "publicHash": "e75b88b6a18bb702ec5fcdfa99a2cfc89c24d6e44f8741e3335fa9ecdc5d13af",
+      "sharedStyle": "https://laravel-13-phoenix.aruna/assets/css/frontend/frontend-menu-dropdown.css"
+    },
+    {
+      "device": "tablet",
+      "width": 820,
+      "height": 898,
+      "equal": false,
+      "previewHash": "58c8d8d282bc28a4bce6776c7bcbc810ac74e8b2257e429c9ee9dfe1b9c19a5f",
+      "publicHash": "574681589a63a5d1011a4df5322e554e2584beb463fe6155f93a4c510a8330b6",
+      "sharedStyle": "https://laravel-13-phoenix.aruna/assets/css/frontend/frontend-menu-dropdown.css"
+    },
+    {
+      "device": "mobile",
+      "width": 430,
+      "height": 898,
+      "equal": false,
+      "previewHash": "447b6ba90acdf31aefb38f32dadc886dc4411ad5ca176b7e78185f983f6a7e95",
+      "publicHash": "1e6f1ab1a24665ad7dabe441fb9165c8e2ff1811ffeb681fdcd2d6d73451da33",
+      "sharedStyle": "https://laravel-13-phoenix.aruna/assets/css/frontend/frontend-menu-dropdown.css"
+    }
+  ],
+  "checks": {
+    "restoredForestJournal": true,
+    "devices": 3,
+    "layoutAndSizing": true,
+    "arrangements": [
+      {
+        "logo": "left",
+        "menu": "left",
+        "brandLeft": 24,
+        "brandRight": 195.75,
+        "intersections": [],
+        "menuLeft": 211.75,
+        "menuRight": 903.765625
+      },
+      {
+        "logo": "left",
+        "menu": "center",
+        "brandLeft": 24,
+        "brandRight": 195.75,
+        "intersections": [],
+        "menuLeft": 467.859375,
+        "menuRight": 1159.875
+      },
+      {
+        "logo": "left",
+        "menu": "right",
+        "brandLeft": 24,
+        "brandRight": 195.75,
+        "intersections": [],
+        "menuLeft": 723.984375,
+        "menuRight": 1416
+      },
+      {
+        "logo": "center",
+        "menu": "left",
+        "brandLeft": 634.125,
+        "brandRight": 805.875,
+        "intersections": [],
+        "menuLeft": 24,
+        "menuRight": 167.125
+      },
+      {
+        "logo": "center",
+        "menu": "center",
+        "brandLeft": 634.125,
+        "brandRight": 805.875,
+        "intersections": [],
+        "menuLeft": 24,
+        "menuRight": 1416
+      },
+      {
+        "logo": "center",
+        "menu": "right",
+        "brandLeft": 634.125,
+        "brandRight": 805.875,
+        "intersections": [],
+        "menuLeft": 871.109375,
+        "menuRight": 1416
+      },
+      {
+        "logo": "right",
+        "menu": "left",
+        "brandLeft": 1244.25,
+        "brandRight": 1416,
+        "intersections": [],
+        "menuLeft": 24,
+        "menuRight": 716.015625
+      },
+      {
+        "logo": "right",
+        "menu": "center",
+        "brandLeft": 1244.25,
+        "brandRight": 1416,
+        "intersections": [],
+        "menuLeft": 280.109375,
+        "menuRight": 972.125
+      },
+      {
+        "logo": "right",
+        "menu": "right",
+        "brandLeft": 1244.25,
+        "brandRight": 1416,
+        "intersections": [],
+        "menuLeft": 536.234375,
+        "menuRight": 1228.25
+      }
+    ],
+    "activeSample": true,
+    "dropdownAndLiveColor": true,
+    "afterScroll": {
+      "viewport": [
+        1440,
+        898
+      ],
+      "y": 160,
+      "position": "sticky",
+      "name": "LaraPhoenix CMS",
+      "classes": [
+        "is-after-scroll",
+        "navbar",
+        "navbar-expand-lg",
+        "ph-fe-header",
+        "ph-fe-header-configured",
+        "ph-fe-header-inner-bg",
+        "ph-fe-header-position-sticky",
+        "ph-fe-layout-logo-left",
+        "ph-fe-layout-menu-left",
+        "ph-fe-link-leaf-reverse",
+        "ph-fe-link-shape-leaf",
+        "ph-header"
+      ],
+      "links": [
+        [
+          "Manage Articles",
+          "https://laravel-13-phoenix.aruna/manage_article",
+          "page"
+        ],
+        [
+          "Manage Cover Image",
+          "https://laravel-13-phoenix.aruna/manage_coverimage",
+          null
+        ],
+        [
+          "File Manager",
+          "https://laravel-13-phoenix.aruna/filemanager",
+          null
+        ],
+        [
+          "About Us",
+          "#",
+          null
+        ]
+      ],
+      "geometry": [
+        12,
+        1440,
+        118,
+        1440,
+        96
+      ],
+      "margin": [
+        "6px",
+        "0px"
+      ],
+      "radius": "14px",
+      "padding": "12px 24px 10px",
+      "colors": [
+        "rgba(0, 0, 0, 0)",
+        "rgb(21, 58, 88)"
+      ],
+      "sheet": "https://laravel-13-phoenix.aruna/assets/css/frontend/frontend-menu-dropdown.css"
+    },
+    "topBarSimulation": true,
+    "transparentAndScrolledAppearance": true,
+    "stayAndRestoreSticky": true,
+    "responsiveDraft": true,
+    "activation": true,
+    "databaseUnchangedBeforeSave": true
+  },
+  "draftStatus": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "errors": [],
+  "interceptedSaves": 1
+}

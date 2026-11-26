@@ -32,6 +32,12 @@ yarn-error.log
 /graphify-out/cache
 /project-artifacts/backups/
 
+# Temporary browser profiles and downloaded QA browser runtimes
+/project-artifacts/**/firefox-profile-*/
+/project-artifacts/**/browser-runtime/*/portable/
+/project-artifacts/**/browser-runtime/uc/UCWinIntl_*.exe
+/project-artifacts/**/browser-runtime/webkit-*/
+
 **/caddy
 frankenphp
 frankenphp-worker.php

@@ -1,0 +1,8 @@
+{
+  "run": "firefox",
+  "browser": null,
+  "errors": [],
+  "pages": {},
+  "differences": [],
+  "failure": "Error: Firefox BiDi endpoint was not ready\n    at Timeout._onTimeout (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-home-hero-overlay-20261126/verify-firefox.mjs:31:49)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)"
+}

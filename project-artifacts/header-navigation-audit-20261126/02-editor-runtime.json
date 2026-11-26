@@ -1,0 +1,635 @@
+{
+  "browser": "152.0.7977.8",
+  "checks": [
+    {
+      "name": "Load real menu labels and dropdown indicators",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "items": 4
+      }
+    },
+    {
+      "name": "Device changes do not mark settings dirty",
+      "pass": true,
+      "actual": [
+        "Ready",
+        "Ready"
+      ]
+    },
+    {
+      "name": "Arrow navigation changes inspector tab",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Layout left logo / left menu",
+      "pass": true,
+      "actual": {
+        "classes": "header-inner layout-left",
+        "layout": {
+          "logo_position": "left",
+          "menu_position": "left",
+          "container": "container",
+          "background_follows_container": true,
+          "logo_between_menu": false
+        }
+      }
+    },
+    {
+      "name": "Layout left logo / center menu",
+      "pass": true,
+      "actual": {
+        "classes": "header-inner layout-menu-center",
+        "layout": {
+          "logo_position": "left",
+          "menu_position": "center",
+          "container": "container",
+          "background_follows_container": true,
+          "logo_between_menu": false
+        }
+      }
+    },
+    {
+      "name": "Layout left logo / right menu",
+      "pass": true,
+      "actual": {
+        "classes": "header-inner layout-right",
+        "layout": {
+          "logo_position": "left",
+          "menu_position": "right",
+          "container": "container",
+          "background_follows_container": true,
+          "logo_between_menu": false
+        }
+      }
+    },
+    {
+      "name": "Layout center logo / left menu",
+      "pass": true,
+      "actual": {
+        "classes": "header-inner layout-logo-center-menu-left",
+        "layout": {
+          "logo_position": "center",
+          "menu_position": "left",
+          "container": "container",
+          "background_follows_container": true,
+          "logo_between_menu": false
+        }
+      }
+    },
+    {
+      "name": "Layout center logo / center menu",
+      "pass": true,
+      "actual": {
+        "classes": "header-inner layout-center",
+        "layout": {
+          "logo_position": "center",
+          "menu_position": "center",
+          "container": "container",
+          "background_follows_container": true,
+          "logo_between_menu": true,
+          "left_menu_count": 2,
+          "right_menu_count": 2
+        }
+      }
+    },
+    {
+      "name": "Layout center logo / right menu",
+      "pass": true,
+      "actual": {
+        "classes": "header-inner layout-logo-center-menu-right",
+        "layout": {
+          "logo_position": "center",
+          "menu_position": "right",
+          "container": "container",
+          "background_follows_container": true,
+          "logo_between_menu": false
+        }
+      }
+    },
+    {
+      "name": "Layout right logo / left menu",
+      "pass": true,
+      "actual": {
+        "classes": "header-inner layout-left",
+        "layout": {
+          "logo_position": "right",
+          "menu_position": "left",
+          "container": "container",
+          "background_follows_container": true,
+          "logo_between_menu": false
+        }
+      }
+    },
+    {
+      "name": "Layout right logo / center menu",
+      "pass": true,
+      "actual": {
+        "classes": "header-inner layout-menu-center",
+        "layout": {
+          "logo_position": "right",
+          "menu_position": "center",
+          "container": "container",
+          "background_follows_container": true,
+          "logo_between_menu": false
+        }
+      }
+    },
+    {
+      "name": "Layout right logo / right menu",
+      "pass": true,
+      "actual": {
+        "classes": "header-inner layout-right",
+        "layout": {
+          "logo_position": "right",
+          "menu_position": "right",
+          "container": "container",
+          "background_follows_container": true,
+          "logo_between_menu": false
+        }
+      }
+    },
+    {
+      "name": "Container and Fluid change preview width",
+      "pass": true,
+      "actual": {
+        "boxed": {
+          "width": "1180px"
+        },
+        "fluid": {
+          "width": "1412px"
+        }
+      }
+    },
+    {
+      "name": "Background follows container toggle changes paint target",
+      "pass": true,
+      "actual": {
+        "innerBg": {
+          "background-color": "rgb(255, 255, 255)"
+        },
+        "outerBg": {
+          "background-color": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    {
+      "name": "Height plus/minus updates the preview and input",
+      "pass": true,
+      "actual": {
+        "stepInputs": 21,
+        "px": {
+          "min-height": "92px"
+        }
+      }
+    },
+    {
+      "name": "Height 6rem is accepted and applied in preview",
+      "pass": true,
+      "actual": {
+        "min-height": "96px"
+      }
+    },
+    {
+      "name": "headerRadius link, stepper, unit, device profiles and live CSS",
+      "pass": true,
+      "actual": {
+        "linked": [
+          "10",
+          "10",
+          "10",
+          "10"
+        ],
+        "desktopStyle": {
+          "border-radius": "13px 14px 15px 16px"
+        },
+        "desktop": {
+          "top": "13px",
+          "right": "14px",
+          "bottom": "15px",
+          "left": "16px",
+          "unit": "px",
+          "linked": false
+        },
+        "tablet": {
+          "top": "2em",
+          "right": "2em",
+          "bottom": "2em",
+          "left": "2em",
+          "unit": "em",
+          "linked": true
+        },
+        "mobile": {
+          "top": "3pt",
+          "right": "3pt",
+          "bottom": "3pt",
+          "left": "3pt",
+          "unit": "pt",
+          "linked": true
+        },
+        "restored": [
+          "13",
+          "14",
+          "15",
+          "16"
+        ]
+      }
+    },
+    {
+      "name": "headerPadding link, stepper, unit, device profiles and live CSS",
+      "pass": true,
+      "actual": {
+        "linked": [
+          "10",
+          "10",
+          "10",
+          "10"
+        ],
+        "desktopStyle": {
+          "padding": "13px 14px 15px 16px"
+        },
+        "desktop": {
+          "top": "13px",
+          "right": "14px",
+          "bottom": "15px",
+          "left": "16px",
+          "unit": "px",
+          "linked": false
+        },
+        "tablet": {
+          "top": "2em",
+          "right": "24em",
+          "bottom": "10em",
+          "left": "24em",
+          "unit": "em",
+          "linked": false
+        },
+        "mobile": {
+          "top": "3pt",
+          "right": "24pt",
+          "bottom": "10pt",
+          "left": "24pt",
+          "unit": "pt",
+          "linked": false
+        },
+        "restored": [
+          "13",
+          "14",
+          "15",
+          "16"
+        ]
+      }
+    },
+    {
+      "name": "navRadius link, stepper, unit, device profiles and live CSS",
+      "pass": true,
+      "actual": {
+        "linked": [
+          "10",
+          "10",
+          "10",
+          "10"
+        ],
+        "desktopStyle": {
+          "border-radius": "13px 14px 15px 16px"
+        },
+        "desktop": {
+          "top": "13px",
+          "right": "14px",
+          "bottom": "15px",
+          "left": "16px",
+          "unit": "px",
+          "linked": false
+        },
+        "tablet": {
+          "top": "2em",
+          "right": "2em",
+          "bottom": "2em",
+          "left": "2em",
+          "unit": "em",
+          "linked": true
+        },
+        "mobile": {
+          "top": "3pt",
+          "right": "3pt",
+          "bottom": "3pt",
+          "left": "3pt",
+          "unit": "pt",
+          "linked": true
+        },
+        "restored": [
+          "13",
+          "14",
+          "15",
+          "16"
+        ]
+      }
+    },
+    {
+      "name": "containerMargin link, stepper, unit, device profiles and live CSS",
+      "pass": true,
+      "actual": {
+        "linked": [
+          "10",
+          "10",
+          "10",
+          "10"
+        ],
+        "desktopStyle": {
+          "margin-top": "13px"
+        },
+        "desktop": {
+          "top": "13px",
+          "right": "14px",
+          "bottom": "15px",
+          "left": "16px",
+          "unit": "px",
+          "linked": false
+        },
+        "tablet": {
+          "top": "2em",
+          "right": "2em",
+          "bottom": "2em",
+          "left": "2em",
+          "unit": "em",
+          "linked": true
+        },
+        "mobile": {
+          "top": "3pt",
+          "right": "3pt",
+          "bottom": "3pt",
+          "left": "3pt",
+          "unit": "pt",
+          "linked": true
+        },
+        "restored": [
+          "13",
+          "14",
+          "15",
+          "16"
+        ]
+      }
+    },
+    {
+      "name": "Leaf Forward and Reverse apply distinct presets and restore Default",
+      "pass": true,
+      "actual": {
+        "forward": {
+          "border-radius": "0px 28px"
+        },
+        "reverse": {
+          "border-radius": "28px 0px"
+        },
+        "restoredDefault": {
+          "border-radius": "13px 14px 15px 16px"
+        }
+      }
+    },
+    {
+      "name": "Header background, text and normal link text render",
+      "pass": true,
+      "actual": {
+        "header": {
+          "background-color": "rgb(18, 52, 86)"
+        },
+        "logo": {
+          "color": "rgb(33, 52, 86)"
+        },
+        "link": {
+          "color": "rgb(49, 69, 103)"
+        }
+      }
+    },
+    {
+      "name": "Color picker opens when the visible swatch is clicked",
+      "pass": true,
+      "actual": {
+        "pointerTarget": "INPUT",
+        "keyboardOpens": true
+      }
+    },
+    {
+      "name": "Menu active renders its selected colors and linked/unlinked border",
+      "pass": true,
+      "actual": {
+        "linked": {
+          "disabled": true,
+          "color": "#223344"
+        },
+        "result": {
+          "background-color": "rgb(34, 51, 68)",
+          "border-top-color": "rgb(134, 18, 52)"
+        }
+      }
+    },
+    {
+      "name": "Menu hover renders its selected colors and linked/unlinked border",
+      "pass": true,
+      "actual": {
+        "linked": {
+          "disabled": true,
+          "color": "#335577"
+        },
+        "result": {
+          "background-color": "rgb(51, 85, 119)",
+          "border-top-color": "rgb(134, 18, 52)"
+        }
+      }
+    },
+    {
+      "name": "Menu focus renders its selected colors and linked/unlinked border",
+      "pass": true,
+      "actual": {
+        "linked": {
+          "disabled": true,
+          "color": "#446688"
+        },
+        "result": {
+          "background-color": "rgb(68, 102, 136)",
+          "border-top-color": "rgb(134, 18, 52)"
+        }
+      }
+    },
+    {
+      "name": "Shadow position, blur, spread, color and inset apply to the active link only",
+      "pass": true,
+      "actual": {
+        "activeShadow": {
+          "box-shadow": "rgba(18, 52, 86, 0.5) 2px 3px 8px 1px inset"
+        },
+        "inactiveShadow": {
+          "box-shadow": "none"
+        }
+      }
+    },
+    {
+      "name": "Disabling shadow clears active effect",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Stay disables animation and transparency controls",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Transparent Auto sets readable white header text and hides custom inputs",
+      "pass": true,
+      "actual": {
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "Transparent Custom stores all four colors and applies them before scroll",
+      "pass": true,
+      "actual": {
+        "custom": {
+          "mode": "custom",
+          "header_text": "#bbccee",
+          "link": "#bbccee",
+          "hover": "#ef0102",
+          "hover_text": "#ffffff",
+          "hover_border": "#ef0102",
+          "focus": "#8cd111",
+          "focus_text": "#101828",
+          "focus_border": "#8cd111",
+          "active": "#5010a0",
+          "active_text": "#ffffff",
+          "active_border": "#5010a0"
+        },
+        "customLogo": {
+          "color": "rgb(187, 204, 238)"
+        },
+        "customActive": {
+          "background-color": "rgb(80, 16, 160)"
+        }
+      }
+    },
+    {
+      "name": "After scroll preview applies after-scroll color",
+      "pass": true,
+      "actual": {
+        "background-color": "rgb(52, 86, 120)"
+      }
+    },
+    {
+      "name": "Reset returns scroll and state to Page top",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Escape closes Preview options",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Physical wheel reaches after-scroll state",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Zero-alpha after-scroll color also removes header shadow",
+      "pass": true,
+      "actual": {
+        "background-color": "rgba(17, 34, 51, 0)",
+        "box-shadow": "none"
+      }
+    },
+    {
+      "name": "Transparent after-scroll color preserves regular top-state shadow",
+      "pass": true,
+      "actual": {
+        "box-shadow": "rgba(16, 24, 40, 0.1) 0px 14px 34px 0px"
+      }
+    },
+    {
+      "name": "Disabling scroll animation disables transparency in editor",
+      "pass": true,
+      "actual": {
+        "position": "sticky",
+        "transparent_before_scroll": true,
+        "transparent_color_mode": "custom",
+        "animate_on_scroll": false,
+        "uses_scrolled_background": false
+      }
+    },
+    {
+      "name": "Desktop dropdown can preview submenu content",
+      "pass": true,
+      "actual": {
+        "arrows": 1,
+        "children": 2
+      }
+    },
+    {
+      "name": "Escape closes the desktop preview dropdown",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Mobile hamburger opens the preview navigation",
+      "pass": true,
+      "actual": {
+        "expanded": "true",
+        "visibleMenus": 1
+      }
+    },
+    {
+      "name": "Split center layout renders a mobile hamburger",
+      "pass": true,
+      "actual": {
+        "visible": true
+      }
+    },
+    {
+      "name": "Configuration accordion exposes current JSON",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Save handles failure and re-enables save",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Dirty Cancel opens confirmation",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Keep editing retains changes",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Dirty Back to CMS opens same confirmation",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Save success posts complete configuration and activation state",
+      "pass": true,
+      "actual": {
+        "interceptedRequests": 2,
+        "sentActive": false
+      }
+    },
+    {
+      "name": "Clean Cancel returns to Awesome Admin after successful Save",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Leave without saving returns to Awesome Admin without additional POST",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "name": "Real editor activation matches original after both intercepted saves",
+      "pass": true,
+      "actual": null
+    }
+  ],
+  "errors": []
+}

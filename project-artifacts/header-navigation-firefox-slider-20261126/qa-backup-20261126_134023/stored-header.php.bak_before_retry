@@ -1,0 +1,53 @@
+<?php
+
+use App\Support\FrontendHeaderNavigationConfigNormalizer as Config;
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Support\Facades\DB;
+
+$root = dirname(__DIR__, 2);
+require $root.'/vendor/autoload.php';
+$app = require $root.'/bootstrap/app.php';
+$app->make(Kernel::class)->bootstrap();
+
+$backup = __DIR__.'/header-setting-before.json';
+$expected = __DIR__.'/header-expected-saves.json';
+$query = static fn () => DB::table('header_navigation_settings')->where('menu_page', 'awesome_admin');
+$mode = $argv[1] ?? 'verify';
+
+if ($mode === 'backup') {
+    $row = (array) $query()->first();
+    if (!$row || is_file($backup)) {
+        throw new RuntimeException('An existing setting and a new backup path are required.');
+    }
+    file_put_contents($backup, json_encode($row, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR)."\n");
+    echo "Saved original header row.\n";
+    exit;
+}
+
+$original = json_decode(file_get_contents($backup), true, flags: JSON_THROW_ON_ERROR);
+if ($mode === 'restore') {
+    DB::transaction(function () use ($query, $original, $expected): void {
+        $current = (array) $query()->lockForUpdate()->first();
+        if ($current === $original) {
+            return;
+        }
+        $candidates = json_decode(file_get_contents($expected), true, flags: JSON_THROW_ON_ERROR);
+        $matchesTest = false;
+        foreach ($candidates as $candidate) {
+            if ((bool) $current['is_active'] === $candidate['is_active']
+                && json_decode($current['config_json'], true, flags: JSON_THROW_ON_ERROR) === Config::normalize($candidate['config_json'])) {
+                $matchesTest = true;
+                break;
+            }
+        }
+        if (!$matchesTest || $current['id'] !== $original['id'] || $current['created_at'] !== $original['created_at']) {
+            throw new RuntimeException('Header setting differs from the audit saves. The original backup was preserved.');
+        }
+        $query()->update(array_diff_key($original, array_flip(['id', 'menu_page'])));
+    });
+}
+
+if ((array) $query()->first() !== $original) {
+    throw new RuntimeException('Stored setting differs from the backup.');
+}
+echo "Original row verified, including config and timestamps.\n";

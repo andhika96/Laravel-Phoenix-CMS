@@ -1,47 +1,27 @@
 const editor = document.getElementById('headerNavigationEditor');
 		const editorOptions = window.headerNavigationEditorOptions || {};
-		const previewViewports = {
-			desktop: { label: 'Desktop', width: 1440, height: 900 },
-			tablet: { label: 'Tablet', width: 820, height: 1180 },
-			mobile: { label: 'Mobile', width: 430, height: 932 }
-		};
-
-		const sampleMenus = [
-			{ label: 'Home', url: '#home', active: true },
-			{ label: 'Solutions', url: '#solutions' },
-			{ label: 'Products', url: '#products' },
-			{ label: 'Company', url: '#company' },
-			{ label: 'Contact', url: '#contact' },
-			{ label: 'Partners', url: '#partners' },
-			{ label: 'Blog', url: '#blog' },
-			{ label: 'Support', url: '#support' },
-			{ label: 'Pricing', url: '#pricing' }
-		];
-
 		let currentConfig = null;
 
+		const backgroundBlurControls = Array.from(editor.querySelectorAll('[data-header-background-blur]'), group => ({
+			phase: group.dataset.headerBackgroundBlur,
+			toggle: group.querySelector('input[type="checkbox"]'),
+			intensity: group.querySelector('input[type="range"]'),
+			output: group.querySelector('output')
+		}));
+
 		const state = {
-			menus: sampleMenus.map((item, index) => ({ ...item, active: index === 0 })),
 			logoPosition: 'left',
 			menuPosition: 'left',
 			containerMode: 'container',
 			headerBehavior: 'stay',
+			headerPlacement: 'above',
+			outerBackgroundMode: 'match',
 			transparentColorMode: 'auto',
 			linkShape: 'default',
 			leafDirection: 'forward'
 		};
 
-		const els = {
-			root: editor,
-			previewFrame: document.getElementById('previewFrame'),
-			previewViewport: document.getElementById('previewViewport'),
-			previewScaleStatus: document.getElementById('previewScaleStatus'),
-			header: document.getElementById('siteHeader'),
-			headerInner: document.getElementById('headerInner'),
-			headerContainer: document.getElementById('headerContainer'),
-			deviceStage: document.getElementById('deviceStage'),
-			jsonOutput: document.getElementById('jsonOutput')
-		};
+		const jsonOutput = document.getElementById('jsonOutput');
 
 		const controls = {
 			headerBg: document.getElementById('headerBg'),
@@ -66,6 +46,12 @@ const editor = document.getElementById('headerNavigationEditor');
 			linkShadowColor: document.getElementById('linkShadowColor'),
 			linkShadowInset: document.getElementById('linkShadowInset'),
 			innerBg: document.getElementById('innerBg'),
+			headerPlacementControl: document.getElementById('headerPlacementControl'),
+			headerPlacementHelp: document.getElementById('headerPlacementHelp'),
+			outerBackgroundControl: document.getElementById('outerBackgroundControl'),
+			outerBackgroundMatchControl: document.getElementById('outerBackgroundMatchControl'),
+			outerBackgroundColorControl: document.getElementById('outerBackgroundColorControl'),
+			outerBackgroundColor: document.getElementById('outerBackgroundColor'),
 			transparentStart: document.getElementById('transparentStart'),
 			transparentColorPanel: document.getElementById('transparentColorPanel'),
 			transparentCustomFields: document.getElementById('transparentCustomFields'),
@@ -74,7 +60,6 @@ const editor = document.getElementById('headerNavigationEditor');
 			transparentFocus: document.getElementById('transparentFocus'),
 			transparentActive: document.getElementById('transparentActive'),
 			animateScroll: document.getElementById('animateScroll'),
-			scrollSim: document.getElementById('scrollSim'),
 			headerHeight: document.getElementById('headerHeight'),
 			headerHeightUnit: document.getElementById('headerHeightUnit'),
 			headerRadiusTop: document.getElementById('headerRadiusTop'),
@@ -102,6 +87,16 @@ const editor = document.getElementById('headerNavigationEditor');
 			containerMarginLeft: document.getElementById('containerMarginLeft'),
 			containerMarginUnit: document.getElementById('containerMarginUnit'),
 			containerMarginLinked: document.getElementById('containerMarginLinked'),
+			stickyOffsetControl: document.getElementById('stickyOffsetControl'),
+			stickyOffsetTop: document.getElementById('stickyOffsetTop'),
+			marginAfterScrollEnabled: document.getElementById('marginAfterScrollEnabled'),
+			marginAfterScrollControl: document.getElementById('marginAfterScrollControl'),
+			containerMarginAfterScrollTop: document.getElementById('containerMarginAfterScrollTop'),
+			containerMarginAfterScrollRight: document.getElementById('containerMarginAfterScrollRight'),
+			containerMarginAfterScrollBottom: document.getElementById('containerMarginAfterScrollBottom'),
+			containerMarginAfterScrollLeft: document.getElementById('containerMarginAfterScrollLeft'),
+			containerMarginAfterScrollUnit: document.getElementById('containerMarginAfterScrollUnit'),
+			containerMarginAfterScrollLinked: document.getElementById('containerMarginAfterScrollLinked'),
 			deviceMode: document.getElementById('deviceMode')
 		};
 
@@ -128,6 +123,12 @@ const editor = document.getElementById('headerNavigationEditor');
 				sides: ['containerMarginTop', 'containerMarginRight', 'containerMarginBottom', 'containerMarginLeft'],
 				unit: 'containerMarginUnit',
 				linked: 'containerMarginLinked',
+				defaults: ['0', '0', '0', '0']
+			},
+			containerMarginAfterScroll: {
+				sides: ['containerMarginAfterScrollTop', 'containerMarginAfterScrollRight', 'containerMarginAfterScrollBottom', 'containerMarginAfterScrollLeft'],
+				unit: 'containerMarginAfterScrollUnit',
+				linked: 'containerMarginAfterScrollLinked',
 				defaults: ['0', '0', '0', '0']
 			}
 		};
@@ -171,16 +172,18 @@ const editor = document.getElementById('headerNavigationEditor');
 		};
 		let globalResponsiveMode = 'desktop';
 		let openResponsiveMenu = null;
+		let hasCustomAfterScrollMargin = false;
 		const responsiveBoxProfiles = {};
-
-		function setVariable(name, value) {
-			els.root.style.setProperty(name, value);
-		}
 
 		function unitValue(inputId, fallback = '0') {
 			const numberValue = controls[inputId].value === '' ? fallback : controls[inputId].value;
 			const unit = controls[`${inputId}Unit`].value;
 			return `${numberValue}${unit}`;
+		}
+
+		function stickyOffsetValue() {
+			const input = controls.stickyOffsetTop;
+			return `${clampNumber(Number(input.value), Number(input.min), Number(input.max))}px`;
 		}
 
 		function cloneBoxProfile(profile) {
@@ -282,14 +285,6 @@ const editor = document.getElementById('headerNavigationEditor');
 			});
 		}
 
-		function boxControlValues(name) {
-			return profileCssValues(name, effectiveBoxProfile(name));
-		}
-
-		function boxControlCss(name) {
-			return boxControlValues(name).join(' ');
-		}
-
 		function boxProfileJson(name, profile) {
 			if (!profile) return null;
 			const [top, right, bottom, left] = profileCssValues(name, profile);
@@ -318,14 +313,6 @@ const editor = document.getElementById('headerNavigationEditor');
 					mobile: boxProfileJson(name, store?.mobile)
 				}
 			};
-		}
-
-		function setBoxVariablePrefix(prefix, name) {
-			const [top, right, bottom, left] = boxControlValues(name);
-			setVariable(`${prefix}-top`, top);
-			setVariable(`${prefix}-right`, right);
-			setVariable(`${prefix}-bottom`, bottom);
-			setVariable(`${prefix}-left`, left);
 		}
 
 		function isBoxLinked(name) {
@@ -562,7 +549,7 @@ const editor = document.getElementById('headerNavigationEditor');
 
 			const rgb = normalized.match(/^rgba?\((.+)\)$/i);
 			if (rgb) {
-				const parts = rgb[1].replace(/\//g, ',').split(',').map(part => part.trim()).filter(Boolean);
+				const parts = rgb[1].trim().split(/[\s,/]+/);
 				if (parts.length >= 3) {
 					return {
 						r: parseColorChannel(parts[0]),
@@ -575,7 +562,7 @@ const editor = document.getElementById('headerNavigationEditor');
 
 			const hsl = normalized.match(/^hsla?\((.+)\)$/i);
 			if (hsl) {
-				const parts = hsl[1].replace(/\//g, ',').split(',').map(part => part.trim()).filter(Boolean);
+				const parts = hsl[1].trim().split(/[\s,/]+/);
 				if (parts.length >= 3) {
 					const rgbColor = hslToRgb(Number(parts[0].replace('deg', '')), Number(parts[1].replace('%', '')), Number(parts[2].replace('%', '')));
 					return { ...rgbColor, a: parseAlpha(parts[3]) };
@@ -659,21 +646,6 @@ const editor = document.getElementById('headerNavigationEditor');
 			};
 		}
 
-		function applyTransparentColors() {
-			const transparent = transparentColorConfig();
-			setVariable('--transparent-header-text', transparent.header_text);
-			setVariable('--transparent-link-color', transparent.link);
-			setVariable('--transparent-hover-bg', transparent.hover);
-			setVariable('--transparent-hover-text', transparent.hover_text);
-			setVariable('--transparent-hover-border', transparent.hover_border);
-			setVariable('--transparent-focus-bg', transparent.focus);
-			setVariable('--transparent-focus-text', transparent.focus_text);
-			setVariable('--transparent-focus-border', transparent.focus_border);
-			setVariable('--transparent-active-bg', transparent.active);
-			setVariable('--transparent-active-text', transparent.active_text);
-			setVariable('--transparent-active-border', transparent.active_border);
-		}
-
 		function syncTransparentColorControls() {
 			const enabled = scrollEffectsEnabled() && controls.transparentStart.checked;
 			const custom = enabled && transparentModeIsCustom();
@@ -691,14 +663,6 @@ const editor = document.getElementById('headerNavigationEditor');
 				'transparentFocus',
 				'transparentActive'
 			].forEach(id => setControlDisabled(controls[id], !custom));
-		}
-
-		function isTransparentColor(inputId) {
-			const value = colorValue(inputId, 'transparent').replace(/\s+/g, '').toLowerCase();
-			return value === 'transparent'
-				|| value === '#00000000'
-				|| value === 'rgba(0,0,0,0)'
-				|| value === 'hsla(0,0%,0%,0)';
 		}
 
 		function updateColorisThumbnail(input) {
@@ -798,46 +762,6 @@ const editor = document.getElementById('headerNavigationEditor');
 			return state.headerBehavior !== 'stay' && controls.animateScroll.checked;
 		}
 
-		function escapeHtml(value) {
-			return String(value || '')
-				.replace(/&/g, '&amp;')
-				.replace(/</g, '&lt;')
-				.replace(/>/g, '&gt;')
-				.replace(/"/g, '&quot;')
-				.replace(/'/g, '&#039;');
-		}
-
-		function safePreviewUrl(value) {
-			const url = String(value || '').trim();
-			return /^(#|\/|https?:\/\/|mailto:|tel:)/i.test(url) ? url : '#';
-		}
-
-		function safePreviewImageUrl(value) {
-			const url = String(value || '').trim();
-			return /^(\/|https?:\/\/)/i.test(url) ? url : '';
-		}
-
-		function safeIconClassFromHtml(value) {
-			const match = String(value || '').match(/<i[^>]*class=(?:"|')([^"']+)(?:"|')[^>]*>/i);
-			return match ? match[1].replace(/[^A-Za-z0-9 _-]/g, '').replace(/\s+/g, ' ').trim() : '';
-		}
-
-		function dropdownIndicatorMarkup(item) {
-			if (!item.hasDropdown || !item.showArrow) return '';
-
-			const iconUrl = item.toggleIconType === 'upload_file' ? safePreviewImageUrl(item.toggleIconUrl) : '';
-			if (iconUrl) {
-				return `<span class="menu-dropdown-indicator" aria-hidden="true"><img src="${escapeHtml(iconUrl)}" alt=""></span>`;
-			}
-
-			const iconClass = item.toggleIconType === 'custom_input' ? safeIconClassFromHtml(item.toggleIconHtml) : '';
-			if (iconClass) {
-				return `<span class="menu-dropdown-indicator" aria-hidden="true"><i class="${escapeHtml(iconClass)}"></i></span>`;
-			}
-
-			return '<span class="menu-dropdown-indicator" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>';
-		}
-
 		function setControlDisabled(control, disabled) {
 			control.disabled = disabled;
 			control.setAttribute('aria-disabled', String(disabled));
@@ -862,129 +786,31 @@ const editor = document.getElementById('headerNavigationEditor');
 			setControlDisabled(controls.animateScroll, isStay);
 			setControlDisabled(controls.transparentStart, !canUseScrolledState);
 			setControlDisabled(controls.scrolledBg, !canUseScrolledState);
-			controls.scrollSim.disabled = !canUseScrolledState;
+			controls.stickyOffsetControl.hidden = state.headerBehavior !== 'sticky';
+			setControlDisabled(controls.marginAfterScrollEnabled, isStay);
+			controls.marginAfterScrollControl.hidden = isStay || !controls.marginAfterScrollEnabled.checked;
 			syncTransparentColorControls();
-
-			if (!canUseScrolledState) {
-				controls.scrollSim.value = 0;
-				els.deviceStage.scrollTop = 0;
-			}
 		}
 
-		function menuMarkup(items, extraClass = '') {
-			return `<ul class="header-menu ${extraClass}">${items.map(item => (
-				`<li><a href="${escapeHtml(safePreviewUrl(item.url))}" class="${item.active ? 'is-active' : ''}${item.hasDropdown ? ' has-dropdown' : ''}"><span class="menu-label">${escapeHtml(item.label)}</span>${dropdownIndicatorMarkup(item)}</a></li>`
-			)).join('')}</ul>`;
+		function syncPlacementControls() {
+			const canPlaceHeader = state.headerBehavior === 'sticky' || state.headerBehavior === 'stay';
+			const isAbove = state.headerPlacement === 'above';
+			const matchesSection = state.outerBackgroundMode === 'match';
+			controls.headerPlacementControl.hidden = !canPlaceHeader;
+			controls.headerPlacementHelp.textContent = isAbove
+				? 'The first section starts below the header.'
+				: 'The first section background starts behind the header. Its content stays below the menu.';
+			controls.outerBackgroundControl.hidden = !canPlaceHeader || !isAbove || !controls.innerBg.checked;
+			controls.outerBackgroundMatchControl.hidden = !matchesSection;
+			controls.outerBackgroundColorControl.hidden = matchesSection;
 		}
 
-		function logoMarkup() {
-			return `<a href="#" class="header-logo"><span class="logo-mark">PH</span><span>Phoenix CMS</span></a>`;
-		}
-
-		function actionsMarkup() {
-			return `<div class="header-actions"><button class="btn-demo" type="button">Get started</button><button class="hamburger" type="button" aria-label="Open menu"><i class="fas fa-bars"></i></button></div>`;
-		}
-
-		function splitMenus() {
-			const total = state.menus.length;
-			const leftCount = Math.floor(total / 2);
-			return {
-				left: state.menus.slice(0, leftCount),
-				right: state.menus.slice(leftCount)
-			};
-		}
-
-		function renderHeader() {
-			const logo = logoMarkup();
-			const menu = menuMarkup(state.menus);
-			const actions = actionsMarkup();
-			let html = '';
-			let layout = 'layout-left';
-
-			if (state.logoPosition === 'center' && state.menuPosition === 'center') {
-				const split = splitMenus();
-				html = `${menuMarkup(split.left, 'menu-left')}${logo}${menuMarkup(split.right, 'menu-right')}`;
-				layout = 'layout-center';
-			} else if (state.logoPosition === 'left' && state.menuPosition === 'left') {
-				html = `${logo}${menu}${actions}`;
-				layout = 'layout-left';
-			} else if (state.logoPosition === 'left' && state.menuPosition === 'center') {
-				html = `${logo}${menu}${actions}`;
-				layout = 'layout-menu-center';
-			} else if (state.logoPosition === 'left' && state.menuPosition === 'right') {
-				html = `${logo}${menu}${actions}`;
-				layout = 'layout-right';
-			} else if (state.logoPosition === 'center' && state.menuPosition === 'left') {
-				html = `${menu}${logo}${actions}`;
-				layout = 'layout-logo-center-menu-left';
-			} else if (state.logoPosition === 'center' && state.menuPosition === 'right') {
-				html = `${actions}${logo}${menu}`;
-				layout = 'layout-logo-center-menu-right';
-			} else if (state.logoPosition === 'right' && state.menuPosition === 'right') {
-				html = `${actions}${menu}${logo}`;
-				layout = 'layout-right';
-			} else if (state.logoPosition === 'right' && state.menuPosition === 'center') {
-				html = `${actions}${menu}${logo}`;
-				layout = 'layout-menu-center';
-			} else {
-				html = `${menu}${actions}${logo}`;
-				layout = 'layout-left';
-			}
-
-			els.headerInner.className = `header-inner ${layout}`;
-			els.headerInner.innerHTML = html;
-		}
-
-		function updateHeaderClasses() {
-			syncScrollControls();
-			const canUseScrolledState = scrollEffectsEnabled();
-
-			els.header.classList.toggle('is-transparent', canUseScrolledState && controls.transparentStart.checked);
-			els.header.classList.toggle('inner-bg', controls.innerBg.checked);
-			els.header.classList.toggle('full-bg', !controls.innerBg.checked);
-			els.header.classList.toggle('is-scrolled-transparent', canUseScrolledState && isTransparentColor('scrolledBg'));
-			els.header.classList.toggle('is-fixed', state.headerBehavior === 'fixed' || state.headerBehavior === 'sticky');
-			els.header.classList.toggle('is-stay', state.headerBehavior === 'stay');
-			els.headerContainer.classList.toggle('is-fluid', state.containerMode === 'fluid');
-			els.deviceStage.classList.toggle('mobile-mode', controls.deviceMode.value === 'mobile');
-			els.deviceStage.classList.toggle('tablet-mode', controls.deviceMode.value === 'tablet');
-			if (!controls.animateScroll.checked) {
-				els.header.style.transition = 'none';
-				els.headerInner.style.transition = 'none';
-			} else {
-				els.header.style.transition = '';
-				els.headerInner.style.transition = '';
-			}
-		}
-
-		function applyColorsAndSizes() {
-			syncLinkedColorControls();
-			syncLinkShadowControls();
-			setVariable('--header-bg', colorValue('headerBg', '#ffffff'));
-			setVariable('--scrolled-bg', colorValue('scrolledBg', '#ffffff'));
-			setVariable('--header-text', colorValue('headerText', '#101828'));
-			setVariable('--link-color', colorValue('linkColor', '#273142'));
-			setVariable('--link-hover', colorValue('linkHover', '#e01d24'));
-			setVariable('--link-hover-text', readableTextColor(colorValue('linkHover', '#e01d24')));
-			setVariable('--link-hover-border', linkedColorValue('hover'));
-			setVariable('--link-focus', colorValue('linkFocus', '#c4121a'));
-			setVariable('--link-focus-text', readableTextColor(colorValue('linkFocus', '#c4121a')));
-			setVariable('--link-focus-border', linkedColorValue('focus'));
-			setVariable('--link-active', colorValue('linkActive', '#e01d24'));
-			setVariable('--link-active-text', readableTextColor(colorValue('linkActive', '#e01d24')));
-			setVariable('--link-active-border', linkedColorValue('active'));
-			setVariable('--link-active-shadow', linkShadowValue());
-			applyTransparentColors();
-			setVariable('--header-height', unitValue('headerHeight', '76'));
-			setVariable('--header-radius', boxControlCss('headerRadius'));
-			setVariable('--header-padding', boxControlCss('headerPadding'));
-			setVariable('--nav-radius', boxControlCss('navRadius'));
-			setBoxVariablePrefix('--header-container-margin', 'containerMargin');
-		}
-
-		function updateScrolledState() {
-			const scrolled = scrollEffectsEnabled() && (Number(controls.scrollSim.value) > 8 || els.deviceStage.scrollTop > 32);
-			els.header.classList.toggle('is-scrolled', scrolled);
+		function syncBackgroundBlurControls() {
+			backgroundBlurControls.forEach(({ phase, toggle, intensity, output }) => {
+				setControlDisabled(toggle, phase === 'after_scroll' && state.headerBehavior === 'stay');
+				setControlDisabled(intensity, toggle.disabled || !toggle.checked);
+				output.value = intensity.value + ' px';
+			});
 		}
 
 		function syncPreviewDeviceButtons() {
@@ -994,30 +820,6 @@ const editor = document.getElementById('headerNavigationEditor');
 				button.classList.toggle('is-active', isActive);
 				button.setAttribute('aria-pressed', String(isActive));
 			});
-		}
-
-		function updatePreviewTimeline() {
-			const value = Math.max(0, Math.min(100, Number(controls.scrollSim.value) || 0));
-			const points = [
-				[0, 'Top'],
-				[25, 'Scrolled'],
-				[50, 'Mid'],
-				[75, 'Near bottom'],
-				[100, 'Bottom']
-			];
-			const nearest = points.reduce((current, point) => Math.abs(point[0] - value) < Math.abs(current[0] - value) ? point : current, points[0]);
-			const timelineValue = document.getElementById('scrollTimelineValue');
-			if (timelineValue) timelineValue.textContent = `${nearest[1]} · ${value}%`;
-
-			editor.querySelectorAll('[data-scroll-preset]').forEach(button => {
-				const isActive = Number(button.dataset.scrollPreset) === nearest[0];
-				button.classList.toggle('is-active', isActive);
-				button.setAttribute('aria-pressed', String(isActive));
-			});
-		}
-
-		function previewScrollMax() {
-			return Math.max(0, els.deviceStage.scrollHeight - els.deviceStage.clientHeight);
 		}
 
 		function selectInspectorTab(tabOrName, options = {}) {
@@ -1075,10 +877,6 @@ const editor = document.getElementById('headerNavigationEditor');
 		}
 
 		function updateJson() {
-			const split = state.logoPosition === 'center' && state.menuPosition === 'center'
-				? { logo_between_menu: true, left_menu_count: Math.floor(state.menus.length / 2), right_menu_count: state.menus.length - Math.floor(state.menus.length / 2) }
-				: { logo_between_menu: false };
-
 			const config = {
 				colors: {
 					header_background: colorValue('headerBg', '#ffffff'),
@@ -1104,16 +902,25 @@ const editor = document.getElementById('headerNavigationEditor');
 					menu_position: state.menuPosition,
 					container: state.containerMode,
 					background_follows_container: controls.innerBg.checked,
-					...split
+					outer_background: {
+						mode: state.outerBackgroundMode,
+						color: colorValue('outerBackgroundColor')
+					},
+					logo_between_menu: state.logoPosition === 'center' && state.menuPosition === 'center'
 				},
 				behavior: {
 					position: state.headerBehavior,
+					placement: state.headerPlacement,
+					sticky_offset_top: stickyOffsetValue(),
 					transparent_before_scroll: controls.transparentStart.checked,
 					transparent_color_mode: state.transparentColorMode,
 					animate_on_scroll: controls.animateScroll.checked,
 					uses_scrolled_background: scrollEffectsEnabled()
 				},
 				effects: {
+					background_blur: Object.fromEntries(backgroundBlurControls.map(({ phase, toggle, intensity }) => [
+						phase, { enabled: toggle.checked, intensity: intensity.valueAsNumber }
+					])),
 					link_shadow: linkShadowJson()
 				},
 				sizing: {
@@ -1123,11 +930,14 @@ const editor = document.getElementById('headerNavigationEditor');
 					link_shape: state.linkShape,
 					leaf_direction: state.linkShape === 'leaf' ? state.leafDirection : null,
 					link_radius: boxControlJson('navRadius'),
-					container_margin: boxControlJson('containerMargin')
+					container_margin: boxControlJson('containerMargin'),
+					container_margin_after_scroll: controls.marginAfterScrollEnabled.checked
+						? boxControlJson('containerMarginAfterScroll')
+						: null
 				}
 			};
 			currentConfig = config;
-			els.jsonOutput.textContent = JSON.stringify(config, null, 2);
+			jsonOutput.textContent = JSON.stringify(config, null, 2);
 		}
 
 		function stepNumericInput(input, delta) {
@@ -1345,18 +1155,32 @@ const editor = document.getElementById('headerNavigationEditor');
 			state.menuPosition = layout.menu_position || 'left';
 			state.containerMode = layout.container || 'container';
 			state.headerBehavior = behavior.position || 'stay';
+			state.headerPlacement = behavior.placement === 'overlay' ? 'overlay' : 'above';
+			state.outerBackgroundMode = layout.outer_background?.mode === 'custom' ? 'custom' : 'match';
 			state.transparentColorMode = behavior.transparent_color_mode || transparent.mode || 'auto';
 			state.linkShape = sizing.link_shape || 'default';
 			state.leafDirection = sizing.leaf_direction || 'forward';
 
 			controls.innerBg.checked = Boolean(layout.background_follows_container);
+			controls.outerBackgroundColor.value = layout.outer_background?.color || '#000000';
 			controls.transparentStart.checked = Boolean(behavior.transparent_before_scroll);
 			controls.animateScroll.checked = Boolean(behavior.animate_on_scroll);
+			controls.stickyOffsetTop.value = dimensionParts(behavior.sticky_offset_top || '0px').value;
+			hasCustomAfterScrollMargin = Boolean(sizing.container_margin_after_scroll);
+			controls.marginAfterScrollEnabled.checked = hasCustomAfterScrollMargin;
+
+			backgroundBlurControls.forEach(({ phase, toggle, intensity }) => {
+				const blur = config.effects?.background_blur?.[phase];
+				toggle.checked = Boolean(blur?.enabled);
+				intensity.value = blur?.intensity ?? intensity.defaultValue;
+			});
 
 			setSegmentedValue('logoPosition', state.logoPosition);
 			setSegmentedValue('menuPosition', state.menuPosition);
 			setSegmentedValue('containerMode', state.containerMode);
 			setSegmentedValue('headerBehavior', state.headerBehavior);
+			setSegmentedValue('headerPlacement', state.headerPlacement);
+			setSegmentedValue('outerBackgroundMode', state.outerBackgroundMode);
 			setSegmentedValue('transparentColorMode', state.transparentColorMode);
 			setSegmentedValue('linkShape', state.linkShape);
 			setSegmentedValue('leafDirection', state.leafDirection);
@@ -1379,6 +1203,7 @@ const editor = document.getElementById('headerNavigationEditor');
 			applyStoredBox('headerPadding', sizing.header_padding);
 			applyStoredBox('navRadius', sizing.link_radius);
 			applyStoredBox('containerMargin', sizing.container_margin);
+			applyStoredBox('containerMarginAfterScroll', sizing.container_margin_after_scroll);
 
 			globalResponsiveMode = normalizeResponsiveMode(sizing.header_radius?.mode || sizing.header_padding?.mode || 'desktop');
 			controls.deviceMode.value = globalResponsiveMode;
@@ -1405,15 +1230,21 @@ const editor = document.getElementById('headerNavigationEditor');
 			element.append(document.createTextNode(String(message || '')));
 		}
 
+		function headerNavigationPayload() {
+			return {
+				is_active: document.getElementById('headerNavigationActive').checked,
+				config_json: currentConfig
+			};
+		}
+
 		async function saveHeaderNavigation() {
 			const button = document.getElementById('saveHeaderNavigation');
-			const active = document.getElementById('headerNavigationActive');
 			if (!button || !currentConfig || !editorOptions.updateUrl) return;
 
 			button.disabled = true;
 			button.innerHTML = '<i class="fas fa-circle-notch fa-spin me-1"></i> Saving';
 			setSaveStatus('saving', 'Saving changes');
-			const savedPayload = { is_active: active.checked, config_json: currentConfig };
+			const savedPayload = headerNavigationPayload();
 
 			try {
 				const response = await fetch(editorOptions.updateUrl, {
@@ -1430,44 +1261,27 @@ const editor = document.getElementById('headerNavigationEditor');
 					const message = typeof json.message === 'string' ? json.message : JSON.stringify(json.message);
 					throw new Error(message || 'Unable to save header navigation settings');
 				}
-				setSaveStatus('success', 'Saved to database');
-				editor.dispatchEvent(new CustomEvent('header-navigation:saved', { detail: savedPayload }));
 			} catch (error) {
 				setSaveStatus('failed', error.message || 'Save failed');
+				return;
 			} finally {
 				button.disabled = false;
 				button.innerHTML = '<i class="fas fa-save me-1"></i> Save changes';
 			}
-		}
-
-		function updatePreviewScale() {
-			const viewport = previewViewports[controls.deviceMode.value] || previewViewports.desktop;
-			const frameWidth = els.previewFrame.clientWidth;
-			const frameHeight = els.previewFrame.clientHeight;
-			if (!frameWidth || !frameHeight) return;
-
-			const scale = Math.min(1, frameWidth / viewport.width);
-			const scaledWidth = viewport.width * scale;
-			const scaledHeight = viewport.height * scale;
-
-			els.previewViewport.style.width = `${viewport.width}px`;
-			els.previewViewport.style.height = `${viewport.height}px`;
-			els.previewViewport.style.left = `${Math.max(0, (frameWidth - scaledWidth) / 2)}px`;
-			els.previewViewport.style.top = `${Math.max(0, (frameHeight - scaledHeight) / 2)}px`;
-			els.previewViewport.style.setProperty('--preview-scale', scale.toFixed(4));
-			els.previewScaleStatus.textContent = `${viewport.label} ${viewport.width}×${viewport.height}px · Fit ${Math.round(scale * 100)}%`;
+			setSaveStatus('success', 'Saved to database');
+			editor.dispatchEvent(new CustomEvent('header-navigation:saved', { detail: savedPayload }));
 		}
 
 		function updateAll() {
 			syncLinkShapeControls();
-			applyColorsAndSizes();
-			updateHeaderClasses();
-			renderHeader();
-			updatePreviewScale();
-			updateScrolledState();
+			syncLinkedColorControls();
+			syncLinkShadowControls();
+			syncScrollControls();
+			syncPlacementControls();
+			syncBackgroundBlurControls();
 			syncPreviewDeviceButtons();
-			updatePreviewTimeline();
 			updateJson();
+			editor.dispatchEvent(new Event('header-navigation:change'));
 		}
 
 		document.querySelectorAll('.segmented').forEach(group => {
@@ -1491,12 +1305,28 @@ const editor = document.getElementById('headerNavigationEditor');
 			'headerBg', 'scrolledBg', 'headerText', 'linkColor', 'linkHover', 'linkHoverBorder',
 			'linkFocus', 'linkFocusBorder', 'linkActive', 'linkActiveBorder', 'linkShadowEnabled',
 			'linkShadowUnit', 'linkShadowX', 'linkShadowY', 'linkShadowBlur', 'linkShadowSpread',
-			'linkShadowColor', 'linkShadowInset', 'innerBg', 'transparentStart', 'transparentText',
-			'transparentHover', 'transparentFocus', 'transparentActive', 'animateScroll', 'scrollSim',
-			'headerHeight', 'headerHeightUnit'
+			'linkShadowColor', 'linkShadowInset', 'innerBg', 'outerBackgroundColor', 'transparentStart', 'transparentText',
+			'transparentHover', 'transparentFocus', 'transparentActive', 'animateScroll',
+			'headerHeight', 'headerHeightUnit', 'stickyOffsetTop'
 		].forEach(id => {
 			controls[id].addEventListener('input', updateAll);
 			controls[id].addEventListener('change', updateAll);
+		});
+
+		backgroundBlurControls.forEach(({ toggle, intensity }) => {
+			toggle.addEventListener('change', updateAll);
+			intensity.addEventListener('input', updateAll);
+		});
+
+		controls.marginAfterScrollEnabled.addEventListener('change', () => {
+			if (controls.marginAfterScrollEnabled.checked && !hasCustomAfterScrollMargin) {
+				const name = 'containerMarginAfterScroll';
+				responsiveBoxProfiles[name] = cloneResponsiveBoxState(responsiveBoxProfiles.containerMargin);
+				writeBoxProfileToControls(name, profileForMode(name, activeResponsiveMode(name)));
+				syncResponsiveBoxControl(name);
+				hasCustomAfterScrollMargin = true;
+			}
+			updateAll();
 		});
 
 		controls.deviceMode.addEventListener('change', () => {
@@ -1521,20 +1351,6 @@ const editor = document.getElementById('headerNavigationEditor');
 
 		selectInspectorTab('layout', { scroll: false });
 
-		editor.querySelectorAll('[data-scroll-preset]').forEach(button => {
-			button.addEventListener('click', () => {
-				const percentage = Math.max(0, Math.min(100, Number(button.dataset.scrollPreset) || 0));
-				controls.scrollSim.value = String(percentage);
-				updateAll();
-				els.deviceStage.scrollTo({ top: Math.round((percentage / 100) * previewScrollMax()), behavior: 'smooth' });
-			});
-		});
-
-		controls.scrollSim.addEventListener('input', () => {
-			if (!scrollEffectsEnabled()) return;
-			els.deviceStage.scrollTop = Math.round((Number(controls.scrollSim.value) / 100) * previewScrollMax());
-		});
-
 		initResponsiveBoxProfiles();
 		initNumberSteppers();
 		initBoxSteppers();
@@ -1545,54 +1361,5 @@ const editor = document.getElementById('headerNavigationEditor');
 		applyStoredConfig(editorOptions.config || {});
 		document.getElementById('saveHeaderNavigation')?.addEventListener('click', saveHeaderNavigation);
 
-		const previewResizeObserver = typeof ResizeObserver === 'function'
-			? new ResizeObserver(updatePreviewScale)
-			: null;
-		previewResizeObserver?.observe(els.previewFrame);
-		window.addEventListener('resize', updatePreviewScale);
-
-		els.deviceStage.addEventListener('scroll', () => {
-			const maxScroll = previewScrollMax();
-			controls.scrollSim.value = scrollEffectsEnabled() && maxScroll > 0
-				? Math.min(100, Math.round((els.deviceStage.scrollTop / maxScroll) * 100))
-				: 0;
-			updateScrolledState();
-			updatePreviewTimeline();
-			updateJson();
-		});
-
-		document.getElementById('resetPreview').addEventListener('click', () => {
-			els.deviceStage.scrollTo({ top: 0, behavior: 'smooth' });
-			controls.scrollSim.value = 0;
-			updateAll();
-		});
-
-		async function loadPreviewMenus() {
-			try {
-				const response = await fetch(editorOptions.previewUrl, { headers: { 'Accept': 'application/json' } });
-				if (!response.ok) throw new Error(`Menu endpoint returned ${response.status}`);
-				const json = await response.json();
-				const data = Array.isArray(json) ? json : Array.isArray(json.data) ? json.data : [];
-				const mapped = data.map((item, index) => ({
-					label: item.parent_name || item.menu_name || item.name || `Menu ${index + 1}`,
-					url: item.parent_url || item.parent_link || item.menu_link || '#',
-					active: index === 0,
-					hasDropdown: item.has_dropdown === true,
-					dropdownType: ['bootstrap', 'mega'].includes(item.dropdown_type) ? item.dropdown_type : 'none',
-					submenuCount: Math.max(0, Number(item.submenu_count || 0)),
-					showArrow: item.show_arrow !== false,
-					toggleIconType: item.toggle_icon_type || '',
-					toggleIconUrl: item.toggle_icon_url || '',
-					toggleIconHtml: item.toggle_icon_html || ''
-				})).filter(item => item.label);
-				sampleMenus.splice(0, sampleMenus.length, ...mapped);
-				state.menus = sampleMenus.map((item, index) => ({ ...item, active: index === 0 }));
-			} catch (error) {
-				setSaveStatus('failed', 'Menu preview unavailable');
-			} finally {
-				updateAll();
-			}
-		}
 
 		updateAll();
-		loadPreviewMenus();

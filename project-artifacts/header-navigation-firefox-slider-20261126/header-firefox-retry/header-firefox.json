@@ -1,0 +1,11 @@
+{
+  "run": "header-firefox-retry",
+  "browser": "firefox 160.0.1",
+  "errors": [],
+  "pages": {},
+  "differences": [],
+  "originalRow": "Original row verified, including config and timestamps.",
+  "failure": "Error: browsingContext.reload: unsupported operation\n    at WebSocket.<anonymous> (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-slider-20261126/verify-header.mjs:61:55)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:848:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:789:26)\n    at fireEvent (node:internal/deps/undici/undici:14438:14)\n    at #onMessage (node:internal/deps/undici/undici:15762:9)\n    at Object.onMessage (node:internal/deps/undici/undici:15469:76)\n    at websocketMessageReceived (node:internal/deps/undici/undici:14442:15)\n    at ByteParser.run (node:internal/deps/undici/undici:15145:19)\n    at ByteParser._write (node:internal/deps/undici/undici:15021:14)\n    at writeOrBuffer (node:internal/streams/writable:574:12)",
+  "restored": "Original row verified, including config and timestamps.",
+  "restoredEditor": true
+}

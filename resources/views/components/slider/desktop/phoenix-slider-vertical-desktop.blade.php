@@ -187,7 +187,7 @@
 			height		: 'auto',
 			autoplay	: {!! $getAutoPlay !!},
 			arrows		: false,
-			wheel		: true,
+			waitForTransition: true,
 			autoHeight	: false,
 			updateOnMove: true,
 			perPage		: 1,
@@ -216,6 +216,79 @@
 		})
 
 		splide.mount();
+
+		const { Elements, Controller } = splide.Components;
+		const pendingWheelSteps = [];
+		let lastPixelWheel = -Infinity;
+		let wheelTravel = 0;
+		let gestureDirection = 0;
+		let gesturePeak = 0;
+		let reachedMomentumTail = false;
+
+		function pixelWheelStep(delta, time)
+		{
+			if (time - lastPixelWheel > 250)
+			{
+				wheelTravel = 0;
+				gestureDirection = 0;
+			}
+			lastPixelWheel = time;
+
+			const direction = Math.sign(delta);
+			const amplitude = Math.abs(delta);
+			if (direction === gestureDirection)
+			{
+				wheelTravel = 0;
+				// A strong rise after the momentum tail starts another same-direction swipe.
+				if (!reachedMomentumTail || amplitude < 24)
+				{
+					gesturePeak = Math.max(gesturePeak, amplitude);
+					reachedMomentumTail = reachedMomentumTail || (gesturePeak >= 24 && amplitude <= 6);
+					return 0;
+				}
+			}
+			else
+			{
+				wheelTravel += delta;
+				// An opposite direction needs more travel than the start of a fresh gesture.
+				if (Math.abs(wheelTravel) < (gestureDirection ? 20 : 8)) return 0;
+			}
+
+			wheelTravel = 0;
+			gestureDirection = direction;
+			gesturePeak = amplitude;
+			reachedMomentumTail = false;
+			return direction;
+		}
+
+		const wheelDestination = direction => direction > 0 ? Controller.getNext() : Controller.getPrev();
+
+		function playWheelSteps()
+		{
+			while (pendingWheelSteps.length && !Controller.isBusy())
+			{
+				const direction = pendingWheelSteps.shift();
+				if (wheelDestination(direction) >= 0) splide.go(direction > 0 ? '>' : '<');
+			}
+		}
+
+		function handleWheel(event)
+		{
+			const pixelWheel = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL;
+			if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX) || splide.length < 2) return;
+
+			const direction = pixelWheel ? pixelWheelStep(event.deltaY, event.timeStamp) : Math.sign(event.deltaY);
+			if (!Controller.isBusy() && !pendingWheelSteps.length && wheelDestination(direction || Math.sign(event.deltaY)) < 0) return;
+			event.preventDefault();
+			if (!direction) return;
+			if (pendingWheelSteps.length === 3) pendingWheelSteps.shift();
+			pendingWheelSteps.push(direction);
+			playWheelSteps();
+		}
+
+		Elements.track.addEventListener('wheel', handleWheel, { passive: false });
+		splide.on('moved scrolled', playWheelSteps);
+		splide.on('destroy', () => Elements.track.removeEventListener('wheel', handleWheel));
 
 		/*
 		 * Parses a datetime string into a timestamp (milliseconds).

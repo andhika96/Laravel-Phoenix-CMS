@@ -1,0 +1,88 @@
+{
+  "run": "firefox-color-check",
+  "browser": "firefox 160.0.1",
+  "errors": [],
+  "pages": {
+    "initial": {
+      "route": "/awesome_admin/header-navigation/preview-page",
+      "width": 1440,
+      "forest": true,
+      "hero": "Room for bigger ideas.",
+      "notes": 3,
+      "footer": true,
+      "slider": false,
+      "active": "Manage Articles",
+      "brandColor": "rgb(255, 255, 255)",
+      "collisions": 0,
+      "position": "sticky",
+      "simulatedTopBar": false
+    },
+    "sample": {
+      "logo": "PH",
+      "brand": "PH Phoenix CMS",
+      "cta": "Get started",
+      "visible": true,
+      "icons": 0
+    },
+    "journal": {
+      "scroll": 429,
+      "headerClass": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-transparent-start ph-fe-header-animated ph-fe-link-shape-default is-after-scroll is-scrolled",
+      "menu": [
+        {
+          "text": "Manage Articles",
+          "color": "rgb(255, 255, 255)",
+          "painted": true
+        },
+        {
+          "text": "Manage Cover Image",
+          "color": "rgb(39, 49, 66)",
+          "painted": true
+        },
+        {
+          "text": "File Manager",
+          "color": "rgb(39, 49, 66)",
+          "painted": true
+        },
+        {
+          "text": "About Us",
+          "color": "rgb(39, 49, 66)",
+          "painted": true
+        }
+      ],
+      "configuredLinkColor": "#273142"
+    },
+    "simulation": {
+      "height": 80,
+      "beforeHeader": true,
+      "padding": "24px"
+    },
+    "scroll": {
+      "beforeSticky": 55,
+      "beforeFixed": 0,
+      "pinnedSticky": 17,
+      "full": "blur(12px)",
+      "container": "none"
+    },
+    "mobile": {
+      "route": "/awesome_admin/header-navigation/preview-page",
+      "width": 430,
+      "forest": true,
+      "hero": "Room for bigger ideas.",
+      "notes": 3,
+      "footer": true,
+      "slider": false,
+      "active": "Manage Articles",
+      "brandColor": "rgb(16, 24, 40)",
+      "collisions": 0,
+      "position": "relative"
+    },
+    "home": {
+      "route": "/home",
+      "position": "sticky",
+      "color": "rgb(255, 255, 255)",
+      "canvasOnlyContent": false
+    }
+  },
+  "differences": [],
+  "passed": true
+}

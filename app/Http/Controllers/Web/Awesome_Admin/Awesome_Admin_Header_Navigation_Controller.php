@@ -36,6 +36,14 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 		]);
 	}
 
+	public function previewPage()
+	{
+		return response()->view('awesome_admin.header_navigation.header_navigation_preview',
+		[
+			'headerNavigationPreview' => true
+		])->header('Cache-Control', 'no-store');
+	}
+
 	/**
 	 * Get frontend menu data for the integrated header preview.
 	 */
@@ -54,6 +62,10 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 				'dropdown_type' => $dropdownType,
 				'submenu_count' => $submenuCount,
 				'has_dropdown' => in_array($dropdownType, ['bootstrap', 'mega'], true) && $submenuCount > 0,
+				'submenus' => array_map(static fn (array $submenu) => [
+					'label' => $submenu['submenu_name'],
+					'url' => $submenu['submenu_url'],
+				], array_slice($item['submenus'], 0, (int) $dropdownConfig['config_json']['mega']['max_items'])),
 				'show_arrow' => (bool) ($dropdownBox['show_arrow'] ?? true),
 				'toggle_icon_type' => $dropdownBox['toggle_icon_type'] ?? '',
 				'toggle_icon_url' => $dropdownBox['toggle_icon_url'] ?? '',
@@ -68,6 +80,22 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 			'message' => t('Data found'),
 			'data' => $items
 		]);
+	}
+
+	/**
+	 * Render the homepage header with the editor's unsaved settings.
+	 */
+	public function previewHeader(HeaderNavigationRequest $request)
+	{
+		return response()->view('themes.partials.frontend_menu_dropdown',
+		[
+			'headerNavigationDraft' =>
+			[
+				'is_active' => $request->boolean('is_active'),
+				'config_json' => FrontendHeaderNavigationConfigNormalizer::normalize($request->input('config_json'))
+			],
+			'headerNavigationPreview' => true
+		])->header('Cache-Control', 'no-store');
 	}
 
 	/**

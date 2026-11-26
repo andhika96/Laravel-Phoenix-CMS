@@ -1,0 +1,97 @@
+{
+  "browser": "152.0.7977.8",
+  "devices": {
+    "desktop": {
+      "width": 1440,
+      "brand": "PH Phoenix CMS",
+      "logo": "PH",
+      "action": {
+        "text": "Get started",
+        "visible": true
+      },
+      "mobileMenu": false,
+      "visibleParentIcons": 0,
+      "topBar": false,
+      "forest": true,
+      "hero": "Room for bigger ideas.",
+      "journal": "A little space for inspiration.",
+      "featured": "Good ideas need room to grow.",
+      "notes": [
+        "The beauty of keeping things simple",
+        "Small details, lasting impressions",
+        "A fresh perspective starts here"
+      ],
+      "footer": "Sample preview content",
+      "slider": false,
+      "scrollWidth": 1440
+    },
+    "tablet": {
+      "width": 820,
+      "brand": "PH Phoenix CMS",
+      "logo": "PH",
+      "action": {
+        "text": "Get started",
+        "visible": false
+      },
+      "mobileMenu": true,
+      "visibleParentIcons": 0,
+      "topBar": false,
+      "forest": true,
+      "hero": "Room for bigger ideas.",
+      "journal": "A little space for inspiration.",
+      "featured": "Good ideas need room to grow.",
+      "notes": [
+        "The beauty of keeping things simple",
+        "Small details, lasting impressions",
+        "A fresh perspective starts here"
+      ],
+      "footer": "Sample preview content",
+      "slider": false,
+      "scrollWidth": 820
+    },
+    "mobile": {
+      "width": 430,
+      "brand": "PH Phoenix CMS",
+      "logo": "PH",
+      "action": {
+        "text": "Get started",
+        "visible": false
+      },
+      "mobileMenu": true,
+      "visibleParentIcons": 0,
+      "topBar": false,
+      "forest": true,
+      "hero": "Room for bigger ideas.",
+      "journal": "A little space for inspiration.",
+      "featured": "Good ideas need room to grow.",
+      "notes": [
+        "The beauty of keeping things simple",
+        "Small details, lasting impressions",
+        "A fresh perspective starts here"
+      ],
+      "footer": "Sample preview content",
+      "slider": false,
+      "scrollWidth": 430
+    }
+  },
+  "checks": {
+    "desktop": true,
+    "tablet": true,
+    "mobile": true,
+    "halfCanvas": true,
+    "scrollModes": true,
+    "publicHeader": true
+  },
+  "errors": [],
+  "scroll": {
+    "actual": 215,
+    "expected": 215
+  },
+  "stickyTop": 55,
+  "fixedTop": 0,
+  "home": {
+    "route": "/home",
+    "sampleElements": 0,
+    "liveBrand": "LaraPhoenix CMS"
+  }
+}

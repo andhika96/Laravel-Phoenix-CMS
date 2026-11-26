@@ -1,0 +1,446 @@
+{
+  "run": "firefox-top-bar-regression",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {
+    "fixed": {
+      "top": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 0,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          80,
+          172
+        ],
+        "bar": [
+          0,
+          80
+        ],
+        "logo": [
+          116,
+          152
+        ],
+        "menu": [
+          115,
+          153
+        ],
+        "simulatedBars": 1,
+        "condition": "0"
+      },
+      "partial": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 40,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          40,
+          118
+        ],
+        "bar": [
+          -40,
+          40
+        ],
+        "logo": [
+          61,
+          97
+        ],
+        "menu": [
+          60,
+          98
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      },
+      "afterDraft": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 40,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          40,
+          118
+        ],
+        "bar": [
+          -40,
+          40
+        ],
+        "logo": [
+          61,
+          97
+        ],
+        "menu": [
+          60,
+          98
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      },
+      "after": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 84,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          0,
+          78
+        ],
+        "bar": [
+          -84,
+          -4
+        ],
+        "logo": [
+          21,
+          57
+        ],
+        "menu": [
+          20,
+          58
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      },
+      "reset": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 0,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          80,
+          172
+        ],
+        "bar": [
+          0,
+          80
+        ],
+        "logo": [
+          116,
+          152
+        ],
+        "menu": [
+          115,
+          153
+        ],
+        "simulatedBars": 1,
+        "condition": "0"
+      },
+      "menuScroll": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 514,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          0,
+          78
+        ],
+        "bar": [
+          -514,
+          -434
+        ],
+        "logo": [
+          21,
+          57
+        ],
+        "menu": [
+          20,
+          58
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      }
+    },
+    "sticky": {
+      "top": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 0,
+        "position": "sticky",
+        "transparent": true,
+        "header": [
+          80,
+          172
+        ],
+        "bar": [
+          0,
+          80
+        ],
+        "logo": [
+          116,
+          152
+        ],
+        "menu": [
+          115,
+          153
+        ],
+        "simulatedBars": 1,
+        "condition": "0"
+      },
+      "partial": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 40,
+        "position": "sticky",
+        "transparent": true,
+        "header": [
+          40,
+          118
+        ],
+        "bar": [
+          -40,
+          40
+        ],
+        "logo": [
+          61,
+          97
+        ],
+        "menu": [
+          60,
+          98
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      },
+      "after": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 104,
+        "position": "sticky",
+        "transparent": true,
+        "header": [
+          12,
+          90
+        ],
+        "bar": [
+          -104,
+          -24
+        ],
+        "logo": [
+          33,
+          69
+        ],
+        "menu": [
+          32,
+          70
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      }
+    },
+    "stay": {
+      "top": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 0,
+        "position": "relative",
+        "transparent": false,
+        "header": [
+          80,
+          172
+        ],
+        "bar": [
+          0,
+          80
+        ],
+        "logo": [
+          116,
+          152
+        ],
+        "menu": [
+          115,
+          153
+        ],
+        "simulatedBars": 1,
+        "condition": "0"
+      },
+      "partial": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 40,
+        "position": "relative",
+        "transparent": false,
+        "header": [
+          40,
+          132
+        ],
+        "bar": [
+          -40,
+          40
+        ],
+        "logo": [
+          76,
+          112
+        ],
+        "menu": [
+          75,
+          113
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      },
+      "after": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 240,
+        "position": "relative",
+        "transparent": false,
+        "header": [
+          -160,
+          -68
+        ],
+        "bar": [
+          -240,
+          -160
+        ],
+        "logo": [
+          -124,
+          -88
+        ],
+        "menu": [
+          -125,
+          -87
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      }
+    },
+    "withSimulationOff": {
+      "viewport": [
+        1440,
+        474
+      ],
+      "scroll": 0,
+      "position": "fixed",
+      "transparent": true,
+      "header": [
+        0,
+        92
+      ],
+      "bar": null,
+      "logo": [
+        36,
+        72
+      ],
+      "menu": [
+        35,
+        73
+      ],
+      "simulatedBars": 0,
+      "condition": "0"
+    },
+    "mobileFixed": {
+      "top": {
+        "viewport": [
+          430,
+          433
+        ],
+        "scroll": 0,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          80,
+          156
+        ],
+        "bar": [
+          0,
+          80
+        ],
+        "logo": [
+          100,
+          136
+        ],
+        "menu": [
+          0,
+          0
+        ],
+        "simulatedBars": 1,
+        "condition": "0"
+      },
+      "partial": {
+        "viewport": [
+          430,
+          433
+        ],
+        "scroll": 40,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          40,
+          116
+        ],
+        "bar": [
+          -40,
+          40
+        ],
+        "logo": [
+          60,
+          96
+        ],
+        "menu": [
+          0,
+          0
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      },
+      "after": {
+        "viewport": [
+          430,
+          433
+        ],
+        "scroll": 84,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          0,
+          76
+        ],
+        "bar": [
+          -84,
+          -4
+        ],
+        "logo": [
+          20,
+          56
+        ],
+        "menu": [
+          0,
+          0
+        ],
+        "simulatedBars": 1,
+        "condition": "50"
+      }
+    }
+  },
+  "differences": [],
+  "passed": true
+}

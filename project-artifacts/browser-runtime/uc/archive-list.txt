@@ -1,0 +1,267 @@
+
+7-Zip 26.03 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03
+
+Scanning the drive for archives:
+1 file, 229094808 bytes (219 MiB)
+
+Listing archive: D:\Laragon\www\laravel-13-phoenix\project-artifacts\browser-runtime\uc\UCWinIntl_V1.1.0.15.exe
+
+--
+Path = D:\Laragon\www\laravel-13-phoenix\project-artifacts\browser-runtime\uc\UCWinIntl_V1.1.0.15.exe
+Type = PE
+Physical Size = 229094808
+CPU = x86
+Characteristics = Executable 32-bit NoRelocs NoLineNums NoLocalSyms Little-Endian Big-Endian
+Created = 2021-06-03 15:09:11
+Headers Size = 1024
+Checksum = 229141145
+Image Size = 1003520
+Section Alignment = 4096
+File Alignment = 512
+Code Size = 741376
+Initialized Data Size = 207360
+Uninitialized Data Size = 0
+Linker Version = 2.25
+OS Version = 6.0
+Image Version = 6.0
+Subsystem Version = 6.0
+Subsystem = Windows GUI
+DLL Characteristics = Relocated NX-Compatible TerminalServerAware
+Stack Reserve = 1048576
+Stack Commit = 16384
+Heap Reserve = 1048576
+Heap Commit = 4096
+Virtual Address = 0x400000
+Comment = 
+{
+FileVersion: 1.1.0.15
+FileVersion: 1.1.0.15            
+ProductVersion: 1.1.0.15
+ProductVersion: 1.1.0.15                                          
+Comments: This installation was built with Inno Setup.
+CompanyName: UC, Inc.                                                    
+FileDescription: UCBrowser Setup                                             
+LegalCopyright:                                                                                                     
+OriginalFileName:                                                   
+ProductName: UCBrowser                                                   
+Data Directories: 16
+{
+index=0 name=EXPORT VA=0xC4000 Size=154
+index=1 name=IMPORT VA=0xC2000 Size=3894
+index=2 name=RESOURCE VA=0xC7000 Size=187384
+index=4 name=SECURITY VA=0xDA78B68 Size=10800
+index=9 name=TLS VA=0xC6000 Size=24
+index=12 name=IAT VA=0xC22E4 Size=580
+index=13 name=DELAY_IMPORT VA=0xC3000 Size=420
+}
+}
+
+----------
+Path = .text
+Size = 734748
+Packed Size = 735232
+Virtual Size = 734748
+Characteristics = Code Execute Read
+Offset = 1024
+Virtual Address = 0x1000
+
+Path = .itext
+Size = 5768
+Packed Size = 6144
+Virtual Size = 5768
+Characteristics = Code Execute Read
+Offset = 736256
+Virtual Address = 0xB5000
+
+Path = .data
+Size = 14244
+Packed Size = 14336
+Virtual Size = 14244
+Characteristics = InitializedData Read Write
+Offset = 742400
+Virtual Address = 0xB7000
+
+Path = .bss
+Size = 0
+Packed Size = 0
+Virtual Size = 28136
+Characteristics = Read Write
+Offset = 0
+Virtual Address = 0xBB000
+
+Path = .idata
+Size = 3894
+Packed Size = 4096
+Virtual Size = 3894
+Characteristics = InitializedData Read Write
+Offset = 756736
+Virtual Address = 0xC2000
+
+Path = .didata
+Size = 420
+Packed Size = 512
+Virtual Size = 420
+Characteristics = InitializedData Read Write
+Offset = 760832
+Virtual Address = 0xC3000
+
+Path = .edata
+Size = 154
+Packed Size = 512
+Virtual Size = 154
+Characteristics = InitializedData Read
+Offset = 761344
+Virtual Address = 0xC4000
+
+Path = .tls
+Size = 0
+Packed Size = 0
+Virtual Size = 24
+Characteristics = Read Write
+Offset = 0
+Virtual Address = 0xC5000
+
+Path = .rdata
+Size = 93
+Packed Size = 512
+Virtual Size = 93
+Characteristics = InitializedData Read
+Offset = 761856
+Virtual Address = 0xC6000
+
+Path = .rsrc\1033\version.txt
+Size = 2134
+Packed Size = 2134
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\0\string.txt
+Size = 10388
+Packed Size = 10388
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\1033\ICON\1.ico
+Size = 1342
+Packed Size = 1320
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\1033\ICON\2.ico
+Size = 2942
+Packed Size = 2920
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\1033\ICON\3.ico
+Size = 5182
+Packed Size = 5160
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\1033\ICON\4.ico
+Size = 11582
+Packed Size = 11560
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\1033\ICON\5.ico
+Size = 25982
+Packed Size = 25960
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\1033\ICON\6.ico
+Size = 81982
+Packed Size = 81960
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\1033\ICON\7
+Size = 44980
+Packed Size = 44980
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\0\RCDATA\DVCLAL
+Size = 16
+Packed Size = 16
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\0\RCDATA\PACKAGEINFO
+Size = 708
+Packed Size = 708
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\0\RCDATA\11111
+Size = 44
+Packed Size = 44
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\1033\GROUP_ICON\MAINICON
+Size = 104
+Packed Size = 104
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = .rsrc\1033\MANIFEST\1
+Size = 1830
+Packed Size = 1830
+Virtual Size = 
+Characteristics = 
+Offset = 
+Virtual Address = 
+
+Path = CERTIFICATE
+Size = 10800
+Packed Size = 10800
+Virtual Size = 10800
+Characteristics = 
+Offset = 229084008
+Virtual Address = 
+
+Path = [0]
+Size = 228134248
+Packed Size = 228134248
+Virtual Size = 228134248
+Characteristics = 
+Offset = 949760
+Virtual Address = 
+
+Path = .rsrc_1
+Size = 10
+Packed Size = 10
+Virtual Size = 10
+Characteristics = 
+Offset = 949750
+Virtual Address = 
+

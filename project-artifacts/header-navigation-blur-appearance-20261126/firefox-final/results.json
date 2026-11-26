@@ -1,0 +1,174 @@
+{
+  "run": "firefox-final",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {
+    "fixed": {
+      "top": {
+        "background": "rgb(255, 255, 255)",
+        "painted": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "blur": "none",
+        "textFilter": "none",
+        "after": false,
+        "animated": true,
+        "scroll": 0
+      },
+      "after": {
+        "background": "color(srgb 1 1 1 / 0.75)",
+        "painted": [
+          255,
+          255,
+          255,
+          191
+        ],
+        "blur": "blur(32px)",
+        "textFilter": "none",
+        "after": true,
+        "animated": true,
+        "scroll": 70
+      },
+      "reduced": {
+        "background": "color(srgb 1 1 1 / 0.75)",
+        "painted": [
+          255,
+          255,
+          255,
+          191
+        ],
+        "blur": "blur(8px)",
+        "textFilter": "none",
+        "after": true,
+        "animated": true,
+        "scroll": 70
+      },
+      "off": {
+        "background": "rgb(255, 255, 255)",
+        "painted": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "blur": "none",
+        "textFilter": "none",
+        "after": true,
+        "animated": true,
+        "scroll": 70
+      },
+      "manual": {
+        "background": "color(srgb 1 1 1 / 0.8)",
+        "painted": [
+          255,
+          255,
+          255,
+          204
+        ],
+        "blur": "blur(8px)",
+        "textFilter": "none",
+        "after": true,
+        "animated": true,
+        "scroll": 70
+      }
+    },
+    "sticky": {
+      "top": {
+        "background": "color(srgb 1 1 1 / 0.75)",
+        "painted": [
+          255,
+          255,
+          255,
+          191
+        ],
+        "blur": "blur(12px)",
+        "textFilter": "none",
+        "after": false,
+        "animated": false,
+        "scroll": 0
+      },
+      "after": {
+        "background": "color(srgb 1 1 1 / 0.75)",
+        "painted": [
+          255,
+          255,
+          255,
+          191
+        ],
+        "blur": "blur(32px)",
+        "textFilter": "none",
+        "after": true,
+        "animated": false,
+        "scroll": 70
+      },
+      "manual": {
+        "background": "color(srgb 1 1 1 / 0.6)",
+        "painted": [
+          255,
+          255,
+          255,
+          153
+        ],
+        "blur": "blur(32px)",
+        "textFilter": "none",
+        "after": true,
+        "animated": false,
+        "scroll": 70
+      }
+    },
+    "transparent": {
+      "top": {
+        "background": "rgba(0, 0, 0, 0)",
+        "painted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "blur": "blur(12px)",
+        "textFilter": "none",
+        "after": false,
+        "animated": true,
+        "scroll": 0
+      },
+      "after": {
+        "background": "color(srgb 0 0 0 / 0)",
+        "painted": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "blur": "blur(32px)",
+        "textFilter": "none",
+        "after": true,
+        "animated": true,
+        "scroll": 70
+      }
+    }
+  },
+  "differences": [],
+  "layout": {
+    "before": {
+      "top": 459.6000061035156,
+      "bottom": 543.6000061035156,
+      "right": 283,
+      "valueRight": 270,
+      "sliderGap": 10,
+      "padding": 12
+    },
+    "after": {
+      "top": 555.5999755859375,
+      "bottom": 639.5999755859375,
+      "right": 283,
+      "valueRight": 270,
+      "sliderGap": 10,
+      "padding": 12
+    },
+    "gap": 11.999969482421875
+  },
+  "passed": true
+}

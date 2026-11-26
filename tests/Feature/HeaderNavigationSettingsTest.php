@@ -74,22 +74,35 @@ class HeaderNavigationSettingsTest extends TestCase
 		}
 	}
 
-	public function test_editor_automatically_loads_the_internal_frontend_menu_preview(): void
+	public function test_editor_embeds_the_journal_preview_and_uses_authenticated_preview_routes(): void
 	{
-		$script = file_get_contents(public_path('assets/js/awesome-admin-header-navigation.js'));
+		$view = file_get_contents(resource_path('views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php'));
+		$routes = $this->app['router']->getRoutes();
+		$page = $routes->getByName('cms.admin.awesome_admin.header_navigation.preview_page');
+		$draft = $routes->getByName('cms.admin.awesome_admin.header_navigation.preview_header');
 
-		$this->assertStringContainsString('fetch(editorOptions.previewUrl', $script);
-		$this->assertStringNotContainsString("getElementById('menuSource')", $script);
-		$this->assertStringNotContainsString("getElementById('loadMenu')", $script);
-		$this->assertSame(1, substr_count($script, "\t\tloadPreviewMenus();"));
+		$this->assertMatchesRegularExpression('/<iframe[^>]+id="headerPreviewPage"[^>]+header_navigation\.preview_page/s', $view);
+		$this->assertNotNull($page);
+		$this->assertNotNull($draft);
+		$this->assertSame(['GET', 'HEAD'], $page->methods());
+		$this->assertSame(['POST'], $draft->methods());
+		foreach ([$page, $draft] as $route)
+		{
+			$this->assertContains('auth', $route->middleware());
+			$this->assertContains('checkSuspended', $route->middleware());
+		}
+
+		$sample = file_get_contents(resource_path('views/awesome_admin/header_navigation/header_navigation_preview.blade.php'));
+		$this->assertStringContainsString("custom_theme('frontend')", $sample);
+		$this->assertStringContainsString('Room for bigger ideas.', $sample);
+		$this->assertStringContainsString('Latest notes', $sample);
+		$this->assertStringNotContainsString('x-phoenix-slider', $sample);
 	}
 
-	public function test_editor_preview_preserves_safe_email_and_phone_links_without_persisting_a_source_url(): void
+	public function test_shared_menu_builder_preserves_email_and_phone_links(): void
 	{
-		$script = file_get_contents(public_path('assets/js/awesome-admin-header-navigation.js'));
-
-		$this->assertStringContainsString('https?:\\/\\/|mailto:|tel:', $script);
-		$this->assertStringNotContainsString('source: editorOptions.previewUrl', $script);
+		$this->assertSame('mailto:hello@example.test', FrontendMenuBuilder::menuUrl('mailto:hello@example.test'));
+		$this->assertSame('tel:+62123456', FrontendMenuBuilder::menuUrl('tel:+62123456'));
 	}
 
 	public function test_header_navigation_updates_use_atomic_persistence_and_generic_failure_messages(): void
@@ -145,33 +158,28 @@ class HeaderNavigationSettingsTest extends TestCase
 		$this->assertMatchesRegularExpression('/\.box-control\s*\{[^}]*gap:\s*12px;/s', $styles);
 	}
 
-	public function test_desktop_preview_reserves_clear_space_between_menu_and_action(): void
+	public function test_homepage_uses_the_shared_frontend_header_styles_and_runtime(): void
 	{
-		$styles = file_get_contents(public_path('assets/css/header-navigation/awesome-admin-header-navigation.css'));
+		$layout = file_get_contents(resource_path('views/themes/calm_green/frontend/frontend_layout.blade.php'));
+		$header = file_get_contents(resource_path('views/themes/partials/frontend_menu_dropdown.blade.php'));
 
-		$this->assertMatchesRegularExpression('/\.header-inner\s*\{[^}]*gap:\s*clamp\(28px, 2\.2vw, 36px\);/s', $styles);
-		$this->assertMatchesRegularExpression('/\.layout-left\s*\{[^}]*grid-template-columns:\s*auto minmax\(0, 1fr\) auto;/s', $styles);
-		$this->assertMatchesRegularExpression('/\.header-menu a\s*\{[^}]*padding:\s*8px 11px;[^}]*font-size:\s*12\.5px;/s', $styles);
+		$this->assertStringContainsString("themes.partials.frontend_menu_dropdown", $layout);
+		$this->assertStringContainsString('frontend-menu-dropdown.css', $layout);
+		$this->assertStringContainsString('data-frontend-header-styles', $header);
+		$this->assertStringContainsString('assets/js/frontend-header-navigation.js', $header);
 	}
 
-	public function test_editorial_option_two_shell_exposes_preview_inspector_and_timeline_contract(): void
+	public function test_editor_shell_exposes_devices_and_controls_for_the_homepage_preview(): void
 	{
 		$view = file_get_contents(resource_path('views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php'));
-		$styles = file_get_contents(public_path('assets/css/header-navigation/awesome-admin-header-navigation.css'));
-		$script = file_get_contents(public_path('assets/js/awesome-admin-header-navigation.js'));
+		$script = file_get_contents(public_path('assets/js/awesome-admin-header-navigation-fullscreen.js'));
 
-		$this->assertStringContainsString('header-editor-topbar', $view);
 		$this->assertStringContainsString('inspector-layout', $view);
-		$this->assertStringContainsString('id="previewTimeline"', $view);
-		$this->assertSame(1, substr_count($view, 'id="scrollSim"'));
+		$this->assertStringContainsString('id="headerPreviewPage"', $view);
 		$this->assertSame(1, substr_count($view, 'id="deviceMode"'));
 		$this->assertStringContainsString('data-preview-device="desktop"', $view);
-		$this->assertStringContainsString('data-scroll-preset="50"', $view);
-
-		$this->assertStringContainsString('.editorial-option-two', $styles);
-		$this->assertStringContainsString('.preview-timeline', $styles);
-		$this->assertStringContainsString('syncPreviewDeviceButtons', $script);
-		$this->assertStringContainsString('data-scroll-preset', $script);
+		$this->assertStringContainsString('id="headerPreviewCondition"', $script);
+		$this->assertStringContainsString('id="headerPreviewSimulation"', $script);
 	}
 
 	public function test_editorial_option_two_workspace_keeps_preview_and_inspector_as_sibling_columns(): void
@@ -504,7 +512,6 @@ class HeaderNavigationSettingsTest extends TestCase
 		$this->assertStringContainsString('.editorial-option-two .link-color-field {', $styles);
 		$this->assertStringContainsString('padding: 8px;', $styles);
 		$this->assertStringContainsString('min-height: 36px;', $styles);
-		$this->assertStringContainsString('grid-template-columns: auto minmax(0, 1fr) minmax(160px, .34fr);', $styles);
 		$this->assertStringContainsString('.editorial-option-two .preview-frame {', $styles);
 		$this->assertStringContainsString('flex: 1 1 auto;', $styles);
 	}
@@ -521,16 +528,13 @@ class HeaderNavigationSettingsTest extends TestCase
 		$this->assertStringContainsString('padding: 14px 16px 22px;', $styles);
 	}
 
-	public function test_live_preview_page_band_and_timeline_use_the_full_scrollable_range(): void
+	public function test_editor_scrolls_the_embedded_homepage_and_can_simulate_a_top_bar(): void
 	{
-		$styles = file_get_contents(public_path('assets/css/header-navigation/awesome-admin-header-navigation.css'));
-		$script = file_get_contents(public_path('assets/js/awesome-admin-header-navigation.js'));
+		$script = file_get_contents(public_path('assets/js/awesome-admin-header-navigation-fullscreen.js'));
 
-		$this->assertMatchesRegularExpression('/\.page-band\s*\{[^}]*min-height:\s*1024px;/s', $styles);
-		$this->assertStringContainsString('function previewScrollMax()', $script);
-		$this->assertStringContainsString('els.deviceStage.scrollHeight - els.deviceStage.clientHeight', $script);
-		$this->assertStringNotContainsString('(percentage / 100) * 320', $script);
-		$this->assertStringNotContainsString('(els.deviceStage.scrollTop / 320) * 100', $script);
+		$this->assertStringContainsString('previewDocument.defaultView.scrollTo', $script);
+		$this->assertStringContainsString('headerPreviewTopBar', $script);
+		$this->assertStringContainsString('headerPreviewScrollSpace', $script);
 	}
 
 	public function test_editorial_option_two_scales_controls_and_spacing_from_inspector_width(): void
@@ -556,69 +560,35 @@ class HeaderNavigationSettingsTest extends TestCase
 		$this->assertMatchesRegularExpression('/\.editorial-option-two \.preview-scale-status\s*\{[^}]*margin-bottom:\s*2px;[^}]*padding:\s*6px 10px;/s', $styles);
 	}
 
-	public function test_editorial_option_two_gives_the_preview_timeline_breathing_room(): void
-	{
-		$styles = file_get_contents(public_path('assets/css/header-navigation/awesome-admin-header-navigation.css'));
-
-		$this->assertMatchesRegularExpression('/\.editorial-option-two \.preview-timeline\s*\{[^}]*gap:\s*20px;[^}]*min-height:\s*76px;[^}]*padding:\s*14px 20px 16px;/s', $styles);
-		$this->assertMatchesRegularExpression('/\.editorial-option-two \.preview-timeline-head\s*\{[^}]*gap:\s*12px;[^}]*min-width:\s*176px;/s', $styles);
-		$this->assertMatchesRegularExpression('/\.editorial-option-two \.preview-timeline-track\s*\{[^}]*gap:\s*8px;[^}]*margin:\s*2px 8px 4px;/s', $styles);
-		$this->assertMatchesRegularExpression('/\.editorial-option-two \.preview-timeline-range\s*\{[^}]*margin:\s*0 0 2px;/s', $styles);
-	}
-
-	public function test_editorial_option_two_gives_sizing_controls_and_timeline_stable_intrinsic_columns(): void
+	public function test_editorial_option_two_gives_sizing_controls_stable_intrinsic_columns(): void
 	{
 		$styles = file_get_contents(public_path('assets/css/header-navigation/awesome-admin-header-navigation.css'));
 
 		$this->assertMatchesRegularExpression('/\.header-navigation-editor\.editorial-option-two \.inspector-content \.box-control-header\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) auto auto;/s', $styles);
 		$this->assertMatchesRegularExpression('/\.header-navigation-editor\.editorial-option-two \.inspector-content \.box-control-header \.box-unit-select\s*\{[^}]*flex:\s*0 0 72px;[^}]*min-width:\s*72px;[^}]*width:\s*72px;/s', $styles);
 		$this->assertMatchesRegularExpression('/\.header-navigation-editor\.editorial-option-two \.inspector-content \.box-control-row\s*\{[^}]*grid-template-columns:\s*repeat\(4, minmax\(0, 1fr\)\) 32px;[^}]*column-gap:\s*0;/s', $styles);
-		$this->assertMatchesRegularExpression('/\.header-navigation-editor\.editorial-option-two \.preview-timeline\s*\{[^}]*grid-template-columns:\s*minmax\(170px, \.8fr\) minmax\(0, 1\.8fr\) minmax\(128px, \.65fr\);/s', $styles);
-		$this->assertMatchesRegularExpression('/\.header-navigation-editor\.editorial-option-two \.preview-timeline-point span\s*\{[^}]*white-space:\s*nowrap;/s', $styles);
 	}
 
-	public function test_desktop_preview_fits_the_frame_width_without_a_right_letterbox(): void
+	public function test_the_embedded_homepage_uses_the_existing_device_widths_and_fit(): void
 	{
 		$view = file_get_contents(resource_path('views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php'));
 		$styles = file_get_contents(public_path('assets/css/header-navigation/awesome-admin-header-navigation.css'));
-		$script = file_get_contents(public_path('assets/js/awesome-admin-header-navigation.js'));
+		$script = file_get_contents(public_path('assets/js/awesome-admin-header-navigation-fullscreen.js'));
 
 		$this->assertStringContainsString('id="previewScaleStatus"', $view);
 		$this->assertStringContainsString('id="previewViewport"', $view);
 		$this->assertStringContainsString('id="previewFrame"', $view);
-		$this->assertStringNotContainsString('id="menuCount"', $view);
-		$this->assertStringNotContainsString('Preview items', $view);
 		$this->assertMatchesRegularExpression('/\.preview-viewport\s*\{[^}]*transform:\s*scale\(var\(--preview-scale\)\);[^}]*transform-origin:\s*top left;/s', $styles);
-		$this->assertStringContainsString("desktop: { label: 'Desktop', width: 1440, height: 900 }", $script);
-		$this->assertStringContainsString("tablet: { label: 'Tablet', width: 820, height: 1180 }", $script);
-		$this->assertStringContainsString("mobile: { label: 'Mobile', width: 430, height: 932 }", $script);
-		$this->assertStringContainsString('Math.min(1, frameWidth / viewport.width)', $script);
-		$this->assertStringNotContainsString('frameHeight / viewport.height', $script);
-		$this->assertStringNotContainsString('Math.max(0.65', $script);
+		$this->assertStringContainsString('desktop: 1440, tablet: 820, mobile: 430', $script);
+		$this->assertStringContainsString('Math.min(1, frame.clientWidth / width)', $script);
 		$this->assertStringContainsString('new ResizeObserver(updatePreviewScale)', $script);
-		$this->assertStringNotContainsString("getElementById('menuCount')", $script);
-		$this->assertStringNotContainsString('controls.menuCount', $script);
-		$this->assertStringNotContainsString('updateMenuCount', $script);
-		$this->assertStringNotContainsString('.slice(0, 9)', $script);
-		$this->assertStringNotContainsString('Math.min(9,', $script);
 	}
 
-	public function test_preview_scrollbar_does_not_reserve_a_gap_beside_header_and_page_content(): void
+	public function test_homepage_iframe_fills_the_preview_without_extra_chrome(): void
 	{
-		$styles = file_get_contents(public_path('assets/css/header-navigation/awesome-admin-header-navigation.css'));
-		$script = file_get_contents(public_path('assets/js/awesome-admin-header-navigation.js'));
+		$styles = file_get_contents(public_path('assets/css/header-navigation/awesome-admin-header-navigation-fullscreen.css'));
 
-		$this->assertMatchesRegularExpression('/\.device-stage\s*\{[^}]*overflow:\s*auto;[^}]*scrollbar-width:\s*none;/s', $styles);
-		$this->assertMatchesRegularExpression('/\.device-stage::\-webkit-scrollbar\s*\{[^}]*width:\s*0;[^}]*height:\s*0;/s', $styles);
-		$this->assertStringContainsString("els.deviceStage.addEventListener('scroll'", $script);
-	}
-
-	public function test_tablet_and_mobile_preview_do_not_reserve_edge_borders_beside_content(): void
-	{
-		$styles = file_get_contents(public_path('assets/css/header-navigation/awesome-admin-header-navigation.css'));
-
-		$this->assertMatchesRegularExpression('/\.device-stage\.mobile-mode,\s*\.device-stage\.tablet-mode\s*\{[^}]*border:\s*0;/s', $styles);
-		$this->assertDoesNotMatchRegularExpression('/\.device-stage\.(?:mobile|tablet)-mode\s*\{[^}]*border-(?:left|right):\s*1px;/s', $styles);
+		$this->assertMatchesRegularExpression('/\.header-preview-page\s*\{[^}]*display:\s*block;[^}]*width:\s*100%;[^}]*height:\s*100%;[^}]*border:\s*0;/s', $styles);
 	}
 
 	protected function headerNavigationController(): Awesome_Admin_Header_Navigation_Controller

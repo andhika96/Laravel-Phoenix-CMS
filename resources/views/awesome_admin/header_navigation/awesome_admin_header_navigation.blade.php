@@ -118,6 +118,26 @@
 							<input id="innerBg" class="form-check-input" type="checkbox">
 							<label class="form-check-label" for="innerBg">Background follows container</label>
 						</div>
+						<div id="outerBackgroundControl" class="mt-3" hidden>
+							<span class="form-label d-block">Outer header background</span>
+							<div class="segmented two" data-control="outerBackgroundMode">
+								<button type="button" data-value="match" class="is-active">Match first section</button>
+								<button type="button" data-value="custom">Custom color</button>
+							</div>
+							<div id="outerBackgroundMatchControl" class="header-property-row mt-2">
+								<span id="outerBackgroundMatchLabel" class="form-label">First section color</span>
+								<output class="header-color-readout" aria-labelledby="outerBackgroundMatchLabel" aria-live="polite">
+									<span id="outerBackgroundMatchSwatch" aria-hidden="true"></span>
+									<span id="outerBackgroundMatchColor">#152822</span>
+								</output>
+							</div>
+							<div id="outerBackgroundColorControl" class="header-property-row mt-2" hidden>
+								<label for="outerBackgroundColor" class="form-label">Outer color</label>
+								<div class="coloris-control">
+									<input id="outerBackgroundColor" data-coloris value="#000000" class="form-control form-control-sm coloris-field">
+								</div>
+							</div>
+						</div>
 							</div>
 						</details>
 
@@ -503,6 +523,27 @@
 									</div>
 								</div>
 							</div>
+							<div class="col-12 color-state-start header-blur-settings" role="group" aria-labelledby="headerBlurHeading" aria-describedby="headerBlurHelp">
+								<h3 id="headerBlurHeading" class="header-blur-heading">Background blur</h3>
+								<div class="header-blur-states">
+									@foreach (['Before' => 'Before scrolling', 'After' => 'After scrolling'] as $blurPhase => $blurLabel)
+										<div class="header-blur-state" data-header-background-blur="{{ strtolower($blurPhase) }}_scroll">
+											<div class="form-check form-switch">
+												<label class="form-check-label" for="headerBlur{{ $blurPhase }}">{{ $blurLabel }}</label>
+												<input id="headerBlur{{ $blurPhase }}" class="form-check-input" type="checkbox" aria-controls="headerBlur{{ $blurPhase }}Intensity">
+											</div>
+											<div class="header-blur-intensity">
+												<input id="headerBlur{{ $blurPhase }}Intensity" class="form-range" type="range" min="1"
+													max="{{ \App\Support\FrontendHeaderNavigationConfigNormalizer::MAX_BACKGROUND_BLUR }}"
+													value="{{ \App\Support\FrontendHeaderNavigationConfigNormalizer::DEFAULT_BACKGROUND_BLUR }}"
+													aria-label="{{ $blurLabel }} blur intensity in pixels" disabled>
+												<output for="headerBlur{{ $blurPhase }}Intensity" aria-hidden="true">{{ \App\Support\FrontendHeaderNavigationConfigNormalizer::DEFAULT_BACKGROUND_BLUR }} px</output>
+											</div>
+										</div>
+									@endforeach
+								</div>
+								<p id="headerBlurHelp" class="header-setting-help">Solid colors use 75% opacity while blur is on. After-scroll blur is available in Fixed and Sticky.</p>
+							</div>
 							</div>
 							</div>
 						</details>
@@ -605,6 +646,25 @@
 								<button type="button" data-value="stay" class="is-active">Stay</button>
 							</div>
 						</div>
+						<div id="headerPlacementControl" class="mb-3" hidden>
+							<span class="form-label d-block">Header placement</span>
+							<div class="segmented two" data-control="headerPlacement" aria-describedby="headerPlacementHelp">
+								<button type="button" data-value="above" class="is-active">Above content</button>
+								<button type="button" data-value="overlay">Overlay content</button>
+							</div>
+							<p id="headerPlacementHelp" class="header-setting-help">The first section starts below the header.</p>
+						</div>
+						<div id="stickyOffsetControl" class="header-property-row mb-3" hidden>
+							<label class="form-label" for="stickyOffsetTop">Sticky Offset</label>
+							<div class="unit-control">
+								<div class="number-stepper">
+									<button type="button" class="stepper-btn" data-stepper-target="stickyOffsetTop" data-stepper-delta="-1" aria-label="Decrease sticky offset"><i class="fas fa-minus"></i></button>
+									<input id="stickyOffsetTop" type="number" class="form-control form-control-sm" value="0" min="0" max="1000" step="1" inputmode="numeric" aria-label="Sticky Offset in pixels">
+									<button type="button" class="stepper-btn" data-stepper-target="stickyOffsetTop" data-stepper-delta="1" aria-label="Increase sticky offset"><i class="fas fa-plus"></i></button>
+								</div>
+								<span class="sticky-offset-unit">px</span>
+							</div>
+						</div>
 						<div class="form-check form-switch mb-2">
 							<input id="transparentStart" class="form-check-input" type="checkbox">
 							<label class="form-check-label" for="transparentStart">Transparent before scrolling</label>
@@ -650,6 +710,43 @@
 							<input id="animateScroll" class="form-check-input" type="checkbox">
 							<label class="form-check-label" for="animateScroll">Animate on scroll</label>
 						</div>
+						<div class="form-check form-switch mb-2">
+							<input id="marginAfterScrollEnabled" class="form-check-input" type="checkbox" aria-controls="marginAfterScrollControl" aria-describedby="marginAfterScrollHelp">
+							<label class="form-check-label" for="marginAfterScrollEnabled">Margin After Scroll</label>
+						</div>
+						<p id="marginAfterScrollHelp" class="header-setting-help">When off, all four margins are 0 after scrolling.</p>
+						<div id="marginAfterScrollControl" class="box-control" data-box-control="containerMarginAfterScroll" hidden>
+							<div class="box-control-header">
+								<span class="form-label">Custom margin</span>
+								<div class="responsive-mode-control" data-responsive-control="containerMarginAfterScroll">
+									<button type="button" class="responsive-mode-trigger" data-responsive-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="Responsive device: Desktop"><i class="fas fa-desktop"></i></button>
+									<div class="responsive-mode-menu" role="listbox" hidden>
+										@foreach (['desktop' => 'Desktop', 'tablet' => 'Tablet Portrait', 'mobile' => 'Mobile Portrait'] as $device => $label)
+											<button type="button" class="responsive-mode-option" data-responsive-mode="{{ $device }}" role="option" aria-selected="false"><i class="fas fa-{{ $device == 'desktop' ? 'desktop' : ($device == 'tablet' ? 'tablet-alt' : 'mobile-alt') }}"></i><span>{{ $label }}</span></button>
+										@endforeach
+									</div>
+								</div>
+								<select id="containerMarginAfterScrollUnit" class="form-select form-select-sm box-unit-select" aria-label="Margin after scroll unit">
+									@foreach (['px', '%', 'em', 'rem', 'pt'] as $unit)
+										<option value="{{ $unit }}">{{ $unit }}</option>
+									@endforeach
+								</select>
+							</div>
+							<div class="box-control-row">
+								@foreach (['Top', 'Right', 'Bottom', 'Left'] as $side)
+									@php($fieldId = 'containerMarginAfterScroll'.$side)
+									<div class="box-side">
+										<div class="box-side-stepper">
+											<button type="button" class="box-stepper-btn" data-box-stepper-target="{{ $fieldId }}" data-box-stepper-delta="-1" aria-label="Decrease after-scroll margin {{ strtolower($side) }}"><i class="fas fa-minus"></i></button>
+											<input id="{{ $fieldId }}" type="number" value="0" step="1" inputmode="decimal">
+											<button type="button" class="box-stepper-btn" data-box-stepper-target="{{ $fieldId }}" data-box-stepper-delta="1" aria-label="Increase after-scroll margin {{ strtolower($side) }}"><i class="fas fa-plus"></i></button>
+										</div>
+										<label class="box-side-label" for="{{ $fieldId }}">{{ $side }}</label>
+									</div>
+								@endforeach
+								<button id="containerMarginAfterScrollLinked" type="button" class="box-link-toggle is-active" aria-label="Link after-scroll margin values" aria-pressed="true"><i class="fas fa-link"></i></button>
+							</div>
+						</div>
 							</div>
 						</details>
 
@@ -678,7 +775,7 @@
 					<div class="preview-toolbar">
 						<div class="preview-toolbar-copy">
 							<div class="preview-toolbar-title"><span class="preview-live-dot" aria-hidden="true"></span><strong>Preview</strong></div>
-							<div class="preview-toolbar-hint">Scroll the artboard or choose a scroll state to see the header adapt.</div>
+							<div class="preview-toolbar-hint">View unsaved changes on the sample page.</div>
 							<div id="previewScaleStatus" class="preview-scale-status" aria-live="polite">Desktop 1440×900px · Fit 100%</div>
 						</div>
 						<div class="preview-toolbar-actions">
@@ -690,64 +787,10 @@
 							<button id="resetPreview" type="button" class="btn btn-sm btn-outline-secondary"><i class="fas fa-undo-alt me-1"></i> Reset</button>
 						</div>
 					</div>
+					<p id="headerPreviewError" class="preview-feedback" role="status" hidden></p>
 					<div id="previewFrame" class="preview-frame">
 						<div id="previewViewport" class="preview-viewport">
-							<div id="deviceStage" class="device-stage">
-								<header id="siteHeader" class="site-header is-stay full-bg">
-									<div id="headerContainer" class="header-container">
-										<div id="headerInner" class="header-inner layout-left"></div>
-									</div>
-								</header>
-								<section class="hero-copy">
-									<h2>Room for bigger ideas.</h2>
-									<p>Clear navigation helps visitors find what they need. Preview your header changes on this sample page.</p>
-								</section>
-								<section class="page-band">
-									<div class="preview-journal">
-										<div class="preview-journal-intro">
-											<span class="preview-kicker">The journal</span>
-											<h2>A little space for inspiration.</h2>
-											<p>Thoughtful ideas, fresh perspectives, and small details that make a difference.</p>
-										</div>
-										<article class="preview-feature">
-											<div>
-												<span class="preview-kicker">Featured story · 5 min read</span>
-												<h3>Good ideas need room to grow.</h3>
-												<p>A quieter pace can bring a clearer perspective. Sometimes the best place to begin is with a little less noise and a little more curiosity.</p>
-												<p>Take a moment to notice what matters. Leave space for the next possibility.</p>
-											</div>
-											<img src="{{ asset('assets/images/trees-on-forest-at-daytime-1083515.jpg') }}" alt="Sunlight filtering through a quiet green forest" width="560" height="240" loading="lazy">
-										</article>
-										<section class="preview-notes" aria-labelledby="previewNotesHeading">
-											<h3 id="previewNotesHeading">Latest notes</h3>
-											<article class="preview-note"><span class="preview-note-number" aria-hidden="true">01</span><div><h4>The beauty of keeping things simple</h4><p>Find clarity by giving the essentials a little more room.</p></div><span class="preview-note-meta">Design · 3 min read</span></article>
-											<article class="preview-note"><span class="preview-note-number" aria-hidden="true">02</span><div><h4>Small details, lasting impressions</h4><p>A considered detail can make an everyday experience feel special.</p></div><span class="preview-note-meta">Perspective · 4 min read</span></article>
-											<article class="preview-note"><span class="preview-note-number" aria-hidden="true">03</span><div><h4>A fresh perspective starts here</h4><p>Stay curious about familiar places and the possibilities ahead.</p></div><span class="preview-note-meta">Inspiration · 3 min read</span></article>
-										</section>
-										<footer class="preview-journal-footer"><strong>Phoenix CMS</strong><span>Made for ideas worth sharing.</span><small>Sample preview content</small></footer>
-									</div>
-								</section>
-							</div>
-						</div>
-					</div>
-					<div id="previewTimeline" class="preview-timeline" aria-label="Scroll state timeline">
-						<div class="preview-timeline-head">
-							<div>
-								<strong>Scroll state timeline</strong>
-								<span>Preview how your header adapts as users scroll.</span>
-							</div>
-							<span id="scrollTimelineValue" class="preview-timeline-value">Top &middot; 0%</span>
-						</div>
-						<div class="preview-timeline-track" role="group" aria-label="Scroll state presets">
-							<span class="preview-timeline-line" aria-hidden="true"></span>
-							<button type="button" class="preview-timeline-point is-active" data-scroll-preset="0" aria-pressed="true"><span>Top</span><small>0%</small></button>
-							<button type="button" class="preview-timeline-point" data-scroll-preset="25" aria-pressed="false"><span>Scrolled</span><small>25%</small></button>
-							<button type="button" class="preview-timeline-point" data-scroll-preset="50" aria-pressed="false"><span>Mid</span><small>50%</small></button>
-							<button type="button" class="preview-timeline-point" data-scroll-preset="75" aria-pressed="false"><span>Near bottom</span><small>75%</small></button>
-							<button type="button" class="preview-timeline-point" data-scroll-preset="100" aria-pressed="false"><span>Bottom</span><small>100%</small></button>
-						</div>
-						<div class="preview-timeline-range">
-							<input id="scrollSim" type="range" min="0" max="100" value="0" class="form-range" aria-label="Simulate scroll">
+							<iframe id="headerPreviewPage" class="header-preview-page" data-src="{{ route('cms.admin.awesome_admin.header_navigation.preview_page', [], false) }}" title="Header navigation preview"></iframe>
 						</div>
 					</div>
 				</div>
@@ -772,7 +815,7 @@
 		window.headerNavigationEditorOptions = {
 			config: {{ Illuminate\Support\Js::from($config) }},
 			isActive: {{ $is_active ? 'true' : 'false' }},
-			previewUrl: {{ Illuminate\Support\Js::from(route('cms.admin.awesome_admin.header_navigation.preview_data', [], false)) }},
+			previewUrl: {{ Illuminate\Support\Js::from(route('cms.admin.awesome_admin.header_navigation.preview_header', [], false)) }},
 			updateUrl: {{ Illuminate\Support\Js::from(route('cms.admin.awesome_admin.header_navigation.update')) }},
 			csrfToken: {{ Illuminate\Support\Js::from(csrf_token()) }}
 		};

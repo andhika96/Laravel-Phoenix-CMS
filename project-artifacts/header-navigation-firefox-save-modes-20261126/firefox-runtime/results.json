@@ -1,0 +1,863 @@
+{
+  "run": "firefox-runtime",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {
+    "fixed": {
+      "saveStatus": "Saved to database",
+      "stored": "Audit save verified.",
+      "previewTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 0,
+        "maxScroll": 1129,
+        "position": "fixed",
+        "after": false,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 108,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewOffScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 1097,
+        "position": "fixed",
+        "after": true,
+        "headerTop": 0,
+        "boxTop": 0,
+        "boxBottom": 76,
+        "boxHeight": 76,
+        "insetLeft": 14,
+        "insetRight": 14,
+        "width": 1412,
+        "margins": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "verticalMargins": [
+          "0px",
+          "0px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": -24,
+        "heroPageTop": 76,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewOnScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 1129,
+        "position": "fixed",
+        "after": true,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 8,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewTopAfterSave": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 0,
+        "maxScroll": 1129,
+        "position": "fixed",
+        "after": false,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 108,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewScrolledAfterSave": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 1097,
+        "position": "fixed",
+        "after": true,
+        "headerTop": 0,
+        "boxTop": 0,
+        "boxBottom": 76,
+        "boxHeight": 76,
+        "insetLeft": 14,
+        "insetRight": 14,
+        "width": 1412,
+        "margins": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "verticalMargins": [
+          "0px",
+          "0px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": -24,
+        "heroPageTop": 76,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "homeTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 0,
+        "maxScroll": 142,
+        "position": "fixed",
+        "after": false,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 0,
+        "heroPageTop": 0,
+        "heroHeight": 450,
+        "hasSlider": true,
+        "heroBehindHeader": true,
+        "bodyBackgroundImage": "none"
+      },
+      "homeScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 142,
+        "position": "fixed",
+        "after": true,
+        "headerTop": 0,
+        "boxTop": 0,
+        "boxBottom": 76,
+        "boxHeight": 76,
+        "insetLeft": 14,
+        "insetRight": 14,
+        "width": 1412,
+        "margins": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "verticalMargins": [
+          "0px",
+          "0px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": -100,
+        "heroPageTop": 0,
+        "heroHeight": 450,
+        "hasSlider": true,
+        "heroBehindHeader": true,
+        "bodyBackgroundImage": "none"
+      }
+    },
+    "sticky": {
+      "saveStatus": "Saved to database",
+      "stored": "Audit save verified.",
+      "previewTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 0,
+        "maxScroll": 1129,
+        "position": "sticky",
+        "after": false,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 108,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewOffScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 1097,
+        "position": "sticky",
+        "after": true,
+        "headerTop": 0,
+        "boxTop": 0,
+        "boxBottom": 76,
+        "boxHeight": 76,
+        "insetLeft": 14,
+        "insetRight": 14,
+        "width": 1412,
+        "margins": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "verticalMargins": [
+          "0px",
+          "0px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": -24,
+        "heroPageTop": 76,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewOnScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 1129,
+        "position": "sticky",
+        "after": true,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 8,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewTopAfterSave": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 0,
+        "maxScroll": 1129,
+        "position": "sticky",
+        "after": false,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 108,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewScrolledAfterSave": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 1097,
+        "position": "sticky",
+        "after": true,
+        "headerTop": 0,
+        "boxTop": 0,
+        "boxBottom": 76,
+        "boxHeight": 76,
+        "insetLeft": 14,
+        "insetRight": 14,
+        "width": 1412,
+        "margins": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "verticalMargins": [
+          "0px",
+          "0px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": -24,
+        "heroPageTop": 76,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "homeTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 0,
+        "maxScroll": 250,
+        "position": "sticky",
+        "after": false,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 108,
+        "heroPageTop": 108,
+        "heroHeight": 450,
+        "hasSlider": true,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "none"
+      },
+      "homeScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 218,
+        "position": "sticky",
+        "after": true,
+        "headerTop": 0,
+        "boxTop": 0,
+        "boxBottom": 76,
+        "boxHeight": 76,
+        "insetLeft": 14,
+        "insetRight": 14,
+        "width": 1412,
+        "margins": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "verticalMargins": [
+          "0px",
+          "0px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": -24,
+        "heroPageTop": 76,
+        "heroHeight": 450,
+        "hasSlider": true,
+        "heroBehindHeader": true,
+        "bodyBackgroundImage": "none"
+      }
+    },
+    "stay": {
+      "saveStatus": "Saved to database",
+      "stored": "Audit save verified.",
+      "previewTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 0,
+        "maxScroll": 1129,
+        "position": "relative",
+        "after": false,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 108,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewOffScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 1129,
+        "position": "relative",
+        "after": false,
+        "headerTop": -100,
+        "boxTop": -84,
+        "boxBottom": -8,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 8,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewOnScrolled": null,
+      "previewTopAfterSave": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 0,
+        "maxScroll": 1129,
+        "position": "relative",
+        "after": false,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 108,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "previewScrolledAfterSave": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 1129,
+        "position": "relative",
+        "after": false,
+        "headerTop": -100,
+        "boxTop": -84,
+        "boxBottom": -8,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 8,
+        "heroPageTop": 108,
+        "heroHeight": 320,
+        "hasSlider": false,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+      },
+      "homeTop": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 0,
+        "maxScroll": 250,
+        "position": "relative",
+        "after": false,
+        "headerTop": 0,
+        "boxTop": 16,
+        "boxBottom": 92,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 108,
+        "heroPageTop": 108,
+        "heroHeight": 450,
+        "hasSlider": true,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "none"
+      },
+      "homeScrolled": {
+        "viewport": [
+          1440,
+          308
+        ],
+        "clientWidth": 1440,
+        "scroll": 100,
+        "maxScroll": 250,
+        "position": "relative",
+        "after": false,
+        "headerTop": -100,
+        "boxTop": -84,
+        "boxBottom": -8,
+        "boxHeight": 76,
+        "insetLeft": 30,
+        "insetRight": 30,
+        "width": 1380,
+        "margins": [
+          "1rem",
+          "1rem",
+          "1rem",
+          "1rem"
+        ],
+        "verticalMargins": [
+          "16px",
+          "16px"
+        ],
+        "colors": [
+          "rgb(39, 49, 66)",
+          "rgb(255, 255, 255)"
+        ],
+        "heroTop": 8,
+        "heroPageTop": 108,
+        "heroHeight": 450,
+        "hasSlider": true,
+        "heroBehindHeader": false,
+        "bodyBackgroundImage": "none"
+      }
+    }
+  },
+  "differences": [],
+  "originalRow": "Original row verified, including config and timestamps.",
+  "originalMode": "fixed",
+  "originalPreview": {
+    "viewport": [
+      1440,
+      308
+    ],
+    "clientWidth": 1440,
+    "scroll": 0,
+    "maxScroll": 1113,
+    "position": "fixed",
+    "after": false,
+    "headerTop": 0,
+    "boxTop": 16,
+    "boxBottom": 92,
+    "boxHeight": 76,
+    "insetLeft": 14,
+    "insetRight": 14,
+    "width": 1412,
+    "margins": [
+      "1rem",
+      "0rem",
+      "0rem",
+      "0rem"
+    ],
+    "verticalMargins": [
+      "16px",
+      "0px"
+    ],
+    "colors": [
+      "rgb(39, 49, 66)",
+      "rgb(255, 255, 255)"
+    ],
+    "heroTop": 92,
+    "heroPageTop": 92,
+    "heroHeight": 320,
+    "hasSlider": false,
+    "heroBehindHeader": false,
+    "bodyBackgroundImage": "linear-gradient(90deg, rgba(9, 24, 20, 0.78), rgba(9, 24, 20, 0.35)), url(\"https://laravel-13-phoenix.aruna/assets/images/trees-on-forest-at-daytime-1083515.jpg\")"
+  },
+  "originalHome": {
+    "viewport": [
+      1440,
+      308
+    ],
+    "clientWidth": 1440,
+    "scroll": 0,
+    "maxScroll": 142,
+    "position": "fixed",
+    "after": false,
+    "headerTop": 0,
+    "boxTop": 16,
+    "boxBottom": 92,
+    "boxHeight": 76,
+    "insetLeft": 14,
+    "insetRight": 14,
+    "width": 1412,
+    "margins": [
+      "1rem",
+      "0rem",
+      "0rem",
+      "0rem"
+    ],
+    "verticalMargins": [
+      "16px",
+      "0px"
+    ],
+    "colors": [
+      "rgb(39, 49, 66)",
+      "rgb(255, 255, 255)"
+    ],
+    "heroTop": 0,
+    "heroPageTop": 0,
+    "heroHeight": 450,
+    "hasSlider": true,
+    "heroBehindHeader": true,
+    "bodyBackgroundImage": "none"
+  },
+  "passed": true,
+  "restored": "Original row verified, including config and timestamps.",
+  "restoredEditor": true,
+  "restoredHome": true
+}

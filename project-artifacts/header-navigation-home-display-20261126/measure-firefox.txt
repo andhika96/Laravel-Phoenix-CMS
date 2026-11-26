@@ -1,0 +1,67 @@
+const home = new URL('/home', editor).href;
+
+async function measure(target, y) {
+    return evaluate(`(async () => {
+        const w = ${target};
+        const doc = w.document;
+        const header = doc.querySelector('.ph-fe-header');
+        const container = header.querySelector('.ph-fe-header-container');
+        const slider = doc.querySelector('#ph-app-coverimage') || doc.querySelector('.header-preview-hero');
+        const root = doc.scrollingElement;
+        w.scrollTo({ top: ${y}, behavior: 'instant' });
+        await new Promise(done => w.requestAnimationFrame(() => w.requestAnimationFrame(done)));
+        await Promise.allSettled(header.getAnimations({ subtree: true }).map(animation => animation.finished));
+        const style = w.getComputedStyle(header);
+        const box = w.getComputedStyle(container);
+        const rect = container.getBoundingClientRect();
+        const next = slider?.getBoundingClientRect();
+        return {
+            viewport: [w.innerWidth, w.innerHeight], rootFont: w.getComputedStyle(doc.documentElement).fontSize,
+            scroll: { actual: w.scrollY, max: root.scrollHeight - w.innerHeight, after: header.classList.contains('is-after-scroll') },
+            mode: style.position, stickyOffset: style.getPropertyValue('--ph-fe-sticky-offset-top').trim(),
+            transparent: header.classList.contains('ph-fe-header-transparent-start'),
+            top: rect.top, bottom: rect.bottom, left: rect.left, right: w.innerWidth - rect.right, width: rect.width,
+            marginTop: box.marginTop, marginBottom: box.marginBottom, background: box.backgroundColor,
+            naturalHeroTop: next ? next.top + w.scrollY : null, heroHeight: next?.height,
+            marginTokens: ['top', 'right', 'bottom', 'left'].map(side => style.getPropertyValue('--ph-fe-container-margin-' + side).trim()),
+        };
+    })()`);
+}
+
+try {
+    await connect();
+    const session = await send('session.new', { capabilities: { alwaysMatch: { acceptInsecureCerts: true } } });
+    result.browser = session.capabilities.browserName + ' ' + session.capabilities.browserVersion;
+    context = (await send('browsingContext.getTree')).contexts[0].context;
+    await viewport(1440, 674);
+    await navigate(home);
+    result.pages.homeWide = await measure('window', 180);
+    await viewport(1440, 398);
+    result.pages.homeBefore = await measure('window', 0);
+    result.pages.homeAfter = await measure('window', 100);
+
+    await login();
+    await viewport(1820, 540);
+    await waitPreview();
+    const preview = previewFrame + '.contentWindow';
+    result.pages.previewBefore = await measure(preview, 0);
+    result.pages.previewAfter = await measure(preview, 100);
+    result.passed = true;
+} catch (error) {
+    result.failure = error.stack;
+    console.error(error.message);
+    process.exitCode = 1;
+} finally {
+    await writeFile(join(output, 'results.json'), JSON.stringify(result, null, 2) + '\n');
+    console.log(JSON.stringify(result, null, 2));
+    if (socket?.readyState === WebSocket.OPEN) {
+        await Promise.race([send('browser.close').catch(() => {}), sleep(1500)]);
+        socket.close();
+    }
+    const didClose = await Promise.race([closed.then(() => true, () => false), sleep(1500, false)]);
+    if (!didClose) browser.kill();
+    const resolved = await realpath(profile);
+    if (dirname(resolved) === await realpath(folder) && basename(resolved).startsWith('firefox-profile-')) {
+        await rm(resolved, { recursive: true, maxRetries: 3, retryDelay: 200 }).catch(() => {});
+    }
+}

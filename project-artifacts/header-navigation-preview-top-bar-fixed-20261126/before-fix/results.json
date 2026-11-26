@@ -1,0 +1,38 @@
+{
+  "run": "before-fix",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {
+    "fixed": {
+      "top": {
+        "viewport": [
+          1440,
+          474
+        ],
+        "scroll": 0,
+        "position": "fixed",
+        "transparent": true,
+        "header": [
+          0,
+          92
+        ],
+        "bar": [
+          0,
+          80
+        ],
+        "logo": [
+          36,
+          72
+        ],
+        "menu": [
+          35,
+          73
+        ],
+        "simulatedBars": 1,
+        "condition": "0"
+      }
+    }
+  },
+  "differences": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 80\n\n    at assertClear (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-preview-top-bar-fixed-20261126/verify-firefox.mjs:182:12)\n    at runChecks (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-preview-top-bar-fixed-20261126/verify-firefox.mjs:210:5)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-preview-top-bar-fixed-20261126/verify-firefox.mjs:310:5"
+}

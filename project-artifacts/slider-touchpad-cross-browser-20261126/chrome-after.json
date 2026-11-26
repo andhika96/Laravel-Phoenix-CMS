@@ -1,0 +1,9 @@
+{
+  "name": "chrome",
+  "phase": "after",
+  "cases": [],
+  "errors": [],
+  "version": "158.0.8127.38",
+  "http": 200,
+  "failure": "AssertionError [ERR_ASSERTION]: small opposite rebound initial slide\n\n1 !== 0\n\n    at runScenarios (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/slider-touchpad-cross-browser-20261126/scenarios.mjs:101:16)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/slider-touchpad-cross-browser-20261126/playwright-matrix.mjs:29:20"
+}

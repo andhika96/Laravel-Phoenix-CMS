@@ -1,0 +1,279 @@
+{
+  "run": "firefox",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {
+    "stickyAbove": {
+      "behavior": "sticky",
+      "placement": "above",
+      "scroll": 0,
+      "header": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "band": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "position": "sticky",
+      "bandColor": "rgb(21, 40, 34)",
+      "bandVisible": true,
+      "section": [
+        83.89444851345486,
+        352.3444607204861
+      ],
+      "sectionColor": "rgb(21, 40, 34)",
+      "contentTitle": [
+        147.64444851345485,
+        183.29444240993922
+      ],
+      "outerControlHidden": false,
+      "width": 1440
+    },
+    "stickyAboveScrolled": {
+      "behavior": "sticky",
+      "placement": "above",
+      "scroll": 240,
+      "header": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "band": [
+        -201.3388888888889,
+        -117.45555759006076
+      ],
+      "position": "sticky",
+      "bandColor": "rgb(21, 40, 34)",
+      "bandVisible": true,
+      "section": [
+        -117.43889499240451,
+        151.01111721462672
+      ],
+      "sectionColor": "rgb(21, 40, 34)",
+      "contentTitle": [
+        -53.688894992404514,
+        -18.038885837131076
+      ],
+      "outerControlHidden": false,
+      "width": 1440
+    },
+    "stickyOverlay": {
+      "behavior": "sticky",
+      "placement": "overlay",
+      "scroll": 0,
+      "header": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "band": [
+        -124.83888888888889,
+        -124.83888888888889
+      ],
+      "position": "sticky",
+      "bandColor": "rgb(21, 40, 34)",
+      "bandVisible": false,
+      "section": [
+        -0.005560641818576073,
+        304.76110195583766
+      ],
+      "sectionColor": "rgb(21, 40, 34)",
+      "contentTitle": [
+        147.64444851345485,
+        183.29444240993922
+      ],
+      "outerControlHidden": true,
+      "width": 1440
+    },
+    "stayOverlayScrolled": {
+      "behavior": "stay",
+      "placement": "overlay",
+      "scroll": 240,
+      "header": [
+        -201.3388888888889,
+        -117.45555759006076
+      ],
+      "band": [
+        -124.83888888888889,
+        -124.83888888888889
+      ],
+      "position": "relative",
+      "bandColor": "rgb(21, 40, 34)",
+      "bandVisible": false,
+      "section": [
+        -201.3388888888889,
+        103.42777370876736
+      ],
+      "sectionColor": "rgb(21, 40, 34)",
+      "contentTitle": [
+        -53.688894992404514,
+        -18.038885837131076
+      ],
+      "outerControlHidden": true,
+      "width": 1440
+    },
+    "stayOverlay": {
+      "behavior": "stay",
+      "placement": "overlay",
+      "scroll": 0,
+      "header": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "band": [
+        -124.83888888888889,
+        -124.83888888888889
+      ],
+      "position": "relative",
+      "bandColor": "rgb(21, 40, 34)",
+      "bandVisible": false,
+      "section": [
+        -0.005560641818576073,
+        304.76110195583766
+      ],
+      "sectionColor": "rgb(21, 40, 34)",
+      "contentTitle": [
+        147.64444851345485,
+        183.29444240993922
+      ],
+      "outerControlHidden": true,
+      "width": 1440
+    },
+    "stayAbove": {
+      "behavior": "stay",
+      "placement": "above",
+      "scroll": 0,
+      "header": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "band": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "position": "relative",
+      "bandColor": "rgb(21, 40, 34)",
+      "bandVisible": true,
+      "section": [
+        83.89444851345486,
+        352.3444607204861
+      ],
+      "sectionColor": "rgb(21, 40, 34)",
+      "contentTitle": [
+        147.64444851345485,
+        183.29444240993922
+      ],
+      "outerControlHidden": false,
+      "width": 1440
+    },
+    "stayPageMatch": {
+      "behavior": "stay",
+      "placement": "above",
+      "scroll": 0,
+      "header": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "band": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "position": "relative",
+      "bandColor": "rgb(241, 244, 242)",
+      "bandVisible": true,
+      "section": [
+        83.89444851345486,
+        935.8777859157987
+      ],
+      "sectionColor": "rgb(241, 244, 242)",
+      "contentTitle": [
+        150.1611111111111,
+        181.19445156521266
+      ],
+      "outerControlHidden": false,
+      "width": 1440
+    },
+    "stayPageCustom": {
+      "behavior": "stay",
+      "placement": "above",
+      "scroll": 0,
+      "header": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "band": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "position": "relative",
+      "bandColor": "rgb(38, 54, 73)",
+      "bandVisible": true,
+      "section": [
+        83.89444851345486,
+        935.8777859157987
+      ],
+      "sectionColor": "rgb(241, 244, 242)",
+      "contentTitle": [
+        150.1611111111111,
+        181.19445156521266
+      ],
+      "outerControlHidden": false,
+      "width": 1440
+    },
+    "stayPageOverlay": {
+      "behavior": "stay",
+      "placement": "overlay",
+      "scroll": 0,
+      "header": [
+        -0.005560641818576073,
+        83.87777065700955
+      ],
+      "band": [
+        -124.83888888888889,
+        -124.83888888888889
+      ],
+      "position": "relative",
+      "bandColor": "rgb(38, 54, 73)",
+      "bandVisible": false,
+      "section": [
+        -0.005560641818576073,
+        935.8611385769315
+      ],
+      "sectionColor": "rgb(241, 244, 242)",
+      "contentTitle": [
+        150.1611111111111,
+        181.19445156521266
+      ],
+      "outerControlHidden": true,
+      "width": 1440
+    },
+    "mobile": {
+      "behavior": "stay",
+      "placement": "above",
+      "scroll": 0,
+      "header": [
+        0,
+        100
+      ],
+      "band": [
+        0,
+        100
+      ],
+      "position": "relative",
+      "bandColor": "rgb(38, 54, 73)",
+      "bandVisible": true,
+      "section": [
+        100,
+        1401.199951171875
+      ],
+      "sectionColor": "rgb(241, 244, 242)",
+      "contentTitle": [
+        159,
+        192.60000610351562
+      ],
+      "outerControlHidden": false,
+      "width": 430
+    }
+  },
+  "differences": [],
+  "passed": true
+}

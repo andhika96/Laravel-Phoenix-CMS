@@ -6,6 +6,9 @@ use App\Models\Awesome_Admin\Header_Navigation_Setting;
 
 class FrontendHeaderNavigationConfigNormalizer
 {
+	public const DEFAULT_BACKGROUND_BLUR = 12;
+	public const MAX_BACKGROUND_BLUR = 32;
+
 	protected const UNITS = ['px', '%', 'em', 'rem', 'pt'];
 	protected const DEVICES = ['desktop', 'tablet', 'mobile'];
 	protected const POSITIONS = ['left', 'center', 'right'];
@@ -58,11 +61,14 @@ class FrontendHeaderNavigationConfigNormalizer
 				'menu_position' => 'left',
 				'container' => 'container',
 				'background_follows_container' => false,
+				'outer_background' => ['mode' => 'match', 'color' => '#000000'],
 				'logo_between_menu' => false
 			],
 			'behavior' =>
 			[
 				'position' => 'stay',
+				'placement' => 'above',
+				'sticky_offset_top' => '0px',
 				'transparent_before_scroll' => false,
 				'transparent_color_mode' => 'auto',
 				'animate_on_scroll' => false,
@@ -70,6 +76,11 @@ class FrontendHeaderNavigationConfigNormalizer
 			],
 			'effects' =>
 			[
+				'background_blur' =>
+				[
+					'before_scroll' => self::backgroundBlur(null),
+					'after_scroll' => self::backgroundBlur(null)
+				],
 				'link_shadow' =>
 				[
 					'enabled' => false,
@@ -90,7 +101,8 @@ class FrontendHeaderNavigationConfigNormalizer
 				'link_shape' => 'default',
 				'leaf_direction' => null,
 				'link_radius' => self::defaultBox(['0', '0', '0', '0'], true),
-				'container_margin' => self::defaultBox(['0', '0', '0', '0'], true)
+				'container_margin' => self::defaultBox(['0', '0', '0', '0'], true),
+				'container_margin_after_scroll' => null
 			]
 		];
 	}
@@ -111,13 +123,27 @@ class FrontendHeaderNavigationConfigNormalizer
 		$transparent = is_array($colors['transparent'] ?? null) ? $colors['transparent'] : [];
 		$layout = is_array($config['layout'] ?? null) ? $config['layout'] : [];
 		$behavior = is_array($config['behavior'] ?? null) ? $config['behavior'] : [];
+		$outerBackground = is_array($layout['outer_background'] ?? null) ? $layout['outer_background'] : [];
+		$legacyOverlay = ($behavior['position'] ?? null) === 'sticky'
+			&& self::boolean($behavior['animate_on_scroll'] ?? false)
+			&& self::boolean($behavior['transparent_before_scroll'] ?? false);
+		$placement = array_key_exists('placement', $behavior)
+			? self::choice($behavior['placement'], ['above', 'overlay'], 'above')
+			: ($legacyOverlay ? 'overlay' : 'above');
 		$effects = is_array($config['effects'] ?? null) ? $config['effects'] : [];
+		$blur = is_array($effects['background_blur'] ?? null) ? $effects['background_blur'] : [];
 		$shadow = is_array($effects['link_shadow'] ?? null) ? $effects['link_shadow'] : [];
 		$sizing = is_array($config['sizing'] ?? null) ? $config['sizing'] : [];
+		$afterScrollMargin = $sizing['container_margin_after_scroll'] ?? null;
 
 		$linkShape = self::choice($sizing['link_shape'] ?? null, self::LINK_SHAPES, 'default');
 		$leafDirection = self::choice($sizing['leaf_direction'] ?? null, self::LEAF_DIRECTIONS, 'forward');
 		$transparentMode = self::choice($transparent['mode'] ?? ($behavior['transparent_color_mode'] ?? null), self::TRANSPARENT_COLOR_MODES, 'auto');
+		$height = self::dimension($sizing['height'] ?? null, '76px', 0, 240);
+		if (str_ends_with($height, 'px'))
+		{
+			$height = self::dimension($height, '76px', 32, 240);
+		}
 
 		$normalized = [
 			'colors' =>
@@ -160,11 +186,17 @@ class FrontendHeaderNavigationConfigNormalizer
 				'menu_position' => self::choice($layout['menu_position'] ?? null, self::POSITIONS, 'left'),
 				'container' => self::choice($layout['container'] ?? null, self::CONTAINERS, 'container'),
 				'background_follows_container' => self::boolean($layout['background_follows_container'] ?? false),
+				'outer_background' => [
+					'mode' => self::choice($outerBackground['mode'] ?? null, ['match', 'custom'], 'match'),
+					'color' => self::color($outerBackground['color'] ?? null, '#000000')
+				],
 				'logo_between_menu' => self::boolean($layout['logo_between_menu'] ?? false)
 			],
 			'behavior' =>
 			[
 				'position' => self::choice($behavior['position'] ?? null, self::BEHAVIORS, 'stay'),
+				'placement' => $placement,
+				'sticky_offset_top' => self::dimension($behavior['sticky_offset_top'] ?? null, '0px', 0, 1000, 'px'),
 				'transparent_before_scroll' => self::boolean($behavior['transparent_before_scroll'] ?? false),
 				'transparent_color_mode' => $transparentMode,
 				'animate_on_scroll' => self::boolean($behavior['animate_on_scroll'] ?? false),
@@ -172,17 +204,25 @@ class FrontendHeaderNavigationConfigNormalizer
 			],
 			'effects' =>
 			[
+				'background_blur' =>
+				[
+					'before_scroll' => self::backgroundBlur($blur['before_scroll'] ?? null),
+					'after_scroll' => self::backgroundBlur($blur['after_scroll'] ?? null)
+				],
 				'link_shadow' => self::shadow($shadow)
 			],
 			'sizing' =>
 			[
-				'height' => self::dimension($sizing['height'] ?? null, '76px', 32, 240),
+				'height' => $height,
 				'header_radius' => self::box($sizing['header_radius'] ?? [], ['18', '18', '18', '18'], true),
 				'header_padding' => self::box($sizing['header_padding'] ?? [], ['10', '24', '10', '24'], false),
 				'link_shape' => $linkShape,
 				'leaf_direction' => $linkShape == 'leaf' ? $leafDirection : null,
 				'link_radius' => self::box($sizing['link_radius'] ?? [], ['0', '0', '0', '0'], true),
-				'container_margin' => self::box($sizing['container_margin'] ?? [], ['0', '0', '0', '0'], true)
+				'container_margin' => self::box($sizing['container_margin'] ?? [], ['0', '0', '0', '0'], true),
+				'container_margin_after_scroll' => is_array($afterScrollMargin) && $afterScrollMargin !== []
+					? self::box($afterScrollMargin, ['0', '0', '0', '0'], true)
+					: null
 			]
 		];
 
@@ -194,12 +234,27 @@ class FrontendHeaderNavigationConfigNormalizer
 		$config = self::normalize($config);
 		$colors = $config['colors'];
 		$transparent = $colors['transparent'];
+		$beforeScrollBlur = $config['effects']['background_blur']['before_scroll'];
+		$afterScrollBlur = $config['effects']['background_blur']['after_scroll'];
 		$shadow = $config['effects']['link_shadow'];
 		$containerMargin = self::boxProfile($config['sizing']['container_margin'], $device);
+		$afterScrollBox = $config['sizing']['container_margin_after_scroll'];
+		$afterScrollMargin = $afterScrollBox === null
+			? self::profileFromValues(['0', '0', '0', '0'], 'px', true)
+			: self::boxProfile($afterScrollBox, $device);
+		$height = $config['sizing']['height'];
+		$outerBackground = $config['layout']['outer_background'];
 
 		return [
 			'--ph-fe-header-background' => $colors['header_background'],
 			'--ph-fe-scrolled-background' => $colors['scrolled_background'],
+			'--ph-fe-outer-background' => $outerBackground['mode'] === 'custom'
+				? $outerBackground['color']
+				: 'var(--ph-fe-first-section-color, var(--bs-body-bg, #fff))',
+			'--ph-fe-header-blur-before-scroll' => $beforeScrollBlur['enabled'] ? 'blur('.$beforeScrollBlur['intensity'].'px)' : 'none',
+			'--ph-fe-header-blur-after-scroll' => $afterScrollBlur['enabled'] ? 'blur('.$afterScrollBlur['intensity'].'px)' : 'none',
+			'--ph-fe-header-surface-before-scroll' => $beforeScrollBlur['enabled'] ? 'var(--ph-fe-header-blur-background)' : 'var(--ph-fe-header-base-background)',
+			'--ph-fe-header-surface-after-scroll' => $afterScrollBlur['enabled'] ? 'var(--ph-fe-header-blur-background)' : 'var(--ph-fe-header-base-background)',
 			'--ph-fe-header-text' => $colors['header_text'],
 			'--ph-fe-link-color' => $colors['link'],
 			'--ph-fe-link-hover' => $colors['link_hover'],
@@ -222,7 +277,8 @@ class FrontendHeaderNavigationConfigNormalizer
 			'--ph-fe-transparent-active' => $transparent['active'],
 			'--ph-fe-transparent-active-text' => $transparent['active_text'],
 			'--ph-fe-transparent-active-border' => $transparent['active_border'],
-			'--ph-fe-header-height' => $config['sizing']['height'],
+			'--ph-fe-header-height' => str_ends_with($height, '%') ? substr($height, 0, -1).'dvh' : $height,
+			'--ph-fe-sticky-offset-top' => $config['behavior']['sticky_offset_top'],
 			'--ph-fe-header-radius' => self::boxCss($config['sizing']['header_radius'], $device),
 			'--ph-fe-header-padding' => self::boxCss($config['sizing']['header_padding'], $device),
 			'--ph-fe-link-radius' => self::boxCss($config['sizing']['link_radius'], $device),
@@ -230,7 +286,24 @@ class FrontendHeaderNavigationConfigNormalizer
 			'--ph-fe-container-margin-right' => $containerMargin['right'],
 			'--ph-fe-container-margin-bottom' => $containerMargin['bottom'],
 			'--ph-fe-container-margin-left' => $containerMargin['left'],
+			'--ph-fe-container-margin-after-scroll-top' => $afterScrollMargin['top'],
+			'--ph-fe-container-margin-after-scroll-right' => $afterScrollMargin['right'],
+			'--ph-fe-container-margin-after-scroll-bottom' => $afterScrollMargin['bottom'],
+			'--ph-fe-container-margin-after-scroll-left' => $afterScrollMargin['left'],
 			'--ph-fe-link-shadow' => $shadow['value']
+		];
+	}
+
+	protected static function backgroundBlur(mixed $setting): array
+	{
+		$setting = is_array($setting) ? $setting : [];
+		$intensity = filter_var($setting['intensity'] ?? null, FILTER_VALIDATE_INT);
+
+		return [
+			'enabled' => self::boolean($setting['enabled'] ?? false),
+			'intensity' => $intensity === false
+				? self::DEFAULT_BACKGROUND_BLUR
+				: max(1, min(self::MAX_BACKGROUND_BLUR, $intensity))
 		];
 	}
 

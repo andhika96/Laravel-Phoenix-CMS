@@ -26,7 +26,9 @@ Route::name('cms.admin.')
 		Route::controller(\Awesome_Admin_Header_Navigation_Controller::class)->group(function()
 		{
 			Route::get('/header-navigation', 'index')->name('awesome_admin.header_navigation')->middleware('auth', 'checkSuspended');
+			Route::get('/header-navigation/preview-page', 'previewPage')->name('awesome_admin.header_navigation.preview_page')->middleware('auth', 'checkSuspended');
 			Route::get('/header-navigation/preview-data', 'previewData')->name('awesome_admin.header_navigation.preview_data')->middleware('auth', 'checkSuspended');
+			Route::post('/header-navigation/preview-header', 'previewHeader')->name('awesome_admin.header_navigation.preview_header')->middleware('auth', 'checkSuspended');
 			Route::post('/header-navigation', 'update')->name('awesome_admin.header_navigation.update')->middleware('auth', 'checkSuspended');
 		});
 

@@ -8,7 +8,6 @@
     const themeShell = [...document.body.children].filter(element => element !== root && !['SCRIPT', 'STYLE', 'LINK'].includes(element.tagName) && !element.id.startsWith('clr-'));
     themeShell.forEach(element => { element.inert = true; });
 
-    const configOutput = root.querySelector('#jsonOutput');
     const active = root.querySelector('#headerNavigationActive');
     const saveButton = root.querySelector('#saveHeaderNavigation');
     const dialog = root.querySelector('#headerEditorExitDialog');
@@ -26,14 +25,13 @@
                 }
             }
         }
-        delete config.layout.left_menu_count;
-        delete config.layout.right_menu_count;
         return JSON.stringify({ is_active: payload.is_active, config_json: config });
     }
     function snapshot() {
-        return comparable({ is_active: active.checked, config_json: JSON.parse(configOutput.textContent) });
+        return comparable(headerNavigationPayload());
     }
     let saved = snapshot();
+    let savedPayload = { is_active: active.checked, config_json: editorOptions.config };
     const isDirty = () => snapshot() !== saved;
     let wasDirty = false;
     function refreshDirtyStatus() {
@@ -42,9 +40,12 @@
         wasDirty = dirty;
         setSaveStatus(dirty ? 'changed' : 'success', dirty ? 'Unsaved changes' : 'All changes saved');
     }
-    root.addEventListener('header-navigation:saved', event => { saved = comparable(event.detail); wasDirty = false; });
-    new MutationObserver(refreshDirtyStatus).observe(configOutput, { childList: true });
-    active.addEventListener('change', refreshDirtyStatus);
+    root.addEventListener('header-navigation:saved', event => {
+        savedPayload = event.detail;
+        saved = comparable(savedPayload);
+        wasDirty = false;
+        refreshDirtyStatus();
+    });
     root.querySelectorAll('[data-header-editor-exit]').forEach(link => {
         link.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -61,59 +62,44 @@
         if (!leaving && isDirty()) { event.preventDefault(); event.returnValue = ''; }
     });
 
-    const stage = root.querySelector('#deviceStage');
     const frame = root.querySelector('#previewFrame');
     const viewport = root.querySelector('#previewViewport');
+    const previewPage = root.querySelector('#headerPreviewPage');
+    const previewError = root.querySelector('#headerPreviewError');
     const device = root.querySelector('#deviceMode');
     const toolbar = root.querySelector('.preview-toolbar-actions');
-    const label = document.createElement('label');
-    label.className = 'header-preview-condition';
-    label.textContent = 'Scroll position';
-    const condition = document.createElement('select');
-    condition.id = 'headerPreviewCondition';
-    condition.className = 'form-select form-select-sm';
-    condition.setAttribute('aria-label', 'Preview scroll position');
-    condition.innerHTML = '<option value="0">Page top</option><option value="50">After scroll</option>';
-    label.append(condition);
-    toolbar.append(label);
-    condition.addEventListener('change', () => {
-        stage.scrollTop = (Number(condition.value) / 100) * (stage.scrollHeight - stage.clientHeight);
-    });
-    stage.addEventListener('scroll', () => { condition.value = stage.scrollTop > 32 ? '50' : '0'; }, { passive: true });
+    const scaleStatus = root.querySelector('#previewScaleStatus');
 
-    // Override the existing scaler: the scrollable stage must fit the visible editor area.
-    window.removeEventListener('resize', updatePreviewScale);
-    updatePreviewScale = function () {
-        const widths = { desktop: 1440, tablet: 820, mobile: 430 };
-        const width = widths[device.value] || widths.desktop;
-        if (!frame.clientWidth || !frame.clientHeight) return;
-        const scale = Math.min(1, frame.clientWidth / width);
-        viewport.style.width = `${width}px`;
-        viewport.style.height = `${frame.clientHeight / scale}px`;
-        viewport.style.left = `${Math.max(0, (frame.clientWidth - width * scale) / 2)}px`;
-        viewport.style.top = '0';
-        viewport.style.setProperty('--preview-scale', scale.toFixed(4));
-        root.querySelector('#previewScaleStatus').textContent = `${device.options[device.selectedIndex].text} · ${width}px · Fit ${Math.round(scale * 100)}%`;
-    };
-    new ResizeObserver(updatePreviewScale).observe(frame);
-    window.addEventListener('resize', updatePreviewScale);
-    // The original observer holds the original scaler; keep it from overwriting this shell's viewport.
-    previewResizeObserver?.disconnect();
-    updatePreviewScale();
-
-
-    // Reuse the original controls and tab controller; moving DOM nodes preserves their listeners.
-    const previewGroup = device.closest('.header-setting-group');
-    previewGroup.hidden = true;
     const options = document.createElement('details');
     options.className = 'header-preview-options';
-    const summary = document.createElement('summary');
-    summary.textContent = 'Preview options';
-    const optionsPanel = document.createElement('div');
-    optionsPanel.className = 'header-preview-options-panel';
-    options.append(summary, optionsPanel);
-    optionsPanel.append(label, root.querySelector('#previewScaleStatus'), root.querySelector('#resetPreview'));
+    options.innerHTML = `
+        <summary aria-controls="headerPreviewOptions" aria-expanded="false">Preview options</summary>
+        <div id="headerPreviewOptions" class="header-preview-options-panel">
+            <label class="header-preview-condition">First section
+                <select id="headerPreviewFirstSection" class="form-select form-select-sm">
+                    <option value="hero">Hero banner</option>
+                    <option value="page">Page content</option>
+                </select>
+            </label>
+            <label class="header-preview-condition">Scroll position
+                <select id="headerPreviewCondition" class="form-select form-select-sm" aria-label="Preview scroll position">
+                    <option value="0">Page top</option>
+                    <option value="50">After scroll</option>
+                </select>
+            </label>
+            <label class="form-check">
+                <input id="headerPreviewSimulation" type="checkbox" class="form-check-input">
+                <span class="form-check-label">Simulate a scrolling top bar</span>
+            </label>
+        </div>`;
+    const condition = options.querySelector('#headerPreviewCondition');
+    const firstSection = options.querySelector('#headerPreviewFirstSection');
+    const simulation = options.querySelector('#headerPreviewSimulation');
+    const optionSummary = options.querySelector('summary');
+    options.querySelector('#headerPreviewOptions').append(root.querySelector('#resetPreview'));
+    options.addEventListener('toggle', () => optionSummary.setAttribute('aria-expanded', String(options.open)));
     toolbar.append(options);
+    device.closest('.header-setting-group').hidden = true;
     root.querySelectorAll('[data-preview-device]').forEach(button => {
         button.setAttribute('aria-label', button.textContent.trim() + ' preview');
     });
@@ -121,8 +107,256 @@
         if (!options.contains(event.target)) options.open = false;
     });
     options.addEventListener('keydown', event => {
-        if (event.key === 'Escape') { options.open = false; summary.focus(); }
+        if (event.key === 'Escape') {
+            options.open = false;
+            optionSummary.focus();
+        }
     });
+
+    function updatePreviewScale() {
+        const widths = { desktop: 1440, tablet: 820, mobile: 430 };
+        const width = widths[device.value] || widths.desktop;
+        if (!frame.clientWidth || !frame.clientHeight) return;
+        const scale = Math.min(1, frame.clientWidth / width);
+        viewport.style.width = `${width}px`;
+        viewport.style.height = `${Math.ceil(frame.clientHeight / scale)}px`;
+        viewport.style.left = `${Math.max(0, Math.floor((frame.clientWidth - width * scale) / 2))}px`;
+        viewport.style.setProperty('--preview-scale', scale);
+        viewport.style.transform = scale === 1 ? 'none' : '';
+        scaleStatus.textContent = `${device.options[device.selectedIndex].text} · ${width}px · Fit ${Math.round(scale * 100)}%`;
+    }
+
+    let previewDocument;
+    let renderedMarkup;
+    let appliedDraft;
+    let requestedDraft;
+    let renderTimer;
+    let renderRequest;
+    let previewPlacement;
+
+    function updateOuterBackgroundReadout(doc) {
+        const scrollRoot = doc.scrollingElement || doc.documentElement;
+        const color = doc.defaultView.getComputedStyle(scrollRoot).getPropertyValue('--ph-fe-first-section-color').trim();
+        const rgb = color.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+        const display = rgb
+            ? '#' + rgb.slice(1).map(channel => Number(channel).toString(16).padStart(2, '0')).join('')
+            : color;
+        root.querySelector('#outerBackgroundMatchSwatch').style.backgroundColor = color;
+        root.querySelector('#outerBackgroundMatchColor').textContent = display.toUpperCase();
+    }
+
+    function showPreviewError(message = '') {
+        previewError.textContent = message;
+        previewError.hidden = !message;
+        previewPage.dataset.previewState = message ? 'error' : 'ready';
+    }
+
+    function insertDraft(doc, html) {
+        const draft = new DOMParser().parseFromString(html, 'text/html');
+        const draftHeader = draft.querySelector('header.ph-fe-header');
+        let header = doc.querySelector('header.ph-fe-header');
+        if (!draftHeader || !header) throw new Error('Header preview is unavailable');
+
+        const draftStyles = draft.querySelector('style[data-frontend-header-styles]');
+        const styles = doc.querySelector('style[data-frontend-header-styles]');
+        if (draftStyles && styles) {
+            styles.textContent = draftStyles.textContent;
+        } else if (draftStyles) {
+            header.before(doc.importNode(draftStyles, true));
+        } else {
+            styles?.remove();
+        }
+
+        if (renderedMarkup !== draftHeader.innerHTML) {
+            const replacement = doc.importNode(draftHeader, true);
+            header.replaceWith(replacement);
+            header = replacement;
+        } else {
+            header.className = draftHeader.className;
+            for (const name of ['data-header-navigation', 'data-custom-scroll-margin']) {
+                if (draftHeader.hasAttribute(name)) {
+                    header.setAttribute(name, draftHeader.getAttribute(name));
+                } else {
+                    header.removeAttribute(name);
+                }
+            }
+        }
+        renderedMarkup = draftHeader.innerHTML;
+
+        const draftSpacer = draft.querySelector('.ph-fe-header-spacer');
+        const spacer = doc.querySelector('.ph-fe-header-spacer');
+        if (!draftSpacer) {
+            spacer?.remove();
+        } else if (!spacer) {
+            header.after(doc.importNode(draftSpacer, true));
+        }
+        doc.dispatchEvent(new doc.defaultView.Event('frontend-header-navigation:refresh'));
+        updateOuterBackgroundReadout(doc);
+    }
+
+    async function renderPreview(payload, key, doc) {
+        const request = new AbortController();
+        renderRequest = request;
+        previewPage.dataset.previewState = 'updating';
+        try {
+            const response = await fetch(editorOptions.previewUrl, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': editorOptions.csrfToken
+                },
+                body: JSON.stringify(payload),
+                signal: request.signal
+            });
+            if (!response.ok) throw new Error('Draft render failed');
+            const html = await response.text();
+            if (request.signal.aborted || doc !== previewDocument) return;
+
+            insertDraft(doc, html);
+            appliedDraft = key;
+            showPreviewError();
+        } catch (error) {
+            if (request.signal.aborted) return;
+            requestedDraft = null;
+            showPreviewError('Unable to update the header preview. Change a setting to retry.');
+        }
+    }
+
+    function queuePreview() {
+        if (!previewDocument) return;
+        const payload = headerNavigationPayload();
+        const key = comparable(payload);
+        if (key === requestedDraft) return;
+        requestedDraft = key;
+        clearTimeout(renderTimer);
+        renderRequest?.abort();
+        if (key === appliedDraft) {
+            showPreviewError();
+            return;
+        }
+
+        const doc = previewDocument;
+        const draft = key === saved ? savedPayload : payload;
+        renderTimer = setTimeout(() => renderPreview(draft, key, doc), 60);
+    }
+
+    function ensureScrollSpace() {
+        const doc = previewDocument;
+        const scroller = doc.scrollingElement;
+        if (scroller.scrollHeight - scroller.clientHeight >= 160 || doc.getElementById('headerPreviewScrollSpace')) return;
+
+        const space = doc.createElement('div');
+        space.id = 'headerPreviewScrollSpace';
+        space.setAttribute('aria-hidden', 'true');
+        space.style.height = `${scroller.clientHeight + 160}px`;
+        doc.body.append(space);
+    }
+
+    function syncPreviewTopBarOffset(doc) {
+        const bar = doc.getElementById('headerPreviewTopBar');
+        const rootStyle = doc.documentElement.style;
+        if (bar) {
+            rootStyle.setProperty('--header-preview-top-bar-offset', `${Math.max(0, bar.getBoundingClientRect().bottom)}px`);
+        } else {
+            rootStyle.removeProperty('--header-preview-top-bar-offset');
+        }
+    }
+
+    function resetPreview() {
+        if (!previewDocument) return;
+        previewDocument.defaultView.scrollTo({ top: 0, behavior: 'instant' });
+        condition.value = '0';
+        if (!simulation.checked) previewDocument.getElementById('headerPreviewScrollSpace')?.remove();
+        syncPreviewTopBarOffset(previewDocument);
+    }
+
+    condition.addEventListener('change', () => {
+        if (!previewDocument) return;
+        if (condition.value === '0') {
+            resetPreview();
+        } else {
+            ensureScrollSpace();
+            const scroller = previewDocument.scrollingElement;
+            const midpoint = Math.round((scroller.scrollHeight - scroller.clientHeight) / 2);
+            previewDocument.defaultView.scrollTo({ top: midpoint, behavior: 'instant' });
+        }
+    });
+    root.querySelector('#resetPreview').addEventListener('click', resetPreview);
+    firstSection.addEventListener('change', () => {
+        if (!previewDocument) return;
+        const doc = previewDocument;
+        doc.body.dataset.headerPreviewFirstSection = firstSection.value;
+        doc.querySelector('.header-preview-hero').hidden = firstSection.value === 'page';
+        resetPreview();
+        doc.dispatchEvent(new doc.defaultView.Event('frontend-header-navigation:refresh'));
+        updateOuterBackgroundReadout(doc);
+    });
+    simulation.addEventListener('change', () => {
+        if (!previewDocument) return;
+        const doc = previewDocument;
+        if (simulation.checked) {
+            const bar = doc.createElement('div');
+            bar.id = 'headerPreviewTopBar';
+            bar.textContent = 'Top bar';
+            bar.style.cssText = 'display:flex;align-items:center;height:80px;padding-inline:24px;background:var(--bs-tertiary-bg);color:var(--bs-body-color)';
+            doc.querySelector('header.ph-fe-header').before(bar);
+            doc.documentElement.style.setProperty('--ph-fe-header-prior-content-height', `${bar.offsetHeight}px`);
+            ensureScrollSpace();
+        } else {
+            doc.getElementById('headerPreviewTopBar')?.remove();
+            doc.documentElement.style.removeProperty('--ph-fe-header-prior-content-height');
+        }
+        resetPreview();
+        doc.dispatchEvent(new doc.defaultView.Event('frontend-header-navigation:refresh'));
+    });
+
+    previewPage.addEventListener('load', () => {
+        renderRequest?.abort();
+        clearTimeout(renderTimer);
+        previewDocument = previewPage.contentDocument;
+        const header = previewDocument?.querySelector('header.ph-fe-header');
+        if (!header) {
+            previewDocument = null;
+            showPreviewError('Unable to load the header preview.');
+            return;
+        }
+
+        const doc = previewDocument;
+        renderedMarkup = header.innerHTML;
+        appliedDraft = null;
+        requestedDraft = null;
+        simulation.checked = false;
+        firstSection.value = 'hero';
+        condition.value = '0';
+        updateOuterBackgroundReadout(doc);
+        doc.documentElement.style.overflowAnchor = 'none';
+        doc.defaultView.addEventListener('scroll', () => {
+            // Update the offset before the shared scroll handler positions open dropdowns.
+            if (simulation.checked) syncPreviewTopBarOffset(doc);
+            condition.value = doc.defaultView.scrollY > 32 ? '50' : '0';
+        }, { capture: true, passive: true });
+        doc.addEventListener('click', event => {
+            const link = event.target.closest?.('a[href]');
+            if (link && !link.hasAttribute('data-bs-toggle') && !link.getAttribute('href').startsWith('#')) event.preventDefault();
+        });
+        queuePreview();
+    });
+
+    function updateEditorPreview() {
+        const placement = headerNavigationPayload().config_json.behavior.placement;
+        if (previewPlacement && placement !== previewPlacement) resetPreview();
+        previewPlacement = placement;
+        refreshDirtyStatus();
+        updatePreviewScale();
+        queuePreview();
+    }
+
+    root.addEventListener('header-navigation:change', updateEditorPreview);
+    active.addEventListener('change', updateEditorPreview);
+    new ResizeObserver(updatePreviewScale).observe(frame);
+    updatePreviewScale();
+    previewPage.src = previewPage.dataset.src;
 
     function primaryGroup(control, heading) {
         const target = root.querySelector('#' + control) || root.querySelector('[data-control="' + control + '"]');
@@ -269,7 +503,7 @@
         group.addEventListener('click', sync);
         sync();
     });
-    configOutput.setAttribute('tabindex', '0');
+    root.querySelector('#jsonOutput').setAttribute('tabindex', '0');
     root.querySelector('#headerNavigationSaveStatus').setAttribute('role', 'status');
     root.setAttribute('lang', 'en');
     root.classList.add('header-settings-tabbed');

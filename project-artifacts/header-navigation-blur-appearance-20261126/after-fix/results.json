@@ -1,0 +1,39 @@
+{
+  "run": "after-fix",
+  "browser": "firefox 161.0",
+  "errors": [],
+  "pages": {
+    "fixed": {
+      "top": {
+        "background": "rgb(255, 255, 255)",
+        "painted": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "blur": "none",
+        "textFilter": "none",
+        "after": false,
+        "animated": true,
+        "scroll": 0
+      },
+      "after": {
+        "background": "color(srgb 1 1 1 / 0.75)",
+        "painted": [
+          255,
+          255,
+          255,
+          191
+        ],
+        "blur": "blur(32px)",
+        "textFilter": "none",
+        "after": true,
+        "animated": true,
+        "scroll": 70
+      }
+    }
+  },
+  "differences": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Blur controls do not have enough vertical separation\n    at checkCards (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-blur-appearance-20261126/verify-firefox.mjs:229:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-blur-appearance-20261126/verify-firefox.mjs:263:19"
+}

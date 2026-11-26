@@ -1,0 +1,28 @@
+
+  ⨯
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Unit\FrontendHeaderNavigationConfigNormalizerTest > disabled after scroll margin is zero on every d…   
+  Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'0px'
++'24px'
+
+  at tests\Unit\FrontendHeaderNavigationConfigNormalizerTest.php:116
+    112▕ 			$variables = FrontendHeaderNavigationConfigNormalizer::cssVariables($config, $device);
+    113▕ 			$this->assertSame($initialTop, $variables['--ph-fe-container-margin-top']);
+    114▕ 			foreach (['top', 'right', 'bottom', 'left'] as $side)
+    115▕ 			{
+  ➜ 116▕ 				$this->assertSame('0px', $variables['--ph-fe-container-margin-after-scroll-'.$side]);
+    117▕ 			}
+    118▕ 		}
+    119▕ 	}
+    120▕
+
+  1   tests\Unit\FrontendHeaderNavigationConfigNormalizerTest.php:116
+
+
+  Tests:    1 failed (4 assertions)
+  Duration: 0.82s
+

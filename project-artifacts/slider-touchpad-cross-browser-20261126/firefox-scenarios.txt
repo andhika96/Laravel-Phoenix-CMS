@@ -1,0 +1,38 @@
+try {
+    await connect();
+    const session = await send('session.new', { capabilities: { alwaysMatch: { acceptInsecureCerts: true } } });
+    result.browser = session.capabilities.browserName + ' ' + session.capabilities.browserVersion;
+    context = (await send('browsingContext.getTree')).contexts[0].context;
+    await viewport(1440, 380);
+    await navigate('https://laravel-13-phoenix.aruna/home');
+    await waitFor('document.querySelector(".splide__pagination__page.is-active") !== null', 'Slider did not initialize');
+    await send('session.subscribe', { events: ['log.entryAdded'], contexts: [context] });
+    result.cases = [];
+    await runScenarios((fn, arg) => evaluate(`(${fn.toString()})(${JSON.stringify(arg)})`), async deltas => {
+        await send('input.performActions', { context, actions: [{ type: 'wheel', id: 'wheel', actions: deltas.map(deltaY => (
+            { type: 'scroll', origin: 'viewport', x: 400, y: 210, deltaX: 0, deltaY, duration: 16 }
+        )) }] });
+    }, run === 'firefox-before' ? ['momentum', 'three fast swipes', 'immediate reverse', 'last to first then first to last'] :
+        run === 'firefox-trusted' ? reversalChecks : null,
+    test => {
+        result.cases.push(test);
+        console.log('firefox', test.name, test.passed ? 'pass' : JSON.stringify(test.failures));
+    });
+    if (result.errors.length || result.cases.some(test => !test.passed)) process.exitCode = 1;
+} catch (error) {
+    result.failure = error.stack;
+    console.error(error.message);
+    process.exitCode = 1;
+} finally {
+    await writeFile(join(output, 'results.json'), JSON.stringify(result, null, 2) + '\n');
+    if (socket?.readyState === WebSocket.OPEN) {
+        await Promise.race([send('browser.close').catch(() => {}), sleep(1500)]);
+        socket.close();
+    }
+    const didClose = await Promise.race([closed.then(() => true, () => false), sleep(1500, false)]);
+    if (!didClose) browser.kill();
+    const resolved = await realpath(profile);
+    if (dirname(resolved) === await realpath(folder) && basename(resolved).startsWith('firefox-profile-')) {
+        await rm(resolved, { recursive: true, maxRetries: 3, retryDelay: 200 }).catch(() => {});
+    }
+}

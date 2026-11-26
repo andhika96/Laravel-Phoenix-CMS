@@ -1,0 +1,51 @@
+[
+    {
+        "name": "Missing sections fail validation",
+        "pass": true,
+        "detail": 422
+    },
+    {
+        "name": "Preview reports Bootstrap and Mega dropdown metadata",
+        "pass": true,
+        "detail": null
+    },
+    {
+        "name": "Actual browser payload survives save and reload in the current controller",
+        "pass": true,
+        "detail": null
+    },
+    {
+        "name": "Stay persists and is passed to editor and frontend",
+        "pass": true,
+        "detail": null
+    },
+    {
+        "name": "Fixed persists and is passed to editor and frontend",
+        "pass": true,
+        "detail": null
+    },
+    {
+        "name": "Sticky persists and is passed to editor and frontend",
+        "pass": true,
+        "detail": null
+    },
+    {
+        "name": "Device profile survives persistence for all four controls",
+        "pass": true,
+        "detail": null
+    },
+    {
+        "name": "Height 6rem round-trips as entered",
+        "pass": false,
+        "detail": {
+            "sent": "6rem",
+            "saved": "32rem",
+            "status": 200
+        }
+    },
+    {
+        "name": "Activation off persists and disables custom rendering",
+        "pass": true,
+        "detail": null
+    }
+]

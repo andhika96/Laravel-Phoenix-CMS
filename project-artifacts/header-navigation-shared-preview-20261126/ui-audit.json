@@ -1,0 +1,101 @@
+{
+  "savedHeader": {
+    "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg ph-fe-header-transparent-start ph-fe-header-animated ph-fe-link-shape-default",
+    "scrollY": 0,
+    "background": [
+      "rgba(0, 0, 0, 0)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    "brand": [
+      "LaraPhoenix CMS",
+      "rgb(255, 255, 255)",
+      "visible"
+    ],
+    "link": [
+      "Manage Articles",
+      "rgb(255, 255, 255)",
+      "visible"
+    ]
+  },
+  "editor": {
+    "label": "Preview options",
+    "indicator": "\"⌄\"",
+    "triggerSize": [
+      121.28125,
+      30
+    ],
+    "accordionIcon": "fal fa-angle-down header-setting-summary-chevron",
+    "accordionIconSize": "10px",
+    "tabs": [
+      "Layout",
+      "Appearance",
+      "Behavior"
+    ],
+    "inspectorWidth": 300,
+    "previewButtons": [
+      {
+        "label": "Desktop preview",
+        "size": [
+          85.28125,
+          30
+        ]
+      },
+      {
+        "label": "Tablet preview",
+        "size": [
+          69.40625,
+          30
+        ]
+      },
+      {
+        "label": "Mobile preview",
+        "size": [
+          70.609375,
+          30
+        ]
+      }
+    ],
+    "keyboard": "Enter opens, Tab reaches scroll position, Escape restores focus",
+    "narrow": {
+      "viewportWidth": 860,
+      "left": 722.71875,
+      "right": 844,
+      "width": 121.28125,
+      "pageWidth": 860
+    }
+  },
+  "draftHeader": {
+    "classes": "navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-sticky ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg  ph-fe-header-animated ph-fe-link-shape-default",
+    "scrollY": 0,
+    "background": [
+      "rgba(0, 0, 0, 0)",
+      "rgba(21, 58, 88, 0.824)"
+    ],
+    "brand": [
+      "LaraPhoenix CMS",
+      "rgb(16, 24, 40)",
+      "visible"
+    ],
+    "link": [
+      "Manage Articles",
+      "rgb(226, 240, 255)",
+      "visible"
+    ]
+  },
+  "modal": {
+    "title": "Manage Dropdown Menu",
+    "type": "None",
+    "nav": [
+      "Products",
+      "Manage Articles",
+      "Contact"
+    ],
+    "empty": "Dropdown disabled for this parent menu",
+    "caret": [
+      "\"\"",
+      "block",
+      "4px"
+    ]
+  },
+  "pageErrors": []
+}

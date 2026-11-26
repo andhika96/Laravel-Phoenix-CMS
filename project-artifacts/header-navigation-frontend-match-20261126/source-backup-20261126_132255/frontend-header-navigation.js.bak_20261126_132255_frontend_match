@@ -1,0 +1,198 @@
+(function()
+{
+	const desktopQuery = window.matchMedia('(min-width: 992px)');
+	const scrollRoot = document.scrollingElement || document.documentElement;
+	let releaseScrollAnchor = 0;
+	let configuredHeader;
+	let hasCustomScrollMargin;
+	let transparentBackground;
+	let spacerObserver;
+
+	function refreshHeaderNavigation()
+	{
+		spacerObserver?.disconnect();
+		configuredHeader = document.querySelector('.ph-fe-header-configured');
+		hasCustomScrollMargin = configuredHeader?.hasAttribute('data-custom-scroll-margin');
+		const fixedSpacer = document.querySelector('.ph-fe-header-spacer');
+		const color = document.createElement('span').style;
+		if (configuredHeader)
+		{
+			color.color = getComputedStyle(configuredHeader).getPropertyValue('--ph-fe-scrolled-background');
+		}
+		transparentBackground = color.color === 'transparent' || /^rgba\(.+,\s*0\)$/.test(color.color);
+
+		if (configuredHeader && fixedSpacer)
+		{
+			const header = configuredHeader;
+			const syncFixedSpacer = () => { fixedSpacer.style.height = header.offsetHeight + 'px'; };
+			syncFixedSpacer();
+			if (typeof ResizeObserver === 'function')
+			{
+				spacerObserver = new ResizeObserver(syncFixedSpacer);
+				spacerObserver.observe(header);
+			}
+		}
+
+		updateHeaderNavigationScrollState();
+		updateOpenDropdowns();
+	}
+
+	function updateHeaderNavigationScrollState()
+	{
+		if (!configuredHeader)
+		{
+			return;
+		}
+
+		const afterScroll = !configuredHeader.classList.contains('ph-fe-header-position-stay') && window.scrollY > 32;
+		const scrolled = afterScroll && configuredHeader.classList.contains('ph-fe-header-animated');
+
+		if (hasCustomScrollMargin && configuredHeader.classList.contains('is-after-scroll') !== afterScroll)
+		{
+			// Keep scroll anchoring from moving the viewport back across the margin threshold.
+			scrollRoot.classList.add('ph-fe-changing-header-margins');
+			cancelAnimationFrame(releaseScrollAnchor);
+			releaseScrollAnchor = requestAnimationFrame(() => {
+				releaseScrollAnchor = requestAnimationFrame(() => scrollRoot.classList.remove('ph-fe-changing-header-margins'));
+			});
+		}
+		configuredHeader.classList.toggle('is-after-scroll', afterScroll);
+		configuredHeader.classList.toggle('is-scrolled', scrolled);
+		configuredHeader.classList.toggle('is-scrolled-transparent', scrolled && transparentBackground);
+	}
+
+	function resetMenu(menu)
+	{
+		if (!menu)
+		{
+			return;
+		}
+
+		['position', 'inset', 'top', 'left', 'right', 'width', 'maxWidth', 'transform'].forEach(function(property)
+		{
+			menu.style[property] = '';
+		});
+	}
+
+	function setArrowPosition(item, menu)
+	{
+		const toggle = item.querySelector('[data-bs-toggle="dropdown"]');
+
+		if (!toggle || !menu)
+		{
+			return;
+		}
+
+		const menuRect = menu.getBoundingClientRect();
+		const toggleRect = toggle.getBoundingClientRect();
+		const arrowLeft = (toggleRect.left + (toggleRect.width / 2)) - menuRect.left;
+
+		menu.style.setProperty('--ph-fe-dropdown-arrow-left', Math.max(0, Math.min(menuRect.width, arrowLeft))+'px');
+	}
+
+	function positionMegaMenu(item)
+	{
+		const menu = item.querySelector('.ph-fe-mega-menu');
+		const toggle = item.querySelector('[data-bs-toggle="dropdown"]');
+
+		if (!menu || !toggle)
+		{
+			return;
+		}
+
+		if (!desktopQuery.matches || menu.classList.contains('ph-fe-mega-width-custom'))
+		{
+			resetMenu(menu);
+			window.requestAnimationFrame(function()
+			{
+				setArrowPosition(item, menu);
+			});
+			return;
+		}
+
+		const header = item.closest('.ph-fe-header') || document.body;
+		const container = header.querySelector(':scope > .container') || header.querySelector('.container') || header;
+		const triggerRect = toggle.getBoundingClientRect();
+		const marginTop = parseFloat(getComputedStyle(item).getPropertyValue('--ph-fe-dropdown-margin')) || 0;
+		let left = 16;
+		let width = Math.max(240, window.innerWidth - 32);
+
+		if (menu.classList.contains('ph-fe-mega-width-container'))
+		{
+			const containerRect = container.getBoundingClientRect();
+			left = Math.max(16, containerRect.left);
+			width = Math.min(containerRect.width, window.innerWidth - 32);
+			left = Math.min(left, window.innerWidth - 16 - width);
+		}
+
+		menu.style.position = 'fixed';
+		menu.style.inset = 'auto';
+		menu.style.top = (triggerRect.bottom + marginTop)+'px';
+		menu.style.left = left+'px';
+		menu.style.right = 'auto';
+		menu.style.width = width+'px';
+		menu.style.maxWidth = width+'px';
+		menu.style.transform = 'none';
+
+		setArrowPosition(item, menu);
+	}
+
+	function updateOpenDropdowns()
+	{
+		document.querySelectorAll('.ph-fe-menu-item.dropdown').forEach(function(item)
+		{
+			const menu = item.querySelector('.dropdown-menu.show');
+
+			if (!menu)
+			{
+				return;
+			}
+
+			if (menu.classList.contains('ph-fe-mega-menu'))
+			{
+				positionMegaMenu(item);
+				return;
+			}
+
+			setArrowPosition(item, menu);
+		});
+	}
+
+	document.addEventListener('shown.bs.dropdown', function(event)
+	{
+		const item = event.target.closest('.ph-fe-menu-item.dropdown');
+
+		if (!item)
+		{
+			return;
+		}
+
+		window.requestAnimationFrame(function()
+		{
+			const menu = item.querySelector('.dropdown-menu.show');
+
+			if (menu && menu.classList.contains('ph-fe-mega-menu'))
+			{
+				positionMegaMenu(item);
+			}
+			else if (menu)
+			{
+				setArrowPosition(item, menu);
+			}
+		});
+	});
+
+	document.addEventListener('hide.bs.dropdown', function(event)
+	{
+		const item = event.target.closest('.ph-fe-menu-item.dropdown');
+		const menu = item ? item.querySelector('.ph-fe-mega-menu') : null;
+
+		resetMenu(menu);
+	});
+
+	window.addEventListener('resize', updateOpenDropdowns, { passive: true });
+	window.addEventListener('scroll', updateOpenDropdowns, { passive: true });
+	window.addEventListener('scroll', updateHeaderNavigationScrollState, { passive: true });
+	document.addEventListener('frontend-header-navigation:refresh', refreshHeaderNavigation);
+	refreshHeaderNavigation();
+})();

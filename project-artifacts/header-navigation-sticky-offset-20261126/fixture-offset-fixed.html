@@ -1,0 +1,273 @@
+<style>
+		.ph-fe-header-configured
+		{
+			--ph-fe-header-background: #ffffff; --ph-fe-scrolled-background: #ffffff; --ph-fe-header-text: #101828; --ph-fe-link-color: #273142; --ph-fe-link-hover: #e01d24; --ph-fe-link-hover-text: #ffffff; --ph-fe-link-hover-border: #e01d24; --ph-fe-link-focus: #c4121a; --ph-fe-link-focus-text: #ffffff; --ph-fe-link-focus-border: #c4121a; --ph-fe-link-active: #e01d24; --ph-fe-link-active-text: #ffffff; --ph-fe-link-active-border: #e01d24; --ph-fe-transparent-header-text: #ffffff; --ph-fe-transparent-link-color: #ffffff; --ph-fe-transparent-hover: #e01d24; --ph-fe-transparent-hover-text: #ffffff; --ph-fe-transparent-hover-border: #e01d24; --ph-fe-transparent-focus: #e01d24; --ph-fe-transparent-focus-text: #ffffff; --ph-fe-transparent-focus-border: #e01d24; --ph-fe-transparent-active: #e01d24; --ph-fe-transparent-active-text: #ffffff; --ph-fe-transparent-active-border: #e01d24; --ph-fe-header-height: 76px; --ph-fe-sticky-offset-top: 12px; --ph-fe-header-radius: 18px 18px 18px 18px; --ph-fe-header-padding: 10px 24px 10px 24px; --ph-fe-link-radius: 0px 0px 0px 0px; --ph-fe-container-margin-top: 24px; --ph-fe-container-margin-right: 30px; --ph-fe-container-margin-bottom: 16px; --ph-fe-container-margin-left: 40px; --ph-fe-container-margin-after-scroll-top: 6px; --ph-fe-container-margin-after-scroll-right: 14px; --ph-fe-container-margin-after-scroll-bottom: 8px; --ph-fe-container-margin-after-scroll-left: 12px; --ph-fe-link-shadow: none;
+		}
+
+		@media (max-width: 991.98px)
+		{
+			.ph-fe-header-configured
+			{
+				--ph-fe-header-background: #ffffff; --ph-fe-scrolled-background: #ffffff; --ph-fe-header-text: #101828; --ph-fe-link-color: #273142; --ph-fe-link-hover: #e01d24; --ph-fe-link-hover-text: #ffffff; --ph-fe-link-hover-border: #e01d24; --ph-fe-link-focus: #c4121a; --ph-fe-link-focus-text: #ffffff; --ph-fe-link-focus-border: #c4121a; --ph-fe-link-active: #e01d24; --ph-fe-link-active-text: #ffffff; --ph-fe-link-active-border: #e01d24; --ph-fe-transparent-header-text: #ffffff; --ph-fe-transparent-link-color: #ffffff; --ph-fe-transparent-hover: #e01d24; --ph-fe-transparent-hover-text: #ffffff; --ph-fe-transparent-hover-border: #e01d24; --ph-fe-transparent-focus: #e01d24; --ph-fe-transparent-focus-text: #ffffff; --ph-fe-transparent-focus-border: #e01d24; --ph-fe-transparent-active: #e01d24; --ph-fe-transparent-active-text: #ffffff; --ph-fe-transparent-active-border: #e01d24; --ph-fe-header-height: 76px; --ph-fe-sticky-offset-top: 12px; --ph-fe-header-radius: 18px 18px 18px 18px; --ph-fe-header-padding: 10px 24px 10px 24px; --ph-fe-link-radius: 0px 0px 0px 0px; --ph-fe-container-margin-top: 0px; --ph-fe-container-margin-right: 0px; --ph-fe-container-margin-bottom: 0px; --ph-fe-container-margin-left: 0px; --ph-fe-container-margin-after-scroll-top: 0px; --ph-fe-container-margin-after-scroll-right: 0px; --ph-fe-container-margin-after-scroll-bottom: 0px; --ph-fe-container-margin-after-scroll-left: 0px; --ph-fe-link-shadow: none;
+			}
+		}
+
+		@media (max-width: 575.98px)
+		{
+			.ph-fe-header-configured
+			{
+				--ph-fe-header-background: #ffffff; --ph-fe-scrolled-background: #ffffff; --ph-fe-header-text: #101828; --ph-fe-link-color: #273142; --ph-fe-link-hover: #e01d24; --ph-fe-link-hover-text: #ffffff; --ph-fe-link-hover-border: #e01d24; --ph-fe-link-focus: #c4121a; --ph-fe-link-focus-text: #ffffff; --ph-fe-link-focus-border: #c4121a; --ph-fe-link-active: #e01d24; --ph-fe-link-active-text: #ffffff; --ph-fe-link-active-border: #e01d24; --ph-fe-transparent-header-text: #ffffff; --ph-fe-transparent-link-color: #ffffff; --ph-fe-transparent-hover: #e01d24; --ph-fe-transparent-hover-text: #ffffff; --ph-fe-transparent-hover-border: #e01d24; --ph-fe-transparent-focus: #e01d24; --ph-fe-transparent-focus-text: #ffffff; --ph-fe-transparent-focus-border: #e01d24; --ph-fe-transparent-active: #e01d24; --ph-fe-transparent-active-text: #ffffff; --ph-fe-transparent-active-border: #e01d24; --ph-fe-header-height: 76px; --ph-fe-sticky-offset-top: 12px; --ph-fe-header-radius: 18px 18px 18px 18px; --ph-fe-header-padding: 10px 24px 10px 24px; --ph-fe-link-radius: 0px 0px 0px 0px; --ph-fe-container-margin-top: 12px; --ph-fe-container-margin-right: 14px; --ph-fe-container-margin-bottom: 8px; --ph-fe-container-margin-left: 16px; --ph-fe-container-margin-after-scroll-top: 3px; --ph-fe-container-margin-after-scroll-right: 6px; --ph-fe-container-margin-after-scroll-bottom: 4px; --ph-fe-container-margin-after-scroll-left: 8px; --ph-fe-link-shadow: none;
+			}
+		}
+	</style>
+
+<header class="navbar navbar-expand-lg ph-header ph-fe-header ph-fe-header-configured ph-fe-header-position-fixed ph-fe-layout-logo-left ph-fe-layout-menu-left ph-fe-header-inner-bg   ph-fe-link-shape-default"
+	 data-header-navigation="active" 	 data-custom-scroll-margin >
+	<div class="container-fluid ph-fe-header-container">
+		<a class="navbar-brand ph-fe-brand" href="https://laravel-13-phoenix.aruna">Phoenix QA</a>
+		
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#frontendHeaderMenu" aria-controls="frontendHeaderMenu" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		
+		<div class="collapse navbar-collapse ph-fe-navbar-collapse" id="frontendHeaderMenu">
+			<ul class="navbar-nav ph-fe-navbar ">
+									
+											<li class="nav-item ph-fe-menu-item ">
+							<a class="nav-link ph-fe-link active" href="https://laravel-13-phoenix.aruna/home"  aria-current="page" >
+																<span>Home</span>
+							</a>
+						</li>
+														
+											<li class="nav-item ph-fe-menu-item ">
+							<a class="nav-link ph-fe-link" href="https://laravel-13-phoenix.aruna/article" >
+																<span>Plain menu</span>
+							</a>
+						</li>
+														
+											<li class="nav-item dropdown ph-fe-menu-item " style="--ph-fe-dropdown-margin: 12px;">
+							<a class="nav-link dropdown-toggle ph-fe-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+																<span>Bootstrap menu</span>
+
+															</a>
+
+							<ul class="dropdown-menu ph-fe-dropdown-menu ph-fe-bootstrap-dropdown ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow" style="--ph-fe-bootstrap-width: 260px; --ph-fe-dropdown-arrow-size: 12px;">
+																	
+									<li>
+										<a class="dropdown-item ph-fe-bootstrap-item" href="https://laravel-13-phoenix.aruna/article" >
+											
+											<span>Bootstrap child</span>
+										</a>
+									</li>
+															</ul>
+						</li>
+														
+											<li class="nav-item dropdown ph-fe-menu-item ph-fe-mega-menu-item ph-fe-mega-width-container " style="--ph-fe-dropdown-margin: 12px;">
+							<a class="nav-link dropdown-toggle ph-fe-link" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+																<span>Mega menu</span>
+
+															</a>
+
+							<div class="dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-columns ph-fe-mega-width-container ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow" style="--ph-fe-mega-custom-width: 760px; --ph-fe-mega-columns: 3; --ph-fe-dropdown-arrow-size: 12px;">
+								
+								<div class="ph-fe-mega-grid">
+																			<a class="ph-fe-mega-item ph-fe-image-left" href="https://laravel-13-phoenix.aruna/article" >
+																							<span class="ph-fe-mega-media">
+																									</span>
+											
+											<span class="ph-fe-mega-body">
+												
+												<span class="ph-fe-submenu-title ph-fe-text-left">Mega child</span>
+
+																							</span>
+										</a>
+																	</div>
+							</div>
+						</li>
+												</ul>
+		</div>
+	</div>
+</header>
+	<div class="ph-fe-header-spacer" aria-hidden="true"></div>
+
+	<script>
+		(function()
+		{
+			const desktopQuery = window.matchMedia('(min-width: 992px)');
+			const configuredHeader = document.querySelector('.ph-fe-header-configured');
+			const hasCustomScrollMargin = configuredHeader?.hasAttribute('data-custom-scroll-margin');
+			const scrollRoot = document.scrollingElement || document.documentElement;
+			let releaseScrollAnchor = 0;
+			const fixedSpacer = document.querySelector('.ph-fe-header-spacer');
+			const color = document.createElement('span').style;
+			if (configuredHeader)
+			{
+				color.color = getComputedStyle(configuredHeader).getPropertyValue('--ph-fe-scrolled-background');
+			}
+			const transparentBackground = color.color === 'transparent' || /^rgba\(.+,\s*0\)$/.test(color.color);
+			if (configuredHeader && fixedSpacer)
+			{
+				const syncFixedSpacer = () => { fixedSpacer.style.height = configuredHeader.offsetHeight + 'px'; };
+				syncFixedSpacer();
+				if (typeof ResizeObserver === 'function') new ResizeObserver(syncFixedSpacer).observe(configuredHeader);
+			}
+
+			function updateHeaderNavigationScrollState()
+			{
+				if (!configuredHeader)
+				{
+					return;
+				}
+
+				const afterScroll = !configuredHeader.classList.contains('ph-fe-header-position-stay') && window.scrollY > 32;
+				const scrolled = afterScroll && configuredHeader.classList.contains('ph-fe-header-animated');
+
+				if (hasCustomScrollMargin && configuredHeader.classList.contains('is-after-scroll') !== afterScroll)
+				{
+					// Keep scroll anchoring from moving the viewport back across the margin threshold.
+					scrollRoot.classList.add('ph-fe-changing-header-margins');
+					cancelAnimationFrame(releaseScrollAnchor);
+					releaseScrollAnchor = requestAnimationFrame(() => {
+						releaseScrollAnchor = requestAnimationFrame(() => scrollRoot.classList.remove('ph-fe-changing-header-margins'));
+					});
+				}
+				configuredHeader.classList.toggle('is-after-scroll', afterScroll);
+				configuredHeader.classList.toggle('is-scrolled', scrolled);
+				configuredHeader.classList.toggle('is-scrolled-transparent', scrolled && transparentBackground);
+			}
+
+			function resetMenu(menu)
+			{
+				if (!menu)
+				{
+					return;
+				}
+
+				['position', 'inset', 'top', 'left', 'right', 'width', 'maxWidth', 'transform'].forEach(function(property)
+				{
+					menu.style[property] = '';
+				});
+			}
+
+			function setArrowPosition(item, menu)
+			{
+				const toggle = item.querySelector('[data-bs-toggle="dropdown"]');
+
+				if (!toggle || !menu)
+				{
+					return;
+				}
+
+				const menuRect = menu.getBoundingClientRect();
+				const toggleRect = toggle.getBoundingClientRect();
+				const arrowLeft = (toggleRect.left + (toggleRect.width / 2)) - menuRect.left;
+
+				menu.style.setProperty('--ph-fe-dropdown-arrow-left', Math.max(0, Math.min(menuRect.width, arrowLeft))+'px');
+			}
+
+			function positionMegaMenu(item)
+			{
+				const menu = item.querySelector('.ph-fe-mega-menu');
+				const toggle = item.querySelector('[data-bs-toggle="dropdown"]');
+
+				if (!menu || !toggle)
+				{
+					return;
+				}
+
+				if (!desktopQuery.matches || menu.classList.contains('ph-fe-mega-width-custom'))
+				{
+					resetMenu(menu);
+					window.requestAnimationFrame(function()
+					{
+						setArrowPosition(item, menu);
+					});
+					return;
+				}
+
+				const header = item.closest('.ph-fe-header') || document.body;
+				const container = header.querySelector(':scope > .container') || header.querySelector('.container') || header;
+				const triggerRect = toggle.getBoundingClientRect();
+				const marginTop = parseFloat(getComputedStyle(item).getPropertyValue('--ph-fe-dropdown-margin')) || 0;
+				let left = 16;
+				let width = Math.max(240, window.innerWidth - 32);
+
+				if (menu.classList.contains('ph-fe-mega-width-container'))
+				{
+					const containerRect = container.getBoundingClientRect();
+					left = Math.max(16, containerRect.left);
+					width = Math.min(containerRect.width, window.innerWidth - 32);
+					left = Math.min(left, window.innerWidth - 16 - width);
+				}
+
+				menu.style.position = 'fixed';
+				menu.style.inset = 'auto';
+				menu.style.top = (triggerRect.bottom + marginTop)+'px';
+				menu.style.left = left+'px';
+				menu.style.right = 'auto';
+				menu.style.width = width+'px';
+				menu.style.maxWidth = width+'px';
+				menu.style.transform = 'none';
+
+				setArrowPosition(item, menu);
+			}
+
+			function updateOpenDropdowns()
+			{
+				document.querySelectorAll('.ph-fe-menu-item.dropdown').forEach(function(item)
+				{
+					const menu = item.querySelector('.dropdown-menu.show');
+
+					if (!menu)
+					{
+						return;
+					}
+
+					if (menu.classList.contains('ph-fe-mega-menu'))
+					{
+						positionMegaMenu(item);
+						return;
+					}
+
+					setArrowPosition(item, menu);
+				});
+			}
+
+			document.addEventListener('shown.bs.dropdown', function(event)
+			{
+				const item = event.target.closest('.ph-fe-menu-item.dropdown');
+
+				if (!item)
+				{
+					return;
+				}
+
+				window.requestAnimationFrame(function()
+				{
+					const menu = item.querySelector('.dropdown-menu.show');
+
+					if (menu && menu.classList.contains('ph-fe-mega-menu'))
+					{
+						positionMegaMenu(item);
+					}
+					else if (menu)
+					{
+						setArrowPosition(item, menu);
+					}
+				});
+			});
+
+			document.addEventListener('hide.bs.dropdown', function(event)
+			{
+				const item = event.target.closest('.ph-fe-menu-item.dropdown');
+				const menu = item ? item.querySelector('.ph-fe-mega-menu') : null;
+
+				resetMenu(menu);
+			});
+
+			window.addEventListener('resize', updateOpenDropdowns, { passive: true });
+			window.addEventListener('scroll', updateOpenDropdowns, { passive: true });
+			window.addEventListener('scroll', updateHeaderNavigationScrollState, { passive: true });
+			updateHeaderNavigationScrollState();
+		})();
+	</script>
