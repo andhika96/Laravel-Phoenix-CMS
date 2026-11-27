@@ -1,0 +1,22 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": false,
+  "checks": [
+    {
+      "label": "Admin Menu selects the existing About Us without any fixture writes",
+      "passed": true,
+      "detail": {
+        "submenus": 2
+      }
+    },
+    {
+      "label": "Spacing groups start linked and unlink independently",
+      "passed": false,
+      "error": "panel_padding initially linked\n\n'false' !== 'true'\n"
+    }
+  ],
+  "errors": [],
+  "saves": [],
+  "restoration": "Initial rows verified.",
+  "failure": "Spacing groups start linked and unlink independently: panel_padding initially linked\n\n'false' !== 'true'\n"
+}

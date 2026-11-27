@@ -8,7 +8,9 @@ use App\Models\Awesome_Admin\Account;
 use App\Models\Awesome_Admin\Header_Navigation_Setting;
 use App\Support\FrontendHeaderNavigationConfigNormalizer;
 use App\Support\FrontendMenuBuilder;
+use App\Support\HeaderNavigationDropdownChanges;
 
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\DB;
 
 class Awesome_Admin_Header_Navigation_Controller extends Controller
@@ -49,7 +51,18 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 	 */
 	public function previewData()
 	{
-		$items = collect(FrontendMenuBuilder::items())->map(function (array $item)
+		return response()->json(
+		[
+			'success' => true,
+			'status' => 'success',
+			'message' => t('Data found'),
+			'data' => $this->dropdownItems()
+		])->header('Cache-Control', 'no-store');
+	}
+
+	private function dropdownItems(): array
+	{
+		return array_map(static function (array $item): array
 		{
 			$dropdownConfig = $item['dropdown_config'];
 			$dropdownType = $dropdownConfig['dropdown_type'];
@@ -57,29 +70,25 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 			$submenuCount = count($item['submenus']);
 
 			return [
+				'parent_code' => $item['parent_code'],
 				'parent_name' => $item['parent_name'],
 				'parent_url' => $item['parent_url'],
 				'dropdown_type' => $dropdownType,
+				'dropdown_config' => $dropdownConfig,
+				'dropdown_version' => $item['dropdown_version'],
 				'submenu_count' => $submenuCount,
 				'has_dropdown' => in_array($dropdownType, ['bootstrap', 'mega'], true) && $submenuCount > 0,
 				'submenus' => array_map(static fn (array $submenu) => [
 					'label' => $submenu['submenu_name'],
 					'url' => $submenu['submenu_url'],
 				], array_slice($item['submenus'], 0, (int) $dropdownConfig['config_json']['mega']['max_items'])),
+				'dropdown_submenus' => $item['submenus'],
 				'show_arrow' => (bool) ($dropdownBox['show_arrow'] ?? true),
 				'toggle_icon_type' => $dropdownBox['toggle_icon_type'] ?? '',
 				'toggle_icon_url' => $dropdownBox['toggle_icon_url'] ?? '',
 				'toggle_icon_html' => $dropdownBox['toggle_icon_html'] ?? ''
 			];
-		})->values();
-
-		return response()->json(
-		[
-			'success' => true,
-			'status' => 'success',
-			'message' => t('Data found'),
-			'data' => $items
-		]);
+		}, FrontendMenuBuilder::items());
 	}
 
 	/**
@@ -87,6 +96,7 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 	 */
 	public function previewHeader(HeaderNavigationRequest $request)
 	{
+		$changes = $request->validated('dropdown_changes', []);
 		return response()->view('themes.partials.frontend_menu_dropdown',
 		[
 			'headerNavigationDraft' =>
@@ -94,6 +104,7 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 				'is_active' => $request->boolean('is_active'),
 				'config_json' => FrontendHeaderNavigationConfigNormalizer::normalize($request->input('config_json'))
 			],
+			'frontendMenuDraftItems' => $changes === [] ? null : (new HeaderNavigationDropdownChanges())->preview($changes),
 			'headerNavigationPreview' => true
 		])->header('Cache-Control', 'no-store');
 	}
@@ -103,12 +114,14 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 	 */
 	public function update(HeaderNavigationRequest $request)
 	{
+		$dropdowns = new HeaderNavigationDropdownChanges();
 		DB::beginTransaction();
 
 		try
 		{
 			$config = FrontendHeaderNavigationConfigNormalizer::normalize($request->input('config_json', []));
 			$timestamp = now();
+			$dropdowns->persist($request->validated('dropdown_changes', []), $request->file('dropdown_icons', []));
 
 			DB::table('header_navigation_settings')->upsert(
 			[
@@ -125,9 +138,7 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 
 			$setting = Header_Navigation_Setting::where('menu_page', 'awesome_admin')->firstOrFail();
 
-			DB::commit();
-
-			return response()->json(
+			$response = response()->json(
 			[
 				'success' => true,
 				'status' => 'success',
@@ -136,13 +147,24 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 				[
 					'is_active' => $setting->is_active,
 					'config_json' => $config,
+					'dropdown_items' => $this->dropdownItems(),
 					'updated_at' => $setting->updated_at?->toIso8601String()
 				]
 			]);
+			DB::afterCommit([$dropdowns, 'removeReplacedIcons']);
+			DB::commit();
+			return $response;
+		}
+		catch (HttpResponseException $exception)
+		{
+			DB::rollBack();
+			$dropdowns->removeRolledBackIcons();
+			return $exception->getResponse();
 		}
 		catch (\Throwable $th)
 		{
 			DB::rollBack();
+			$dropdowns->removeRolledBackIcons();
 			report($th);
 
 			return response()->json(

@@ -1,0 +1,383 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": true,
+  "checks": [
+    {
+      "label": "Admin Menu selects the existing About Us without any fixture writes",
+      "passed": true,
+      "detail": {
+        "submenus": 2
+      }
+    },
+    {
+      "label": "Legacy parent menu navigates to the integrated Menu tab and correct parent",
+      "passed": true
+    },
+    {
+      "label": "Unsaved Bootstrap, pointer controls, units and Cancel leave stored rows unchanged",
+      "passed": true,
+      "detail": {
+        "width": 352,
+        "matching": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0.5px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.5px)) min(50%, 0.5px), min(50%, 0.5px) min(50%, 0.5px), min(50%, 0.5px) calc(100% + max(-50%, -0.5px)), 0px 100%)"
+        },
+        "zeroOutline": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, 0px)) min(50%, 0px), min(50%, 0px) min(50%, 0px), min(50%, 0px) calc(100% + max(-50%, 0px)), 0px 100%)"
+        }
+      }
+    },
+    {
+      "label": "Dropdown margin reaches the pointer tip, or the panel when no pointer is rendered",
+      "passed": true,
+      "detail": [
+        {
+          "type": "bootstrap",
+          "margin": 26,
+          "size": 12,
+          "show": true,
+          "panelGap": 33.48333740234375,
+          "visibleGap": 25.998053312301636,
+          "clearance": 6.998053312301636
+        },
+        {
+          "type": "bootstrap",
+          "margin": 12,
+          "size": 12,
+          "show": true,
+          "panelGap": 19.48333740234375,
+          "visibleGap": 11.998053312301636,
+          "clearance": -7.001946687698364
+        },
+        {
+          "type": "bootstrap",
+          "margin": 0,
+          "size": 12,
+          "show": true,
+          "panelGap": 7.48333740234375,
+          "visibleGap": -0.0019466876983642578,
+          "clearance": -19.001946687698364
+        },
+        {
+          "type": "bootstrap",
+          "margin": 26,
+          "size": 24,
+          "show": true,
+          "panelGap": 41.96665954589844,
+          "visibleGap": 25.99609136581421,
+          "clearance": 6.996091365814209
+        },
+        {
+          "type": "bootstrap",
+          "margin": 26,
+          "size": 12,
+          "show": false,
+          "panelGap": 26,
+          "visibleGap": 26,
+          "clearance": 7
+        },
+        {
+          "type": "bootstrap",
+          "margin": 26,
+          "size": 0,
+          "show": true,
+          "panelGap": 26,
+          "visibleGap": 26,
+          "clearance": 7
+        },
+        {
+          "type": "mega",
+          "margin": 26,
+          "size": 12,
+          "show": true,
+          "panelGap": 33.48333740234375,
+          "visibleGap": 25.998053312301636,
+          "clearance": 6.998053312301636
+        },
+        {
+          "type": "mega",
+          "margin": 12,
+          "size": 12,
+          "show": true,
+          "panelGap": 19.48333740234375,
+          "visibleGap": 11.998053312301636,
+          "clearance": -7.001946687698364
+        },
+        {
+          "type": "mega",
+          "margin": 0,
+          "size": 12,
+          "show": true,
+          "panelGap": 7.48333740234375,
+          "visibleGap": -0.0019466876983642578,
+          "clearance": -19.001946687698364
+        },
+        {
+          "type": "mega",
+          "margin": 26,
+          "size": 24,
+          "show": true,
+          "panelGap": 41.96665954589844,
+          "visibleGap": 25.99609136581421,
+          "clearance": 6.996091365814209
+        },
+        {
+          "type": "mega",
+          "margin": 26,
+          "size": 12,
+          "show": false,
+          "panelGap": 26,
+          "visibleGap": 26,
+          "clearance": 7
+        },
+        {
+          "type": "mega",
+          "margin": 26,
+          "size": 0,
+          "show": true,
+          "panelGap": 26,
+          "visibleGap": 26,
+          "clearance": 7
+        }
+      ]
+    },
+    {
+      "label": "Bootstrap and Mega pointer bases join the panel at zero, fractional and wide borders",
+      "passed": true,
+      "detail": [
+        {
+          "type": "bootstrap",
+          "width": 0,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "bootstrap",
+          "width": 0.5,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "bootstrap",
+          "width": 3,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)",
+          "screenshot": "pointer-join-bootstrap-3px-1795765743113.png"
+        },
+        {
+          "type": "bootstrap",
+          "width": 4,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "mega",
+          "width": 0,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "mega",
+          "width": 0.5,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "mega",
+          "width": 3,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)",
+          "screenshot": "pointer-join-mega-3px-1795765744232.png"
+        },
+        {
+          "type": "mega",
+          "width": 4,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    {
+      "label": "Fixed, Sticky and Stay still change the real preview before Save",
+      "passed": true,
+      "detail": {
+        "fixed": {
+          "before": 0,
+          "after": 0
+        },
+        "sticky": {
+          "before": 0,
+          "after": 0
+        },
+        "stay": {
+          "before": 0,
+          "after": -150
+        }
+      }
+    },
+    {
+      "label": "Menu appearance controls have separate spacing and a section for the pointer settings",
+      "passed": true,
+      "detail": {
+        "minimumGap": 16,
+        "pointerGap": "16px",
+        "divider": "1px",
+        "padding": "14px",
+        "screenshot": "menu-spacing-firefox-1795765749420.png"
+      }
+    },
+    {
+      "label": "Bootstrap pointer color, border and 26px gap Save match both frontend pages and reload the editor controls",
+      "passed": true,
+      "detail": {
+        "pages": {
+          "/home": {
+            "width": 360,
+            "panelGap": 33.48333740234375,
+            "visibleGap": 25.998053312301636,
+            "type": "bootstrap",
+            "pointer": {
+              "fill": "rgb(253, 246, 231)",
+              "outline": "rgb(102, 112, 133)",
+              "thickness": "0.75px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.75px)) min(50%, 0.75px), min(50%, 0.75px) min(50%, 0.75px), min(50%, 0.75px) calc(100% + max(-50%, -0.75px)), 0px 100%)"
+            }
+          },
+          "/article": {
+            "width": 360,
+            "panelGap": 33.48333740234375,
+            "visibleGap": 25.998053312301636,
+            "type": "bootstrap",
+            "pointer": {
+              "fill": "rgb(253, 246, 231)",
+              "outline": "rgb(102, 112, 133)",
+              "thickness": "0.75px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.75px)) min(50%, 0.75px), min(50%, 0.75px) min(50%, 0.75px), min(50%, 0.75px) calc(100% + max(-50%, -0.75px)), 0px 100%)"
+            }
+          }
+        },
+        "screenshot": "pointer-style-firefox-1795765752250.png"
+      }
+    },
+    {
+      "label": "Mega widths, layout, version and mobile match the real CMS and public renderers",
+      "passed": true,
+      "detail": {
+        "width": {
+          "container": 1180,
+          "full": 1408,
+          "custom": 600
+        },
+        "desktopPages": {
+          "/home": {
+            "width": 600,
+            "panelGap": 33.48333740234375,
+            "visibleGap": 25.998053312301636,
+            "type": "mega",
+            "pointer": {
+              "fill": "rgb(255, 255, 255)",
+              "outline": "rgba(17, 24, 39, 0.1)",
+              "thickness": "3px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -3px)) min(50%, 3px), min(50%, 3px) min(50%, 3px), min(50%, 3px) calc(100% + max(-50%, -3px)), 0px 100%)"
+            },
+            "pointerJoin": [
+              "255, 255, 255"
+            ],
+            "screenshot": "pointer-join-home-mega-1795765769394.png"
+          },
+          "/article": {
+            "width": 600,
+            "panelGap": 33.48333740234375,
+            "visibleGap": 25.998053312301636,
+            "type": "mega",
+            "pointer": {
+              "fill": "rgb(255, 255, 255)",
+              "outline": "rgba(17, 24, 39, 0.1)",
+              "thickness": "3px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -3px)) min(50%, 3px), min(50%, 3px) min(50%, 3px), min(50%, 3px) calc(100% + max(-50%, -3px)), 0px 100%)"
+            },
+            "pointerJoin": [
+              "255, 255, 255"
+            ]
+          }
+        },
+        "mobilePages": {
+          "/home": {
+            "width": 362,
+            "panelGap": 33.48333740234375,
+            "visibleGap": 25.998053312301636,
+            "type": "mega",
+            "pointer": {
+              "fill": "rgb(255, 255, 255)",
+              "outline": "rgba(17, 24, 39, 0.1)",
+              "thickness": "3px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -3px)) min(50%, 3px), min(50%, 3px) min(50%, 3px), min(50%, 3px) calc(100% + max(-50%, -3px)), 0px 100%)"
+            },
+            "pointerJoin": [
+              "255, 255, 255"
+            ]
+          },
+          "/article": {
+            "width": 362,
+            "panelGap": 33.48333740234375,
+            "visibleGap": 25.998053312301636,
+            "type": "mega",
+            "pointer": {
+              "fill": "rgb(255, 255, 255)",
+              "outline": "rgba(17, 24, 39, 0.1)",
+              "thickness": "3px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -3px)) min(50%, 3px), min(50%, 3px) min(50%, 3px), min(50%, 3px) calc(100% + max(-50%, -3px)), 0px 100%)"
+            },
+            "pointerJoin": [
+              "255, 255, 255"
+            ]
+          }
+        },
+        "customIcon": true
+      }
+    }
+  ],
+  "errors": [],
+  "saves": [
+    {
+      "type": "bootstrap",
+      "layout": "columns",
+      "units": {
+        "bootstrap_width": "pt"
+      },
+      "version": "805b0f97ad0b26847b5b52bb97b432f4750030487fa7516639b0f863cabb22f8"
+    },
+    {
+      "type": "mega",
+      "layout": "featured",
+      "units": {
+        "bootstrap_width": "pt",
+        "width": "rem"
+      },
+      "version": "5a4fbd49e1edebebd51de29b5c7d9d7fa1ed420df9bca0270d5d93546649e5c2"
+    }
+  ],
+  "restoration": "Original rows and menu fingerprint verified.",
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\backups\\header-navigation-menu-live-YaaBLj"
+}

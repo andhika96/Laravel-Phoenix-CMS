@@ -1,0 +1,68 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": false,
+  "checks": [
+    {
+      "label": "Admin Menu selects the existing About Us without any fixture writes",
+      "passed": true,
+      "detail": {
+        "submenus": 2
+      }
+    },
+    {
+      "label": "Legacy parent menu navigates to the integrated Menu tab and correct parent",
+      "passed": true
+    },
+    {
+      "label": "Unsaved Bootstrap, pointer controls, units and Cancel leave stored rows unchanged",
+      "passed": true,
+      "detail": {
+        "width": 352,
+        "matching": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0.5px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.5px)) min(50%, 0.5px), min(50%, 0.5px) min(50%, 0.5px), min(50%, 0.5px) calc(100% + max(-50%, -0.5px)), 0px 100%)"
+        },
+        "zeroOutline": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, 0px)) min(50%, 0px), min(50%, 0px) min(50%, 0px), min(50%, 0px) calc(100% + max(-50%, 0px)), 0px 100%)"
+        }
+      }
+    },
+    {
+      "label": "Fixed, Sticky and Stay still change the real preview before Save",
+      "passed": true,
+      "detail": {
+        "fixed": {
+          "before": 0,
+          "after": 0
+        },
+        "sticky": {
+          "before": 0,
+          "after": 0
+        },
+        "stay": {
+          "before": 0,
+          "after": -150
+        }
+      }
+    },
+    {
+      "label": "Menu appearance controls have separate spacing and a section for the pointer settings",
+      "passed": true,
+      "detail": {
+        "minimumGap": 16,
+        "pointerGap": "16px",
+        "divider": "1px",
+        "padding": "14px",
+        "screenshot": "menu-spacing-firefox-1795764495819.png"
+      }
+    }
+  ],
+  "errors": [],
+  "saves": [],
+  "restoration": "Initial rows verified."
+}

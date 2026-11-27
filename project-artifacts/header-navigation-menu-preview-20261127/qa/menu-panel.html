@@ -1,0 +1,211 @@
+<section id="headerNavigationMenuPanel" class="inspector-tab-panel" data-inspector-panel="menu" role="tabpanel" aria-labelledby="headerNavigationMenuTab" hidden>
+    <h2 class="menu-inspector-heading">Dropdown settings</h2>
+    <label class="menu-field" for="menuParent">
+        <span class="form-label">Parent menu</span>
+        <select id="menuParent" class="form-select form-select-sm">
+            <option value="articles">Manage Articles</option>
+            <option value="cover">Manage Cover Image</option>
+            <option value="files">File Manager</option>
+            <option value="about" selected>About Us</option>
+        </select>
+    </label>
+    <div class="menu-parent-tools">
+        <span id="menuSubmenuCount" class="menu-muted"></span>
+        <button type="button" id="menuPreviewToggle" class="menu-preview-toggle" aria-pressed="false">
+            <i class="far fa-eye" aria-hidden="true"></i> <span>Open in preview</span>
+        </button>
+    </div>
+
+    <fieldset class="menu-type">
+        <legend>Dropdown Type</legend>
+        <div class="menu-segments">
+            <label><input type="radio" name="menu-dropdown-type" data-menu-field="dropdown_type" value="none"><span>None</span></label>
+            <label><input type="radio" name="menu-dropdown-type" data-menu-field="dropdown_type" value="bootstrap"><span>Bootstrap 5</span></label>
+            <label><input type="radio" name="menu-dropdown-type" data-menu-field="dropdown_type" value="mega"><span>Mega Menu</span></label>
+        </div>
+    </fieldset>
+    <p id="menuEmpty" class="menu-setting-note" hidden></p>
+
+    <div id="menuSettings" hidden>
+        <details class="menu-setting-group" open>
+            <summary>Appearance &amp; Indicator</summary>
+            <div class="menu-group-fields">
+                <label class="menu-check form-check form-switch">
+                    <input type="checkbox" class="form-check-input" role="switch" data-menu-field="show_arrow">
+                    <span class="form-check-label">Show arrow pointer</span>
+                </label>
+                <div class="inspector-inline-setting menu-number-field">
+                    <label class="form-label" for="menuMarginTop">Margin to menu</label>
+                    <div class="unit-control">
+                        <div class="number-stepper">
+                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease margin to menu"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                            <input id="menuMarginTop" class="form-control form-control-sm" type="number" min="0" max="80" step="1" inputmode="numeric" data-menu-field="margin_top">
+                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase margin to menu"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                        </div>
+                        <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="margin_top" aria-label="Margin to menu unit">
+                            <option value="px">px</option>
+                            <option value="em">em</option>
+                            <option value="rem">rem</option>
+                            <option value="pt">pt</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="inspector-inline-setting menu-number-field">
+                    <label class="form-label" for="menuArrowSize">Arrow size</label>
+                    <div class="unit-control">
+                        <div class="number-stepper">
+                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease arrow size"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                            <input id="menuArrowSize" class="form-control form-control-sm" type="number" min="0" max="32" step="1" inputmode="numeric" data-menu-field="arrow_size">
+                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase arrow size"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                        </div>
+                        <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="arrow_size" aria-label="Arrow size unit">
+                            <option value="px">px</option>
+                            <option value="em">em</option>
+                            <option value="rem">rem</option>
+                            <option value="pt">pt</option>
+                        </select>
+                    </div>
+                </div>
+                <label class="menu-field">
+                    <span class="form-label">Dropdown Icon Type</span>
+                    <select class="form-select form-select-sm" data-menu-field="toggle_icon_type">
+                        <option value="">Default</option>
+                        <option value="upload_file">Upload File</option>
+                        <option value="custom_input">Custom Input</option>
+                    </select>
+                </label>
+                <div id="menuUploadGroup" hidden>
+                    <label class="menu-field" for="menuToggleIconFile">
+                        <span class="form-label">Dropdown Icon</span>
+                        <input id="menuToggleIconFile" class="form-control form-control-sm" type="file" accept="image/png,image/jpeg">
+                    </label>
+                    <div class="menu-file-meta">
+                        <span id="menuUploadHint" class="menu-muted">PNG or JPEG · up to 3 MB</span>
+                        <button type="button" id="menuViewImage" class="menu-text-button" hidden>View image</button>
+                    </div>
+                </div>
+                <label class="menu-field" id="menuCustomIconGroup" hidden>
+                    <span class="form-label">Dropdown Icon Custom</span>
+                    <input class="form-control form-control-sm" type="text" data-menu-field="toggle_icon_custom" placeholder="&lt;i class=&quot;fas fa-angle-down&quot;&gt;&lt;/i&gt;" aria-describedby="menuCustomIconHint">
+                    <span id="menuCustomIconHint" class="menu-muted">Use a Font Awesome icon tag.</span>
+                </label>
+            </div>
+        </details>
+
+        <details class="menu-setting-group" open>
+            <summary>Placement &amp; Size</summary>
+            <div class="menu-group-fields">
+                <div class="inspector-inline-setting menu-number-field" id="menuBootstrapWidth" hidden>
+                    <label class="form-label" for="menuBootstrapWidthValue">Menu width</label>
+                    <div class="unit-control">
+                        <div class="number-stepper">
+                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease menu width"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                            <input id="menuBootstrapWidthValue" class="form-control form-control-sm" type="number" min="160" max="520" step="1" inputmode="numeric" data-menu-field="bootstrap_width">
+                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase menu width"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                        </div>
+                        <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="bootstrap_width" aria-label="Menu width unit">
+                            <option value="px">px</option>
+                            <option value="em">em</option>
+                            <option value="rem">rem</option>
+                            <option value="pt">pt</option>
+                        </select>
+                    </div>
+                </div>
+                <label class="menu-field" id="menuWidthMode" hidden>
+                    <span class="form-label">Width mode</span>
+                    <select class="form-select form-select-sm" data-menu-field="width_mode">
+                        <option value="container">Container</option>
+                        <option value="full">Full</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </label>
+                <div class="inspector-inline-setting menu-number-field" id="menuCustomWidth" hidden>
+                    <label class="form-label" for="menuCustomWidthValue">Dropdown width</label>
+                    <div class="unit-control">
+                        <div class="number-stepper">
+                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease dropdown width"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                            <input id="menuCustomWidthValue" class="form-control form-control-sm" type="number" min="240" max="1440" step="1" inputmode="numeric" data-menu-field="width">
+                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase dropdown width"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                        </div>
+                        <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="width" aria-label="Dropdown width unit">
+                            <option value="px">px</option>
+                            <option value="em">em</option>
+                            <option value="rem">rem</option>
+                            <option value="pt">pt</option>
+                        </select>
+                    </div>
+                </div>
+                <label class="menu-field" id="menuAlign" hidden>
+                    <span class="form-label">Dropdown align</span>
+                    <select class="form-select form-select-sm" data-menu-field="align">
+                        <option value="start">Left</option>
+                        <option value="center">Center</option>
+                        <option value="end">Right</option>
+                    </select>
+                </label>
+            </div>
+        </details>
+
+        <details id="menuMegaLayout" class="menu-setting-group" open hidden>
+            <summary>Mega Menu Layout</summary>
+            <div class="menu-group-fields">
+                <fieldset>
+                    <legend class="menu-sr-only">Mega Menu Layout</legend>
+                    <div class="menu-layout-options">
+                        <label><input type="radio" name="menu-mega-layout" data-menu-field="mega_layout" value="columns"><span><i class="fas fa-columns" aria-hidden="true"></i> Columns</span></label>
+                        <label><input type="radio" name="menu-mega-layout" data-menu-field="mega_layout" value="cards"><span><i class="fas fa-th-large" aria-hidden="true"></i> Cards</span></label>
+                        <label><input type="radio" name="menu-mega-layout" data-menu-field="mega_layout" value="featured"><span><i class="far fa-star" aria-hidden="true"></i> Featured</span></label>
+                        <label><input type="radio" name="menu-mega-layout" data-menu-field="mega_layout" value="category_grid"><span><i class="fas fa-th" aria-hidden="true"></i> Category Grid</span></label>
+                    </div>
+                </fieldset>
+                <div class="menu-field-grid">
+                    <div class="inspector-inline-setting menu-number-field">
+                        <label class="form-label" for="menuColumns">Columns</label>
+                        <div class="number-stepper">
+                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease columns"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                            <input id="menuColumns" class="form-control form-control-sm" type="number" min="1" max="6" step="1" inputmode="numeric" data-menu-field="columns">
+                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase columns"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="inspector-inline-setting menu-number-field">
+                        <label class="form-label" for="menuMaxItems">Max items</label>
+                        <div class="number-stepper">
+                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease max items"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                            <input id="menuMaxItems" class="form-control form-control-sm" type="number" min="1" max="24" step="1" inputmode="numeric" data-menu-field="max_items">
+                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase max items"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="inspector-inline-setting menu-number-field" id="menuFeatured" hidden>
+                    <label class="form-label" for="menuFeaturedIndex">Featured item</label>
+                    <div class="number-stepper">
+                        <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease featured item"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                        <input id="menuFeaturedIndex" class="form-control form-control-sm" type="number" min="0" max="23" step="1" inputmode="numeric" data-menu-field="featured_index" aria-describedby="menuFeaturedHint">
+                        <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase featured item"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                    </div>
+                    <span id="menuFeaturedHint" class="menu-muted">Index 0 is the first submenu.</span>
+                </div>
+                <label class="menu-check form-check form-switch">
+                    <input type="checkbox" class="form-check-input" role="switch" data-menu-field="show_images">
+                    <span class="form-check-label">Show images</span>
+                </label>
+                <label class="menu-field">
+                    <span class="form-label">Image position</span>
+                    <select class="form-select form-select-sm" data-menu-field="image_position"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+                </label>
+                <label class="menu-field">
+                    <span class="form-label">Title position</span>
+                    <select class="form-select form-select-sm" data-menu-field="title_position"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+                </label>
+                <label class="menu-check form-check form-switch">
+                    <input type="checkbox" class="form-check-input" role="switch" data-menu-field="show_description">
+                    <span class="form-check-label">Show description</span>
+                </label>
+                <label class="menu-field">
+                    <span class="form-label">Description position</span>
+                    <select class="form-select form-select-sm" data-menu-field="description_position"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+                </label>
+            </div>
+        </details>
+    </div>
+</section>

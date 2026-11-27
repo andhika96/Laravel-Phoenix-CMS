@@ -42,11 +42,23 @@ class FrontendMenuBuilder
 				'icon_html' => self::safeIconHtml($parent['parent_icon_custom'] ?? ''),
 				'icon_url' => self::imageUrl($parent['parent_icon_path'] ?? '', 'icons/parent_menu'),
 				'dropdown_config' => $dropdownConfig,
+				'dropdown_version' => self::dropdownVersion($configs[$parentCode] ?? null),
 				'submenus' => self::submenusForParent($submenus[$parentCode] ?? null),
 			];
 		}
 
 		return $items;
+	}
+
+	public static function dropdownVersion(?Parent_Menu_FE_Dropdown_Config $config): ?string
+	{
+		return $config ? hash('sha256', json_encode([
+			$config->id,
+			$config->dropdown_type,
+			$config->mega_layout,
+			$config->config_json,
+			$config->getRawOriginal('updated_at'),
+		], JSON_THROW_ON_ERROR)) : null;
 	}
 
 	public static function menuUrl(?string $link): string
@@ -88,7 +100,7 @@ class FrontendMenuBuilder
 		return '<i class="'.e($class).'"></i>';
 	}
 
-	protected static function withDropdownToggleIconAssets(array $dropdownConfig): array
+	public static function withDropdownToggleIconAssets(array $dropdownConfig): array
 	{
 		$dropdown = $dropdownConfig['config_json']['dropdown'];
 
@@ -171,7 +183,8 @@ class FrontendMenuBuilder
 
 		if (function_exists('getImageURL'))
 		{
-			return url(getImageURL($path, $directory));
+			$resolved = getImageURL($path, $directory);
+			return $resolved ? url($resolved) : '';
 		}
 
 		return asset('storage/'.$directory.'/'.$path);

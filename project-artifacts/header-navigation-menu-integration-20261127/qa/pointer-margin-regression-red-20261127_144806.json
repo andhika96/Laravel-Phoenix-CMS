@@ -1,0 +1,45 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": false,
+  "checks": [
+    {
+      "label": "Admin Menu selects the existing About Us without any fixture writes",
+      "passed": true,
+      "detail": {
+        "submenus": 2
+      }
+    },
+    {
+      "label": "Legacy parent menu navigates to the integrated Menu tab and correct parent",
+      "passed": true
+    },
+    {
+      "label": "Unsaved Bootstrap, pointer controls, units and Cancel leave stored rows unchanged",
+      "passed": true,
+      "detail": {
+        "width": 352,
+        "matching": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0.5px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.5px)) min(50%, 0.5px), min(50%, 0.5px) min(50%, 0.5px), min(50%, 0.5px) calc(100% + max(-50%, -0.5px)), 0px 100%)"
+        },
+        "zeroOutline": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, 0px)) min(50%, 0px), min(50%, 0px) min(50%, 0px), min(50%, 0px) calc(100% + max(-50%, 0px)), 0px 100%)"
+        }
+      }
+    },
+    {
+      "label": "Dropdown margin reaches the pointer tip, or the panel when no pointer is rendered",
+      "passed": false,
+      "error": "bootstrap gap to visible edge for 26px margin and 12px arrow expected 26, received 18.514715909957886"
+    }
+  ],
+  "errors": [],
+  "saves": [],
+  "restoration": "Initial rows verified.",
+  "failure": "Dropdown margin reaches the pointer tip, or the panel when no pointer is rendered: bootstrap gap to visible edge for 26px margin and 12px arrow expected 26, received 18.514715909957886"
+}

@@ -1,0 +1,33 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+FFE                                                                 3 / 3 (100%)
+
+Time: 00:00.311, Memory: 84.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\HeaderNavigationDropdownIntegrationTest::test_all_bootstrap_models_preview_and_persist_for_the_selected_parent
+ErrorException: Undefined array key "model"
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php:265
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationDropdownIntegrationTest.php:158
+
+--
+
+There were 2 failures:
+
+1) Tests\Unit\FrontendMenuDropdownConfigNormalizerTest::test_it_builds_secure_defaults_without_manual_arrow_position
+Failed asserting that null is identical to 'classic'.
+
+D:\Laragon\www\laravel-13-phoenix\tests\Unit\FrontendMenuDropdownConfigNormalizerTest.php:17
+
+2) Tests\Unit\FrontendMenuDropdownConfigNormalizerTest::test_bootstrap_models_keep_valid_values_and_fall_back_for_legacy_data
+Failed asserting that null is identical to 'classic'.
+
+D:\Laragon\www\laravel-13-phoenix\tests\Unit\FrontendMenuDropdownConfigNormalizerTest.php:37
+
+ERRORS!
+Tests: 3, Assertions: 7, Errors: 1, Failures: 2, Warnings: 2.

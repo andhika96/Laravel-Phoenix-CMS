@@ -135,6 +135,16 @@
 			return;
 		}
 
+		if (menu.hasAttribute('data-dropdown-panel-inset') && desktopQuery.matches)
+		{
+			menu.style.removeProperty('--ph-fe-bootstrap-edge-shift');
+			const bounds = menu.getBoundingClientRect();
+			const gutter = 16;
+			const right = document.documentElement.clientWidth - gutter;
+			const shift = Math.max(gutter - bounds.left, Math.min(0, right - bounds.right));
+			if (shift !== 0) menu.style.setProperty('--ph-fe-bootstrap-edge-shift', shift+'px');
+		}
+
 		const menuRect = menu.getBoundingClientRect();
 		const toggleRect = toggle.getBoundingClientRect();
 		const arrowLeft = (toggleRect.left + (toggleRect.width / 2)) - menuRect.left;
@@ -152,7 +162,7 @@
 			return;
 		}
 
-		if (!desktopQuery.matches || menu.classList.contains('ph-fe-mega-width-custom'))
+		if (!desktopQuery.matches)
 		{
 			resetMenu(menu);
 			window.requestAnimationFrame(function()
@@ -163,25 +173,34 @@
 		}
 
 		const header = item.closest('.ph-fe-header') || document.body;
-		const container = header.querySelector(':scope > .container') || header.querySelector('.container') || header;
+		const container = header.querySelector('.ph-fe-header-container') || header;
 		const triggerRect = toggle.getBoundingClientRect();
-		const marginTop = parseFloat(getComputedStyle(item).getPropertyValue('--ph-fe-dropdown-margin')) || 0;
-		let left = 16;
-		let width = Math.max(240, window.innerWidth - 32);
+		const gutter = 16;
+		const availableWidth = document.documentElement.clientWidth - (gutter * 2);
+		let left = gutter;
+		let width = availableWidth;
 
 		if (menu.classList.contains('ph-fe-mega-width-container'))
 		{
 			const containerRect = container.getBoundingClientRect();
-			left = Math.max(16, containerRect.left);
-			width = Math.min(containerRect.width, window.innerWidth - 32);
-			left = Math.min(left, window.innerWidth - 16 - width);
+			left = containerRect.left;
+			width = Math.min(containerRect.width, availableWidth);
+		}
+		else if (menu.classList.contains('ph-fe-mega-width-custom'))
+		{
+			const customWidth = parseFloat(getComputedStyle(menu).getPropertyValue('--ph-fe-mega-custom-width')) || 760;
+			width = Math.min(customWidth, availableWidth);
+			left = triggerRect.left;
+			if (menu.classList.contains('ph-fe-dropdown-align-center')) left += (triggerRect.width - width) / 2;
+			if (menu.classList.contains('ph-fe-dropdown-align-end')) left = triggerRect.right - width;
 		}
 
 		menu.style.position = 'fixed';
 		menu.style.inset = 'auto';
-		menu.style.top = (triggerRect.bottom + marginTop)+'px';
-		menu.style.left = left+'px';
-		menu.style.right = 'auto';
+		// The dropdown's CSS margin supplies the configured gap below the trigger.
+		menu.style.top = triggerRect.bottom+'px';
+		menu.style.setProperty('left', Math.max(gutter, Math.min(left, gutter + availableWidth - width))+'px', 'important');
+		menu.style.setProperty('right', 'auto', 'important');
 		menu.style.width = width+'px';
 		menu.style.maxWidth = width+'px';
 		menu.style.transform = 'none';
@@ -241,11 +260,20 @@
 
 		resetMenu(menu);
 	});
+	document.addEventListener('keydown', function(event)
+	{
+		const toggle = event.target.closest?.('.ph-fe-menu-item > a[data-bs-toggle="dropdown"]');
+		if (toggle && event.key === ' ')
+		{
+			event.preventDefault();
+			toggle.click();
+		}
+	});
 
 	window.addEventListener('resize', updateOpenDropdowns, { passive: true });
 	window.addEventListener('resize', updateFirstSection, { passive: true });
-	window.addEventListener('scroll', updateOpenDropdowns, { passive: true });
 	window.addEventListener('scroll', updateHeaderNavigationScrollState, { passive: true });
+	window.addEventListener('scroll', updateOpenDropdowns, { passive: true });
 	document.addEventListener('frontend-header-navigation:refresh', refreshHeaderNavigation);
 	document.addEventListener('DOMContentLoaded', updateFirstSection, { once: true });
 	refreshHeaderNavigation();

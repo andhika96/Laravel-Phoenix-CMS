@@ -1,5 +1,5 @@
 @php
-	$frontendMenuItems = \App\Support\FrontendMenuBuilder::items();
+	$frontendMenuItems = $frontendMenuDraftItems ?? \App\Support\FrontendMenuBuilder::items();
 	$headerNavigationSetting = $headerNavigationDraft ?? \App\Support\FrontendHeaderNavigationConfigNormalizer::current();
 	$headerNavigationActive = $headerNavigationSetting['is_active'];
 	$headerNavigationConfig = $headerNavigationSetting['config_json'];
@@ -99,7 +99,14 @@
 						$submenus = $item['submenus'];
 						$visibleSubmenus = array_slice($submenus, 0, (int) $megaBox['max_items']);
 						$hasDropdown = $dropdownType !== 'none' && count($submenus) > 0;
-						$arrowClass = $dropdownBox['show_arrow'] ? 'ph-fe-dropdown-has-arrow' : '';
+						$arrowClass = $dropdownBox['show_arrow'] && $dropdownBox['arrow_size'] > 0 ? 'ph-fe-dropdown-has-arrow' : '';
+						$arrowStyles = $headerNavigationVariableString(array_filter([
+							'--ph-fe-dropdown-arrow-size' => $dropdownBox['arrow_size'].'px',
+							'--ph-fe-dropdown-arrow-color' => $dropdownBox['arrow_color'],
+							'--ph-fe-dropdown-arrow-border-color' => $dropdownBox['arrow_border_color'],
+							'--ph-fe-dropdown-arrow-border-width' => $dropdownBox['arrow_border_width'].'px',
+						]));
+						$dropdownId = 'frontendHeaderDropdown-'.($loop->index + 1);
 						$megaWidthMode = $dropdownBox['width_mode'] ?? 'container';
 						$toggleIconType = $dropdownBox['toggle_icon_type'] ?? '';
 						$toggleIconUrl = $dropdownBox['toggle_icon_url'] ?? '';
@@ -113,8 +120,8 @@
 					@endphp
 
 					@if ($hasDropdown && $dropdownType == 'bootstrap')
-						<li class="nav-item dropdown ph-fe-menu-item {{ $splitClass }}" style="--ph-fe-dropdown-margin: {{ (int) $dropdownBox['margin_top'] }}px;">
-							<a class="nav-link dropdown-toggle ph-fe-link{{ $toggleIconClass }}{{ $activeLinkClass }}" href="{{ $item['parent_url'] }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+						<li class="nav-item dropdown ph-fe-menu-item {{ $splitClass }}" data-frontend-menu-parent="{{ $item['parent_code'] }}" style="--ph-fe-dropdown-margin: {{ $dropdownBox['margin_top'] }}px;">
+							<a class="nav-link dropdown-toggle ph-fe-link{{ $toggleIconClass }}{{ $activeLinkClass }}" href="{{ $item['parent_url'] }}" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="{{ $dropdownId }}">
 								@include('themes.partials.frontend_menu_icon', ['iconUrl' => $item['icon_url'], 'iconHtml' => $item['icon_html'], 'className' => 'ph-fe-parent-icon'])
 								<span>{{ $item['parent_name'] }}</span>
 
@@ -129,7 +136,30 @@
 								@endif
 							</a>
 
-							<ul class="dropdown-menu ph-fe-dropdown-menu ph-fe-bootstrap-dropdown ph-fe-dropdown-align-{{ $dropdownBox['align'] }} {{ $arrowClass }}" style="--ph-fe-bootstrap-width: {{ (int) $bootstrapBox['width'] }}px; --ph-fe-dropdown-arrow-size: {{ (int) $dropdownBox['arrow_size'] }}px;">
+							@php
+								$bootstrapModel = $bootstrapBox['model'];
+								$bootstrapSpacing = $bootstrapBox['spacing'] ?? [];
+								$bootstrapSpacingVariables = [];
+								foreach ($bootstrapSpacing as $group => $box)
+								{
+									foreach (\App\Support\FrontendMenuDropdownConfigNormalizer::SPACING_SIDES as $side)
+									{
+										if (isset($box[$side]))
+										{
+											$bootstrapSpacingVariables['--ph-fe-bootstrap-'.str_replace('_', '-', $group).'-'.$side] = $box[$side].'px';
+										}
+									}
+								}
+								$hasPanelInsets = ($bootstrapSpacing['panel_margin']['left'] ?? 0) > 0 || ($bootstrapSpacing['panel_margin']['right'] ?? 0) > 0;
+								$hasItemMargins = array_intersect_key($bootstrapSpacing['item_margin'] ?? [], array_flip(\App\Support\FrontendMenuDropdownConfigNormalizer::SPACING_SIDES)) !== [];
+								$alignSubmenuIcons = $bootstrapModel !== 'classic' && collect($visibleSubmenus)->contains(
+									static fn (array $submenu) => $submenu['icon_url'] !== '' || $submenu['icon_html'] !== ''
+								);
+							@endphp
+							<ul id="{{ $dropdownId }}" class="dropdown-menu ph-fe-dropdown-menu ph-fe-bootstrap-dropdown ph-fe-dropdown-align-{{ $dropdownBox['align'] }} {{ $arrowClass }}" data-dropdown-model="{{ $bootstrapModel }}"
+								@if ($hasPanelInsets) data-dropdown-panel-inset @endif
+								@if ($hasItemMargins) data-dropdown-item-margin @endif
+								style="--ph-fe-bootstrap-width: {{ $bootstrapBox['width'] }}px; {{ $arrowStyles }} {{ $headerNavigationVariableString($bootstrapSpacingVariables) }}">
 								@foreach ($visibleSubmenus as $submenu)
 									@php
 										$submenuHasIcon = $submenu['icon_url'] !== '' || $submenu['icon_html'] !== '';
@@ -141,6 +171,8 @@
 												<span class="ph-fe-bootstrap-icon-slot">
 													@include('themes.partials.frontend_menu_icon', ['iconUrl' => $submenu['icon_url'], 'iconHtml' => $submenu['icon_html'], 'className' => 'ph-fe-submenu-icon'])
 												</span>
+											@elseif ($alignSubmenuIcons)
+												<span class="ph-fe-bootstrap-icon-slot is-empty" aria-hidden="true"></span>
 											@endif
 
 											<span>{{ $submenu['submenu_name'] }}</span>
@@ -150,8 +182,8 @@
 							</ul>
 						</li>
 					@elseif ($hasDropdown && $dropdownType == 'mega')
-						<li class="nav-item dropdown ph-fe-menu-item ph-fe-mega-menu-item ph-fe-mega-width-{{ $megaWidthMode }} {{ $splitClass }}" style="--ph-fe-dropdown-margin: {{ (int) $dropdownBox['margin_top'] }}px;">
-							<a class="nav-link dropdown-toggle ph-fe-link{{ $toggleIconClass }}{{ $activeLinkClass }}" href="{{ $item['parent_url'] }}" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+						<li class="nav-item dropdown ph-fe-menu-item ph-fe-mega-menu-item ph-fe-mega-width-{{ $megaWidthMode }} {{ $splitClass }}" data-frontend-menu-parent="{{ $item['parent_code'] }}" style="--ph-fe-dropdown-margin: {{ $dropdownBox['margin_top'] }}px;">
+							<a class="nav-link dropdown-toggle ph-fe-link{{ $toggleIconClass }}{{ $activeLinkClass }}" href="{{ $item['parent_url'] }}" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-controls="{{ $dropdownId }}">
 								@include('themes.partials.frontend_menu_icon', ['iconUrl' => $item['icon_url'], 'iconHtml' => $item['icon_html'], 'className' => 'ph-fe-parent-icon'])
 								<span>{{ $item['parent_name'] }}</span>
 
@@ -166,7 +198,7 @@
 								@endif
 							</a>
 
-							<div class="dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-{{ $dropdownConfig['mega_layout'] }} ph-fe-mega-width-{{ $megaWidthMode }} ph-fe-dropdown-align-{{ $dropdownBox['align'] }} {{ $arrowClass }}" style="--ph-fe-mega-custom-width: {{ (int) $dropdownBox['width'] }}px; --ph-fe-mega-columns: {{ (int) $megaBox['columns'] }}; --ph-fe-dropdown-arrow-size: {{ (int) $dropdownBox['arrow_size'] }}px;">
+							<div id="{{ $dropdownId }}" class="dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-{{ $dropdownConfig['mega_layout'] }} ph-fe-mega-width-{{ $megaWidthMode }} ph-fe-dropdown-align-{{ $dropdownBox['align'] }} {{ $arrowClass }}" style="--ph-fe-mega-custom-width: {{ $dropdownBox['width'] }}px; --ph-fe-mega-columns: {{ (int) $megaBox['columns'] }}; {{ $arrowStyles }}">
 								@if ($dropdownConfig['mega_layout'] == 'featured' && count($visibleSubmenus) > 0)
 									@php
 										$featuredIndex = min(count($visibleSubmenus) - 1, max(0, (int) $megaBox['featured_index']));
@@ -216,7 +248,7 @@
 							</div>
 						</li>
 					@else
-						<li class="nav-item ph-fe-menu-item {{ $splitClass }}">
+						<li class="nav-item ph-fe-menu-item {{ $splitClass }}" data-frontend-menu-parent="{{ $item['parent_code'] }}">
 							<a class="nav-link ph-fe-link{{ $activeLinkClass }}" href="{{ $item['parent_url'] }}" @if ($isCurrentParent) aria-current="page" @endif>
 								@include('themes.partials.frontend_menu_icon', ['iconUrl' => $item['icon_url'], 'iconHtml' => $item['icon_html'], 'className' => 'ph-fe-parent-icon'])
 								<span>{{ $item['parent_name'] }}</span>

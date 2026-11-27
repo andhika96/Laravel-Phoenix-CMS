@@ -1,0 +1,263 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": true,
+  "checks": [
+    {
+      "label": "Admin Menu selects the existing About Us without any fixture writes",
+      "passed": true,
+      "detail": {
+        "submenus": 2
+      }
+    },
+    {
+      "label": "Legacy parent menu navigates to the integrated Menu tab and correct parent",
+      "passed": true
+    },
+    {
+      "label": "Unsaved Bootstrap, pointer controls, units and Cancel leave stored rows unchanged",
+      "passed": true,
+      "detail": {
+        "width": 352,
+        "matching": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0.5px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.5px)) min(50%, 0.5px), min(50%, 0.5px) min(50%, 0.5px), min(50%, 0.5px) calc(100% + max(-50%, -0.5px)), 0px 100%)"
+        },
+        "zeroOutline": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, 0px)) min(50%, 0px), min(50%, 0px) min(50%, 0px), min(50%, 0px) calc(100% + max(-50%, 0px)), 0px 100%)"
+        }
+      }
+    },
+    {
+      "label": "Bootstrap and Mega pointer bases join the panel at zero, fractional and wide borders",
+      "passed": true,
+      "detail": [
+        {
+          "type": "bootstrap",
+          "width": 0,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "bootstrap",
+          "width": 0.5,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "bootstrap",
+          "width": 3,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)",
+          "screenshot": "pointer-join-bootstrap-3px-1795765227580.png"
+        },
+        {
+          "type": "bootstrap",
+          "width": 4,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "mega",
+          "width": 0,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "mega",
+          "width": 0.5,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "mega",
+          "width": 3,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)",
+          "screenshot": "pointer-join-mega-3px-1795765228431.png"
+        },
+        {
+          "type": "mega",
+          "width": 4,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    {
+      "label": "Fixed, Sticky and Stay still change the real preview before Save",
+      "passed": true,
+      "detail": {
+        "fixed": {
+          "before": 0,
+          "after": 0
+        },
+        "sticky": {
+          "before": 0,
+          "after": 0
+        },
+        "stay": {
+          "before": 0,
+          "after": -150
+        }
+      }
+    },
+    {
+      "label": "Menu appearance controls have separate spacing and a section for the pointer settings",
+      "passed": true,
+      "detail": {
+        "minimumGap": 16,
+        "pointerGap": "16px",
+        "divider": "1px",
+        "padding": "14px",
+        "screenshot": "menu-spacing-firefox-1795765232323.png"
+      }
+    },
+    {
+      "label": "Bootstrap pointer color and fractional border Save match both frontend pages and reload the editor controls",
+      "passed": true,
+      "detail": {
+        "pages": {
+          "/home": {
+            "width": 360,
+            "gap": 12,
+            "type": "bootstrap",
+            "pointer": {
+              "fill": "rgb(253, 246, 231)",
+              "outline": "rgb(102, 112, 133)",
+              "thickness": "0.75px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.75px)) min(50%, 0.75px), min(50%, 0.75px) min(50%, 0.75px), min(50%, 0.75px) calc(100% + max(-50%, -0.75px)), 0px 100%)"
+            }
+          },
+          "/article": {
+            "width": 360,
+            "gap": 12,
+            "type": "bootstrap",
+            "pointer": {
+              "fill": "rgb(253, 246, 231)",
+              "outline": "rgb(102, 112, 133)",
+              "thickness": "0.75px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.75px)) min(50%, 0.75px), min(50%, 0.75px) min(50%, 0.75px), min(50%, 0.75px) calc(100% + max(-50%, -0.75px)), 0px 100%)"
+            }
+          }
+        },
+        "screenshot": "pointer-style-firefox-1795765234263.png"
+      }
+    },
+    {
+      "label": "Mega widths, layout, version and mobile match the real CMS and public renderers",
+      "passed": true,
+      "detail": {
+        "width": {
+          "container": 1180,
+          "full": 1408,
+          "custom": 600
+        },
+        "desktopPages": {
+          "/home": {
+            "width": 600,
+            "gap": 12,
+            "type": "mega",
+            "pointer": {
+              "fill": "rgb(255, 255, 255)",
+              "outline": "rgba(17, 24, 39, 0.1)",
+              "thickness": "3px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -3px)) min(50%, 3px), min(50%, 3px) min(50%, 3px), min(50%, 3px) calc(100% + max(-50%, -3px)), 0px 100%)"
+            },
+            "pointerJoin": [
+              "255, 255, 255"
+            ],
+            "screenshot": "pointer-join-home-mega-1795765248472.png"
+          },
+          "/article": {
+            "width": 600,
+            "gap": 12,
+            "type": "mega",
+            "pointer": {
+              "fill": "rgb(255, 255, 255)",
+              "outline": "rgba(17, 24, 39, 0.1)",
+              "thickness": "3px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -3px)) min(50%, 3px), min(50%, 3px) min(50%, 3px), min(50%, 3px) calc(100% + max(-50%, -3px)), 0px 100%)"
+            },
+            "pointerJoin": [
+              "255, 255, 255"
+            ]
+          }
+        },
+        "mobilePages": {
+          "/home": {
+            "width": 362,
+            "gap": 12,
+            "type": "mega",
+            "pointer": {
+              "fill": "rgb(255, 255, 255)",
+              "outline": "rgba(17, 24, 39, 0.1)",
+              "thickness": "3px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -3px)) min(50%, 3px), min(50%, 3px) min(50%, 3px), min(50%, 3px) calc(100% + max(-50%, -3px)), 0px 100%)"
+            },
+            "pointerJoin": [
+              "255, 255, 255"
+            ]
+          },
+          "/article": {
+            "width": 362,
+            "gap": 12,
+            "type": "mega",
+            "pointer": {
+              "fill": "rgb(255, 255, 255)",
+              "outline": "rgba(17, 24, 39, 0.1)",
+              "thickness": "3px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -3px)) min(50%, 3px), min(50%, 3px) min(50%, 3px), min(50%, 3px) calc(100% + max(-50%, -3px)), 0px 100%)"
+            },
+            "pointerJoin": [
+              "255, 255, 255"
+            ]
+          }
+        },
+        "customIcon": true
+      }
+    }
+  ],
+  "errors": [],
+  "saves": [
+    {
+      "type": "bootstrap",
+      "layout": "columns",
+      "units": {
+        "bootstrap_width": "pt"
+      },
+      "version": "805b0f97ad0b26847b5b52bb97b432f4750030487fa7516639b0f863cabb22f8"
+    },
+    {
+      "type": "mega",
+      "layout": "featured",
+      "units": {
+        "bootstrap_width": "pt",
+        "width": "rem"
+      },
+      "version": "0c30f7edaeb96aa8e9d8658e11b70c7d6eda86077d1d6a1acd0d09458c302305"
+    }
+  ],
+  "restoration": "Original rows and menu fingerprint verified.",
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\backups\\header-navigation-menu-live-VX57eG"
+}

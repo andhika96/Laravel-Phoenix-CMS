@@ -1,0 +1,22 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": false,
+  "checks": [
+    {
+      "label": "Admin Menu selects the existing About Us without any fixture writes",
+      "passed": true,
+      "detail": {
+        "submenus": 2
+      }
+    },
+    {
+      "label": "Spacing inputs show native Firefox arrows on hover and focus without shifting the row",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\nfalse !== true\n"
+    }
+  ],
+  "errors": [],
+  "saves": [],
+  "restoration": "Initial rows verified.",
+  "failure": "Spacing inputs show native Firefox arrows on hover and focus without shifting the row: Expected values to be strictly equal:\n\nfalse !== true\n"
+}

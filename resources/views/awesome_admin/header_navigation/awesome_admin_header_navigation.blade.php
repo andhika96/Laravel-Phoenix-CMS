@@ -8,6 +8,7 @@
 	<link href="{{ asset('assets/vendor/coloris/coloris.min.css?v=').time() }}" rel="stylesheet">
 	<link href="{{ asset('assets/css/header-navigation/awesome-admin-header-navigation.css?v=').time() }}" rel="stylesheet">
 	<link href="{{ asset('assets/css/header-navigation/awesome-admin-header-navigation-fullscreen.css?v=').time() }}" rel="stylesheet">
+	<link href="{{ asset('assets/css/header-navigation/awesome-admin-header-navigation-menu.css?v=').time() }}" rel="stylesheet">
 @endpush
 
 @section('content')
@@ -50,8 +51,10 @@
 							<button id="headerNavigationLayoutTab" type="button" class="inspector-tab is-active" data-inspector-tab="layout" role="tab" aria-controls="headerNavigationLayoutPanel" aria-selected="true">Layout</button>
 							<button id="headerNavigationStyleTab" type="button" class="inspector-tab" data-inspector-tab="style" role="tab" aria-controls="headerNavigationStylePanel" aria-selected="false">Appearance</button>
 							<button id="headerNavigationAdvancedTab" type="button" class="inspector-tab" data-inspector-tab="advanced" role="tab" aria-controls="headerNavigationAdvancedPanel" aria-selected="false">Behavior</button>
+							<button id="headerNavigationMenuTab" type="button" class="inspector-tab" data-inspector-tab="menu" role="tab" aria-controls="headerNavigationMenuPanel" aria-selected="false" tabindex="-1">Menu</button>
 						</div>
 						<div class="inspector-content">
+							@include('awesome_admin.header_navigation.header_navigation_menu')
 							<section id="headerNavigationLayoutPanel" class="inspector-tab-panel is-active" data-inspector-panel="layout" role="tabpanel" aria-labelledby="headerNavigationLayoutTab">
 								<div class="inspector-selection-summary">
 									<strong>Header Navigation</strong>
@@ -816,11 +819,13 @@
 			config: {{ Illuminate\Support\Js::from($config) }},
 			isActive: {{ $is_active ? 'true' : 'false' }},
 			previewUrl: {{ Illuminate\Support\Js::from(route('cms.admin.awesome_admin.header_navigation.preview_header', [], false)) }},
+			previewDataUrl: {{ Illuminate\Support\Js::from(route('cms.admin.awesome_admin.header_navigation.preview_data', [], false)) }},
 			updateUrl: {{ Illuminate\Support\Js::from(route('cms.admin.awesome_admin.header_navigation.update')) }},
 			csrfToken: {{ Illuminate\Support\Js::from(csrf_token()) }}
 		};
 	</script>
 	<script src="{{ asset('assets/vendor/coloris/coloris.min.js?v=').time() }}"></script>
 	<script src="{{ asset('assets/js/awesome-admin-header-navigation.js?v=').time() }}"></script>
+	<script src="{{ asset('assets/js/awesome-admin-header-navigation-menu.js?v=').time() }}"></script>
 	<script src="{{ asset('assets/js/awesome-admin-header-navigation-fullscreen.js?v=').time() }}"></script>
 @endpush

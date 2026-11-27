@@ -1,0 +1,45 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": false,
+  "checks": [
+    {
+      "label": "Admin Menu selects the existing About Us without any fixture writes",
+      "passed": true,
+      "detail": {
+        "submenus": 2
+      }
+    },
+    {
+      "label": "Legacy parent menu navigates to the integrated Menu tab and correct parent",
+      "passed": true
+    },
+    {
+      "label": "Unsaved Bootstrap, pointer controls, units and Cancel leave stored rows unchanged",
+      "passed": true,
+      "detail": {
+        "width": 352,
+        "matching": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0.5px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.5px)) min(50%, 0.5px), min(50%, 0.5px) min(50%, 0.5px), min(50%, 0.5px) calc(100% + max(-50%, -0.5px)), 0px 100%)"
+        },
+        "zeroOutline": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, 0px)) min(50%, 0px), min(50%, 0px) min(50%, 0px), min(50%, 0px) calc(100% + max(-50%, 0px)), 0px 100%)"
+        }
+      }
+    },
+    {
+      "label": "Bootstrap and Mega pointer bases join the panel at zero, fractional and wide borders",
+      "passed": false,
+      "error": "bootstrap 0px has a visible line at the center of the pointer base\n+ actual - expected\n\n  [\n    '255, 255, 255',\n+   '249, 249, 250'\n  ]\n"
+    }
+  ],
+  "errors": [],
+  "saves": [],
+  "restoration": "Initial rows verified.",
+  "failure": "Bootstrap and Mega pointer bases join the panel at zero, fractional and wide borders: bootstrap 0px has a visible line at the center of the pointer base\n+ actual - expected\n\n  [\n    '255, 255, 255',\n+   '249, 249, 250'\n  ]\n"
+}

@@ -366,31 +366,34 @@ class HeaderNavigationSettingsTest extends TestCase
 		);
 	}
 
-	public function test_editorial_option_two_uses_three_semantic_tabs_without_removing_existing_settings(): void
+	public function test_editor_has_a_semantic_menu_tab_and_keeps_existing_settings(): void
 	{
 		$view = file_get_contents(resource_path('views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php'));
+		$menu = file_get_contents(resource_path('views/awesome_admin/header_navigation/header_navigation_menu.blade.php'));
+		$panelsMarkup = str_replace("@include('awesome_admin.header_navigation.header_navigation_menu')", $menu, $view);
 		$document = new \DOMDocument();
 		$previousLibxmlErrors = libxml_use_internal_errors(true);
-		$document->loadHTML($view);
+		$document->loadHTML($panelsMarkup);
 		libxml_clear_errors();
 		libxml_use_internal_errors($previousLibxmlErrors);
 		$xpath = new \DOMXPath($document);
 
-		$this->assertSame(3, substr_count($view, 'data-inspector-tab='));
+		$this->assertSame(4, substr_count($view, 'data-inspector-tab='));
 		$this->assertMatchesRegularExpression('/<[^>]+role="tablist"[^>]*>/', $view);
 		$this->assertSame(7, substr_count($view, 'class="header-setting-group'));
-		$this->assertSame(3, substr_count($view, 'inspector-tab-panel'));
+		$this->assertSame(4, $xpath->query('//*[@role="tabpanel"]')->length);
 
-		foreach (['layout', 'style', 'advanced'] as $tab)
+		foreach (['layout', 'style', 'advanced', 'menu'] as $tab)
 		{
 			$this->assertMatchesRegularExpression('/<[^>]+(?=[^>]*data-inspector-tab="'.$tab.'")(?=[^>]*role="tab")(?=[^>]*aria-selected="(?:true|false)")[^>]*>/', $view);
-			$this->assertMatchesRegularExpression('/<[^>]+(?=[^>]*class="[^"]*inspector-tab-panel)(?=[^>]*data-inspector-panel="'.$tab.'")(?=[^>]*role="tabpanel")[^>]*>/', $view);
+			$this->assertMatchesRegularExpression('/<[^>]+(?=[^>]*class="[^"]*inspector-tab-panel)(?=[^>]*data-inspector-panel="'.$tab.'")(?=[^>]*role="tabpanel")[^>]*>/', $panelsMarkup);
 		}
 
 		foreach ([
 			'layout' => ['Preview', 'Layout', 'Sizing'],
 			'style' => ['Colors', 'Link shadow'],
 			'advanced' => ['Behavior', 'Configuration'],
+			'menu' => ['Parent menu', 'Dropdown Type', 'Placement & Size'],
 		] as $panelName => $labels)
 		{
 			$panels = $xpath->query('//*[@data-inspector-panel="'.$panelName.'"]');
@@ -403,7 +406,7 @@ class HeaderNavigationSettingsTest extends TestCase
 			}
 		}
 
-		foreach (['layout' => 'Layout', 'style' => 'Appearance', 'advanced' => 'Behavior'] as $tab => $label)
+		foreach (['layout' => 'Layout', 'style' => 'Appearance', 'advanced' => 'Behavior', 'menu' => 'Menu'] as $tab => $label)
 		{
 			$this->assertSame($label, trim($xpath->query('//*[@data-inspector-tab="'.$tab.'"]')->item(0)->textContent));
 		}

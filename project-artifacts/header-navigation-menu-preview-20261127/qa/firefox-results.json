@@ -1,0 +1,256 @@
+{
+  "file": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\header-navigation-menu-preview-20261127\\index.html",
+  "browser": "firefox 161.0",
+  "checks": [
+    {
+      "label": "Offline preview renders the forest hero with its gradient and local JPEG",
+      "passed": true,
+      "detail": {
+        "visible": true,
+        "headline": "Room for bigger ideas.",
+        "embeddedJpeg": true,
+        "gradient": true
+      }
+    },
+    {
+      "label": "About initially shows the Bootstrap dropdown",
+      "passed": true,
+      "detail": {
+        "ready": true,
+        "open": true,
+        "type": "bootstrap",
+        "device": 1440,
+        "parent": "about",
+        "em": 12.5,
+        "rem": 16,
+        "width": 260,
+        "horizontalBounds": [
+          715.8499755859375,
+          975.8499755859375
+        ],
+        "marginTop": "12px",
+        "navExpanded": false,
+        "className": "dropdown-menu ph-fe-dropdown-menu ph-fe-bootstrap-dropdown ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow show",
+        "attributes": {
+          "class": "dropdown-menu ph-fe-dropdown-menu ph-fe-bootstrap-dropdown ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow show",
+          "id": "menu-preview-about",
+          "style": "--ph-fe-dropdown-arrow-size: 12px; --ph-fe-bootstrap-width: 260px; --ph-fe-dropdown-arrow-left: 130.0000228881836px;",
+          "data-bs-popper": "static"
+        },
+        "text": "About Us 1About Us 2Our teamOur valuesContactVisit us",
+        "images": 0,
+        "customIcon": false,
+        "uploadedIcon": false,
+        "arrow": "12px",
+        "columns": null,
+        "items": 0,
+        "featured": null,
+        "media": 0,
+        "descriptions": 0,
+        "itemClass": null,
+        "titleAlign": null,
+        "descriptionAlign": null
+      }
+    },
+    {
+      "label": "None hides dropdown fields and closes the preview",
+      "passed": true
+    },
+    {
+      "label": "Bootstrap shows its controls and opens the iframe dropdown",
+      "passed": true,
+      "detail": {
+        "ready": true,
+        "open": true,
+        "type": "bootstrap",
+        "device": 1440,
+        "parent": "about",
+        "em": 12.5,
+        "rem": 16,
+        "width": 360,
+        "horizontalBounds": [
+          665.8499755859375,
+          1025.8499755859375
+        ],
+        "marginTop": "12px",
+        "navExpanded": false,
+        "className": "dropdown-menu ph-fe-dropdown-menu ph-fe-bootstrap-dropdown ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow show",
+        "attributes": {
+          "class": "dropdown-menu ph-fe-dropdown-menu ph-fe-bootstrap-dropdown ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow show",
+          "id": "menu-preview-about",
+          "style": "--ph-fe-dropdown-arrow-size: 12px; --ph-fe-bootstrap-width: 360px;",
+          "data-bs-popper": "static"
+        },
+        "text": "About Us 1About Us 2Our teamOur valuesContactVisit us",
+        "images": 0,
+        "customIcon": false,
+        "uploadedIcon": false,
+        "arrow": "12px",
+        "columns": null,
+        "items": 0,
+        "featured": null,
+        "media": 0,
+        "descriptions": 0,
+        "itemClass": null,
+        "titleAlign": null,
+        "descriptionAlign": null
+      }
+    },
+    {
+      "label": "Escape closes the open iframe dropdown",
+      "passed": true
+    },
+    {
+      "label": "Mega shows its layout controls and renders a distinct dropdown",
+      "passed": true,
+      "detail": {
+        "ready": true,
+        "open": true,
+        "type": "mega",
+        "device": 1440,
+        "parent": "about",
+        "em": 12.5,
+        "rem": 16,
+        "width": 1180,
+        "horizontalBounds": [
+          130,
+          1310
+        ],
+        "marginTop": "0px",
+        "navExpanded": false,
+        "className": "dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-columns ph-fe-mega-width-container ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow menu-preview-viewport-mega show",
+        "attributes": {
+          "class": "dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-columns ph-fe-mega-width-container ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow menu-preview-viewport-mega show",
+          "id": "menu-preview-about",
+          "style": "--ph-fe-dropdown-arrow-size: 12px; --ph-fe-mega-custom-width: 760px; --ph-fe-mega-columns: 3; position: fixed; top: 69px; right: auto; bottom: auto; left: 130px !important; width: 1180px; max-width: 1180px; transform: none; --ph-fe-dropdown-arrow-left: 715.8499984741211px;",
+          "data-bs-popper": "static"
+        },
+        "text": "About Us 1Meet the people and ideas behind Phoenix CMS.About Us 2Learn how the project began and where it is headed.Our teamGet to know the people behind the project.Our valuesSee the principles that guide our work.ContactFind the right person to talk to.Visit usFind our location and office hours.",
+        "images": 0,
+        "customIcon": false,
+        "uploadedIcon": false,
+        "arrow": "12px",
+        "columns": "3",
+        "items": 6,
+        "featured": null,
+        "media": 6,
+        "descriptions": 6,
+        "itemClass": "ph-fe-mega-item ph-fe-image-left",
+        "titleAlign": "left",
+        "descriptionAlign": "left"
+      }
+    },
+    {
+      "label": "Mega full width is wider than container, with an independent custom width",
+      "passed": true,
+      "detail": {
+        "container": 1180,
+        "full": 1408,
+        "custom": 620
+      }
+    },
+    {
+      "label": "Every Mega layout renders and Featured exposes its item selector",
+      "passed": true,
+      "detail": {
+        "columns": "dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-columns ph-fe-mega-width-custom ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow show",
+        "cards": "dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-cards ph-fe-mega-width-custom ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow show",
+        "category_grid": "dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-category_grid ph-fe-mega-width-custom ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow show",
+        "featured": "dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-featured ph-fe-mega-width-custom ph-fe-dropdown-align-center ph-fe-dropdown-has-arrow show"
+      }
+    },
+    {
+      "label": "Arrow, gap, columns, limits, featured item, alignment and media settings update rendered Mega menu",
+      "passed": true,
+      "detail": {
+        "arrow": "18px",
+        "gap": "23px",
+        "columns": "2",
+        "items": 3,
+        "featured": "Our team"
+      }
+    },
+    {
+      "label": "All seven numeric controls use labeled canonical steppers and honor their min and max",
+      "passed": true,
+      "detail": [
+        "margin_top",
+        "arrow_size",
+        "width",
+        "columns",
+        "max_items",
+        "featured_index",
+        "bootstrap_width"
+      ]
+    },
+    {
+      "label": "Keyboard steppers update the preview and remain usable on a narrow editor",
+      "passed": true
+    },
+    {
+      "label": "Unit select accepts pointer and keyboard input",
+      "passed": true
+    },
+    {
+      "label": "Changing units preserves all four preview measurements and edits in the selected unit apply live",
+      "passed": true,
+      "detail": {
+        "margin_top": {
+          "unit": "em",
+          "factor": 12.5,
+          "initial": 32,
+          "converted": 2.56,
+          "afterEdit": "31.25px"
+        },
+        "arrow_size": {
+          "unit": "pt",
+          "factor": 1.3333333333333333,
+          "initial": 16,
+          "converted": 12,
+          "afterEdit": "24px"
+        },
+        "width": {
+          "unit": "rem",
+          "factor": 16,
+          "initial": 640,
+          "converted": 40,
+          "afterEdit": 608
+        },
+        "bootstrap_width": {
+          "unit": "pt",
+          "factor": 1.3333333333333333,
+          "initial": 320,
+          "converted": 240,
+          "afterEdit": 360
+        }
+      }
+    },
+    {
+      "label": "Custom and uploaded dropdown icons appear in the header",
+      "passed": true
+    },
+    {
+      "label": "Working copy keeps a separate dropdown setting for each parent",
+      "passed": true
+    },
+    {
+      "label": "Desktop, tablet and mobile resize the preview and keep the dropdown visible",
+      "passed": true,
+      "detail": {
+        "Desktop": 1440,
+        "Tablet": 820,
+        "Mobile": 430
+      }
+    },
+    {
+      "label": "Save updates this tab and Cancel discards subsequent edits",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "firefox-bootstrap-desktop.png",
+    "firefox-mega-featured-desktop.png",
+    "firefox-mega-mobile.png"
+  ]
+}

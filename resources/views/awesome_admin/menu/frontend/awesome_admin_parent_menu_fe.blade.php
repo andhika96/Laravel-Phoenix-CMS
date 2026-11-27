@@ -98,7 +98,7 @@
 													</div>
 
 													<div class="col-md-6 d-flex align-items-center justify-content-end">
-														<a href="javascript:void(0)" class="btn btn-link text-danger font-size-inherit" v-on:click="openDropdownModalParentMenu(element, index)">{{ t('Dropdown') }}</a> |
+														<a :href="'{{ route('cms.admin.awesome_admin.header_navigation', ['tab' => 'menu'], false) }}&amp;parent=' + encodeURIComponent(element.parent_code)" class="btn btn-link text-danger font-size-inherit ph-manage-header-dropdown">{{ t('Dropdown') }}</a> |
 														<a href="javascript:void(0)" class="btn btn-link text-danger font-size-inherit" v-on:click="collapseParentMenu($event, 'collapseHeaderMenu'+index, index)" aria-expanded="false" aria-controls="collapseHeaderMenu">{{ t('View detail') }}</a> |
 														<a href="javascript:void(0)" class="btn btn-link text-danger ar-alert-bootbox font-size-inherit" v-on:click="openDeleteModalParentMenu(element, index, element.parent_icon_path)">{{ t('Remove') }}</a>
 													</div>

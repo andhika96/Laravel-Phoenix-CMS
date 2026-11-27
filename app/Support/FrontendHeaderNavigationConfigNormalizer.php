@@ -407,7 +407,7 @@ class FrontendHeaderNavigationConfigNormalizer
 		return $box['responsive'][$device] ?? $box['responsive']['all'] ?? $box;
 	}
 
-	protected static function color($value, string $default): string
+	public static function color($value, string $default): string
 	{
 		if ( ! is_string($value))
 		{

@@ -5,6 +5,13 @@
 @endsection
 
 @section('content')
+	@if($pageBuilderHome ?? null)
+		@include('pagebuilder_elementor_v24.frontend_renderer', [
+			'pageData' => $pageBuilderHome,
+			'nodes' => $pageBuilderHomeNodes,
+			'embeddedHomepage' => true,
+		])
+	@else
 	<div>
 		<div class="d-none">
 			<div class="ph-cover-only-image position-relative d-none d-md-block">
@@ -33,4 +40,5 @@
 	<div data-frontend-header-hero data-frontend-header-first-section>
 		<x-phoenix-slider uri="homepage2" slug="homepage2"></x-phoenix-slider>
 	</div>
+	@endif
 @endsection

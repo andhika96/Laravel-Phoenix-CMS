@@ -67,10 +67,21 @@
 		$styles[] = 'padding-right:' . $css_value($s['paddingRight'] ?? null, '0');
 		$styles[] = 'padding-bottom:' . $css_value($s['paddingBottom'] ?? null, '0');
 		$styles[] = 'padding-left:' . $css_value($s['paddingLeft'] ?? null, '0');
-		$styles[] = 'margin-top:' . $css_space($s['marginTop'] ?? null, '0');
-		$styles[] = 'margin-right:' . $css_space($s['marginRight'] ?? null, '0');
-		$styles[] = 'margin-bottom:' . $css_space($s['marginBottom'] ?? null, '0');
-		$styles[] = 'margin-left:' . $css_space($s['marginLeft'] ?? null, '0');
+		$marginResets = [];
+		foreach (['top', 'right', 'bottom', 'left'] as $side) {
+			$key = 'margin' . ucfirst($side);
+			$property = 'margin-' . $side;
+			$desktop = $css_space($s[$key] ?? null, '0');
+			if (($s[$key . 'Tablet'] ?? '') === '' && ($s[$key . 'Mobile'] ?? '') === '') {
+				$styles[] = $property . ':' . $desktop;
+				continue;
+			}
+
+			$variable = '--pb-container-' . $property;
+			$styles[] = $property . ':var(' . $variable . ',' . $desktop . ')';
+			// Reset inherited values so nested containers use their own device settings.
+			$marginResets[] = $variable . ':initial';
+		}
 		$styles[] = 'min-height:' . $css_value($s['minHeight'] ?? null, 'auto');
 
 		if ($fullMode) {
@@ -199,11 +210,17 @@
 
 		$tabletRules = array_merge(
 			$responsive_side_rules($s, 'Tablet', 'padding', fn ($value) => $css_value($value, '0')),
-			$responsive_side_rules($s, 'Tablet', 'margin', fn ($value) => $css_space($value, '0'))
+			array_map(
+				static fn ($rule) => '--pb-container-' . $rule,
+				$responsive_side_rules($s, 'Tablet', 'margin', fn ($value) => $css_space($value, '0'))
+			)
 		);
 		$mobileRules = array_merge(
 			$responsive_side_rules($s, 'Mobile', 'padding', fn ($value) => $css_value($value, '0')),
-			$responsive_side_rules($s, 'Mobile', 'margin', fn ($value) => $css_space($value, '0'))
+			array_map(
+				static fn ($rule) => '--pb-container-' . $rule,
+				$responsive_side_rules($s, 'Mobile', 'margin', fn ($value) => $css_space($value, '0'))
+			)
 		);
 		if (($tabletBorderRadius = $responsive_border_radius_value($s, 'Tablet')) !== null) $tabletRules[] = 'border-radius:' . $tabletBorderRadius;
 		if (($mobileBorderRadius = $responsive_border_radius_value($s, 'Mobile')) !== null) $mobileRules[] = 'border-radius:' . $mobileBorderRadius;
@@ -299,7 +316,7 @@
 				$gridColumnMediaRules['mobile'][] = $selector . '{' . $grid_column_style_css($grid_column_style_resolve($trackStyle, $cellOverrides, 'Mobile')) . '}';
 			}
 		}
-		$styleBlocks = [];
+		$styleBlocks = $marginResets ? ['#' . $nodeDomId . '{' . implode(';', $marginResets) . '}'] : [];
 		if ($tabletRules || $tabletColsRules) {
 			$css = [];
 			if ($tabletRules) $css[] = '#' . $nodeDomId . '{' . implode(';', $tabletRules) . '}';

@@ -1,0 +1,624 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": true,
+  "checks": [
+    {
+      "label": "Admin Menu selects the existing About Us without any fixture writes",
+      "passed": true,
+      "detail": {
+        "submenus": 2
+      }
+    },
+    {
+      "label": "Legacy parent menu navigates to the integrated Menu tab and correct parent",
+      "passed": true
+    },
+    {
+      "label": "Unsaved Bootstrap, pointer controls, units and Cancel leave stored rows unchanged",
+      "passed": true,
+      "detail": {
+        "width": 352,
+        "matching": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0.5px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.5px)) min(50%, 0.5px), min(50%, 0.5px) min(50%, 0.5px), min(50%, 0.5px) calc(100% + max(-50%, -0.5px)), 0px 100%)"
+        },
+        "zeroOutline": {
+          "fill": "rgb(255, 255, 255)",
+          "outline": "rgba(17, 24, 39, 0.1)",
+          "thickness": "0px",
+          "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, 0px)) min(50%, 0px), min(50%, 0px) min(50%, 0px), min(50%, 0px) calc(100% + max(-50%, 0px)), 0px 100%)"
+        }
+      }
+    },
+    {
+      "label": "Dropdown margin reaches the pointer tip, or the panel when no pointer is rendered",
+      "passed": true,
+      "detail": [
+        {
+          "type": "bootstrap",
+          "margin": 26,
+          "size": 12,
+          "show": true,
+          "panelGap": 33.48333740234375,
+          "visibleGap": 25.998053312301636,
+          "clearance": 6.998053312301636
+        },
+        {
+          "type": "bootstrap",
+          "margin": 12,
+          "size": 12,
+          "show": true,
+          "panelGap": 19.48333740234375,
+          "visibleGap": 11.998053312301636,
+          "clearance": -7.001946687698364
+        },
+        {
+          "type": "bootstrap",
+          "margin": 0,
+          "size": 12,
+          "show": true,
+          "panelGap": 7.48333740234375,
+          "visibleGap": -0.0019466876983642578,
+          "clearance": -19.001946687698364
+        },
+        {
+          "type": "bootstrap",
+          "margin": 26,
+          "size": 24,
+          "show": true,
+          "panelGap": 41.96665954589844,
+          "visibleGap": 25.99609136581421,
+          "clearance": 6.996091365814209
+        },
+        {
+          "type": "bootstrap",
+          "margin": 26,
+          "size": 12,
+          "show": false,
+          "panelGap": 26,
+          "visibleGap": 26,
+          "clearance": 7
+        },
+        {
+          "type": "bootstrap",
+          "margin": 26,
+          "size": 0,
+          "show": true,
+          "panelGap": 26,
+          "visibleGap": 26,
+          "clearance": 7
+        },
+        {
+          "type": "mega",
+          "margin": 26,
+          "size": 12,
+          "show": true,
+          "panelGap": 33.48333740234375,
+          "visibleGap": 25.998053312301636,
+          "clearance": 6.998053312301636
+        },
+        {
+          "type": "mega",
+          "margin": 12,
+          "size": 12,
+          "show": true,
+          "panelGap": 19.48333740234375,
+          "visibleGap": 11.998053312301636,
+          "clearance": -7.001946687698364
+        },
+        {
+          "type": "mega",
+          "margin": 0,
+          "size": 12,
+          "show": true,
+          "panelGap": 7.48333740234375,
+          "visibleGap": -0.0019466876983642578,
+          "clearance": -19.001946687698364
+        },
+        {
+          "type": "mega",
+          "margin": 26,
+          "size": 24,
+          "show": true,
+          "panelGap": 41.96665954589844,
+          "visibleGap": 25.99609136581421,
+          "clearance": 6.996091365814209
+        },
+        {
+          "type": "mega",
+          "margin": 26,
+          "size": 12,
+          "show": false,
+          "panelGap": 26,
+          "visibleGap": 26,
+          "clearance": 7
+        },
+        {
+          "type": "mega",
+          "margin": 26,
+          "size": 0,
+          "show": true,
+          "panelGap": 26,
+          "visibleGap": 26,
+          "clearance": 7
+        }
+      ]
+    },
+    {
+      "label": "Bootstrap and Mega pointer bases join the panel at zero, fractional and wide borders",
+      "passed": true,
+      "detail": [
+        {
+          "type": "bootstrap",
+          "width": 0,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "bootstrap",
+          "width": 0.5,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "bootstrap",
+          "width": 3,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)",
+          "screenshot": "pointer-join-bootstrap-3px-1795770612446.png"
+        },
+        {
+          "type": "bootstrap",
+          "width": 4,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "mega",
+          "width": 0,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "mega",
+          "width": 0.5,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        },
+        {
+          "type": "mega",
+          "width": 3,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)",
+          "screenshot": "pointer-join-mega-3px-1795770613396.png"
+        },
+        {
+          "type": "mega",
+          "width": 4,
+          "pixels": [
+            "255, 255, 255"
+          ],
+          "panelFill": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    {
+      "label": "Fixed, Sticky and Stay still change the real preview before Save",
+      "passed": true,
+      "detail": {
+        "fixed": {
+          "before": 0,
+          "after": 0
+        },
+        "sticky": {
+          "before": 0,
+          "after": 0
+        },
+        "stay": {
+          "before": 0,
+          "after": -150
+        }
+      }
+    },
+    {
+      "label": "Menu appearance controls have separate spacing and a section for the pointer settings",
+      "passed": true,
+      "detail": {
+        "minimumGap": 16,
+        "pointerGap": "16px",
+        "divider": "1px",
+        "padding": "14px",
+        "screenshot": "menu-spacing-firefox-1795770617344.png"
+      }
+    },
+    {
+      "label": "Five models are visually distinct, use Appearance, and preview on desktop and mobile per parent",
+      "passed": true,
+      "detail": {
+        "compact": {
+          "geometry": {
+            "panelRadius": "8px",
+            "panelInset": "0px",
+            "rowRadius": "0px",
+            "rowMinHeight": 34,
+            "rowHeight": 34,
+            "divider": "0px"
+          },
+          "desktopAppearance": {
+            "normal": {
+              "text": "rgb(22, 63, 82)",
+              "fill": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "icon": "rgb(22, 63, 82)"
+            },
+            "hover": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(226, 237, 251)",
+              "border": "rgb(143, 173, 217)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focus": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(227, 242, 231)",
+              "border": "rgb(61, 123, 87)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focusMethod": "keyboard navigation and CSS state simulation",
+            "active": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(250, 231, 221)",
+              "border": "rgb(190, 114, 82)",
+              "icon": "rgb(16, 24, 40)"
+            }
+          },
+          "screenshot": "bootstrap-model-compact-1795770618923.png",
+          "mobileGeometry": {
+            "panelRadius": "8px",
+            "panelInset": "0px",
+            "rowRadius": "0px",
+            "rowMinHeight": 44,
+            "rowHeight": 44,
+            "divider": "0px"
+          }
+        },
+        "soft-square": {
+          "geometry": {
+            "panelRadius": "12px",
+            "panelInset": "4px",
+            "rowRadius": "7px",
+            "rowMinHeight": 43,
+            "rowHeight": 43,
+            "divider": "0px"
+          },
+          "desktopAppearance": {
+            "normal": {
+              "text": "rgb(22, 63, 82)",
+              "fill": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "icon": "rgb(22, 63, 82)"
+            },
+            "hover": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(226, 237, 251)",
+              "border": "rgb(143, 173, 217)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focus": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(227, 242, 231)",
+              "border": "rgb(61, 123, 87)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focusMethod": "keyboard navigation and CSS state simulation",
+            "active": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(250, 231, 221)",
+              "border": "rgb(190, 114, 82)",
+              "icon": "rgb(16, 24, 40)"
+            }
+          },
+          "screenshot": "bootstrap-model-soft-square-1795770619191.png",
+          "mobileGeometry": {
+            "panelRadius": "12px",
+            "panelInset": "4px",
+            "rowRadius": "7px",
+            "rowMinHeight": 44,
+            "rowHeight": 44,
+            "divider": "0px"
+          }
+        },
+        "rounded": {
+          "geometry": {
+            "panelRadius": "22px",
+            "panelInset": "10px",
+            "rowRadius": "13px",
+            "rowMinHeight": 40,
+            "rowHeight": 40,
+            "divider": "0px"
+          },
+          "desktopAppearance": {
+            "normal": {
+              "text": "rgb(22, 63, 82)",
+              "fill": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "icon": "rgb(22, 63, 82)"
+            },
+            "hover": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(226, 237, 251)",
+              "border": "rgb(143, 173, 217)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focus": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(227, 242, 231)",
+              "border": "rgb(61, 123, 87)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focusMethod": "keyboard navigation and CSS state simulation",
+            "active": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(250, 231, 221)",
+              "border": "rgb(190, 114, 82)",
+              "icon": "rgb(16, 24, 40)"
+            }
+          },
+          "screenshot": "bootstrap-model-rounded-1795770619497.png",
+          "mobileGeometry": {
+            "panelRadius": "22px",
+            "panelInset": "10px",
+            "rowRadius": "13px",
+            "rowMinHeight": 44,
+            "rowHeight": 44,
+            "divider": "0px"
+          }
+        },
+        "divided": {
+          "geometry": {
+            "panelRadius": "14px",
+            "panelInset": "6px",
+            "rowRadius": "8px",
+            "rowMinHeight": 38,
+            "rowHeight": 38,
+            "divider": "1px"
+          },
+          "desktopAppearance": {
+            "normal": {
+              "text": "rgb(22, 63, 82)",
+              "fill": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "icon": "rgb(22, 63, 82)"
+            },
+            "hover": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(226, 237, 251)",
+              "border": "rgb(143, 173, 217)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focus": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(227, 242, 231)",
+              "border": "rgb(61, 123, 87)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focusMethod": "keyboard navigation and CSS state simulation",
+            "active": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(250, 231, 221)",
+              "border": "rgb(190, 114, 82)",
+              "icon": "rgb(16, 24, 40)"
+            }
+          },
+          "screenshot": "bootstrap-model-divided-1795770619758.png",
+          "mobileGeometry": {
+            "panelRadius": "14px",
+            "panelInset": "6px",
+            "rowRadius": "8px",
+            "rowMinHeight": 44,
+            "rowHeight": 44,
+            "divider": "1px"
+          }
+        },
+        "pill": {
+          "geometry": {
+            "panelRadius": "25px",
+            "panelInset": "14px",
+            "rowRadius": "999px",
+            "rowMinHeight": 44,
+            "rowHeight": 44,
+            "divider": "0px"
+          },
+          "desktopAppearance": {
+            "normal": {
+              "text": "rgb(22, 63, 82)",
+              "fill": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "icon": "rgb(22, 63, 82)"
+            },
+            "hover": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(226, 237, 251)",
+              "border": "rgb(143, 173, 217)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focus": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(227, 242, 231)",
+              "border": "rgb(61, 123, 87)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focusMethod": "keyboard navigation and CSS state simulation",
+            "active": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(250, 231, 221)",
+              "border": "rgb(190, 114, 82)",
+              "icon": "rgb(16, 24, 40)"
+            }
+          },
+          "screenshot": "bootstrap-model-pill-1795770620078.png",
+          "editor": "bootstrap-model-selector-1795770620279.png",
+          "mobileGeometry": {
+            "panelRadius": "25px",
+            "panelInset": "14px",
+            "rowRadius": "999px",
+            "rowMinHeight": 44,
+            "rowHeight": 44,
+            "divider": "0px"
+          }
+        }
+      }
+    },
+    {
+      "label": "Bootstrap Pill model and Appearance survive Save on both frontend pages and editor reload",
+      "passed": true,
+      "detail": {
+        "pages": {
+          "/home": {
+            "width": 360,
+            "panelGap": 33.48333740234375,
+            "visibleGap": 25.998053312301636,
+            "type": "bootstrap",
+            "model": "pill",
+            "geometry": {
+              "panelRadius": "25px",
+              "panelInset": "14px",
+              "rowRadius": "999px",
+              "rowMinHeight": 44,
+              "rowHeight": 44,
+              "divider": "0px"
+            },
+            "panelFill": "rgb(247, 249, 253)",
+            "pointer": {
+              "fill": "rgb(253, 246, 231)",
+              "outline": "rgb(102, 112, 133)",
+              "thickness": "0.75px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.75px)) min(50%, 0.75px), min(50%, 0.75px) min(50%, 0.75px), min(50%, 0.75px) calc(100% + max(-50%, -0.75px)), 0px 100%)"
+            }
+          },
+          "/article": {
+            "width": 360,
+            "panelGap": 33.48333740234375,
+            "visibleGap": 25.998053312301636,
+            "type": "bootstrap",
+            "model": "pill",
+            "geometry": {
+              "panelRadius": "25px",
+              "panelInset": "14px",
+              "rowRadius": "999px",
+              "rowMinHeight": 44,
+              "rowHeight": 44,
+              "divider": "0px"
+            },
+            "panelFill": "rgb(247, 249, 253)",
+            "pointer": {
+              "fill": "rgb(253, 246, 231)",
+              "outline": "rgb(102, 112, 133)",
+              "thickness": "0.75px",
+              "path": "polygon(0px 0px, 100% 0px, calc(100% + max(-50%, -0.75px)) min(50%, 0.75px), min(50%, 0.75px) min(50%, 0.75px), min(50%, 0.75px) calc(100% + max(-50%, -0.75px)), 0px 100%)"
+            }
+          }
+        },
+        "appearance": {
+          "/home": {
+            "normal": {
+              "text": "rgb(22, 63, 82)",
+              "fill": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "icon": "rgb(22, 63, 82)"
+            },
+            "hover": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(226, 237, 251)",
+              "border": "rgb(143, 173, 217)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focus": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(227, 242, 231)",
+              "border": "rgb(61, 123, 87)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focusMethod": "native",
+            "active": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(250, 231, 221)",
+              "border": "rgb(190, 114, 82)",
+              "icon": "rgb(16, 24, 40)"
+            }
+          },
+          "/article": {
+            "normal": {
+              "text": "rgb(22, 63, 82)",
+              "fill": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "icon": "rgb(22, 63, 82)"
+            },
+            "hover": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(226, 237, 251)",
+              "border": "rgb(143, 173, 217)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focus": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(227, 242, 231)",
+              "border": "rgb(61, 123, 87)",
+              "icon": "rgb(16, 24, 40)"
+            },
+            "focusMethod": "native",
+            "active": {
+              "text": "rgb(16, 24, 40)",
+              "fill": "rgb(250, 231, 221)",
+              "border": "rgb(190, 114, 82)",
+              "icon": "rgb(16, 24, 40)"
+            }
+          }
+        },
+        "screenshot": "pointer-style-firefox-1795770626251.png"
+      }
+    },
+    {
+      "label": "The other four Bootstrap models match both frontend pages after Save",
+      "passed": false,
+      "error": "Save did not succeed in CMS"
+    }
+  ],
+  "errors": [],
+  "saves": [
+    {
+      "type": "bootstrap",
+      "layout": "columns",
+      "units": {
+        "bootstrap_width": "pt"
+      },
+      "version": "805b0f97ad0b26847b5b52bb97b432f4750030487fa7516639b0f863cabb22f8"
+    },
+    {
+      "type": "bootstrap",
+      "layout": "columns",
+      "units": {
+        "bootstrap_width": "pt"
+      },
+      "version": "fda165f14bb9f5af886aa766003a8fa863eb9c97a16a6e8540336b27689508a9"
+    }
+  ],
+  "restoration": "Original rows and menu fingerprint verified.",
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\backups\\header-navigation-menu-live-WFxUrZ",
+  "failure": "The other four Bootstrap models match both frontend pages after Save: Save did not succeed in CMS"
+}

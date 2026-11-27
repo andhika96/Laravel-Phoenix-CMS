@@ -847,6 +847,7 @@ const editor = document.getElementById('headerNavigationEditor');
 				if (content) content.scrollTop = 0;
 			}
 
+			editor.dispatchEvent(new CustomEvent('header-navigation:tab-selected', { detail: tabName }));
 			return editor.querySelector(`[data-inspector-panel="${tabName}"]`);
 		}
 
@@ -1241,31 +1242,42 @@ const editor = document.getElementById('headerNavigationEditor');
 			const button = document.getElementById('saveHeaderNavigation');
 			if (!button || !currentConfig || !editorOptions.updateUrl) return;
 
+			const menu = window.headerNavigationMenuEditor;
+			if (menu?.hasPendingIcon()) {
+				setSaveStatus('failed', 'Wait for the dropdown icon preview to finish.');
+				return;
+			}
+
 			button.disabled = true;
+			menu?.setSaving(true);
 			button.innerHTML = '<i class="fas fa-circle-notch fa-spin me-1"></i> Saving';
 			setSaveStatus('saving', 'Saving changes');
 			const savedPayload = headerNavigationPayload();
 
 			try {
+				const form = menu?.saveForm(savedPayload);
+				const headers = {
+					'Accept': 'application/json',
+					'X-CSRF-TOKEN': editorOptions.csrfToken
+				};
+				if (!form) headers['Content-Type'] = 'application/json';
 				const response = await fetch(editorOptions.updateUrl, {
 					method: 'POST',
-					headers: {
-						'Accept': 'application/json',
-						'Content-Type': 'application/json',
-						'X-CSRF-TOKEN': editorOptions.csrfToken
-					},
-					body: JSON.stringify(savedPayload)
+					headers,
+					body: form || JSON.stringify(savedPayload)
 				});
 				const json = await response.json();
 				if (!response.ok || !json.success) {
 					const message = typeof json.message === 'string' ? json.message : JSON.stringify(json.message);
 					throw new Error(message || 'Unable to save header navigation settings');
 				}
+				if (form) menu.acceptSaved(json.data?.dropdown_items);
 			} catch (error) {
 				setSaveStatus('failed', error.message || 'Save failed');
 				return;
 			} finally {
 				button.disabled = false;
+				menu?.setSaving(false);
 				button.innerHTML = '<i class="fas fa-save me-1"></i> Save changes';
 			}
 			setSaveStatus('success', 'Saved to database');

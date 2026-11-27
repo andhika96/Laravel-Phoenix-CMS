@@ -11,6 +11,7 @@
     const active = root.querySelector('#headerNavigationActive');
     const saveButton = root.querySelector('#saveHeaderNavigation');
     const dialog = root.querySelector('#headerEditorExitDialog');
+    const menu = window.headerNavigationMenuEditor;
     let destination = root.querySelector('[data-header-editor-exit]').href;
     let leaving = false;
 
@@ -32,7 +33,7 @@
     }
     let saved = snapshot();
     let savedPayload = { is_active: active.checked, config_json: editorOptions.config };
-    const isDirty = () => snapshot() !== saved;
+    const isDirty = () => snapshot() !== saved || menu?.hasChanges();
     let wasDirty = false;
     function refreshDirtyStatus() {
         const dirty = isDirty();
@@ -45,6 +46,7 @@
         saved = comparable(savedPayload);
         wasDirty = false;
         refreshDirtyStatus();
+        queuePreview();
     });
     root.querySelectorAll('[data-header-editor-exit]').forEach(link => {
         link.addEventListener('click', event => {
@@ -156,6 +158,8 @@
         const draftHeader = draft.querySelector('header.ph-fe-header');
         let header = doc.querySelector('header.ph-fe-header');
         if (!draftHeader || !header) throw new Error('Header preview is unavailable');
+        const replacing = renderedMarkup !== draftHeader.innerHTML;
+        const menuView = replacing ? menu?.capturePreview(header) : null;
 
         const draftStyles = draft.querySelector('style[data-frontend-header-styles]');
         const styles = doc.querySelector('style[data-frontend-header-styles]');
@@ -167,7 +171,7 @@
             styles?.remove();
         }
 
-        if (renderedMarkup !== draftHeader.innerHTML) {
+        if (replacing) {
             const replacement = doc.importNode(draftHeader, true);
             header.replaceWith(replacement);
             header = replacement;
@@ -191,6 +195,7 @@
             header.after(doc.importNode(draftSpacer, true));
         }
         doc.dispatchEvent(new doc.defaultView.Event('frontend-header-navigation:refresh'));
+        menu?.refreshPreview(doc, menuView);
         updateOuterBackgroundReadout(doc);
     }
 
@@ -209,7 +214,10 @@
                 body: JSON.stringify(payload),
                 signal: request.signal
             });
-            if (!response.ok) throw new Error('Draft render failed');
+            if (!response.ok) {
+                const data = await response.json().catch(() => null);
+                throw new Error(typeof data?.message === 'string' ? data.message : '');
+            }
             const html = await response.text();
             if (request.signal.aborted || doc !== previewDocument) return;
 
@@ -219,14 +227,15 @@
         } catch (error) {
             if (request.signal.aborted) return;
             requestedDraft = null;
-            showPreviewError('Unable to update the header preview. Change a setting to retry.');
+            showPreviewError(error.message || 'Unable to update the header preview. Change a setting to retry.');
         }
     }
 
     function queuePreview() {
         if (!previewDocument) return;
         const payload = headerNavigationPayload();
-        const key = comparable(payload);
+        const headerKey = comparable(payload);
+        const key = headerKey + '\n' + (menu?.revision() ?? 0);
         if (key === requestedDraft) return;
         requestedDraft = key;
         clearTimeout(renderTimer);
@@ -237,7 +246,9 @@
         }
 
         const doc = previewDocument;
-        const draft = key === saved ? savedPayload : payload;
+        const draft = headerKey === saved ? { ...savedPayload } : payload;
+        const dropdownChanges = menu?.previewChanges();
+        if (dropdownChanges?.length) draft.dropdown_changes = dropdownChanges;
         renderTimer = setTimeout(() => renderPreview(draft, key, doc), 60);
     }
 
@@ -330,6 +341,7 @@
         firstSection.value = 'hero';
         condition.value = '0';
         updateOuterBackgroundReadout(doc);
+        menu?.refreshPreview(doc);
         doc.documentElement.style.overflowAnchor = 'none';
         doc.defaultView.addEventListener('scroll', () => {
             // Update the offset before the shared scroll handler positions open dropdowns.
@@ -507,5 +519,5 @@
     root.querySelector('#headerNavigationSaveStatus').setAttribute('role', 'status');
     root.setAttribute('lang', 'en');
     root.classList.add('header-settings-tabbed');
-    selectInspectorTab('style');
+    selectInspectorTab(menu && new URLSearchParams(location.search).get('tab') === 'menu' ? 'menu' : 'style');
 })();

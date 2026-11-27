@@ -1,0 +1,33 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": false,
+  "checks": [
+    {
+      "label": "Margin moves the dropdown and its pointer together",
+      "passed": true,
+      "detail": [
+        {
+          "margin": 12,
+          "gapFromTrigger": 12,
+          "panelTop": 69,
+          "pointerTop": 61.51,
+          "tipFromPanelTop": 7.49,
+          "tipFromHeaderBottom": -14.49,
+          "headerBottom": 76
+        },
+        {
+          "margin": 26,
+          "gapFromTrigger": 26,
+          "panelTop": 83,
+          "pointerTop": 75.51,
+          "tipFromPanelTop": 7.49,
+          "tipFromHeaderBottom": -0.49,
+          "headerBottom": 76
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "saves": [],
+  "restoration": "Initial rows verified."
+}

@@ -1071,13 +1071,21 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 			$existingConfig = Parent_Menu_FE_Dropdown_Config::where('menu_page', $menuPage)
 				->where('parent_code', $parentCode)
 				->first();
+			$existingSettings = $this->formatDropdownConfig($existingConfig);
+			$legacyConfig = is_string($configJson) ? json_decode($configJson, true) : $configJson;
+			if (is_array($legacyConfig) && is_array($legacyConfig['bootstrap'] ?? []))
+			{
+				$legacyConfig['bootstrap'] = ($legacyConfig['bootstrap'] ?? [])
+					+ array_intersect_key($existingSettings['config_json']['bootstrap'], array_flip(['model', 'spacing']));
+				$configJson = $legacyConfig;
+			}
 			$normalized = FrontendMenuDropdownConfigNormalizer::normalize(
 			[
 				'dropdown_type' => $request->input('dropdown_type', 'none'),
 				'mega_layout' => $request->input('mega_layout', 'columns'),
 				'config_json' => $configJson
 			]);
-			$normalized = $this->storeDropdownToggleIcon($request, $normalized, $this->formatDropdownConfig($existingConfig));
+			$normalized = $this->storeDropdownToggleIcon($request, $normalized, $existingSettings);
 
 			Parent_Menu_FE_Dropdown_Config::updateOrCreate(
 			[

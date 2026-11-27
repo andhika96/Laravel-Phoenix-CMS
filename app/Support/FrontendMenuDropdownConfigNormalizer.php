@@ -4,6 +4,25 @@ namespace App\Support;
 
 class FrontendMenuDropdownConfigNormalizer
 {
+	public const BOOTSTRAP_MODELS = [
+		'classic' => 'Classic',
+		'compact' => 'Compact',
+		'soft-square' => 'Soft Square',
+		'rounded' => 'Rounded',
+		'divided' => 'Divided',
+		'pill' => 'Pill',
+	];
+
+	public const BOOTSTRAP_SPACING = [
+		'panel_padding' => 64,
+		'panel_margin' => 80,
+		'item_padding' => 48,
+		'item_margin' => 48,
+		'divider_margin' => 48,
+	];
+
+	public const SPACING_SIDES = ['top', 'right', 'bottom', 'left'];
+
 	protected static array $dropdownTypes = ['none', 'bootstrap', 'mega'];
 
 	protected static array $megaLayouts = ['columns', 'cards', 'featured', 'category_grid'];
@@ -28,6 +47,9 @@ class FrontendMenuDropdownConfigNormalizer
 					'show_arrow' => true,
 					'margin_top' => 12,
 					'arrow_size' => 12,
+					'arrow_color' => null,
+					'arrow_border_color' => null,
+					'arrow_border_width' => 0.5,
 					'width' => 760,
 					'width_mode' => 'container',
 					'align' => 'center',
@@ -38,6 +60,7 @@ class FrontendMenuDropdownConfigNormalizer
 				],
 				'bootstrap' =>
 				[
+					'model' => 'classic',
 					'width' => 260,
 					'align' => 'start',
 				],
@@ -61,7 +84,7 @@ class FrontendMenuDropdownConfigNormalizer
 		$default = self::defaultConfig();
 		$configJson = self::configJsonToArray($input['config_json'] ?? []);
 
-		return [
+		$normalized = [
 			'dropdown_type' => self::allowedString($input['dropdown_type'] ?? $default['dropdown_type'], self::$dropdownTypes, $default['dropdown_type']),
 			'mega_layout' => self::allowedString($input['mega_layout'] ?? $default['mega_layout'], self::$megaLayouts, $default['mega_layout']),
 			'config_json' =>
@@ -69,9 +92,12 @@ class FrontendMenuDropdownConfigNormalizer
 				'dropdown' =>
 				[
 					'show_arrow' => self::booleanValue($configJson['dropdown']['show_arrow'] ?? $default['config_json']['dropdown']['show_arrow'], $default['config_json']['dropdown']['show_arrow']),
-					'margin_top' => self::integerRange($configJson['dropdown']['margin_top'] ?? $default['config_json']['dropdown']['margin_top'], 0, 80, $default['config_json']['dropdown']['margin_top']),
-					'arrow_size' => self::integerRange($configJson['dropdown']['arrow_size'] ?? $default['config_json']['dropdown']['arrow_size'], 0, 32, $default['config_json']['dropdown']['arrow_size']),
-					'width' => self::integerRange($configJson['dropdown']['width'] ?? $default['config_json']['dropdown']['width'], 240, 1440, $default['config_json']['dropdown']['width']),
+					'margin_top' => self::pixelRange($configJson['dropdown']['margin_top'] ?? $default['config_json']['dropdown']['margin_top'], 0, 80, $default['config_json']['dropdown']['margin_top']),
+					'arrow_size' => self::pixelRange($configJson['dropdown']['arrow_size'] ?? $default['config_json']['dropdown']['arrow_size'], 0, 32, $default['config_json']['dropdown']['arrow_size']),
+					'arrow_color' => FrontendHeaderNavigationConfigNormalizer::color($configJson['dropdown']['arrow_color'] ?? null, '') ?: null,
+					'arrow_border_color' => FrontendHeaderNavigationConfigNormalizer::color($configJson['dropdown']['arrow_border_color'] ?? null, '') ?: null,
+					'arrow_border_width' => self::pixelRange($configJson['dropdown']['arrow_border_width'] ?? null, 0, 4, $default['config_json']['dropdown']['arrow_border_width']),
+					'width' => self::pixelRange($configJson['dropdown']['width'] ?? $default['config_json']['dropdown']['width'], 240, 1440, $default['config_json']['dropdown']['width']),
 					'width_mode' => self::allowedString($configJson['dropdown']['width_mode'] ?? $default['config_json']['dropdown']['width_mode'], self::$widthModes, $default['config_json']['dropdown']['width_mode']),
 					'align' => self::allowedString($configJson['dropdown']['align'] ?? $default['config_json']['dropdown']['align'], self::$alignments, $default['config_json']['dropdown']['align']),
 					'toggle_icon_type' => self::allowedString($configJson['dropdown']['toggle_icon_type'] ?? $default['config_json']['dropdown']['toggle_icon_type'], self::$toggleIconTypes, $default['config_json']['dropdown']['toggle_icon_type']),
@@ -81,7 +107,8 @@ class FrontendMenuDropdownConfigNormalizer
 				],
 				'bootstrap' =>
 				[
-					'width' => self::integerRange($configJson['bootstrap']['width'] ?? $default['config_json']['bootstrap']['width'], 160, 520, $default['config_json']['bootstrap']['width']),
+					'model' => self::allowedString($configJson['bootstrap']['model'] ?? null, array_keys(self::BOOTSTRAP_MODELS), $default['config_json']['bootstrap']['model']),
+					'width' => self::pixelRange($configJson['bootstrap']['width'] ?? $default['config_json']['bootstrap']['width'], 160, 520, $default['config_json']['bootstrap']['width']),
 					'align' => self::allowedString($configJson['bootstrap']['align'] ?? $default['config_json']['bootstrap']['align'], self::$alignments, $default['config_json']['bootstrap']['align']),
 				],
 				'mega' =>
@@ -97,6 +124,41 @@ class FrontendMenuDropdownConfigNormalizer
 				],
 			],
 		];
+
+		foreach (['margin_top', 'arrow_size', 'arrow_border_width', 'bootstrap_width', 'width'] as $field)
+		{
+			$unit = $configJson['units'][$field] ?? null;
+			if (in_array($unit, ['em', 'rem', 'pt'], true))
+			{
+				$normalized['config_json']['units'][$field] = $unit;
+			}
+		}
+
+		foreach (self::BOOTSTRAP_SPACING as $group => $max)
+		{
+			$box = $configJson['bootstrap']['spacing'][$group] ?? [];
+			$spacing = [];
+			foreach (self::SPACING_SIDES as $side)
+			{
+				$value = $box[$side] ?? null;
+				if (is_numeric($value) && is_finite((float) $value))
+				{
+					$spacing[$side] = self::pixelRange($value, 0, $max, 0);
+				}
+			}
+
+			$unit = $box['unit'] ?? null;
+			if (in_array($unit, ['em', 'rem', 'pt'], true))
+			{
+				$spacing['unit'] = $unit;
+			}
+			if ($spacing !== [])
+			{
+				$normalized['config_json']['bootstrap']['spacing'][$group] = $spacing;
+			}
+		}
+
+		return $normalized;
 	}
 
 	protected static function configJsonToArray(mixed $value): array
@@ -134,6 +196,17 @@ class FrontendMenuDropdownConfigNormalizer
 		}
 
 		return min($max, max($min, (int) $value));
+	}
+
+	protected static function pixelRange(mixed $value, int $min, int $max, int|float $fallback): int|float
+	{
+		if ( ! is_numeric($value))
+		{
+			return $fallback;
+		}
+
+		$number = min($max, max($min, (float) $value));
+		return $number == (int) $number ? (int) $number : $number;
 	}
 
 	protected static function booleanValue(mixed $value, bool $fallback): bool

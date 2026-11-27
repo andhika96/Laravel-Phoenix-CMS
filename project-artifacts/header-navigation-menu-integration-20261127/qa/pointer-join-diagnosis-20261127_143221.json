@@ -1,0 +1,45 @@
+{
+  "browser": "firefox 161.0",
+  "liveSave": false,
+  "checks": [
+    {
+      "label": "Bootstrap pointer join with the same fill and border colors",
+      "passed": true,
+      "detail": [
+        {
+          "panelBorderWidth": "1px",
+          "panelBorderColor": "rgba(17, 24, 39, 0.1)",
+          "panelFill": "rgb(255, 255, 255)",
+          "pointerFill": "rgb(255, 255, 255)",
+          "outlineColor": "rgba(17, 24, 39, 0.1)",
+          "outlineWidth": "0.5px",
+          "origin": "0px",
+          "pointerClip": "polygon(0px 0px, 100% 0px, 0px 100%)",
+          "pointerTransform": "matrix(0.707107, 0.707107, -0.707107, 0.707107, -6, -6)",
+          "scaleX": 0.9347222222222222,
+          "scaleY": 0.9347312777650123,
+          "gapFromTrigger": 12,
+          "screenshot": "pointer-join-diagnosis-1795764749293-0.5px.png"
+        },
+        {
+          "panelBorderWidth": "1px",
+          "panelBorderColor": "rgba(17, 24, 39, 0.1)",
+          "panelFill": "rgb(255, 255, 255)",
+          "pointerFill": "rgb(255, 255, 255)",
+          "outlineColor": "rgba(17, 24, 39, 0.1)",
+          "outlineWidth": "3px",
+          "origin": "0px",
+          "pointerClip": "polygon(0px 0px, 100% 0px, 0px 100%)",
+          "pointerTransform": "matrix(0.707107, 0.707107, -0.707107, 0.707107, -6, -6)",
+          "scaleX": 0.9347222222222222,
+          "scaleY": 0.9347312777650123,
+          "gapFromTrigger": 12,
+          "screenshot": "pointer-join-diagnosis-1795764749656-3px.png"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "saves": [],
+  "restoration": "Initial rows verified."
+}

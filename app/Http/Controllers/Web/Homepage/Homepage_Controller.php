@@ -18,6 +18,7 @@ use App\Models\Awesome_Admin\Category_Menu_JSON;
 use App\Models\Awesome_Admin\Custom_Permissions;
 
 use App\Models\Article\Article;
+use App\Models\Page_Builder\Page_Builder;
 
 
 use Spatie\Permission\Models\Permission;
@@ -27,7 +28,19 @@ class Homepage_Controller extends Controller
 {
 	public function index()
 	{
-		return view('homepage.homepage');
+		$pageBuilderHome = Page_Builder::query()
+			->where('uri', 'home')
+			->where('status', 'publish')
+			->where('editor_version', Page_Builder::EDITOR_VERSION_V24)
+			->first();
+
+		$nodes = $pageBuilderHome?->vars;
+		$nodes = is_array($nodes) ? $nodes : (json_decode($nodes ?? '[]', true) ?? []);
+
+		return view('homepage.homepage', [
+			'pageBuilderHome' => $pageBuilderHome,
+			'pageBuilderHomeNodes' => $nodes,
+		]);
 	}
 
 	public function listData(Request $request)
