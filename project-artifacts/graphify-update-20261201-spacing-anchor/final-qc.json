@@ -1,0 +1,42 @@
+{
+  "mode": "incremental local static Graphify",
+  "reextracted": "public/assets/js/awesome-admin-header-navigation-menu.js",
+  "changed_metadata": [],
+  "before_nodes": 21897,
+  "nodes": 21897,
+  "before_edges": 39284,
+  "edges": 39284,
+  "unaffected_nodes_preserved": 21865,
+  "unaffected_edges_preserved": 39212,
+  "duplicate_nodes": 0,
+  "duplicate_edges": 0,
+  "dangling_edges": 0,
+  "source_hash_mismatches": 0,
+  "verified_inputs": 1801,
+  "verified_backups": 16,
+  "confidence": {
+    "EXTRACTED": 37922,
+    "INFERRED": 1362
+  },
+  "source_scope": {
+    "ast_symbols": 6,
+    "extracted_calls": 4,
+    "layout_references": 3,
+    "source_modes": 5,
+    "source_literals": 6,
+    "anchor_literals": 6
+  },
+  "graph_sha256": "2fcd61a4389b18cb1d4f3599bd6cd4a173a9866454c4b20e7f295d5eceb604bb",
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261201-spacing-anchor\\backup_20261201_123835\\graphify-out",
+  "outputs": [
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.html",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\GRAPH_REPORT.md"
+  ],
+  "offline_scripts": [
+    "./vis-network.min.js"
+  ],
+  "verified_git_state_preserved": true,
+  "existing_firefox_evidence_for_same_asset": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\header-navigation-spacing-anchor-20261201\\after\\firefox-results.json",
+  "verification_limit": "This refresh is static. The referenced Firefox runtime checks predate this refresh."
+}

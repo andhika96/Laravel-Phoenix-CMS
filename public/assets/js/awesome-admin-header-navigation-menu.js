@@ -3,6 +3,7 @@
     const panel = root?.querySelector('#headerNavigationMenuPanel');
     if (!panel || !editorOptions.previewDataUrl) return;
 
+    const inspector = panel.closest('.inspector-content');
     const get = id => panel.querySelector('#' + id);
     const parent = get('menuParent');
     const tab = root.querySelector('#headerNavigationMenuTab');
@@ -23,14 +24,27 @@
         return [select.dataset.menuUnit, { input, min: Number(input.min), max: Number(input.max), step: Number(input.step) }];
     }));
     const spacingSection = get('menuBootstrapSpacing');
+    const verticalSpacingPair = ['top', 'bottom'];
+    const horizontalSpacingPair = ['right', 'left'];
+    const spacingLinkGroups = {
+        all: [['top', 'right', 'bottom', 'left']],
+        vertical: [verticalSpacingPair],
+        horizontal: [horizontalSpacingPair],
+        pairs: [verticalSpacingPair, horizontalSpacingPair],
+        none: [],
+    };
     const spacingGroups = [...spacingSection.querySelectorAll('[data-menu-spacing]')].map(group => ({
         group,
         key: group.dataset.menuSpacing,
         unit: group.querySelector('[data-menu-spacing-unit]'),
         reset: group.querySelector('[data-menu-spacing-reset]'),
         link: group.querySelector('[data-menu-spacing-link]'),
+        linkMenu: group.querySelector('[data-menu-spacing-link-menu]'),
+        linkStatus: group.querySelector('[data-menu-spacing-link-status]'),
+        linkOptions: [...group.querySelectorAll('[data-menu-spacing-link-option]')],
+        linkIcons: [...group.querySelectorAll('[data-menu-spacing-link-icon]')],
         sides: [...group.querySelectorAll('[data-menu-spacing-side]')].map(input => ({
-            input, side: input.dataset.menuSpacingSide, max: Number(input.max),
+            input, side: input.dataset.menuSpacingSide, max: Number(input.max), label: input.closest('label'),
         })),
     }));
     const dropdownFields = new Set([
@@ -45,6 +59,7 @@
     let loading = false;
     let loaded = false;
     let openParent = null;
+    let openSpacingLink = null;
     let observedDocument;
     let revision = 0;
 
@@ -101,13 +116,80 @@
             : 'Choose an icon';
     }
 
+    const spacingLinkMode = (record, key) => record.spacingLinkModes.get(key) ?? 'all';
+    const linkedSpacingGroup = (mode, side) => spacingLinkGroups[mode].find(group => group.includes(side));
+
+    function syncSpacingLink(record, { group, key, link, linkStatus, linkOptions, linkIcons, sides }) {
+        const mode = spacingLinkMode(record, key);
+        if (group.dataset.menuSpacingLinkMode === mode) return;
+
+        group.dataset.menuSpacingLinkMode = mode;
+        const selectedOption = linkOptions.find(option => option.dataset.menuSpacingLinkOption === mode);
+        link.setAttribute('aria-label', link.dataset.menuSpacingLinkLabel + ', ' + selectedOption.getAttribute('aria-label'));
+        linkStatus.textContent = selectedOption.dataset.menuSpacingLinkMessage;
+        for (const option of linkOptions) option.setAttribute('aria-checked', String(option === selectedOption));
+        for (const icon of linkIcons) icon.hidden = icon.dataset.menuSpacingLinkIcon !== mode;
+        for (const { label, side } of sides) {
+            const pair = linkedSpacingGroup(mode, side);
+            label.dataset.menuSpacingLinked = String(Boolean(pair));
+            label.dataset.menuSpacingLinkPair = mode === 'pairs' && pair === horizontalSpacingPair ? 'horizontal' : '';
+        }
+    }
+
+    function closeSpacingLinkMenu(returnFocus = false) {
+        if (!openSpacingLink) return;
+        const { link, linkMenu } = openSpacingLink;
+        openSpacingLink = null;
+        linkMenu.hidePopover?.();
+        linkMenu.hidden = true;
+        link.setAttribute('aria-expanded', 'false');
+        if (returnFocus) link.focus({ preventScroll: true });
+    }
+
+    function positionSpacingLinkMenu() {
+        if (!openSpacingLink) return;
+        const { group, link, linkMenu } = openSpacingLink;
+        const pane = inspector.getBoundingClientRect();
+        const anchor = link.getBoundingClientRect();
+        const viewportTop = Math.max(0, pane.top);
+        const viewportBottom = Math.min(document.documentElement.clientHeight, pane.bottom);
+        if (anchor.bottom <= viewportTop || anchor.top >= viewportBottom) {
+            closeSpacingLinkMenu();
+            return;
+        }
+
+        const box = group.getBoundingClientRect();
+        const gap = 8;
+        const above = Math.max(0, anchor.top - viewportTop - gap);
+        const below = Math.max(0, viewportBottom - anchor.bottom - gap);
+        linkMenu.style.maxWidth = `${box.width}px`;
+        const menuHeight = linkMenu.scrollHeight + linkMenu.offsetHeight - linkMenu.clientHeight;
+        const opensAbove = above >= menuHeight || above >= below;
+
+        linkMenu.style.maxHeight = `${opensAbove ? above : below}px`;
+        linkMenu.style.left = `${Math.max(box.left, anchor.right - linkMenu.offsetWidth)}px`;
+        const top = opensAbove ? anchor.top - gap - linkMenu.getBoundingClientRect().height : anchor.bottom + gap;
+        linkMenu.style.top = `${top}px`;
+    }
+
+    function showSpacingLinkMenu(spacing) {
+        closeSpacingLinkMenu();
+        openSpacingLink = spacing;
+        spacing.linkMenu.hidden = false;
+        spacing.linkMenu.showPopover?.();
+        spacing.link.setAttribute('aria-expanded', 'true');
+        positionSpacingLinkMenu();
+        if (openSpacingLink === spacing) spacing.linkMenu.querySelector('[aria-checked="true"]').focus();
+    }
+
+    const isSpacingLinkControl = ({ link, linkMenu }, target) => link.contains(target) || linkMenu.contains(target);
+
     function syncSpacing(record) {
         const bootstrap = record.draft.config_json.bootstrap;
-        for (const { key, unit, reset, link, sides } of spacingGroups) {
+        for (const spacing of spacingGroups) {
+            const { key, unit, reset, sides } = spacing;
             const box = bootstrap.spacing?.[key] || {};
-            const linked = record.linkedSpacing.has(key);
-            link.setAttribute('aria-pressed', String(linked));
-            link.title = linked ? 'Unlink sides' : 'Link sides';
+            syncSpacingLink(record, spacing);
             unit.value = box.unit || 'px';
             reset.disabled = !bootstrap.spacing?.[key];
             const factor = pixelsPerUnit(unit.value);
@@ -216,6 +298,7 @@
     }
 
     function setCatalog(items, selectedCode) {
+        closeSpacingLinkMenu();
         records.clear();
         for (const item of items) {
             const draft = structuredClone(item.dropdown_config);
@@ -225,7 +308,7 @@
             for (const key of ['toggle_icon_path', 'toggle_icon_url', 'toggle_icon_html']) delete config.dropdown[key];
             records.set(item.parent_code, {
                 item, draft, saved: JSON.stringify(draft), iconRequest: 0,
-                linkedSpacing: new Set(spacingGroups.map(group => group.key)),
+                spacingLinkModes: new Map(),
             });
         }
         parent.replaceChildren(...items.map(item => new Option(item.parent_name, item.parent_code)));
@@ -275,6 +358,24 @@
         updateToggle();
     }
 
+    function updatePreviewDropdown(toggle, update, restoreFocus) {
+        const active = document.activeElement;
+        if (active === frame || !root.contains(active)) {
+            update();
+            restoreFocus?.();
+            return;
+        }
+
+        // Bootstrap focuses the toggle when showing or hiding a dropdown.
+        const wasInert = toggle.inert;
+        toggle.inert = true;
+        try {
+            update();
+        } finally {
+            toggle.inert = wasInert;
+        }
+    }
+
     function showDropdown(code, reveal = false, restoreFocus) {
         const doc = frame.contentDocument;
         const target = itemIn(doc, code)?.querySelector(toggleSelector);
@@ -286,13 +387,9 @@
         const win = doc?.defaultView;
         const bootstrap = win?.bootstrap;
         if (target && bootstrap) {
-            const show = () => {
-                const active = document.activeElement;
+            const show = () => updatePreviewDropdown(target, () => {
                 bootstrap.Dropdown.getOrCreateInstance(target).show();
-                // Bootstrap focuses the toggle on show. Keep the editor control focused during draft updates.
-                if (active !== frame && root.contains(active)) active.focus({ preventScroll: true });
-                else restoreFocus?.();
-            };
+            }, restoreFocus);
             const header = target.closest('.ph-fe-header');
             const rect = header.getBoundingClientRect();
             if (reveal && (rect.bottom <= 0 || rect.top >= win.innerHeight)) win.scrollTo({ top: 0, behavior: 'instant' });
@@ -324,8 +421,9 @@
         const Dropdown = header.ownerDocument.defaultView.bootstrap?.Dropdown;
         header.querySelectorAll(toggleSelector).forEach(toggle => {
             const instance = Dropdown?.getInstance(toggle);
-            instance?.hide();
-            instance?.dispose();
+            if (!instance) return;
+            updatePreviewDropdown(toggle, () => instance.hide());
+            instance.dispose();
         });
         openParent = open;
         return view;
@@ -438,15 +536,55 @@
         const button = event.target.closest('.stepper-btn[data-stepper-delta]');
         if (button) stepNumericInput(button.closest('.number-stepper').querySelector('input'), Number(button.dataset.stepperDelta));
     });
-    for (const { key, unit, reset, link, sides } of spacingGroups) {
+    document.addEventListener('pointerdown', event => {
+        if (openSpacingLink && !isSpacingLinkControl(openSpacingLink, event.target)) closeSpacingLinkMenu();
+    });
+    document.addEventListener('scroll', event => {
+        if (openSpacingLink && event.target.contains(panel)) positionSpacingLinkMenu();
+    }, true);
+    window.addEventListener('resize', positionSpacingLinkMenu);
+    for (const spacing of spacingGroups) {
+        const { group, key, unit, reset, link, linkMenu, linkOptions, sides } = spacing;
         const readBox = record => ({ ...record.draft.config_json.bootstrap.spacing?.[key] });
         link.addEventListener('click', () => {
+            if (!selected()) return;
+            if (openSpacingLink === spacing) closeSpacingLinkMenu(true);
+            else showSpacingLinkMenu(spacing);
+        });
+        linkMenu.addEventListener('click', event => {
+            const option = event.target.closest('[data-menu-spacing-link-option]');
             const record = selected();
-            if (!record) return;
-            const linked = record.linkedSpacing;
-            if (linked.has(key)) linked.delete(key);
-            else linked.add(key);
-            syncSpacing(record);
+            if (!option || !record) return;
+            record.spacingLinkModes.set(key, option.dataset.menuSpacingLinkOption);
+            syncSpacingLink(record, spacing);
+            closeSpacingLinkMenu(true);
+        });
+        group.addEventListener('focusout', event => {
+            if (openSpacingLink === spacing && isSpacingLinkControl(spacing, event.target)
+                && !isSpacingLinkControl(spacing, event.relatedTarget)) closeSpacingLinkMenu();
+        });
+        group.addEventListener('keydown', event => {
+            if (!isSpacingLinkControl(spacing, event.target)) return;
+            if (event.key === 'Escape' && openSpacingLink === spacing) {
+                event.preventDefault();
+                event.stopPropagation();
+                closeSpacingLinkMenu(true);
+                return;
+            }
+            if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            if (openSpacingLink !== spacing) {
+                showSpacingLinkMenu(spacing);
+                return;
+            }
+            const index = linkOptions.indexOf(document.activeElement);
+            let next = 0;
+            if (event.key === 'End' || (event.key === 'ArrowUp' && index < 0)) next = linkOptions.length - 1;
+            else if (event.key !== 'Home') {
+                const step = event.key === 'ArrowUp' ? -1 : 1;
+                next = (index + step + linkOptions.length) % linkOptions.length;
+            }
+            linkOptions[next].focus();
         });
         unit.addEventListener('change', () => {
             const record = selected();
@@ -462,8 +600,7 @@
             unit.focus();
             updateSpacing(record, key, {});
         });
-        for (const entry of sides) {
-            const { input, side, max } = entry;
+        for (const { input, side, max } of sides) {
             input.addEventListener('input', () => {
                 const record = selected();
                 if (!record || input.validity.badInput) return;
@@ -471,9 +608,10 @@
                 const value = input.value === ''
                     ? null
                     : Math.min(max, Math.max(0, Number((input.valueAsNumber * pixelsPerUnit(unit.value)).toFixed(2))));
-                for (const target of record.linkedSpacing.has(key) ? sides : [entry]) {
-                    if (value === null) delete box[target.side];
-                    else box[target.side] = value;
+                const linked = linkedSpacingGroup(spacingLinkMode(record, key), side);
+                for (const target of linked ?? [side]) {
+                    if (value === null) delete box[target];
+                    else box[target] = value;
                 }
                 updateSpacing(record, key, box);
             });
@@ -545,6 +683,7 @@
         });
     }
     parent.addEventListener('change', () => {
+        closeSpacingLinkMenu();
         fileInput.value = '';
         closeDropdown();
         syncPanel();
@@ -713,6 +852,7 @@
     }
     root.addEventListener('header-navigation:tab-selected', event => {
         if (event.detail === 'menu') loadCatalog();
+        else closeSpacingLinkMenu();
     });
     get('menuCatalogRetry').addEventListener('click', loadCatalog);
 

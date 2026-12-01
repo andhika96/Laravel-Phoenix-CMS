@@ -1,0 +1,46 @@
+{
+  "mode": "incremental local static Graphify",
+  "changed_ast": [
+    "public/assets/js/awesome-admin-header-navigation-menu.js",
+    "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php"
+  ],
+  "changed_metadata": [
+    "public/assets/css/header-navigation/awesome-admin-header-navigation-menu.css"
+  ],
+  "before_nodes": 21893,
+  "nodes": 21897,
+  "before_edges": 39275,
+  "edges": 39284,
+  "unaffected_node_ids_and_provenance_preserved": 21863,
+  "unaffected_edges_preserved": 39208,
+  "duplicate_nodes": 0,
+  "duplicate_edges": 0,
+  "dangling_edges": 0,
+  "source_hash_mismatches": 0,
+  "verified_inputs": 1801,
+  "verified_backups": 16,
+  "graph_sha256": "501b8c5db9b5e28e4169b0d075fcc6ba82d6d77a1982d003512a4fff70608a22",
+  "git_and_source_preserved_during_update": true,
+  "offline_html_scripts": [
+    "./vis-network.min.js"
+  ],
+  "confidence": {
+    "EXTRACTED": 37922,
+    "INFERRED": 1362
+  },
+  "scope": {
+    "ast_symbols": 6,
+    "extracted_calls": 4,
+    "layout_references": 3,
+    "source_modes": 5,
+    "source_literals": 6
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261201-dropdown-spacing-link-modes\\backup_20261201_120541\\graphify-out",
+  "outputs": [
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.html",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\GRAPH_REPORT.md"
+  ],
+  "runtime_evidence": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\header-navigation-spacing-popover-20261201\\after\\firefox-results.json",
+  "verification_limit": "Graphify is static. Firefox exercised the editor draft without posting a Save."
+}

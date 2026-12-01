@@ -1,0 +1,24 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "All five link modes on all five Dropdown Spacing groups",
+      "passed": false,
+      "error": "panel_padding should offer five link modes\n+ actual - expected\n\n+ []\n- [\n-   'all',\n-   'vertical',\n-   'horizontal',\n-   'pairs',\n-   'none'\n- ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: panel_padding should offer five link modes\n+ actual - expected\n\n+ []\n- [\n-   'all',\n-   'vertical',\n-   'horizontal',\n-   'pairs',\n-   'none'\n- ]\n\n    at verifyLinkModes (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-link-modes-20261201/verify-firefox.mjs:267:16)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-link-modes-20261201/verify-firefox.mjs:476:58)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-link-modes-20261201/verify-firefox.mjs:497:5"
+    }
+  ],
+  "requestStatuses": [],
+  "restoration": {
+    "beforeSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "afterSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba"
+  },
+  "assetSha256": "c396a8ff5606e1aab03eda0aa867ef9d8d01585ada4c190cb00e7633c574e098"
+}

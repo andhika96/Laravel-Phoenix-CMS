@@ -1,0 +1,24 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "Link menu floats above or uses room below without moving spacing controls",
+      "passed": false,
+      "error": "Opening link options must not increase the group height\n+ actual - expected\n\n+ 319.01666259765625\n- 117\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Opening link options must not increase the group height\n+ actual - expected\n\n+ 319.01666259765625\n- 117\n\n    at verifyFloatingLinkMenu (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-popover-20261201/verify-firefox.mjs:517:16)\n    at async check (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-popover-20261201/verify-firefox.mjs:535:58)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-popover-20261201/verify-firefox.mjs:556:5"
+    }
+  ],
+  "requestStatuses": [],
+  "restoration": {
+    "beforeSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "afterSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba"
+  },
+  "assetSha256": "975e350b627a7abe55cc07a756518a7c447063854566f462808f608c1a8834c7"
+}

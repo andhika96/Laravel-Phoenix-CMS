@@ -1,0 +1,29 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "Icon Library Save, editor reload, /home and /article",
+      "passed": false,
+      "error": "Live Preview did not render the new icon",
+      "stack": "Error: Live Preview did not render the new icon\n    at until (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:117:11)\n    at async assertIcon (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:193:18)\n    at async verifyIconSave (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:243:5)\n    at async check (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:404:58)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:415:5"
+    },
+    {
+      "name": "Dropdown Spacing spinner with native keyboard focus",
+      "passed": false,
+      "error": "Isolated Firefox window did not acquire native focus",
+      "stack": "Error: Isolated Firefox window did not acquire native focus\n    at until (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:117:11)\n    at async ensureForeground (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:336:5)\n    at async verifySpinner (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:358:5)\n    at async check (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:404:58)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201/verify-firefox.mjs:416:5"
+    }
+  ],
+  "requestStatuses": [],
+  "restoration": {
+    "beforeSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8",
+    "afterSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8"
+  }
+}

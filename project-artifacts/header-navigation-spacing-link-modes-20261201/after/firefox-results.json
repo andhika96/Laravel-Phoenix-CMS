@@ -1,0 +1,24 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "All five link modes on all five Dropdown Spacing groups",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'color(srgb 0.961577 0.963298 0.977448)'\n- 'color(srgb 0.961579 0.963303 0.977448)'\n                     ^\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'color(srgb 0.961577 0.963298 0.977448)'\n- 'color(srgb 0.961579 0.963303 0.977448)'\n                     ^\n\n    at verifyLinkModes (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-link-modes-20261201/verify-firefox.mjs:281:24)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-link-modes-20261201/verify-firefox.mjs:476:58)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-link-modes-20261201/verify-firefox.mjs:497:5"
+    }
+  ],
+  "requestStatuses": [],
+  "restoration": {
+    "beforeSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "afterSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba"
+  },
+  "assetSha256": "975e350b627a7abe55cc07a756518a7c447063854566f462808f608c1a8834c7"
+}

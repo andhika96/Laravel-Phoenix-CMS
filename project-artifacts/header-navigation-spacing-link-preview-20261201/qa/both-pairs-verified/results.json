@@ -1,0 +1,32 @@
+{
+  "browser": "Chromium 152.0.7977.8",
+  "checks": [
+    "Five link modes",
+    "Both pairs update independently",
+    "Spinner arrows preserve pairing and focus",
+    "Switching mode preserves values",
+    "Immediate sample padding updates",
+    "Zero and empty values",
+    "Unit conversion and Reset",
+    "Keyboard selection and Escape",
+    "Mobile popover and touch target",
+    "Dark theme"
+  ],
+  "desktop": {
+    "width": 704,
+    "noOverflow": true,
+    "cellsAligned": true,
+    "minFieldWidth": 70.46875,
+    "menuFits": true,
+    "targetHeight": 38
+  },
+  "mobile": {
+    "width": 288,
+    "noOverflow": true,
+    "cellsAligned": true,
+    "minFieldWidth": 48.6875,
+    "menuFits": true,
+    "targetHeight": 44
+  },
+  "errors": []
+}

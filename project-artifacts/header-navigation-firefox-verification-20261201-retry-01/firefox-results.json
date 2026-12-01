@@ -1,0 +1,40 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "Icon Library Save, editor reload, /home and /article",
+      "passed": false,
+      "error": "browsingContext.reload: Argument \"ignoreCache\" is not supported yet.",
+      "stack": "Error: browsingContext.reload: Argument \"ignoreCache\" is not supported yet.\n    at WebSocket.<anonymous> (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201-retry-01/verify-firefox.mjs:84:54)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:848:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:789:26)\n    at fireEvent (node:internal/deps/undici/undici:14438:14)\n    at #onMessage (node:internal/deps/undici/undici:15762:9)\n    at Object.onMessage (node:internal/deps/undici/undici:15469:76)\n    at websocketMessageReceived (node:internal/deps/undici/undici:14442:15)\n    at ByteParser.run (node:internal/deps/undici/undici:15145:19)\n    at ByteParser._write (node:internal/deps/undici/undici:15021:14)\n    at writeOrBuffer (node:internal/streams/writable:574:12)"
+    },
+    {
+      "name": "Dropdown Spacing spinner with native keyboard focus",
+      "passed": false,
+      "error": "browsingContext.captureScreenshot: The dimensions of requested screenshot are incorrect, got width: 268 and height: 0.",
+      "stack": "Error: browsingContext.captureScreenshot: The dimensions of requested screenshot are incorrect, got width: 268 and height: 0.\n    at WebSocket.<anonymous> (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-verification-20261201-retry-01/verify-firefox.mjs:84:54)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:848:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:789:26)\n    at fireEvent (node:internal/deps/undici/undici:14438:14)\n    at #onMessage (node:internal/deps/undici/undici:15762:9)\n    at Object.onMessage (node:internal/deps/undici/undici:15469:76)\n    at websocketMessageReceived (node:internal/deps/undici/undici:14442:15)\n    at ByteParser.run (node:internal/deps/undici/undici:15145:19)\n    at ByteParser._write (node:internal/deps/undici/undici:15021:14)\n    at writeOrBuffer (node:internal/streams/writable:574:12)"
+    }
+  ],
+  "requestStatuses": [
+    200
+  ],
+  "restoration": {
+    "beforeSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8",
+    "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\backups\\header-navigation-menu-live-V9hYSa",
+    "message": "Original rows and menu fingerprint verified.",
+    "afterSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8"
+  },
+  "activation": {
+    "matchedProcesses": 2,
+    "previous": 1772466,
+    "target": 1772466,
+    "foreground": 1772466,
+    "documentFocused": false
+  }
+}

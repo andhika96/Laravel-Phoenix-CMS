@@ -1,0 +1,421 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1280,
+    599
+  ],
+  "checks": [
+    {
+      "name": "Dropdown Spacing spinner with native keyboard focus",
+      "passed": true,
+      "detail": {
+        "tabSequence": [
+          {
+            "id": "",
+            "label": "Panel padding unit"
+          },
+          {
+            "id": "",
+            "label": "Reset panel padding to model default"
+          },
+          {
+            "id": "menuSpacing-panel_padding-top",
+            "label": "Panel padding top"
+          }
+        ],
+        "events": [
+          {
+            "key": "Tab",
+            "trusted": true,
+            "target": "SUMMARY"
+          },
+          {
+            "key": "Tab",
+            "trusted": true,
+            "target": "SELECT"
+          },
+          {
+            "key": "Tab",
+            "trusted": true,
+            "target": "BUTTON"
+          },
+          {
+            "key": "ArrowUp",
+            "trusted": true,
+            "target": "menuSpacing-panel_padding-top"
+          }
+        ],
+        "inputEvents": [
+          {
+            "value": "9",
+            "trusted": true
+          }
+        ],
+        "idle": {
+          "value": "8",
+          "active": "",
+          "appearance": "textfield",
+          "focus": false,
+          "focusVisible": false,
+          "hover": false,
+          "documentFocus": true,
+          "rect": {
+            "x": 16,
+            "y": 305,
+            "width": 268,
+            "height": 93
+          },
+          "row": [
+            {
+              "x": 16,
+              "y": 345.75,
+              "width": 58.83332824707031,
+              "height": 32,
+              "top": 345.75,
+              "right": 74.83332824707031,
+              "bottom": 377.75,
+              "left": 16
+            },
+            {
+              "x": 74.83332824707031,
+              "y": 345.75,
+              "width": 58.833343505859375,
+              "height": 32,
+              "top": 345.75,
+              "right": 133.6666717529297,
+              "bottom": 377.75,
+              "left": 74.83332824707031
+            },
+            {
+              "x": 133.6666717529297,
+              "y": 345.75,
+              "width": 58.83332824707031,
+              "height": 32,
+              "top": 345.75,
+              "right": 192.5,
+              "bottom": 377.75,
+              "left": 133.6666717529297
+            },
+            {
+              "x": 192.5,
+              "y": 345.75,
+              "width": 58.83332824707031,
+              "height": 32,
+              "top": 345.75,
+              "right": 251.3333282470703,
+              "bottom": 377.75,
+              "left": 192.5
+            },
+            {
+              "x": 251.3333282470703,
+              "y": 345.75,
+              "width": 32,
+              "height": 32,
+              "top": 345.75,
+              "right": 283.3333282470703,
+              "bottom": 377.75,
+              "left": 251.3333282470703
+            }
+          ]
+        },
+        "focused": {
+          "value": "8",
+          "active": "menuSpacing-panel_padding-top",
+          "appearance": "auto",
+          "focus": true,
+          "focusVisible": true,
+          "hover": false,
+          "documentFocus": true,
+          "rect": {
+            "x": 16,
+            "y": 305,
+            "width": 268,
+            "height": 93
+          },
+          "row": [
+            {
+              "x": 16,
+              "y": 345.75,
+              "width": 58.83332824707031,
+              "height": 32,
+              "top": 345.75,
+              "right": 74.83332824707031,
+              "bottom": 377.75,
+              "left": 16
+            },
+            {
+              "x": 74.83332824707031,
+              "y": 345.75,
+              "width": 58.833343505859375,
+              "height": 32,
+              "top": 345.75,
+              "right": 133.6666717529297,
+              "bottom": 377.75,
+              "left": 74.83332824707031
+            },
+            {
+              "x": 133.6666717529297,
+              "y": 345.75,
+              "width": 58.83332824707031,
+              "height": 32,
+              "top": 345.75,
+              "right": 192.5,
+              "bottom": 377.75,
+              "left": 133.6666717529297
+            },
+            {
+              "x": 192.5,
+              "y": 345.75,
+              "width": 58.83332824707031,
+              "height": 32,
+              "top": 345.75,
+              "right": 251.3333282470703,
+              "bottom": 377.75,
+              "left": 192.5
+            },
+            {
+              "x": 251.3333282470703,
+              "y": 345.75,
+              "width": 32,
+              "height": 32,
+              "top": 345.75,
+              "right": 283.3333282470703,
+              "bottom": 377.75,
+              "left": 251.3333282470703
+            }
+          ]
+        },
+        "arrows": {
+          "initial": "8",
+          "afterUp": {
+            "value": "9",
+            "active": "headerPreviewPage",
+            "focus": false,
+            "documentFocus": true
+          },
+          "afterPreview": {
+            "value": "9",
+            "active": "headerPreviewPage",
+            "focus": false,
+            "documentFocus": true
+          },
+          "passed": false,
+          "finding": "The spacing field lost keyboard focus after the 9px Live Preview render.",
+          "final": {
+            "value": "9",
+            "active": "headerPreviewPage",
+            "focus": false,
+            "documentFocus": true
+          }
+        },
+        "idleImage": "spacing-before-tab.png",
+        "focusImage": "spacing-after-keyboard-tab.png"
+      }
+    }
+  ],
+  "requestStatuses": [],
+  "restoration": {
+    "beforeSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8",
+    "afterSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8"
+  },
+  "activation": {
+    "action": "Activate",
+    "foreground": 1901120,
+    "dpi": 144,
+    "reacquired": true
+  },
+  "clickedPoint": {
+    "x": 224,
+    "y": 939,
+    "viewport": [
+      1280,
+      599
+    ],
+    "dpr": 1.5
+  },
+  "focusAfterClick": {
+    "documentFocus": true,
+    "active": "SUMMARY",
+    "visibility": "visible",
+    "focusCount": 1
+  },
+  "lastSpinnerState": {
+    "idle": {
+      "value": "8",
+      "active": "",
+      "appearance": "textfield",
+      "focus": false,
+      "focusVisible": false,
+      "hover": false,
+      "documentFocus": true,
+      "rect": {
+        "x": 16,
+        "y": 305,
+        "width": 268,
+        "height": 93
+      },
+      "row": [
+        {
+          "x": 16,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 74.83332824707031,
+          "bottom": 377.75,
+          "left": 16
+        },
+        {
+          "x": 74.83332824707031,
+          "y": 345.75,
+          "width": 58.833343505859375,
+          "height": 32,
+          "top": 345.75,
+          "right": 133.6666717529297,
+          "bottom": 377.75,
+          "left": 74.83332824707031
+        },
+        {
+          "x": 133.6666717529297,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 192.5,
+          "bottom": 377.75,
+          "left": 133.6666717529297
+        },
+        {
+          "x": 192.5,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 251.3333282470703,
+          "bottom": 377.75,
+          "left": 192.5
+        },
+        {
+          "x": 251.3333282470703,
+          "y": 345.75,
+          "width": 32,
+          "height": 32,
+          "top": 345.75,
+          "right": 283.3333282470703,
+          "bottom": 377.75,
+          "left": 251.3333282470703
+        }
+      ]
+    },
+    "focused": {
+      "value": "8",
+      "active": "menuSpacing-panel_padding-top",
+      "appearance": "auto",
+      "focus": true,
+      "focusVisible": true,
+      "hover": false,
+      "documentFocus": true,
+      "rect": {
+        "x": 16,
+        "y": 305,
+        "width": 268,
+        "height": 93
+      },
+      "row": [
+        {
+          "x": 16,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 74.83332824707031,
+          "bottom": 377.75,
+          "left": 16
+        },
+        {
+          "x": 74.83332824707031,
+          "y": 345.75,
+          "width": 58.833343505859375,
+          "height": 32,
+          "top": 345.75,
+          "right": 133.6666717529297,
+          "bottom": 377.75,
+          "left": 74.83332824707031
+        },
+        {
+          "x": 133.6666717529297,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 192.5,
+          "bottom": 377.75,
+          "left": 133.6666717529297
+        },
+        {
+          "x": 192.5,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 251.3333282470703,
+          "bottom": 377.75,
+          "left": 192.5
+        },
+        {
+          "x": 251.3333282470703,
+          "y": 345.75,
+          "width": 32,
+          "height": 32,
+          "top": 345.75,
+          "right": 283.3333282470703,
+          "bottom": 377.75,
+          "left": 251.3333282470703
+        }
+      ]
+    },
+    "tabSequence": [
+      {
+        "id": "",
+        "label": "Panel padding unit"
+      },
+      {
+        "id": "",
+        "label": "Reset panel padding to model default"
+      },
+      {
+        "id": "menuSpacing-panel_padding-top",
+        "label": "Panel padding top"
+      }
+    ]
+  },
+  "nativeKeys": [
+    {
+      "action": "Key",
+      "foreground": 1901120,
+      "dpi": 144,
+      "reacquired": false
+    },
+    {
+      "action": "Key",
+      "foreground": 1901120,
+      "dpi": 144,
+      "reacquired": false
+    },
+    {
+      "action": "Key",
+      "foreground": 1901120,
+      "dpi": 144,
+      "reacquired": false
+    },
+    {
+      "action": "Key",
+      "foreground": 1901120,
+      "dpi": 144,
+      "reacquired": false
+    }
+  ]
+}

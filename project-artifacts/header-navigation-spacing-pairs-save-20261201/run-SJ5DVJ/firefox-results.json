@@ -1,0 +1,145 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "Two independent pairs edited in all five groups",
+      "passed": true,
+      "detail": {
+        "panel_padding": {
+          "afterTop": {
+            "top": "9",
+            "right": "",
+            "bottom": "9",
+            "left": ""
+          },
+          "afterRight": {
+            "top": "9",
+            "right": "13",
+            "bottom": "9",
+            "left": "13"
+          }
+        },
+        "panel_margin": {
+          "afterTop": {
+            "top": "8",
+            "right": "",
+            "bottom": "8",
+            "left": ""
+          },
+          "afterRight": {
+            "top": "8",
+            "right": "10",
+            "bottom": "8",
+            "left": "10"
+          }
+        },
+        "item_padding": {
+          "afterTop": {
+            "top": "16",
+            "right": "",
+            "bottom": "16",
+            "left": ""
+          },
+          "afterRight": {
+            "top": "16",
+            "right": "24",
+            "bottom": "16",
+            "left": "24"
+          }
+        },
+        "item_margin": {
+          "afterTop": {
+            "top": "4",
+            "right": "",
+            "bottom": "4",
+            "left": ""
+          },
+          "afterRight": {
+            "top": "4",
+            "right": "7",
+            "bottom": "4",
+            "left": "7"
+          }
+        },
+        "divider_margin": {
+          "afterTop": {
+            "top": "5",
+            "right": "",
+            "bottom": "5",
+            "left": ""
+          },
+          "afterRight": {
+            "top": "5",
+            "right": "11",
+            "bottom": "5",
+            "left": "11"
+          }
+        }
+      }
+    },
+    {
+      "name": "Actual Save and database readback",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "status": "Saved to database",
+        "dropdownModel": "divided",
+        "spacing": {
+          "item_margin": {
+            "top": 4,
+            "left": 7,
+            "right": 7,
+            "bottom": 4
+          },
+          "item_padding": {
+            "top": 16,
+            "left": 24,
+            "right": 24,
+            "bottom": 16
+          },
+          "panel_margin": {
+            "top": 8,
+            "left": 10,
+            "right": 10,
+            "bottom": 8
+          },
+          "panel_padding": {
+            "top": 9,
+            "left": 13,
+            "right": 13,
+            "bottom": 9
+          },
+          "divider_margin": {
+            "top": 5,
+            "left": 11,
+            "right": 11,
+            "bottom": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "Reloaded editor keeps both pairs across five groups",
+      "passed": false,
+      "error": "browsingContext.reload: Argument \"ignoreCache\" is not supported yet."
+    }
+  ],
+  "requestStatuses": [
+    200
+  ],
+  "restoration": {
+    "beforeSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "result": "Original rows and menu fingerprint verified.",
+    "afterSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "verified": true
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\backups\\header-navigation-menu-live-spacing-pairs-JzVmJd\\original-settings.json",
+  "failure": "Error: browsingContext.reload: Argument \"ignoreCache\" is not supported yet.\n    at WebSocket.<anonymous> (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-pairs-save-20261201/verify-save-firefox.mjs:86:54)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:848:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:789:26)\n    at fireEvent (node:internal/deps/undici/undici:14438:14)\n    at #onMessage (node:internal/deps/undici/undici:15762:9)\n    at Object.onMessage (node:internal/deps/undici/undici:15469:76)\n    at websocketMessageReceived (node:internal/deps/undici/undici:14442:15)\n    at ByteParser.run (node:internal/deps/undici/undici:15145:19)\n    at ByteParser._write (node:internal/deps/undici/undici:15021:14)\n    at writeOrBuffer (node:internal/streams/writable:574:12)"
+}

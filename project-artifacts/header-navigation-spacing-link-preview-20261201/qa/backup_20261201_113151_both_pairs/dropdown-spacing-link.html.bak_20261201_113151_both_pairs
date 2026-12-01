@@ -1,0 +1,519 @@
+<div class="viz-dotted-background" id="phoenix-dropdown-spacing-link-20261201">
+  <section class="spacing-window" aria-labelledby="phoenix-spacing-heading">
+    <header class="window-bar">
+      <h2 id="phoenix-spacing-heading">Dropdown Spacing</h2>
+    </header>
+    <div class="spacing-layout">
+      <div class="spacing-inspector">
+        <fieldset class="padding-controls" data-chooser data-mode="vertical">
+          <legend class="assistive">Item padding</legend>
+          <div class="padding-toolbar">
+            <span class="padding-title" aria-hidden="true">Item padding</span>
+            <div class="unit-control">
+              <select data-unit aria-label="Item padding unit">
+                <option value="px">px</option>
+                <option value="em">em</option>
+                <option value="rem">rem</option>
+                <option value="pt">pt</option>
+              </select>
+              <span class="small-chevron" aria-hidden="true"></span>
+            </div>
+            <button class="padding-reset" data-reset type="button" aria-label="Reset item padding">Reset</button>
+          </div>
+          <div class="padding-row">
+            <label class="padding-side" data-linked="true">
+              <input type="number" min="0" max="48" step="1" inputmode="decimal" value="10" placeholder="—" data-side="top">
+              <span>Top</span>
+            </label>
+            <label class="padding-side">
+              <input type="number" min="0" max="48" step="1" inputmode="decimal" value="14" placeholder="—" data-side="right">
+              <span>Right</span>
+            </label>
+            <label class="padding-side" data-linked="true">
+              <input type="number" min="0" max="48" step="1" inputmode="decimal" value="10" placeholder="—" data-side="bottom">
+              <span>Bottom</span>
+            </label>
+            <label class="padding-side">
+              <input type="number" min="0" max="48" step="1" inputmode="decimal" value="6" placeholder="—" data-side="left">
+              <span>Left</span>
+            </label>
+            <div class="link-chooser">
+              <button class="link-trigger" data-trigger type="button" aria-label="Link mode, Link Top &amp; Bottom" aria-haspopup="menu" aria-expanded="false" aria-controls="phoenix-spacing-link-options">
+                <span data-icon-for="all" hidden><i data-lucide="link-2" aria-hidden="true"></i></span>
+                <span data-icon-for="vertical"><i data-lucide="arrow-up-down" aria-hidden="true"></i></span>
+                <span data-icon-for="horizontal" hidden><i data-lucide="arrow-left-right" aria-hidden="true"></i></span>
+                <span data-icon-for="none" hidden><i data-lucide="unlink-2" aria-hidden="true"></i></span>
+                <span class="small-chevron" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <p class="link-status" data-status aria-live="polite" aria-atomic="true">Top &amp; Bottom linked</p>
+          <div id="phoenix-spacing-link-options" class="link-options" data-options role="menu" aria-label="Link item padding sides" hidden>
+            <button type="button" role="menuitemradio" aria-checked="false" data-mode-option="all">
+              <i data-lucide="link-2" aria-hidden="true"></i>
+              <span>Link all sides</span>
+              <span class="option-check"><i data-lucide="check" aria-hidden="true"></i></span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="true" data-mode-option="vertical">
+              <i data-lucide="arrow-up-down" aria-hidden="true"></i>
+              <span>Link Top &amp; Bottom</span>
+              <span class="option-check"><i data-lucide="check" aria-hidden="true"></i></span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-mode-option="horizontal">
+              <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+              <span>Link Right &amp; Left</span>
+              <span class="option-check"><i data-lucide="check" aria-hidden="true"></i></span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-mode-option="none">
+              <i data-lucide="unlink-2" aria-hidden="true"></i>
+              <span>Unlink all sides</span>
+              <span class="option-check"><i data-lucide="check" aria-hidden="true"></i></span>
+            </button>
+          </div>
+        </fieldset>
+      </div>
+      <section class="spacing-canvas" aria-labelledby="phoenix-spacing-preview" data-preview>
+        <h3 id="phoenix-spacing-preview">Live Preview</h3>
+        <div class="sample-header" aria-hidden="true">
+          <span>About Us</span>
+          <span class="small-chevron"></span>
+        </div>
+        <ul class="sample-dropdown" aria-label="Contoh item dropdown About Us">
+          <li class="sample-item"><span>About Us 1</span></li>
+          <li class="sample-item"><span>About Us 2</span></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</div>
+
+<style>
+  #phoenix-dropdown-spacing-link-20261201 {
+    --panel: light-dark(#ffffff, #1b1b27);
+    --canvas: light-dark(#f5f6fa, #161621);
+    --field: light-dark(#f5f6f9, #252535);
+    --ink: light-dark(#17233b, #efedf9);
+    --muted: light-dark(#4b5871, #b8b5cb);
+    --line: light-dark(#dfe4ee, #393949);
+    --accent: light-dark(#5741c9, #c2b3ff);
+    --accent-fill: light-dark(#f0edfd, #30274b);
+    --accent-line: light-dark(#c4b6f6, #7e69ba);
+    --popup-shadow: light-dark(#20243b24, #00000064);
+    --control-height: 38px;
+    --edge: 6px;
+    padding: clamp(8px, 3vw, 22px);
+    color: var(--ink);
+    font: 400 14px/1.45 "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  #phoenix-dropdown-spacing-link-20261201 *,
+  #phoenix-dropdown-spacing-link-20261201 *::before,
+  #phoenix-dropdown-spacing-link-20261201 *::after { box-sizing: border-box; }
+  #phoenix-dropdown-spacing-link-20261201 [hidden] { display: none !important; }
+  #phoenix-dropdown-spacing-link-20261201 .assistive {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .spacing-window {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 10px 26px -18px var(--popup-shadow);
+  }
+  #phoenix-dropdown-spacing-link-20261201 .window-bar {
+    display: flex;
+    align-items: center;
+    min-block-size: 45px;
+    padding: 9px 18px;
+    border-block-end: 1px solid var(--line);
+  }
+  #phoenix-dropdown-spacing-link-20261201 :is(h2, h3, p) { margin: 0; }
+  #phoenix-dropdown-spacing-link-20261201 h2 { font-size: 14px; font-weight: 650; line-height: 1.4; }
+  #phoenix-dropdown-spacing-link-20261201 .spacing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+  }
+  #phoenix-dropdown-spacing-link-20261201 .spacing-inspector {
+    min-inline-size: 0;
+    padding: 18px;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-controls {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-block-end: 9px;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-title {
+    margin-inline-end: auto;
+    font-weight: 550;
+  }
+  #phoenix-dropdown-spacing-link-20261201 :is(button, input, select) {
+    font: inherit;
+    color: inherit;
+  }
+  #phoenix-dropdown-spacing-link-20261201 :is(button, input, select):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .unit-control { position: relative; }
+  #phoenix-dropdown-spacing-link-20261201 .unit-control select {
+    min-inline-size: 60px;
+    block-size: 34px;
+    padding: 0 23px 0 9px;
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: var(--edge);
+    appearance: none;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .small-chevron {
+    display: inline-block;
+    inline-size: 6px;
+    block-size: 6px;
+    flex: 0 0 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  #phoenix-dropdown-spacing-link-20261201 .unit-control .small-chevron {
+    position: absolute;
+    inset-inline-end: 10px;
+    inset-block-start: calc(50% - 2px);
+    pointer-events: none;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-reset {
+    min-block-size: 34px;
+    padding-inline: 4px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-reset:disabled { color: var(--muted); opacity: .6; }
+  #phoenix-dropdown-spacing-link-20261201 .padding-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 46px;
+    align-items: start;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-side {
+    min-inline-size: 0;
+    text-align: center;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-side input {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--control-height);
+    padding: 0 3px;
+    border: 1px solid var(--line);
+    border-inline-end: 0;
+    border-radius: 0;
+    background: var(--field);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    appearance: textfield;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-side:first-child input {
+    border-start-start-radius: var(--edge);
+    border-end-start-radius: var(--edge);
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-side input:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline-offset: -2px;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-side input:is(:hover, :focus) { appearance: auto; }
+  #phoenix-dropdown-spacing-link-20261201 .padding-side input::placeholder { color: var(--muted); opacity: 1; }
+  #phoenix-dropdown-spacing-link-20261201 .padding-side span {
+    display: block;
+    overflow-wrap: normal;
+    padding-block-start: 5px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .padding-side[data-linked="true"] input { background: var(--accent-fill); }
+  #phoenix-dropdown-spacing-link-20261201 .padding-side[data-linked="true"] span { color: var(--accent); font-weight: 650; }
+  #phoenix-dropdown-spacing-link-20261201 .link-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    inline-size: 100%;
+    block-size: var(--control-height);
+    padding: 0;
+    border: 1px solid var(--accent-line);
+    border-start-end-radius: var(--edge);
+    border-end-end-radius: var(--edge);
+    background: var(--accent-fill);
+    color: var(--accent);
+  }
+  #phoenix-dropdown-spacing-link-20261201 .link-trigger [data-icon-for] { display: inline-flex; }
+  #phoenix-dropdown-spacing-link-20261201 .padding-controls[data-mode="none"] .link-trigger {
+    border-color: var(--line);
+    background: var(--field);
+    color: var(--muted);
+  }
+  #phoenix-dropdown-spacing-link-20261201 .link-trigger[aria-expanded="true"] .small-chevron {
+    transform: translateY(1px) rotate(225deg);
+  }
+  #phoenix-dropdown-spacing-link-20261201 :is(.link-trigger, .link-options) svg {
+    inline-size: 15px;
+    block-size: 15px;
+    stroke-width: 1.9;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .link-options {
+    inline-size: min(100%, 222px);
+    margin-block-start: 7px;
+    margin-inline-start: auto;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: 0 12px 24px var(--popup-shadow);
+  }
+  #phoenix-dropdown-spacing-link-20261201 .link-options button {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) 16px;
+    align-items: center;
+    gap: 9px;
+    inline-size: 100%;
+    min-block-size: 36px;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    text-align: start;
+    font-size: 13px;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .link-options button:hover { background: var(--field); }
+  #phoenix-dropdown-spacing-link-20261201 .link-options button[aria-checked="true"] {
+    background: var(--accent-fill);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .link-options button:focus-visible { outline-offset: -2px; }
+  #phoenix-dropdown-spacing-link-20261201 .option-check { display: inline-flex; visibility: hidden; }
+  #phoenix-dropdown-spacing-link-20261201 [aria-checked="true"] .option-check { visibility: visible; }
+  #phoenix-dropdown-spacing-link-20261201 .link-status {
+    margin-block-start: 10px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .spacing-canvas {
+    min-inline-size: 0;
+    padding: 18px;
+    border-inline-start: 1px solid var(--line);
+    border-end-end-radius: 12px;
+    background: var(--canvas);
+    --pad-top: 10px;
+    --pad-right: 14px;
+    --pad-bottom: 10px;
+    --pad-left: 6px;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .spacing-canvas h3 {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .sample-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-block: 9px 6px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--accent-fill);
+    color: var(--accent);
+    font-weight: 650;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .sample-dropdown {
+    inline-size: min(100%, 232px);
+    padding: 7px;
+    margin: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: 0 4px 14px -8px var(--popup-shadow);
+  }
+  #phoenix-dropdown-spacing-link-20261201 .sample-item {
+    padding: var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left);
+    min-inline-size: 0;
+    overflow-wrap: normal;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  #phoenix-dropdown-spacing-link-20261201 .sample-item:first-child {
+    border-radius: 4px;
+    background: var(--accent-fill);
+  }
+  #phoenix-dropdown-spacing-link-20261201 .sample-item span { overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    #phoenix-dropdown-spacing-link-20261201 .spacing-layout { grid-template-columns: minmax(0, 1fr); }
+    #phoenix-dropdown-spacing-link-20261201 .spacing-inspector,
+    #phoenix-dropdown-spacing-link-20261201 .spacing-canvas { padding: 14px; }
+    #phoenix-dropdown-spacing-link-20261201 .spacing-canvas {
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--line);
+      border-end-start-radius: 12px;
+    }
+  }
+  @media (pointer: coarse) {
+    #phoenix-dropdown-spacing-link-20261201 { --control-height: 44px; }
+    #phoenix-dropdown-spacing-link-20261201 .link-options button,
+    #phoenix-dropdown-spacing-link-20261201 .padding-reset,
+    #phoenix-dropdown-spacing-link-20261201 .unit-control select { min-block-size: 44px; }
+    #phoenix-dropdown-spacing-link-20261201 :is(input, select) { font-size: 16px; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('phoenix-dropdown-spacing-link-20261201');
+  const fields = Array.from(root.querySelectorAll('[data-side]'));
+  const unit = root.querySelector('[data-unit]');
+  const reset = root.querySelector('[data-reset]');
+  const chooser = root.querySelector('[data-chooser]');
+  const trigger = root.querySelector('[data-trigger]');
+  const menu = root.querySelector('[data-options]');
+  const options = Array.from(menu.querySelectorAll('[data-mode-option]'));
+  const icons = Array.from(trigger.querySelectorAll('[data-icon-for]'));
+  const status = root.querySelector('[data-status]');
+  const canvas = root.querySelector('[data-preview]');
+  const modes = {
+    all: { label: 'Link all sides', status: 'All sides linked', sides: [0, 1, 2, 3] },
+    vertical: { label: 'Link Top & Bottom', status: 'Top & Bottom linked', sides: [0, 2] },
+    horizontal: { label: 'Link Right & Left', status: 'Right & Left linked', sides: [1, 3] },
+    none: { label: 'Unlink all sides', status: 'All sides independent', sides: [] }
+  };
+  const factors = { px: 1, em: 16, rem: 16, pt: 4 / 3 };
+  const modelPadding = [10, 16, 10, 16];
+  const maxPixels = 48;
+  let mode = 'vertical';
+  let values = [10, 14, 10, 6];
+
+  function renderPadding() {
+    const factor = factors[unit.value];
+    fields.forEach((input, index) => {
+      input.max = Math.floor(maxPixels / factor * 100) / 100;
+      input.step = unit.value === 'px' ? '1' : '0.01';
+      if (document.activeElement !== input) {
+        input.value = values[index] === null ? '' : Number((values[index] / factor).toFixed(2));
+      }
+      canvas.style.setProperty('--pad-' + input.dataset.side, (values[index] ?? modelPadding[index]) + 'px');
+    });
+    reset.disabled = unit.value === 'px' && values.every(value => value === null);
+  }
+
+  function renderMode() {
+    const current = modes[mode];
+    chooser.dataset.mode = mode;
+    trigger.setAttribute('aria-label', 'Link mode, ' + current.label);
+    status.textContent = current.status;
+    fields.forEach((input, index) => {
+      input.closest('label').dataset.linked = String(current.sides.includes(index));
+    });
+    icons.forEach(icon => { icon.hidden = icon.dataset.iconFor !== mode; });
+    options.forEach(option => {
+      option.setAttribute('aria-checked', String(option.dataset.modeOption === mode));
+    });
+  }
+
+  function setOpen(open, returnFocus = false) {
+    menu.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    if (open) options.find(option => option.dataset.modeOption === mode).focus();
+    if (returnFocus) trigger.focus();
+  }
+
+  function remember() {
+    window.openai?.setWidgetState?.({
+      modelContent: { linkMode: mode },
+      privateContent: { values, unit: unit.value }
+    })?.catch(() => {});
+  }
+
+  function restore(snapshot) {
+    const savedMode = snapshot?.modelContent?.linkMode;
+    const settings = snapshot?.privateContent;
+    if (Object.hasOwn(modes, savedMode)) mode = savedMode;
+    if (Object.hasOwn(factors, settings?.unit)) unit.value = settings.unit;
+    if (Array.isArray(settings?.values) && settings.values.length === fields.length
+      && settings.values.every(value => value === null || (Number.isFinite(value) && value >= 0 && value <= maxPixels))) {
+      values = settings.values.slice();
+    }
+    renderMode();
+    renderPadding();
+  }
+
+  const isLinkControl = target => trigger.contains(target) || menu.contains(target);
+  trigger.addEventListener('click', () => setOpen(menu.hidden, !menu.hidden));
+  chooser.addEventListener('keydown', event => {
+    if (!isLinkControl(event.target)) return;
+    if (event.key === 'Escape' && !menu.hidden) {
+      event.preventDefault();
+      setOpen(false, true);
+    } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      if (menu.hidden) {
+        setOpen(true);
+        return;
+      }
+      const index = options.indexOf(document.activeElement);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1
+        : (index + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+      options[next].focus();
+    }
+  });
+  chooser.addEventListener('focusout', event => {
+    if (isLinkControl(event.target) && !isLinkControl(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!menu.hidden && !isLinkControl(event.target)) setOpen(false);
+  });
+  options.forEach(option => {
+    option.addEventListener('click', () => {
+      mode = option.dataset.modeOption;
+      renderMode();
+      setOpen(false, true);
+      remember();
+    });
+  });
+  fields.forEach((input, index) => {
+    input.addEventListener('input', () => {
+      if (input.validity.badInput) return;
+      const linked = modes[mode].sides;
+      const value = input.value === '' ? null
+        : Math.max(0, Math.min(maxPixels, Math.round(input.valueAsNumber * factors[unit.value] * 100) / 100));
+      for (const side of linked.includes(index) ? linked : [index]) values[side] = value;
+      renderPadding();
+      remember();
+    });
+    input.addEventListener('change', () => {
+      input.value = values[index] === null ? '' : Number((values[index] / factors[unit.value]).toFixed(2));
+    });
+  });
+  unit.addEventListener('change', () => { renderPadding(); remember(); });
+  reset.addEventListener('click', () => {
+    unit.focus();
+    values.fill(null);
+    unit.value = 'px';
+    renderPadding();
+    remember();
+  });
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals', event => {
+    if (event.detail?.globals?.widgetState) restore(event.detail.globals.widgetState);
+  });
+})();
+</script>

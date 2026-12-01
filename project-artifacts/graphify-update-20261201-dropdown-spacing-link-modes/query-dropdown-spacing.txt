@@ -1,0 +1,20 @@
+Graph: graphify-out/graph.json (21897 nodes) | Traversal: BFS depth=2 | Start: ['syncSpacingLink()', 'showSpacingLinkMenu()', 'positionSpacingLinkMenu()'] | 29 nodes found
+
+[!] TRUNCATED: showing 15 of 29 nodes (~680-token budget). The answer may be among the 14 cut nodes — raise the token budget to 1194 to get all 29 (CLI: --budget 1194, MCP: token_budget=1194) or narrow the query (e.g. context_filter=['call'], or get_node for a specific symbol).
+
+NODE syncSpacingLink() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L122 community=public/assets/js]
+NODE showSpacingLinkMenu() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L174 community=public/assets/js]
+NODE positionSpacingLinkMenu() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L149 community=public/assets/js]
+NODE awesome-admin-header-navigation-menu.js [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L1 community=public/assets/js]
+NODE syncSpacing() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L186 community=public/assets/js]
+NODE closeSpacingLinkMenu() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L139 community=public/assets/js]
+NODE awesome_admin_header_navigation.blade.php [src=resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php loc=None community=resources/views/awesome_admin/header_navigation]
+NODE syncPanel() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L225 community=public/assets/js]
+NODE showDropdown() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L378 community=public/assets/js]
+NODE refreshPreview() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L431 community=public/assets/js]
+NODE setCatalog() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L299 community=public/assets/js]
+NODE setupIconLibrary() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L704 community=public/assets/js]
+NODE updateToggle() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L217 community=public/assets/js]
+NODE closeDropdown() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L352 community=public/assets/js]
+NODE itemIn() [src=public/assets/js/awesome-admin-header-navigation-menu.js loc=L348 community=public/assets/js]
+... (truncated — 14 more nodes cut by ~680-token budget. Narrow with context_filter=['call'] or use get_node for a specific symbol)

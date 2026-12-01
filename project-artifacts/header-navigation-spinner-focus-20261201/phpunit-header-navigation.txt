@@ -1,0 +1,119 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+...........................EE.............................        58 / 58 (100%)
+
+Time: 00:04.055, Memory: 100.00 MB
+
+There were 2 errors:
+
+1) Tests\Feature\HeaderNavigationSettingsTest::test_admin_controller_renders_and_persists_header_navigation_settings
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:599
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:22
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:599
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:22
+
+2) Tests\Feature\HeaderNavigationSettingsTest::test_preview_data_uses_the_frontend_menu_builder_dropdown_contract
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:599
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:56
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:599
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:56
+
+ERRORS!
+Tests: 58, Assertions: 528, Errors: 2.

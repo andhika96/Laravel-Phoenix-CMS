@@ -1,0 +1,368 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1280,
+    599
+  ],
+  "checks": [
+    {
+      "name": "Dropdown Spacing keeps keyboard focus through both Live Preview updates",
+      "passed": false,
+      "error": "Arrow Up changed the value, but Live Preview moved focus away from the spacing input\n+ actual - expected\n\n+ 'headerPreviewPage'\n- 'menuSpacing-panel_padding-top'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Arrow Up changed the value, but Live Preview moved focus away from the spacing input\n+ actual - expected\n\n+ 'headerPreviewPage'\n- 'menuSpacing-panel_padding-top'\n\n    at verifySpinner (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spinner-focus-20261201/verify-keyboard.mjs:329:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spinner-focus-20261201/verify-keyboard.mjs:351:58)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spinner-focus-20261201/verify-keyboard.mjs:372:5"
+    }
+  ],
+  "requestStatuses": [],
+  "restoration": {
+    "beforeSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8",
+    "afterSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8"
+  },
+  "assetSha256": "0c88bf41cf7f1420cd7f070a70397750b51006da54d6e7e0b21dd7818a0f75a6",
+  "activation": {
+    "action": "Activate",
+    "foreground": 3476528,
+    "dpi": 144,
+    "reacquired": true
+  },
+  "clickedPoint": {
+    "x": 224,
+    "y": 939,
+    "viewport": [
+      1280,
+      599
+    ],
+    "dpr": 1.5
+  },
+  "focusAfterClick": {
+    "documentFocus": true,
+    "active": "SUMMARY",
+    "visibility": "visible",
+    "focusCount": 1
+  },
+  "lastSpinnerState": {
+    "idle": {
+      "value": "8",
+      "active": "",
+      "appearance": "textfield",
+      "focus": false,
+      "focusVisible": false,
+      "hover": false,
+      "documentFocus": true,
+      "rect": {
+        "x": 16,
+        "y": 305,
+        "width": 268,
+        "height": 93
+      },
+      "row": [
+        {
+          "x": 16,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 74.83332824707031,
+          "bottom": 377.75,
+          "left": 16
+        },
+        {
+          "x": 74.83332824707031,
+          "y": 345.75,
+          "width": 58.833343505859375,
+          "height": 32,
+          "top": 345.75,
+          "right": 133.6666717529297,
+          "bottom": 377.75,
+          "left": 74.83332824707031
+        },
+        {
+          "x": 133.6666717529297,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 192.5,
+          "bottom": 377.75,
+          "left": 133.6666717529297
+        },
+        {
+          "x": 192.5,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 251.3333282470703,
+          "bottom": 377.75,
+          "left": 192.5
+        },
+        {
+          "x": 251.3333282470703,
+          "y": 345.75,
+          "width": 32,
+          "height": 32,
+          "top": 345.75,
+          "right": 283.3333282470703,
+          "bottom": 377.75,
+          "left": 251.3333282470703
+        }
+      ]
+    },
+    "focused": {
+      "value": "8",
+      "active": "menuSpacing-panel_padding-top",
+      "appearance": "auto",
+      "focus": true,
+      "focusVisible": true,
+      "hover": false,
+      "documentFocus": true,
+      "rect": {
+        "x": 16,
+        "y": 305,
+        "width": 268,
+        "height": 93
+      },
+      "row": [
+        {
+          "x": 16,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 74.83332824707031,
+          "bottom": 377.75,
+          "left": 16
+        },
+        {
+          "x": 74.83332824707031,
+          "y": 345.75,
+          "width": 58.833343505859375,
+          "height": 32,
+          "top": 345.75,
+          "right": 133.6666717529297,
+          "bottom": 377.75,
+          "left": 74.83332824707031
+        },
+        {
+          "x": 133.6666717529297,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 192.5,
+          "bottom": 377.75,
+          "left": 133.6666717529297
+        },
+        {
+          "x": 192.5,
+          "y": 345.75,
+          "width": 58.83332824707031,
+          "height": 32,
+          "top": 345.75,
+          "right": 251.3333282470703,
+          "bottom": 377.75,
+          "left": 192.5
+        },
+        {
+          "x": 251.3333282470703,
+          "y": 345.75,
+          "width": 32,
+          "height": 32,
+          "top": 345.75,
+          "right": 283.3333282470703,
+          "bottom": 377.75,
+          "left": 251.3333282470703
+        }
+      ]
+    },
+    "tabSequence": [
+      {
+        "id": "",
+        "label": "Panel padding unit"
+      },
+      {
+        "id": "",
+        "label": "Reset panel padding to model default"
+      },
+      {
+        "id": "menuSpacing-panel_padding-top",
+        "label": "Panel padding top"
+      }
+    ]
+  },
+  "nativeKeys": [
+    {
+      "action": "Key",
+      "foreground": 3476528,
+      "dpi": 144,
+      "reacquired": false
+    },
+    {
+      "action": "Key",
+      "foreground": 3476528,
+      "dpi": 144,
+      "reacquired": false
+    },
+    {
+      "action": "Key",
+      "foreground": 3476528,
+      "dpi": 144,
+      "reacquired": false
+    },
+    {
+      "action": "Key",
+      "foreground": 3476528,
+      "dpi": 144,
+      "reacquired": false
+    },
+    {
+      "action": "Key",
+      "foreground": 3476528,
+      "dpi": 144,
+      "reacquired": false
+    }
+  ],
+  "regression": {
+    "afterUp": {
+      "active": "headerPreviewPage",
+      "value": "9",
+      "focus": false
+    },
+    "afterDown": {
+      "active": "headerPreviewPage",
+      "value": "9",
+      "focus": false
+    },
+    "focusTrace": [
+      {
+        "action": "capturePreview before",
+        "target": "",
+        "editorActive": "menuSpacing-panel_padding-top",
+        "frameActive": "A",
+        "callSite": ""
+      },
+      {
+        "action": "preview.focus before",
+        "target": "A",
+        "editorActive": "menuSpacing-panel_padding-top",
+        "frameActive": "A",
+        "callSite": "_completeHide@https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6/js/bootstrap.bundle.min.js:6:43822\nhide@https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6/js/bootstrap.bundle.min.js:6:43230\ncapturePreview/<@https://laravel-13-phoenix.aruna/assets/js/awesome-admin-header-navigation-menu.js?v=1796096887:327:27\ncapturePreview@https://laravel-13-phoenix.aruna/assets/js/awesome-admin-header-navigation-menu.js?v=1796096887:325:49"
+      },
+      {
+        "action": "editor.focusout",
+        "target": "menuSpacing-panel_padding-top",
+        "editorActive": "BODY",
+        "frameActive": "A",
+        "callSite": ""
+      },
+      {
+        "action": "preview.focusin",
+        "target": "A",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "A",
+        "callSite": ""
+      },
+      {
+        "action": "preview.focus after",
+        "target": "A",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "A",
+        "callSite": ""
+      },
+      {
+        "action": "capturePreview after",
+        "target": "",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "A",
+        "callSite": ""
+      },
+      {
+        "action": "refreshPreview before",
+        "target": "",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "BODY",
+        "callSite": ""
+      },
+      {
+        "action": "preview.focus before",
+        "target": "A",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "BODY",
+        "callSite": "show@https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6/js/bootstrap.bundle.min.js:6:42988\nshow@https://laravel-13-phoenix.aruna/assets/js/awesome-admin-header-navigation-menu.js?v=1796096887:291:64\nshowDropdown@https://laravel-13-phoenix.aruna/assets/js/awesome-admin-header-navigation-menu.js?v=1796096887:306:17\nrefreshPreview@https://laravel-13-phoenix.aruna/assets/js/awesome-admin-header-navigation-menu.js?v=1796096887:368:37"
+      },
+      {
+        "action": "preview.focusin",
+        "target": "A",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "A",
+        "callSite": ""
+      },
+      {
+        "action": "preview.focus after",
+        "target": "A",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "A",
+        "callSite": ""
+      },
+      {
+        "action": "refreshPreview after",
+        "target": "",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "A",
+        "callSite": ""
+      },
+      {
+        "action": "preview.focus before",
+        "target": "A",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "A",
+        "callSite": "_selectMenuItem@https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6/js/bootstrap.bundle.min.js:6:45719\ndataApiKeydownHandler@https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6/js/bootstrap.bundle.min.js:6:46844\nn@https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6/js/bootstrap.bundle.min.js:6:4243\n"
+      },
+      {
+        "action": "preview.focusout",
+        "target": "A",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "BODY",
+        "callSite": ""
+      },
+      {
+        "action": "preview.focusin",
+        "target": "A",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "A",
+        "callSite": ""
+      },
+      {
+        "action": "preview.focus after",
+        "target": "A",
+        "editorActive": "headerPreviewPage",
+        "frameActive": "A",
+        "callSite": ""
+      }
+    ],
+    "keys": [
+      {
+        "key": "Tab",
+        "trusted": true,
+        "target": "SUMMARY"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "target": "SELECT"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "target": "BUTTON"
+      },
+      {
+        "key": "ArrowUp",
+        "trusted": true,
+        "target": "menuSpacing-panel_padding-top"
+      }
+    ]
+  }
+}

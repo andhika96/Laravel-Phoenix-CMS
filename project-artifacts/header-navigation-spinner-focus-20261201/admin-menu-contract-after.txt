@@ -1,0 +1,29 @@
+✖ Manage Header Navigation ships the approved Menu tab and the live catalog endpoint (13.4232ms)
+✔ the header draft and save include the Menu editor transport (8.0542ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.3457
+
+✖ failing tests:
+
+test at project-artifacts\header-navigation-menu-integration-20261127\admin-menu-contract.test.mjs:8:1
+✖ Manage Header Navigation ships the approved Menu tab and the live catalog endpoint (13.4232ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 4
+  
+      at TestContext.<anonymous> (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-menu-integration-20261127/admin-menu-contract.test.mjs:13:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

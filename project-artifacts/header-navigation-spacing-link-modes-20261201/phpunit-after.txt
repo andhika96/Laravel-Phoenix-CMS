@@ -1,0 +1,1578 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+...............................................................  63 / 883 (  7%)
+............................................................... 126 / 883 ( 14%)
+....................E.EEE....................EEEE..EEE......... 189 / 883 ( 21%)
+..........................F.................................... 252 / 883 ( 28%)
+.......................EE...................................... 315 / 883 ( 35%)
+............................................................... 378 / 883 ( 42%)
+............................................................... 441 / 883 ( 49%)
+............................................................... 504 / 883 ( 57%)
+............................................................... 567 / 883 ( 64%)
+............................................................... 630 / 883 ( 71%)
+.................F............................F.F....F......... 693 / 883 ( 78%)
+............................................................... 756 / 883 ( 85%)
+............................................................... 819 / 883 ( 92%)
+....................................................EE.EEEEEEEE 882 / 883 ( 99%)
+E                                                               883 / 883 (100%)
+
+Time: 03:19.941, Memory: 178.00 MB
+
+There were 24 errors:
+
+1) Tests\Feature\Article\ArticleMinimalReadingListFilterTest::test_category_mode_select_and_button_list_are_mutually_exclusive
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\minimal-reading-list.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListFilterTest.php:40
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListFilterTest.php:40
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListFilterTest.php:40
+
+2) Tests\Feature\Article\ArticleMinimalReadingListHeaderRenderTest::test_enabled_header_content_renders_above_the_search_toolbar
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\minimal-reading-list.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListHeaderRenderTest.php:39
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListHeaderRenderTest.php:39
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListHeaderRenderTest.php:39
+
+3) Tests\Feature\Article\ArticleMinimalReadingListHeaderRenderTest::test_search_model_gap_icon_and_color_overrides_reach_the_archive_header
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\minimal-reading-list.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListHeaderRenderTest.php:84
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListHeaderRenderTest.php:84
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListHeaderRenderTest.php:84
+
+4) Tests\Feature\Article\ArticleMinimalReadingListRenderTest::test_sidebar_options_control_panels_without_removing_the_archive_pagination
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\minimal-reading-list.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListRenderTest.php:36
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListRenderTest.php:36
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleMinimalReadingListRenderTest.php:36
+
+5) Tests\Feature\Article\ArticleTemplateRenderTest::test_mosaic_classic_renders_a_placeholder_when_an_article_has_no_thumbnail
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\mosaic-classic.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:83
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\8daf058c48af75e04d8f8213c09f8345.php:21
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:83
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\8daf058c48af75e04d8f8213c09f8345.php:21
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:83
+
+6) Tests\Feature\Article\ArticleTemplateRenderTest::test_every_archive_renderer_places_stable_vue_slots_inside_the_shell_before_server_pagination
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\minimal-reading-list.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:109
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:109
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:109
+
+7) Tests\Feature\Article\ArticleTemplateRenderTest::test_public_pagination_uses_the_cms_visual_contract_with_result_context
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Article pagination and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\partials\pagination.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:135
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Article pagination and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\1fba2443fd90fef484eaeaed25919333.php:62
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:135
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\1fba2443fd90fef484eaeaed25919333.php:62
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:135
+
+8) Tests\Feature\Article\ArticleTemplateRenderTest::test_pagination_model_visual_overrides_and_fontawesome_arrows_reach_ssr_markup
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Article pagination and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\partials\pagination.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:165
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Article pagination and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\1fba2443fd90fef484eaeaed25919333.php:62
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:165
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\1fba2443fd90fef484eaeaed25919333.php:62
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:165
+
+9) Tests\Feature\Article\ArticleTemplateRenderTest::test_editorial_journal_renders_template_specific_card_and_read_more_options
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Stories and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\editorial-journal.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:283
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Stories and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\7e0950e7c833251fff9c72e1f2daca5c.php:41
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:283
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\7e0950e7c833251fff9c72e1f2daca5c.php:41
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:283
+
+10) Tests\Feature\Article\ArticleTemplateRenderTest::test_editorial_journal_keeps_existing_featured_link_when_optional_read_more_is_disabled
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Stories and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\editorial-journal.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:322
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Stories and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\7e0950e7c833251fff9c72e1f2daca5c.php:41
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:322
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\7e0950e7c833251fff9c72e1f2daca5c.php:41
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:322
+
+11) Tests\Feature\Article\ArticleTemplateRenderTest::test_every_archive_and_detail_renderer_receives_normalized_structured_template_styles
+Illuminate\View\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1) (View: D:\Laragon\www\laravel-13-phoenix\resources\views\article\templates\archive\minimal-reading-list.blade.php)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:350
+
+Caused by
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from "language" where "lang_from" = Journal and "lang" = english limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:350
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: language
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:624
+D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php:13
+D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php:623
+D:\Laragon\www\laravel-13-phoenix\storage\framework\views\f2bae5bbc3665916d10bfb897ab594a9.php:25
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:123
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:124
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:208
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:191
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\View.php:160
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\Article\ArticleTemplateRenderTest.php:350
+
+12) Tests\Feature\HeaderNavigationSettingsTest::test_admin_controller_renders_and_persists_header_navigation_settings
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:599
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:22
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:599
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:22
+
+13) Tests\Feature\HeaderNavigationSettingsTest::test_preview_data_uses_the_frontend_menu_builder_dropdown_contract
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:599
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:56
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:599
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationSettingsTest.php:56
+
+14) Tests\Feature\SiteLogoSettingsTest::test_admin_can_upload_resize_and_remove_the_site_logo
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php:128
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php:47
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php:128
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php:47
+
+15) Tests\Feature\SiteLogoSettingsTest::test_logo_percent_width_cannot_exceed_one_hundred
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php:128
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php:98
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php:128
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php:98
+
+16) Tests\Feature\SiteTypographyPreviewSettingsTest::test_site_config_uses_existing_vue_select_with_live_typography_preview
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:173
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:16
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:173
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:16
+
+17) Tests\Feature\SiteTypographyPreviewSettingsTest::test_administrator_can_save_decimal_font_size_with_em_unit
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:173
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:60
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:173
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:60
+
+18) Tests\Feature\SiteTypographyPreviewSettingsTest::test_font_size_unit_and_range_are_validated
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:173
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:90
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:173
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:90
+
+19) Tests\Feature\SiteTypographyPreviewSettingsTest::test_saved_typography_is_rendered_by_every_manageable_arunika_cms_theme
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:173
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:119
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:173
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteTypographyPreviewSettingsTest.php:119
+
+20) Tests\Feature\ThemeManagerTest::test_administrator_can_open_theme_manager_from_awesome_admin
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:104
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:15
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:104
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:15
+
+21) Tests\Feature\ThemeManagerTest::test_theme_manager_lists_the_active_arunika_themes_in_the_approved_order
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:104
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:35
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:104
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:35
+
+22) Tests\Feature\ThemeManagerTest::test_prism_is_the_default_cms_theme_after_mosaic_cleanup
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: theme_settings (Connection: sqlite, Database: :memory:, SQL: select exists(select * from "theme_settings" where ("id" = 1 and "theme_code" = arunika_prism and "theme_name" = Arunika Prism)) as "exists")
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:4014
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Constraints\HasInDatabase.php:55
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithDatabase.php:51
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:54
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: theme_settings
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:4014
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Constraints\HasInDatabase.php:55
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithDatabase.php:51
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:54
+
+23) Tests\Feature\ThemeManagerTest::test_administrator_can_activate_an_installed_arunika_theme
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:104
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:63
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:104
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:63
+
+24) Tests\Feature\ThemeManagerTest::test_theme_manager_rejects_non_arunika_theme_codes
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where "name" = Super Admin and "guard_name" = web limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:104
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:95
+
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:846
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:813
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:426
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3640
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3624
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:943
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:925
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:423
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:187
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Models\Role.php:110
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+D:\Laragon\www\laravel-13-phoenix\vendor\spatie\laravel-permission\src\Traits\HasRoles.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2049
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1702
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1683
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1701
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2346
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2913
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2929
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:104
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ThemeManagerTest.php:95
+
+--
+
+There were 5 failures:
+
+1) Tests\Feature\ExampleTest::test_the_application_returns_a_successful_response
+Expected response status code [200] but received 500.
+Failed asserting that 500 is identical to 200.
+
+The following exception occurred during the last request:
+
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: page_theme_settings in D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+Stack trace:
+#0 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(435): PDO->prepare('select * from "...')
+#1 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(846): Illuminate\Database\Connection->{closure:Illuminate\Database\Connection::select():426}('select * from "...', Array)
+#2 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(813): Illuminate\Database\Connection->runQueryCallback('select * from "...', Array, Object(Closure))
+#3 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(426): Illuminate\Database\Connection->run('select * from "...', Array, Object(Closure))
+#4 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3640): Illuminate\Database\Connection->select('select * from "...', Array, true, Array)
+#5 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3624): Illuminate\Database\Query\Builder->runSelect()
+#6 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(943): Illuminate\Database\Query\Builder->get(Array)
+#7 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(925): Illuminate\Database\Eloquent\Builder->getModels(Array)
+#8 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php(423): Illuminate\Database\Eloquent\Builder->get(Array)
+#9 D:\Laragon\www\laravel-13-phoenix\app\Models\Awesome_Admin\Page_Theme_Setting.php(44): Illuminate\Database\Eloquent\Builder->first()
+#10 D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php(13): App\Models\Awesome_Admin\Page_Theme_Setting::{closure:App\Models\Awesome_Admin\Page_Theme_Setting::findForUri():44}()
+#11 D:\Laragon\www\laravel-13-phoenix\app\Models\Awesome_Admin\Page_Theme_Setting.php(44): App\Support\RequestQueryMemo::remember(Array, Object(Closure))
+#12 D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php(85): App\Models\Awesome_Admin\Page_Theme_Setting::findForUri('login')
+#13 D:\Laragon\www\laravel-13-phoenix\app\Http\Controllers\Web\Auth\Auth_Controller.php(73): custom_page_theme('login')
+#14 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Web\Auth\Auth_Controller->login(Object(Illuminate\Http\Request))
+#15 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(276): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Web\Auth\Auth_Controller), 'login')
+#16 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(216): Illuminate\Routing\Route->runController()
+#17 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(834): Illuminate\Routing\Route->run()
+#18 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():833}(Object(Illuminate\Http\Request))
+#19 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#20 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#22 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#24 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#26 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#27 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#28 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#29 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#30 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#31 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#33 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(833): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#34 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(812): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#35 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(776): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#36 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(765): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#37 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#38 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#39 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#40 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#43 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#46 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#48 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#50 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#52 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#54 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#56 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#58 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#59 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#60 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#61 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase->call('GET', '/', Array, Array, Array, Array)
+#62 D:\Laragon\www\laravel-13-phoenix\tests\Feature\ExampleTest.php(15): Illuminate\Foundation\Testing\TestCase->get('/')
+#63 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\ExampleTest->test_the_application_returns_a_successful_response()
+#64 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase->invokeTestMethod('test_the_applic...', Array)
+#65 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+#66 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase->runBare()
+#67 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\ExampleTest))
+#68 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestCase->run()
+#69 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite->run()
+#70 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite->run()
+#71 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#72 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\NullResultCache), Object(PHPUnit\Framework\TestSuite))
+#73 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#74 D:\Laragon\www\laravel-13-phoenix\vendor\bin\phpunit(122): include('D:\\Laragon\\www\\...')
+#75 {main}
+
+Next Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: page_theme_settings (Connection: sqlite, Database: :memory:, SQL: select * from "page_theme_settings" where "uri" = login limit 1) in D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+Stack trace:
+#0 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(813): Illuminate\Database\Connection->runQueryCallback('select * from "...', Array, Object(Closure))
+#1 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(426): Illuminate\Database\Connection->run('select * from "...', Array, Object(Closure))
+#2 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3640): Illuminate\Database\Connection->select('select * from "...', Array, true, Array)
+#3 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3624): Illuminate\Database\Query\Builder->runSelect()
+#4 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(943): Illuminate\Database\Query\Builder->get(Array)
+#5 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(925): Illuminate\Database\Eloquent\Builder->getModels(Array)
+#6 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php(423): Illuminate\Database\Eloquent\Builder->get(Array)
+#7 D:\Laragon\www\laravel-13-phoenix\app\Models\Awesome_Admin\Page_Theme_Setting.php(44): Illuminate\Database\Eloquent\Builder->first()
+#8 D:\Laragon\www\laravel-13-phoenix\app\Support\RequestQueryMemo.php(13): App\Models\Awesome_Admin\Page_Theme_Setting::{closure:App\Models\Awesome_Admin\Page_Theme_Setting::findForUri():44}()
+#9 D:\Laragon\www\laravel-13-phoenix\app\Models\Awesome_Admin\Page_Theme_Setting.php(44): App\Support\RequestQueryMemo::remember(Array, Object(Closure))
+#10 D:\Laragon\www\laravel-13-phoenix\app\Helper\Common.php(85): App\Models\Awesome_Admin\Page_Theme_Setting::findForUri('login')
+#11 D:\Laragon\www\laravel-13-phoenix\app\Http\Controllers\Web\Auth\Auth_Controller.php(73): custom_page_theme('login')
+#12 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Web\Auth\Auth_Controller->login(Object(Illuminate\Http\Request))
+#13 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(276): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Web\Auth\Auth_Controller), 'login')
+#14 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(216): Illuminate\Routing\Route->runController()
+#15 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(834): Illuminate\Routing\Route->run()
+#16 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():833}(Object(Illuminate\Http\Request))
+#17 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#18 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#20 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#22 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#24 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#25 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#26 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#27 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#28 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#29 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#30 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#31 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(833): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#32 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(812): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#33 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(776): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#34 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(765): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#35 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#36 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#37 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#38 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#40 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#41 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#44 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#46 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#48 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#50 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#52 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#54 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#56 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#57 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#58 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#59 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase->call('GET', '/', Array, Array, Array, Array)
+#60 D:\Laragon\www\laravel-13-phoenix\tests\Feature\ExampleTest.php(15): Illuminate\Foundation\Testing\TestCase->get('/')
+#61 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\ExampleTest->test_the_application_returns_a_successful_response()
+#62 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase->invokeTestMethod('test_the_applic...', Array)
+#63 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+#64 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase->runBare()
+#65 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\ExampleTest))
+#66 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestCase->run()
+#67 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite->run()
+#68 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite->run()
+#69 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#70 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\NullResultCache), Object(PHPUnit\Framework\TestSuite))
+#71 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#72 D:\Laragon\www\laravel-13-phoenix\vendor\bin\phpunit(122): include('D:\\Laragon\\www\\...')
+#73 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[HY000]: General error: 1 no such table: page_theme_settings (Connection: sqlite, Database: :memory:, SQL: select * from "page_theme_settings" where "uri" = login limit 1)
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\ExampleTest.php:17
+
+2) Tests\Feature\PageBuilderElementorV23ShellTest::test_v23_create_shell_loads_only_the_v23_editor_context_and_runtime
+Expected response status code [200] but received 302.
+Failed asserting that 302 is identical to 200.
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:16
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\PageBuilderElementorV23ShellTest.php:11
+
+3) Tests\Feature\PageBuilderElementorV24CustomJavaScriptTest::test_store_and_update_persist_custom_javascript_and_mode
+Failed asserting that null is identical to 'document.documentElement.dataset.ready = '1';'.
+
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\PageBuilderElementorV24CustomJavaScriptTest.php:71
+
+4) Tests\Feature\PageBuilderElementorV24CustomJavaScriptTest::test_published_custom_javascript_is_emitted_only_for_a_published_public_page
+Failed asserting that '<!DOCTYPE html>\n
+<html lang="en">\n
+<head>\n
+	<meta charset="UTF-8">\n
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+	<title>Published JS</title>\n
+\n
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/andika/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/fira_sans/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/lato/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/lobster_two/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/montserrat/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/nunito/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/open_sans/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/plus_jakarta_sans/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/poppins/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/roboto/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/storage/fonts/source_code_pro/fonts.css" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/assets/plugins/fontawesome/5.15.3/css/all.min.css?v=1615882514" rel="stylesheet">\n
+	\n
+	<link href="https://laravel-13-phoenix.aruna/assets/css/pagebuilder/elementor-v24/frontend_elementor_v24.css?v=1787837823" rel="stylesheet">\n
+	\n
+	</head>\n
+<body>\n
+\n
+<div class="el-page-wrapper">\n
+	</div>\n
+\n
+<script src="https://laravel-13-phoenix.aruna/js/pagebuilder_elementor_v24/frontend-runtime.js?v=1787414959"></script>\n
+\n
+</body>\n
+</html>\n
+' [ASCII](length: 1947) contains "data-pb-custom-javascript="published"" [ASCII](length: 37).
+
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\PageBuilderElementorV24CustomJavaScriptTest.php:116
+
+5) Tests\Feature\PageBuilderElementorV24CustomJavaScriptTest::test_custom_javascript_update_keeps_the_existing_owner_boundary
+Failed asserting that null is identical to ''.
+
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\PageBuilderElementorV24CustomJavaScriptTest.php:219
+
+ERRORS!
+Tests: 883, Assertions: 21878, Errors: 24, Failures: 5.

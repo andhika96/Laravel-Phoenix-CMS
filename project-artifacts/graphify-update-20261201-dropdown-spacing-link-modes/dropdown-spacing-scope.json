@@ -1,0 +1,152 @@
+{
+  "symbols": {
+    "syncSpacingLink": {
+      "id": "public_assets_js_awesome_admin_header_navigation_menu_syncspacinglink",
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 122,
+      "text": "function syncSpacingLink(record, { group, key, link, linkStatus, linkOptions, linkIcons, sides }) {"
+    },
+    "syncSpacing": {
+      "id": "public_assets_js_awesome_admin_header_navigation_menu_syncspacing",
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 186,
+      "text": "function syncSpacing(record) {"
+    },
+    "updateSpacing": {
+      "id": "public_assets_js_awesome_admin_header_navigation_menu_updatespacing",
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 205,
+      "text": "function updateSpacing(record, key, box) {"
+    },
+    "closeSpacingLinkMenu": {
+      "id": "public_assets_js_awesome_admin_header_navigation_menu_closespacinglinkmenu",
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 139,
+      "text": "function closeSpacingLinkMenu(returnFocus = false) {"
+    },
+    "showSpacingLinkMenu": {
+      "id": "public_assets_js_awesome_admin_header_navigation_menu_showspacinglinkmenu",
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 174,
+      "text": "function showSpacingLinkMenu(spacing) {"
+    },
+    "positionSpacingLinkMenu": {
+      "id": "public_assets_js_awesome_admin_header_navigation_menu_positionspacinglinkmenu",
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 149,
+      "text": "function positionSpacingLinkMenu() {"
+    }
+  },
+  "extracted_calls": [
+    {
+      "caller": "syncSpacing",
+      "callee": "syncSpacingLink",
+      "line": 191,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "caller": "updateSpacing",
+      "callee": "syncSpacing",
+      "line": 212,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "caller": "positionSpacingLinkMenu",
+      "callee": "closeSpacingLinkMenu",
+      "line": 157,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "caller": "showSpacingLinkMenu",
+      "callee": "positionSpacingLinkMenu",
+      "line": 180,
+      "confidence": "EXTRACTED"
+    }
+  ],
+  "layout_references": [
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "line": 57,
+      "text": "@include('awesome_admin.header_navigation.header_navigation_menu')",
+      "target": "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+      "relation": "includes",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "line": 829,
+      "text": "<script src=\"{{ asset('assets/js/awesome-admin-header-navigation-menu.js?v=').time() }}\"></script>",
+      "target": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "relation": "references",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "line": 11,
+      "text": "<link href=\"{{ asset('assets/css/header-navigation/awesome-admin-header-navigation-menu.css?v=').time() }}\" rel=\"stylesheet\">",
+      "target": "public/assets/css/header-navigation/awesome-admin-header-navigation-menu.css",
+      "relation": "references_stylesheet",
+      "confidence": "EXTRACTED"
+    }
+  ],
+  "source_modes": [
+    {
+      "source": "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+      "line": 209,
+      "text": "'all' => ['link', 'Link all sides', 'All sides linked'],"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+      "line": 210,
+      "text": "'vertical' => ['arrows-alt-v', 'Link Top & Bottom', 'Top & Bottom linked'],"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+      "line": 211,
+      "text": "'horizontal' => ['arrows-alt-h', 'Link Right & Left', 'Right & Left linked'],"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+      "line": 212,
+      "text": "'pairs' => ['arrows-alt', 'Link both pairs', 'Top & Bottom and Right & Left linked separately'],"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+      "line": 213,
+      "text": "'none' => ['unlink', 'Unlink all sides', 'All sides independent'],"
+    }
+  ],
+  "source_popover_and_pair_configuration": [
+    {
+      "source": "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+      "line": 246,
+      "text": "<div id=\"menuSpacingLink-{{ $key }}\" class=\"menu-spacing-link-menu\" data-menu-spacing-link-menu role=\"menu\" aria-label=\"{{ $label }} link options\" popover=\"manual\" hidden>"
+    },
+    {
+      "source": "public/assets/css/header-navigation/awesome-admin-header-navigation-menu.css",
+      "line": 163,
+      "text": "position: fixed; inset: 0 auto auto 0; z-index: 10;"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 178,
+      "text": "spacing.linkMenu.showPopover?.();"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 143,
+      "text": "linkMenu.hidePopover?.();"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 167,
+      "text": "const opensAbove = above >= menuHeight || above >= below;"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 33,
+      "text": "pairs: [verticalSpacingPair, horizontalSpacingPair],"
+    }
+  ],
+  "stylesheet_representation": "file_metadata_only"
+}

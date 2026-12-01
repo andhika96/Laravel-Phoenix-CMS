@@ -204,8 +204,17 @@
             <summary>Dropdown Spacing</summary>
             <div class="menu-group-fields">
                 <p id="menuSpacingHint" class="menu-muted mb-0">Empty sides use the model's spacing. Enter 0 to remove that spacing.</p>
+                @php
+                    $spacingLinkModes = [
+                        'all' => ['link', 'Link all sides', 'All sides linked'],
+                        'vertical' => ['arrows-alt-v', 'Link Top & Bottom', 'Top & Bottom linked'],
+                        'horizontal' => ['arrows-alt-h', 'Link Right & Left', 'Right & Left linked'],
+                        'pairs' => ['arrows-alt', 'Link both pairs', 'Top & Bottom and Right & Left linked separately'],
+                        'none' => ['unlink', 'Unlink all sides', 'All sides independent'],
+                    ];
+                @endphp
                 @foreach (['panel_padding' => 'Panel padding', 'panel_margin' => 'Panel margin', 'item_padding' => 'Item padding', 'item_margin' => 'Item margin', 'divider_margin' => 'Divider margin'] as $key => $label)
-                    <fieldset class="menu-spacing-box" data-menu-spacing="{{ $key }}" aria-describedby="menuSpacingHint" @if ($key === 'divider_margin') hidden @endif>
+                    <fieldset class="menu-spacing-box" data-menu-spacing="{{ $key }}" data-menu-spacing-link-mode="all" aria-describedby="menuSpacingHint" @if ($key === 'divider_margin') hidden @endif>
                         <legend class="visually-hidden">{{ $label }}</legend>
                         <div class="menu-spacing-toolbar">
                             <span class="form-label mb-0" aria-hidden="true">{{ $label }}</span>
@@ -220,15 +229,35 @@
                         <div class="menu-spacing-sides">
                             @foreach (\App\Support\FrontendMenuDropdownConfigNormalizer::SPACING_SIDES as $side)
                                 @php($sideId = 'menuSpacing-'.$key.'-'.$side)
-                                <label class="menu-spacing-side" for="{{ $sideId }}">
+                                <label class="menu-spacing-side" for="{{ $sideId }}" data-menu-spacing-linked="true">
                                     <input id="{{ $sideId }}" class="form-control form-control-sm" type="number" min="0" max="{{ \App\Support\FrontendMenuDropdownConfigNormalizer::BOOTSTRAP_SPACING[$key] }}" step="1" inputmode="decimal" placeholder="—" aria-label="{{ $label }} {{ $side }}" data-menu-spacing-side="{{ $side }}">
                                     <span>{{ ucfirst($side) }}</span>
                                 </label>
                             @endforeach
-                            <button type="button" class="menu-spacing-link" data-menu-spacing-link aria-label="Link {{ strtolower($label) }} sides" aria-pressed="true" title="Unlink sides">
-                                <span class="menu-spacing-unlinked" aria-hidden="true"><i class="fas fa-unlink"></i></span>
-                                <span class="menu-spacing-linked" aria-hidden="true"><i class="fas fa-link"></i></span>
+                            <button type="button" class="menu-spacing-link" data-menu-spacing-link data-menu-spacing-link-label="{{ $label }} link mode"
+                                aria-label="{{ $label }} link mode, Link all sides" aria-haspopup="menu" aria-expanded="false" aria-controls="menuSpacingLink-{{ $key }}">
+                                @foreach ($spacingLinkModes as $mode => $option)
+                                    <span data-menu-spacing-link-icon="{{ $mode }}" aria-hidden="true" @if ($mode !== 'all') hidden @endif><i class="fas fa-{{ $option[0] }}"></i></span>
+                                @endforeach
+                                <span class="menu-spacing-link-chevron" aria-hidden="true"></span>
                             </button>
+                        </div>
+                        <p class="menu-spacing-link-status menu-muted" data-menu-spacing-link-status aria-live="polite" aria-atomic="true">All sides linked</p>
+                        <div id="menuSpacingLink-{{ $key }}" class="menu-spacing-link-menu" data-menu-spacing-link-menu role="menu" aria-label="{{ $label }} link options" popover="manual" hidden>
+                            @foreach ($spacingLinkModes as $mode => [$icon, $name, $status])
+                                <button type="button" role="menuitemradio" aria-checked="{{ $mode === 'all' ? 'true' : 'false' }}" aria-label="{{ $name }}"
+                                    data-menu-spacing-link-option="{{ $mode }}" data-menu-spacing-link-message="{{ $status }}"
+                                    @if ($mode === 'pairs') aria-describedby="menuSpacingPairs-{{ $key }}" @endif>
+                                    <i class="fas fa-{{ $icon }}" aria-hidden="true"></i>
+                                    <span>
+                                        {{ $name }}
+                                        @if ($mode === 'pairs')
+                                            <span id="menuSpacingPairs-{{ $key }}" class="menu-spacing-pair-note menu-muted">Two independent pairs</span>
+                                        @endif
+                                    </span>
+                                    <span class="menu-spacing-link-check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </button>
+                            @endforeach
                         </div>
                         @if ($key === 'panel_margin')
                             <p class="menu-muted mb-0 mt-2">Top adds to Margin to menu. Bottom adds space in the collapsed navigation.</p>

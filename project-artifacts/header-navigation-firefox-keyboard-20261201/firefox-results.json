@@ -1,0 +1,110 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1280,
+    599
+  ],
+  "checks": [
+    {
+      "name": "Dropdown Spacing spinner with native keyboard focus",
+      "passed": false,
+      "error": "Command failed: pwsh.exe -NoProfile -NonInteractive -File D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\header-navigation-firefox-keyboard-20261201\\windows-input.ps1 -Action Key -Key 9\nException: D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\header-navigation-firefox-keyboard-20261201\\windows-input.ps1:78\r\nLine |\r\n  78 |  .  $target) { throw 'Isolated Firefox window is not in the foreground.' .\r\n     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | Isolated Firefox window is not in the foreground.\r\n",
+      "stack": "Error: Command failed: pwsh.exe -NoProfile -NonInteractive -File D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\header-navigation-firefox-keyboard-20261201\\windows-input.ps1 -Action Key -Key 9\nException: D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\header-navigation-firefox-keyboard-20261201\\windows-input.ps1:78\r\nLine |\r\n  78 |  .  $target) { throw 'Isolated Firefox window is not in the foreground.' .\r\n     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | Isolated Firefox window is not in the foreground.\r\n\n    at genericNodeError (node:internal/errors:986:15)\n    at wrappedFn (node:internal/errors:540:14)\n    at checkExecSyncError (node:child_process:942:11)\n    at execFileSync (node:child_process:978:15)\n    at nativeInput (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-keyboard-20261201/verify-keyboard.mjs:162:23)\n    at pressNative (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-keyboard-20261201/verify-keyboard.mjs:185:28)\n    at verifySpinner (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-keyboard-20261201/verify-keyboard.mjs:244:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-keyboard-20261201/verify-keyboard.mjs:282:58)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-firefox-keyboard-20261201/verify-keyboard.mjs:292:5"
+    }
+  ],
+  "requestStatuses": [],
+  "restoration": {
+    "beforeSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8",
+    "afterSha256": "17b30e873cfdfb1ff9fc88aae969df6e6e0183936033427abd6acd750e0179b8"
+  },
+  "activation": {
+    "action": "Activate",
+    "foreground": 3673914,
+    "dpi": 144
+  },
+  "clickedPoint": {
+    "x": 224,
+    "y": 939,
+    "viewport": [
+      1280,
+      599
+    ],
+    "dpr": 1.5
+  },
+  "focusAfterClick": {
+    "documentFocus": true,
+    "active": "SUMMARY",
+    "visibility": "visible",
+    "focusCount": 1
+  },
+  "lastSpinnerState": {
+    "value": "8",
+    "active": "headerPreviewPage",
+    "appearance": "textfield",
+    "focus": false,
+    "focusVisible": false,
+    "hover": false,
+    "documentFocus": true,
+    "rect": {
+      "x": 16,
+      "y": 305,
+      "width": 268,
+      "height": 93
+    },
+    "row": [
+      {
+        "x": 16,
+        "y": 345.75,
+        "width": 58.83332824707031,
+        "height": 32,
+        "top": 345.75,
+        "right": 74.83332824707031,
+        "bottom": 377.75,
+        "left": 16
+      },
+      {
+        "x": 74.83332824707031,
+        "y": 345.75,
+        "width": 58.833343505859375,
+        "height": 32,
+        "top": 345.75,
+        "right": 133.6666717529297,
+        "bottom": 377.75,
+        "left": 74.83332824707031
+      },
+      {
+        "x": 133.6666717529297,
+        "y": 345.75,
+        "width": 58.83332824707031,
+        "height": 32,
+        "top": 345.75,
+        "right": 192.5,
+        "bottom": 377.75,
+        "left": 133.6666717529297
+      },
+      {
+        "x": 192.5,
+        "y": 345.75,
+        "width": 58.83332824707031,
+        "height": 32,
+        "top": 345.75,
+        "right": 251.3333282470703,
+        "bottom": 377.75,
+        "left": 192.5
+      },
+      {
+        "x": 251.3333282470703,
+        "y": 345.75,
+        "width": 32,
+        "height": 32,
+        "top": 345.75,
+        "right": 283.3333282470703,
+        "bottom": 377.75,
+        "left": 251.3333282470703
+      }
+    ]
+  }
+}

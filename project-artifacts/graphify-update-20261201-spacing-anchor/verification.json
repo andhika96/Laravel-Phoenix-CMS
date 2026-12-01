@@ -1,0 +1,63 @@
+{
+  "root": "D:\\Laragon\\www\\laravel-13-phoenix",
+  "mode": "incremental-local-AST",
+  "changed_code_files": 1,
+  "pruned_sources": [],
+  "ast_corpus_files": 1714,
+  "metadata_files": 81,
+  "changed_metadata_files": 0,
+  "before_nodes": 21897,
+  "before_edges": 39284,
+  "nodes": 21897,
+  "edges": 39284,
+  "communities": 1556,
+  "unchanged_nodes_preserved": 21638,
+  "literal_scope_checks": 11,
+  "unaffected_edges_preserved": 39212,
+  "restored_literal_sources": [
+    "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+    "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+    "resources/views/themes/partials/frontend_menu_dropdown.blade.php"
+  ],
+  "dropdown_spacing_scope_checks": {
+    "ast_symbols": 6,
+    "extracted_calls": 4,
+    "layout_references": 3,
+    "source_modes": 5,
+    "source_literals": 6,
+    "anchor_literals": 6
+  },
+  "header_navigation_references_verified": 13,
+  "spinner_focus_calls_verified": 2,
+  "commit": "7b6e09c44b33f015e0f1b05115d33745196a59fb",
+  "slider_inline_symbols": [
+    "handleWheel()",
+    "pixelWheelStep()",
+    "playWheelSteps()"
+  ],
+  "vue_options_members": 0,
+  "pagebuilder_v24_sources": 368,
+  "hero_slider_sources": [
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/Settings.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/definition.js",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/frontend.blade.php",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/module.json",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/runtime.js",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/styles.css"
+  ],
+  "import_stubs_skipped": 0,
+  "false_self_calls_removed": 0,
+  "duplicate_ids": 0,
+  "duplicate_edges": 0,
+  "dangling_edges": 0,
+  "source_hash_mismatch": 0,
+  "unaffected_nodes_lost": 0,
+  "source_and_staged_git_status_unchanged": true,
+  "confidence": {
+    "EXTRACTED": 37922,
+    "INFERRED": 1362
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261201-spacing-anchor\\backup_20261201_123835\\graphify-out",
+  "graph_sha256": "2fcd61a4389b18cb1d4f3599bd6cd4a173a9866454c4b20e7f295d5eceb604bb"
+}

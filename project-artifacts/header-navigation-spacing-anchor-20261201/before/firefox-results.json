@@ -1,0 +1,24 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "Popover stays eight pixels from all five link buttons in both directions",
+      "passed": false,
+      "error": "panel_padding above popover gap to the link button was 47.98px",
+      "stack": "AssertionError [ERR_ASSERTION]: panel_padding above popover gap to the link button was 47.98px\n    at verifyButtonPlacement (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-anchor-20261201/verify-firefox.mjs:536:20)\n    at async check (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-anchor-20261201/verify-firefox.mjs:571:58)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-anchor-20261201/verify-firefox.mjs:592:5"
+    }
+  ],
+  "requestStatuses": [],
+  "restoration": {
+    "beforeSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "afterSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba"
+  },
+  "assetSha256": "f9bbe5cfee67f799e15ee66ee568e8b9eaeccfb93f38a87b2235ed82ab5e338b"
+}

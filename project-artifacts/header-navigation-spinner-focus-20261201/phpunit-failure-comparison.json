@@ -1,0 +1,124 @@
+{
+  "totalTests": 883,
+  "errors": 24,
+  "failures": 5,
+  "sameTestNames": true,
+  "cases": [
+    {
+      "test": "Tests\\Feature\\Article\\ArticleMinimalReadingListFilterTest::test_category_mode_select_and_button_list_are_mutually_exclusive",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Journal and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\archive\\minimal-reading-list.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleMinimalReadingListHeaderRenderTest::test_enabled_header_content_renders_above_the_search_toolbar",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Journal and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\archive\\minimal-reading-list.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleMinimalReadingListHeaderRenderTest::test_search_model_gap_icon_and_color_overrides_reach_the_archive_header",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Journal and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\archive\\minimal-reading-list.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleMinimalReadingListRenderTest::test_sidebar_options_control_panels_without_removing_the_archive_pagination",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Journal and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\archive\\minimal-reading-list.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleTemplateRenderTest::test_mosaic_classic_renders_a_placeholder_when_an_article_has_no_thumbnail",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Journal and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\archive\\mosaic-classic.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleTemplateRenderTest::test_every_archive_renderer_places_stable_vue_slots_inside_the_shell_before_server_pagination",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Journal and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\archive\\minimal-reading-list.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleTemplateRenderTest::test_public_pagination_uses_the_cms_visual_contract_with_result_context",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Article pagination and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\partials\\pagination.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleTemplateRenderTest::test_pagination_model_visual_overrides_and_fontawesome_arrows_reach_ssr_markup",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Article pagination and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\partials\\pagination.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleTemplateRenderTest::test_editorial_journal_renders_template_specific_card_and_read_more_options",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Stories and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\archive\\editorial-journal.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleTemplateRenderTest::test_editorial_journal_keeps_existing_featured_link_when_optional_read_more_is_disabled",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Stories and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\archive\\editorial-journal.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\Article\\ArticleTemplateRenderTest::test_every_archive_and_detail_renderer_receives_normalized_structured_template_styles",
+      "reason": "Illuminate\\View\\ViewException: SQLSTATE[HY000]: General error: 1 no such table: language (Connection: sqlite, Database: :memory:, SQL: select * from \"language\" where \"lang_from\" = Journal and \"lang\" = english limit 1) (View: D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\article\\templates\\archive\\minimal-reading-list.blade.php)"
+    },
+    {
+      "test": "Tests\\Feature\\HeaderNavigationSettingsTest::test_admin_controller_renders_and_persists_header_navigation_settings",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\HeaderNavigationSettingsTest::test_preview_data_uses_the_frontend_menu_builder_dropdown_contract",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\SiteLogoSettingsTest::test_admin_can_upload_resize_and_remove_the_site_logo",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\SiteLogoSettingsTest::test_logo_percent_width_cannot_exceed_one_hundred",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\SiteTypographyPreviewSettingsTest::test_site_config_uses_existing_vue_select_with_live_typography_preview",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\SiteTypographyPreviewSettingsTest::test_administrator_can_save_decimal_font_size_with_em_unit",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\SiteTypographyPreviewSettingsTest::test_font_size_unit_and_range_are_validated",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\SiteTypographyPreviewSettingsTest::test_saved_typography_is_rendered_by_every_manageable_arunika_cms_theme",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\ThemeManagerTest::test_administrator_can_open_theme_manager_from_awesome_admin",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\ThemeManagerTest::test_theme_manager_lists_the_active_arunika_themes_in_the_approved_order",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\ThemeManagerTest::test_prism_is_the_default_cms_theme_after_mosaic_cleanup",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: theme_settings (Connection: sqlite, Database: :memory:, SQL: select exists(select * from \"theme_settings\" where (\"id\" = 1 and \"theme_code\" = arunika_prism and \"theme_name\" = Arunika Prism)) as \"exists\")"
+    },
+    {
+      "test": "Tests\\Feature\\ThemeManagerTest::test_administrator_can_activate_an_installed_arunika_theme",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\ThemeManagerTest::test_theme_manager_rejects_non_arunika_theme_codes",
+      "reason": "Illuminate\\Database\\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from \"roles\" where \"name\" = Super Admin and \"guard_name\" = web limit 1)"
+    },
+    {
+      "test": "Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response",
+      "reason": "Expected response status code [200] but received 500."
+    },
+    {
+      "test": "Tests\\Feature\\PageBuilderElementorV23ShellTest::test_v23_create_shell_loads_only_the_v23_editor_context_and_runtime",
+      "reason": "Expected response status code [200] but received 302."
+    },
+    {
+      "test": "Tests\\Feature\\PageBuilderElementorV24CustomJavaScriptTest::test_store_and_update_persist_custom_javascript_and_mode",
+      "reason": "Failed asserting that null is identical to 'document.documentElement.dataset.ready = '1';'."
+    },
+    {
+      "test": "Tests\\Feature\\PageBuilderElementorV24CustomJavaScriptTest::test_published_custom_javascript_is_emitted_only_for_a_published_public_page",
+      "reason": "Failed asserting that '<!DOCTYPE html>\\n"
+    },
+    {
+      "test": "Tests\\Feature\\PageBuilderElementorV24CustomJavaScriptTest::test_custom_javascript_update_keeps_the_existing_owner_boundary",
+      "reason": "Failed asserting that null is identical to ''."
+    }
+  ]
+}
