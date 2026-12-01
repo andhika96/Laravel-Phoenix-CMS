@@ -1,0 +1,203 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "Legacy settings default to Link all sides",
+      "passed": true,
+      "detail": {
+        "mode": "all",
+        "checked": "all",
+        "status": "All sides linked",
+        "unit": "px",
+        "values": {
+          "top": "10",
+          "right": "",
+          "bottom": "10",
+          "left": ""
+        }
+      }
+    },
+    {
+      "name": "Mode-only change saves without changing spacing and survives reload",
+      "passed": true,
+      "detail": {
+        "saved": {
+          "status": "Saved to database",
+          "httpStatus": 200,
+          "modes": {
+            "panel_padding": "pairs"
+          },
+          "spacing": {
+            "item_padding": {
+              "top": 10,
+              "bottom": 10
+            },
+            "panel_padding": {
+              "top": 10,
+              "bottom": 10
+            }
+          }
+        },
+        "reloaded": {
+          "mode": "pairs",
+          "checked": "pairs",
+          "status": "Top & Bottom and Right & Left linked separately",
+          "unit": "px",
+          "values": {
+            "top": "10",
+            "right": "",
+            "bottom": "10",
+            "left": ""
+          }
+        }
+      }
+    },
+    {
+      "name": "Both pairs propagate separately while other groups have their own modes",
+      "passed": true,
+      "detail": {
+        "afterTop": {
+          "top": "16",
+          "right": "",
+          "bottom": "16",
+          "left": ""
+        },
+        "afterRight": {
+          "top": "16",
+          "right": "24",
+          "bottom": "16",
+          "left": "24"
+        }
+      }
+    },
+    {
+      "name": "Real Save and reload restore the modes of all five groups and both values",
+      "passed": true,
+      "detail": {
+        "saved": {
+          "status": "Saved to database",
+          "httpStatus": 200,
+          "modes": {
+            "item_margin": "none",
+            "item_padding": "horizontal",
+            "panel_margin": "vertical",
+            "panel_padding": "pairs",
+            "divider_margin": "pairs"
+          },
+          "spacing": {
+            "item_padding": {
+              "top": 10,
+              "bottom": 10
+            },
+            "panel_padding": {
+              "top": 16,
+              "left": 24,
+              "right": 24,
+              "bottom": 16
+            }
+          }
+        },
+        "groups": {
+          "panel_padding": {
+            "mode": "pairs",
+            "checked": "pairs",
+            "status": "Top & Bottom and Right & Left linked separately",
+            "unit": "px",
+            "values": {
+              "top": "16",
+              "right": "24",
+              "bottom": "16",
+              "left": "24"
+            }
+          },
+          "panel_margin": {
+            "mode": "vertical",
+            "checked": "vertical",
+            "status": "Top & Bottom linked",
+            "unit": "px",
+            "values": {
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": ""
+            }
+          },
+          "item_padding": {
+            "mode": "horizontal",
+            "checked": "horizontal",
+            "status": "Right & Left linked",
+            "unit": "px",
+            "values": {
+              "top": "10",
+              "right": "",
+              "bottom": "10",
+              "left": ""
+            }
+          },
+          "item_margin": {
+            "mode": "none",
+            "checked": "none",
+            "status": "All sides independent",
+            "unit": "px",
+            "values": {
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": ""
+            }
+          },
+          "divider_margin": {
+            "mode": "pairs",
+            "checked": "pairs",
+            "status": "Top & Bottom and Right & Left linked separately",
+            "unit": "px",
+            "values": {
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": ""
+            }
+          }
+        },
+        "screenshot": "link-modes-after-reload.png"
+      }
+    },
+    {
+      "name": "Keyboard changes still affect only the corresponding pair after reload",
+      "passed": true,
+      "detail": [
+        {
+          "top": "17",
+          "right": "24",
+          "bottom": "17",
+          "left": "24"
+        },
+        {
+          "top": "17",
+          "right": "25",
+          "bottom": "17",
+          "left": "25"
+        }
+      ]
+    }
+  ],
+  "requestStatuses": [
+    200,
+    200
+  ],
+  "restoration": {
+    "beforeSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "result": "Original rows and menu fingerprint verified.",
+    "afterSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "verified": true
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\backups\\header-navigation-menu-live-spacing-mode-0Met5o\\original-settings.json",
+  "assetSha256": "945e38fcf4277a60d5f0f6df11219a96067d072d2011c8dda33b6b2ffe064aac"
+}

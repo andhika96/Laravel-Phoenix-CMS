@@ -1070,6 +1070,7 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 			$configJson = $request->input('config_json', []);
 			$existingConfig = Parent_Menu_FE_Dropdown_Config::where('menu_page', $menuPage)
 				->where('parent_code', $parentCode)
+				->lockForUpdate()
 				->first();
 			$existingSettings = $this->formatDropdownConfig($existingConfig);
 			$legacyConfig = is_string($configJson) ? json_decode($configJson, true) : $configJson;
@@ -1085,6 +1086,9 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 				'mega_layout' => $request->input('mega_layout', 'columns'),
 				'config_json' => $configJson
 			]);
+			// The legacy form does not edit link modes and may send an older copy.
+			unset($normalized['config_json']['bootstrap']['spacing_link_modes']);
+			$normalized['config_json']['bootstrap'] += array_intersect_key($existingSettings['config_json']['bootstrap'], ['spacing_link_modes' => true]);
 			$normalized = $this->storeDropdownToggleIcon($request, $normalized, $existingSettings);
 
 			Parent_Menu_FE_Dropdown_Config::updateOrCreate(

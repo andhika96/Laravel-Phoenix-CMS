@@ -1,0 +1,138 @@
+{
+  "graph_calls": [
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 481,
+      "text": "const dropdownChanges = changes(false);",
+      "caller": "saveForm()",
+      "target_source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "callee": "changes()",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 872,
+      "text": "setCatalog(items, parent.value);",
+      "caller": "acceptSaved()",
+      "target_source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "callee": "setCatalog()",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "app/Support/HeaderNavigationDropdownChanges.php",
+      "line": 81,
+      "text": "$config = $this->normalize($change, $current);",
+      "caller": ".persist()",
+      "target_source": "app/Support/HeaderNavigationDropdownChanges.php",
+      "callee": ".normalize()",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "app/Support/HeaderNavigationDropdownChanges.php",
+      "line": 141,
+      "text": "$config = FrontendMenuDropdownConfigNormalizer::normalize($change);",
+      "caller": ".normalize()",
+      "target_source": "app/Support/FrontendMenuDropdownConfigNormalizer.php",
+      "callee": ".normalize()",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Header_Navigation_Controller.php",
+      "line": 59,
+      "text": "'data' => $this->dropdownItems()",
+      "caller": ".previewData()",
+      "target_source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Header_Navigation_Controller.php",
+      "callee": ".dropdownItems()",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Header_Navigation_Controller.php",
+      "line": 91,
+      "text": "}, FrontendMenuBuilder::items());",
+      "caller": ".dropdownItems()",
+      "target_source": "app/Support/FrontendMenuBuilder.php",
+      "callee": ".items()",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "app/Support/FrontendMenuBuilder.php",
+      "line": 25,
+      "text": "$dropdownConfig = isset($configs[$parentCode]) ? FrontendMenuDropdownConfigNormalizer::normalize(",
+      "caller": ".items()",
+      "target_source": "app/Support/FrontendMenuDropdownConfigNormalizer.php",
+      "callee": ".normalize()",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Menu_FE_Controller.php",
+      "line": 1083,
+      "text": "$normalized = FrontendMenuDropdownConfigNormalizer::normalize(",
+      "caller": ".update_parentmenu_dropdown()",
+      "target_source": "app/Support/FrontendMenuDropdownConfigNormalizer.php",
+      "callee": ".normalize()",
+      "confidence": "EXTRACTED"
+    }
+  ],
+  "source_evidence": [
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 309,
+      "text": "config.bootstrap.spacing_link_modes = Object.fromEntries(spacingGroups.map(({ key }) => [key, modes?.[key] ?? 'all']));"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 561,
+      "text": "record.draft.config_json.bootstrap.spacing_link_modes[key] = mode;"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation.js",
+      "line": 1258,
+      "text": "const form = menu?.saveForm(savedPayload);"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation.js",
+      "line": 1274,
+      "text": "if (form) menu.acceptSaved(json.data?.dropdown_items);"
+    },
+    {
+      "source": "app/Http/Requests/Awesome_Admin/HeaderNavigationRequest.php",
+      "line": 90,
+      "text": "'dropdown_changes.*.config_json.bootstrap.spacing_link_modes' => 'sometimes|array:'.$spacingGroups,"
+    },
+    {
+      "source": "app/Http/Requests/Awesome_Admin/HeaderNavigationRequest.php",
+      "line": 91,
+      "text": "'dropdown_changes.*.config_json.bootstrap.spacing_link_modes.*' => ['required', 'string', Rule::in(FrontendMenuDropdownConfigNormalizer::SPACING_LINK_MODES)],"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Header_Navigation_Controller.php",
+      "line": 124,
+      "text": "$dropdowns->persist($request->validated('dropdown_changes', []), $request->file('dropdown_icons', []));"
+    },
+    {
+      "source": "app/Support/FrontendMenuDropdownConfigNormalizer.php",
+      "line": 142,
+      "text": "if ($linkMode !== 'all' && in_array($linkMode, self::SPACING_LINK_MODES, true))"
+    },
+    {
+      "source": "app/Support/FrontendMenuDropdownConfigNormalizer.php",
+      "line": 144,
+      "text": "$normalized['config_json']['bootstrap']['spacing_link_modes'][$group] = $linkMode;"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Menu_FE_Controller.php",
+      "line": 1091,
+      "text": "$normalized['config_json']['bootstrap'] += array_intersect_key($existingSettings['config_json']['bootstrap'], ['spacing_link_modes' => true]);"
+    },
+    {
+      "source": "tests/Feature/HeaderNavigationDropdownIntegrationTest.php",
+      "line": 295,
+      "text": "$this->assertSame($modes, $catalog['dropdown_config']['config_json']['bootstrap']['spacing_link_modes']);"
+    }
+  ],
+  "test_symbol": {
+    "source": "tests/Feature/HeaderNavigationDropdownIntegrationTest.php",
+    "line": 276,
+    "text": "public function test_spacing_link_modes_persist_independently_of_spacing_values(): void"
+  }
+}

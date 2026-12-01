@@ -23,6 +23,8 @@ class FrontendMenuDropdownConfigNormalizer
 
 	public const SPACING_SIDES = ['top', 'right', 'bottom', 'left'];
 
+	public const SPACING_LINK_MODES = ['all', 'vertical', 'horizontal', 'pairs', 'none'];
+
 	protected static array $dropdownTypes = ['none', 'bootstrap', 'mega'];
 
 	protected static array $megaLayouts = ['columns', 'cards', 'featured', 'category_grid'];
@@ -136,6 +138,12 @@ class FrontendMenuDropdownConfigNormalizer
 
 		foreach (self::BOOTSTRAP_SPACING as $group => $max)
 		{
+			$linkMode = $configJson['bootstrap']['spacing_link_modes'][$group] ?? null;
+			if ($linkMode !== 'all' && in_array($linkMode, self::SPACING_LINK_MODES, true))
+			{
+				$normalized['config_json']['bootstrap']['spacing_link_modes'][$group] = $linkMode;
+			}
+
 			$box = $configJson['bootstrap']['spacing'][$group] ?? [];
 			$spacing = [];
 			foreach (self::SPACING_SIDES as $side)

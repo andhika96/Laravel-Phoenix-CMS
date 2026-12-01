@@ -1,0 +1,40 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[41;37mF[0m[41;37mF[0m                                                                  2 / 2 (100%)
+
+Time: 00:00.591, Memory: 86.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\HeaderNavigationDropdownIntegrationTest::test_legacy_dropdown_update_keeps_the_model_and_spacing_when_omitted
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    'item_padding' => 'pairs',
+-]
++Array &0 []
+
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationDropdownIntegrationTest.php:273
+
+2) Tests\Feature\HeaderNavigationDropdownIntegrationTest::test_spacing_link_modes_persist_independently_of_spacing_values
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    'panel_padding' => 'vertical',
+-    'panel_margin' => 'horizontal',
+-    'item_padding' => 'pairs',
+-    'item_margin' => 'none',
+-]
++Array &0 []
+
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationDropdownIntegrationTest.php:291
+
+[37;41mFAILURES![0m
+[37;41mTests: 2[0m[37;41m, Assertions: 10[0m[37;41m, Failures: 2[0m[37;41m.[0m

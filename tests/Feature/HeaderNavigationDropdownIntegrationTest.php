@@ -250,6 +250,7 @@ class HeaderNavigationDropdownIntegrationTest extends TestCase
         $change['dropdown_type'] = 'bootstrap';
         $change['config_json']['bootstrap']['model'] = 'rounded';
         $change['config_json']['bootstrap']['spacing'] = ['item_padding' => ['top' => 0, 'bottom' => 8]];
+        $change['config_json']['bootstrap']['spacing_link_modes'] = ['item_padding' => 'pairs'];
         $this->assertSame(200, $this->save($this->payload([$change]))->getStatusCode());
 
         $legacy = new Awesome_Admin_Menu_FE_Controller(new class extends Account {
@@ -261,7 +262,7 @@ class HeaderNavigationDropdownIntegrationTest extends TestCase
         $response = $legacy->update_parentmenu_dropdown(Request::create(
             '/awesome_admin/menu/fe/update_parentmenu/dropdown',
             'POST',
-            ['parent_code' => 'about', 'dropdown_type' => 'bootstrap', 'config_json' => '{"bootstrap":{"width":280}}'],
+            ['parent_code' => 'about', 'dropdown_type' => 'bootstrap', 'config_json' => '{"bootstrap":{"width":280,"spacing_link_modes":{"item_padding":"vertical"}}}'],
         ));
 
         $this->assertSame(200, $response->getStatusCode());
@@ -269,6 +270,43 @@ class HeaderNavigationDropdownIntegrationTest extends TestCase
         $this->assertSame('rounded', $config['bootstrap']['model']);
         $this->assertSame(280, $config['bootstrap']['width']);
         $this->assertSame($change['config_json']['bootstrap']['spacing'], $config['bootstrap']['spacing']);
+        $this->assertSame(['item_padding' => 'pairs'], $config['bootstrap']['spacing_link_modes'] ?? []);
+    }
+
+    public function test_spacing_link_modes_persist_independently_of_spacing_values(): void
+    {
+        $change = $this->dropdown('about', '');
+        $change['dropdown_type'] = 'bootstrap';
+        $spacing = ['item_padding' => ['top' => 16, 'right' => 24, 'bottom' => 16, 'left' => 24]];
+        $modes = ['panel_padding' => 'vertical', 'panel_margin' => 'horizontal', 'item_padding' => 'pairs', 'item_margin' => 'none'];
+        $change['config_json']['bootstrap'] = [
+            'model' => 'divided',
+            'spacing' => $spacing,
+            'spacing_link_modes' => $modes + ['divider_margin' => 'all'],
+        ];
+
+        $saved = $this->save($this->payload([$change]));
+        $this->assertSame(200, $saved->getStatusCode());
+        $stored = Parent_Menu_FE_Dropdown_Config::where('parent_code', 'about')->firstOrFail();
+        $this->assertSame($modes, $stored->config_json['bootstrap']['spacing_link_modes'] ?? []);
+        $this->assertSame($spacing, $stored->config_json['bootstrap']['spacing']);
+
+        $catalog = $this->controller->previewData()->getData(true)['data'][0];
+        $this->assertSame($modes, $catalog['dropdown_config']['config_json']['bootstrap']['spacing_link_modes']);
+        $change['version'] = $catalog['dropdown_version'];
+        $change['config_json'] = ['bootstrap' => ['spacing_link_modes' => ['item_padding' => 'all']]];
+        $updated = $this->save($this->payload([$change]));
+        $this->assertSame(200, $updated->getStatusCode());
+        unset($modes['item_padding']);
+        $this->assertSame($modes, $stored->fresh()->config_json['bootstrap']['spacing_link_modes']);
+        $this->assertSame($spacing, $stored->fresh()->config_json['bootstrap']['spacing']);
+
+        $change['version'] = $updated->getData(true)['data']['dropdown_items'][0]['dropdown_version'];
+        foreach ([['item_padding' => 'invalid'], ['unknown' => 'pairs']] as $invalidModes) {
+            $change['config_json']['bootstrap']['spacing_link_modes'] = $invalidModes;
+            $this->assertSame(422, $this->save($this->payload([$change]))->getStatusCode());
+        }
+        $this->assertSame($modes, $stored->fresh()->config_json['bootstrap']['spacing_link_modes']);
     }
 
     public function test_multipart_save_keeps_normalized_versions_and_replaces_icons_after_commit(): void

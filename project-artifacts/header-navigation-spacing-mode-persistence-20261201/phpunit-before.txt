@@ -1,0 +1,47 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[31;1mE[0m[31;1mE[0m                                                                  2 / 2 (100%)
+
+Time: 00:00.223, Memory: 70.00 MB
+
+There were 2 errors:
+
+1) Tests\Feature\HeaderNavigationDropdownIntegrationTest::test_legacy_dropdown_update_keeps_the_model_and_spacing_when_omitted
+Exception: The D:\Laragon\www\laravel-13-phoenix\D:\Laragon\www\laravel-13-phoenix\project-artifacts\header-navigation-spacing-mode-persistence-20261201 directory must be present and writable.
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:179
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:132
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:108
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:90
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:79
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\RegisterFacades.php:26
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:350
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:507
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:101
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:75
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationDropdownIntegrationTest.php:30
+
+2) Tests\Feature\HeaderNavigationDropdownIntegrationTest::test_spacing_link_modes_persist_independently_of_spacing_values
+Exception: The D:\Laragon\www\laravel-13-phoenix\D:\Laragon\www\laravel-13-phoenix\project-artifacts\header-navigation-spacing-mode-persistence-20261201 directory must be present and writable.
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:179
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:132
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:108
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:90
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\PackageManifest.php:79
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\RegisterFacades.php:26
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:350
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:507
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:59
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:85
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:101
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:75
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\HeaderNavigationDropdownIntegrationTest.php:30
+
+[37;41mERRORS![0m
+[37;41mTests: 2[0m[37;41m, Assertions: 0[0m[37;41m, Errors: 2[0m[37;41m.[0m

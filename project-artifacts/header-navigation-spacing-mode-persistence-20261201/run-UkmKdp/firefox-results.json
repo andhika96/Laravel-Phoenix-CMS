@@ -1,0 +1,42 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "Legacy settings default to Link all sides",
+      "passed": true,
+      "detail": {
+        "mode": "all",
+        "checked": "all",
+        "status": "All sides linked",
+        "unit": "px",
+        "values": {
+          "top": "10",
+          "right": "",
+          "bottom": "10",
+          "left": ""
+        }
+      }
+    },
+    {
+      "name": "Mode-only change saves without changing spacing and survives reload",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'values')"
+    }
+  ],
+  "requestStatuses": [],
+  "restoration": {
+    "beforeSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "afterSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "verified": true
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\backups\\header-navigation-menu-live-spacing-mode-AvGrW7\\original-settings.json",
+  "assetSha256": "945e38fcf4277a60d5f0f6df11219a96067d072d2011c8dda33b6b2ffe064aac",
+  "failure": "TypeError: Cannot read properties of undefined (reading 'values')\n    at file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-mode-persistence-20261201/verify-firefox.mjs:353:73\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-mode-persistence-20261201/verify-firefox.mjs:314:58)\n    at async file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-mode-persistence-20261201/verify-firefox.mjs:348:5"
+}

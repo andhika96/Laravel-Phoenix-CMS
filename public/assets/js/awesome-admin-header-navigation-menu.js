@@ -116,7 +116,7 @@
             : 'Choose an icon';
     }
 
-    const spacingLinkMode = (record, key) => record.spacingLinkModes.get(key) ?? 'all';
+    const spacingLinkMode = (record, key) => record.draft.config_json.bootstrap.spacing_link_modes[key];
     const linkedSpacingGroup = (mode, side) => spacingLinkGroups[mode].find(group => group.includes(side));
 
     function syncSpacingLink(record, { group, key, link, linkStatus, linkOptions, linkIcons, sides }) {
@@ -305,10 +305,11 @@
             const config = draft.config_json;
             config.units = { ...config.units };
             config.bootstrap.spacing = { ...config.bootstrap.spacing };
+            const modes = config.bootstrap.spacing_link_modes;
+            config.bootstrap.spacing_link_modes = Object.fromEntries(spacingGroups.map(({ key }) => [key, modes?.[key] ?? 'all']));
             for (const key of ['toggle_icon_path', 'toggle_icon_url', 'toggle_icon_html']) delete config.dropdown[key];
             records.set(item.parent_code, {
                 item, draft, saved: JSON.stringify(draft), iconRequest: 0,
-                spacingLinkModes: new Map(),
             });
         }
         parent.replaceChildren(...items.map(item => new Option(item.parent_name, item.parent_code)));
@@ -555,8 +556,12 @@
             const option = event.target.closest('[data-menu-spacing-link-option]');
             const record = selected();
             if (!option || !record) return;
-            record.spacingLinkModes.set(key, option.dataset.menuSpacingLinkOption);
-            syncSpacingLink(record, spacing);
+            const mode = option.dataset.menuSpacingLinkOption;
+            if (mode !== spacingLinkMode(record, key)) {
+                record.draft.config_json.bootstrap.spacing_link_modes[key] = mode;
+                syncSpacingLink(record, spacing);
+                root.dispatchEvent(new Event('header-navigation:change'));
+            }
             closeSpacingLinkMenu(true);
         });
         group.addEventListener('focusout', event => {

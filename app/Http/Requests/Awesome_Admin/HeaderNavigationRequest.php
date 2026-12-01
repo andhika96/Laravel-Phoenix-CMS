@@ -54,6 +54,7 @@ class HeaderNavigationRequest extends FormRequest
 				$fail(__('Use a HEX, RGB or HSL color, or select the matching color.'));
 			}
 		}];
+		$spacingGroups = implode(',', array_keys(FrontendMenuDropdownConfigNormalizer::BOOTSTRAP_SPACING));
 
 		$rules = [
 			'is_active' => 'required|boolean',
@@ -85,7 +86,9 @@ class HeaderNavigationRequest extends FormRequest
 			'dropdown_changes.*.config_json.bootstrap.model' => ['sometimes', 'string', Rule::in(array_keys(FrontendMenuDropdownConfigNormalizer::BOOTSTRAP_MODELS))],
 			'dropdown_changes.*.config_json.bootstrap.width' => 'sometimes|numeric',
 			'dropdown_changes.*.config_json.bootstrap.align' => 'sometimes|in:start,center,end',
-			'dropdown_changes.*.config_json.bootstrap.spacing' => 'sometimes|array:'.implode(',', array_keys(FrontendMenuDropdownConfigNormalizer::BOOTSTRAP_SPACING)),
+			'dropdown_changes.*.config_json.bootstrap.spacing' => 'sometimes|array:'.$spacingGroups,
+			'dropdown_changes.*.config_json.bootstrap.spacing_link_modes' => 'sometimes|array:'.$spacingGroups,
+			'dropdown_changes.*.config_json.bootstrap.spacing_link_modes.*' => ['required', 'string', Rule::in(FrontendMenuDropdownConfigNormalizer::SPACING_LINK_MODES)],
 			'dropdown_changes.*.config_json.mega' => 'sometimes|array',
 			'dropdown_changes.*.config_json.mega.columns' => 'sometimes|integer',
 			'dropdown_changes.*.config_json.mega.max_items' => 'sometimes|integer',

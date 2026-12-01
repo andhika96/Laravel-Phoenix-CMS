@@ -1,0 +1,108 @@
+{
+  "count": 17,
+  "verified": [
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Menu_FE_Controller.php",
+      "target": "resources/views/awesome_admin/menu/frontend/awesome_admin_menu_fe.blade.php",
+      "line": 49,
+      "relation": "references"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Menu_FE_Controller.php",
+      "target": "resources/views/awesome_admin/menu/frontend/awesome_admin_menu_submenu_fe.blade.php",
+      "line": 144,
+      "relation": "references"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Menu_FE_Controller.php",
+      "target": "resources/views/awesome_admin/menu/frontend/awesome_admin_menu_submenu_detail_fe.blade.php",
+      "line": 158,
+      "relation": "references"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Menu_FE_Controller.php",
+      "target": "resources/views/awesome_admin/menu/frontend/awesome_admin_parent_menu_fe.blade.php",
+      "line": 179,
+      "relation": "references"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Menu_FE_Controller.php",
+      "target": "resources/views/awesome_admin/menu/frontend/awesome_admin_category_menu_fe.blade.php",
+      "line": 184,
+      "relation": "references"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "target": "public/assets/css/header-navigation/awesome-admin-header-navigation.css",
+      "line": 9,
+      "relation": "references_stylesheet"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "target": "public/assets/css/header-navigation/awesome-admin-header-navigation-fullscreen.css",
+      "line": 10,
+      "relation": "references_stylesheet"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "target": "public/assets/css/header-navigation/awesome-admin-header-navigation-menu.css",
+      "line": 11,
+      "relation": "references_stylesheet"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "target": "routes/breadcrumbs.php",
+      "line": 16,
+      "relation": "references"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "target": "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+      "line": 57,
+      "relation": "includes"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "target": "public/assets/js/awesome-admin-header-navigation.js",
+      "line": 828,
+      "relation": "references"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "target": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 829,
+      "relation": "references"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php",
+      "target": "public/assets/js/awesome-admin-header-navigation-fullscreen.js",
+      "line": 830,
+      "relation": "references"
+    },
+    {
+      "source": "resources/views/awesome_admin/header_navigation/header_navigation_menu.blade.php",
+      "target": "public/assets/js/vue3/workflow/workflow-icons.js",
+      "line": 332,
+      "relation": "references"
+    },
+    {
+      "source": "resources/views/themes/partials/frontend_menu_dropdown.blade.php",
+      "target": "resources/views/themes/partials/frontend_menu_icon.blade.php",
+      "line": 125,
+      "relation": "includes"
+    },
+    {
+      "source": "resources/views/themes/partials/frontend_menu_dropdown.blade.php",
+      "target": "public/assets/js/frontend-header-navigation.js",
+      "line": 273,
+      "relation": "references"
+    },
+    {
+      "source": "tests/Feature/HeaderNavigationDropdownIntegrationTest.php",
+      "target": "resources/views/themes/partials/frontend_menu_dropdown.blade.php",
+      "line": 129,
+      "relation": "references"
+    }
+  ],
+  "vue_options": []
+}

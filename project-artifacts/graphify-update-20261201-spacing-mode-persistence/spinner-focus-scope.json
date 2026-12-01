@@ -1,0 +1,40 @@
+{
+  "mode": "local static QA",
+  "updated_symbol": {
+    "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+    "line": 362,
+    "text": "function updatePreviewDropdown(toggle, update, restoreFocus) {",
+    "label": "updatePreviewDropdown()",
+    "id": "public_assets_js_awesome_admin_header_navigation_menu_updatepreviewdropdown"
+  },
+  "extracted_calls": [
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 391,
+      "text": "const show = () => updatePreviewDropdown(target, () => {",
+      "caller": "showDropdown()",
+      "callee": "updatePreviewDropdown()",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-menu.js",
+      "line": 426,
+      "text": "updatePreviewDropdown(toggle, () => instance.hide());",
+      "caller": "capturePreview()",
+      "callee": "updatePreviewDropdown()",
+      "confidence": "EXTRACTED"
+    }
+  ],
+  "source_context": [
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-fullscreen.js",
+      "line": 162,
+      "text": "const menuView = replacing ? menu?.capturePreview(header) : null;"
+    },
+    {
+      "source": "public/assets/js/awesome-admin-header-navigation-fullscreen.js",
+      "line": 198,
+      "text": "menu?.refreshPreview(doc, menuView);"
+    }
+  ]
+}
