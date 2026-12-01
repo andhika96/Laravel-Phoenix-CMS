@@ -1,0 +1,18 @@
+
+   ErrorException 
+
+  file_get_contents(D:\Laragon\www\laravel-13-phoenix\project-artifacts\sidebar-branding-laravel-20261201/site-config-before.json): Failed to open stream: No such file or directory
+
+  at project-artifacts\sidebar-branding-laravel-20261201\verify-local-migration.php:30
+     26▕     echo "Saved local table schema and integrity hash.\n";
+     27▕     exit;
+     28▕ }
+     29▕ 
+  ➜  30▕ $before = json_decode(file_get_contents($snapshot), true, flags: JSON_THROW_ON_ERROR);
+     31▕ if (hash('sha256', serialize(array_intersect_key($row, array_flip($before['columns'])))) !== $before['hash']) {
+     32▕     throw new RuntimeException('A pre-existing configuration value changed.');
+     33▕ }
+     34▕
+
+  1   project-artifacts\sidebar-branding-laravel-20261201\verify-local-migration.php:30
+

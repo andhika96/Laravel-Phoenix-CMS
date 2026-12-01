@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 
 use App\Models\Awesome_Admin\Account;
 use App\Models\Awesome_Admin\Site_Config;
+use App\Support\SiteBranding;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -73,6 +74,7 @@ class Awesome_Admin_Config_Controller extends Controller
 	{
 		$logoWidthUnit = $request->input('site_logo_width_unit', '%');
 		$logoWidthMax = $logoWidthUnit === '%' ? 100 : 500;
+		$brandLogoWidthMax = $request->input('site_brand_logo_width_unit', '%') === '%' ? 100 : 500;
 		$fontSizeUnit = $request->input('font_size_unit', 'px');
 		$fontSizeMin = $fontSizeUnit === 'px' ? 8 : .5;
 		$fontSizeMax = $fontSizeUnit === 'px' ? 72 : 4.5;
@@ -86,14 +88,23 @@ class Awesome_Admin_Config_Controller extends Controller
 			'file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
 			'site_logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
 			'site_logo_width_value' => ['sometimes', 'required', 'numeric', 'min:1', 'max:'.$logoWidthMax],
-			'site_logo_width_unit' => ['sometimes', 'required', Rule::in(['%', 'px', 'em', 'rem', 'pt'])],
+			'site_logo_width_unit' => ['sometimes', 'required', Rule::in(SiteBranding::WIDTH_UNITS)],
 			'remove_site_logo' => ['sometimes', 'boolean'],
+			'site_brand_logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
+			'site_brand_logo_width_value' => ['sometimes', 'required', 'numeric', 'min:1', 'max:'.$brandLogoWidthMax],
+			'site_brand_logo_width_unit' => ['sometimes', 'required', Rule::in(SiteBranding::WIDTH_UNITS)],
+			'remove_site_brand_logo' => ['sometimes', 'boolean'],
+			'site_branding_type' => ['sometimes', 'required', Rule::in(SiteBranding::MODES)],
+			'site_branding_icon_layout' => ['sometimes', 'required', Rule::in(SiteBranding::ICON_LAYOUTS)],
+			'site_branding_gap' => ['sometimes', 'required', 'integer', 'between:0,32'],
 			'font_family' => ['sometimes', 'required', 'string', 'max:32', Rule::in($availableFontFamilies)],
 			'font_size' => ['sometimes', 'required', 'numeric', 'min:'.$fontSizeMin, 'max:'.$fontSizeMax],
 			'font_size_unit' => ['sometimes', 'required', Rule::in(['px', 'em', 'rem'])],
 		]);
 
-		$newLogoFile = null;
+		$newLogoFiles = [];
+		$obsoleteLogoFiles = [];
+		$committed = false;
 
 		// We use DB transaction for safety
 		DB::beginTransaction();	
@@ -104,52 +115,60 @@ class Awesome_Admin_Config_Controller extends Controller
 
 			if ($getDetailSiteConfig)
 			{
-				$getRequest = $request->except(['remove_site_logo', 'site_logo', 'site_thumbnail']);
+				$getRequest = $request->except([
+					'remove_site_logo', 'site_logo', 'remove_site_brand_logo', 'site_brand_logo', 'site_thumbnail', 'file',
+				]);
 				$getRequest['enable_ratelimit_login'] = $request->has('enable_ratelimit_login') ? 0 : 1;
 				$getRequest['enable_ratelimit_signup'] = $request->has('enable_ratelimit_signup') ? 0 : 1;
 
-				if ($request->boolean('remove_site_logo'))
+				foreach (['site_logo', 'site_brand_logo'] as $field)
 				{
-					$this->deleteFile($getDetailSiteConfig->site_logo, 'site-logo');
-					$getRequest['site_logo'] = null;
-				}
-				elseif ($request->hasFile('site_logo'))
-				{
-					$this->deleteFile($getDetailSiteConfig->site_logo, 'site-logo');
-					$newLogoFile = $this->uploadFile($request->file('site_logo'), 'site-logo');
-					$getRequest['site_logo'] = $newLogoFile;
+					if (! $request->boolean('remove_'.$field) && ! $request->hasFile($field))
+					{
+						continue;
+					}
+
+					$obsoleteLogoFiles[] = $getDetailSiteConfig->{$field};
+					$getRequest[$field] = null;
+					if (! $request->boolean('remove_'.$field))
+					{
+						$path = Storage::disk('public')->putFile('site-logo', $request->file($field));
+						if ($path === false)
+						{
+							throw new \RuntimeException(t('Unable to save the branding image.'));
+						}
+						$getRequest[$field] = basename($path);
+						$newLogoFiles[] = $getRequest[$field];
+					}
 				}
 
 				// If you upload a file we can detect
 				if ($request->hasFile('file'))
 				{
 					$this->deleteFile($getDetailSiteConfig->site_thumbnail, 'thumbnail');
-					$getRequest['site_thumbnail'] = $this->upload_thumbnail($getRequest);
+					$getRequest['site_thumbnail'] = $this->upload_thumbnail($request->all());
 				}
 
 				$getDetailSiteConfig->fill($getRequest);
 
 				if ($getDetailSiteConfig->save())
 				{
-					// DB Commit if data successfully saved
+					$obsoleteLogoFiles = array_diff(
+						$obsoleteLogoFiles,
+						[$getDetailSiteConfig->site_logo, $getDetailSiteConfig->site_brand_logo],
+					);
+					DB::afterCommit(fn () => $this->discardLogoFiles($obsoleteLogoFiles));
 					DB::commit();
+					$committed = true;
 
 					if ($request->wantsJson()) 
 					{
-						if ($request->has('enable_ratelimit_login'))
-						{
-							$getValue = 0;
-						}
-						else
-						{
-							$getValue = 1;
-						}
-
 						$response = response()->json(
 						[
 							'success'   => true,
 							'status'    => 'success',
-							'message'   => t('Data successfully updated')
+							'message'   => t('Data successfully updated'),
+							'branding'  => SiteBranding::resolve($getDetailSiteConfig),
 						]);
 					} 
 					else 
@@ -158,6 +177,10 @@ class Awesome_Admin_Config_Controller extends Controller
 						->back()
 						->with('success', t('Data successfully updated'));
 					}
+				}
+				else
+				{
+					throw new \RuntimeException(t('Unable to save site configuration.'));
 				}
 			}
 			else
@@ -188,6 +211,10 @@ class Awesome_Admin_Config_Controller extends Controller
 			{
 				DB::rollBack();
 			}
+			if (! $committed)
+			{
+				$this->discardLogoFiles($newLogoFiles);
+			}
 
 			if ($request->wantsJson()) 
 			{
@@ -209,6 +236,24 @@ class Awesome_Admin_Config_Controller extends Controller
 		finally 
 		{
 			return $response;
+		}
+	}
+
+	private function discardLogoFiles(array $names): void
+	{
+		foreach (array_unique(array_filter($names)) as $name)
+		{
+			try
+			{
+				if (basename($name) === $name && ! Storage::disk('public')->delete('site-logo/'.$name))
+				{
+					logger()->warning('Unable to remove unused sidebar branding file.', ['file' => $name]);
+				}
+			}
+			catch (\Throwable $exception)
+			{
+				report($exception);
+			}
 		}
 	}
 

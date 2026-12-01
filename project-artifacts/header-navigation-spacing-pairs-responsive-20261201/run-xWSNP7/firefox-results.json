@@ -1,0 +1,214 @@
+{
+  "site": "https://laravel-13-phoenix.aruna",
+  "target": "About Us",
+  "browser": "firefox 161.0",
+  "headed": true,
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": [
+    {
+      "name": "Set five separate pairs in the About Us editor",
+      "passed": true,
+      "detail": {
+        "panel_padding": {
+          "mode": "pairs",
+          "checked": "pairs",
+          "status": "Top & Bottom and Right & Left linked separately",
+          "unit": "px",
+          "values": {
+            "top": "9",
+            "right": "13",
+            "bottom": "9",
+            "left": "13"
+          }
+        },
+        "panel_margin": {
+          "mode": "pairs",
+          "checked": "pairs",
+          "status": "Top & Bottom and Right & Left linked separately",
+          "unit": "px",
+          "values": {
+            "top": "8",
+            "right": "10",
+            "bottom": "8",
+            "left": "10"
+          }
+        },
+        "item_padding": {
+          "mode": "pairs",
+          "checked": "pairs",
+          "status": "Top & Bottom and Right & Left linked separately",
+          "unit": "px",
+          "values": {
+            "top": "16",
+            "right": "24",
+            "bottom": "16",
+            "left": "24"
+          }
+        },
+        "item_margin": {
+          "mode": "pairs",
+          "checked": "pairs",
+          "status": "Top & Bottom and Right & Left linked separately",
+          "unit": "px",
+          "values": {
+            "top": "4",
+            "right": "7",
+            "bottom": "4",
+            "left": "7"
+          }
+        },
+        "divider_margin": {
+          "mode": "pairs",
+          "checked": "pairs",
+          "status": "Top & Bottom and Right & Left linked separately",
+          "unit": "px",
+          "values": {
+            "top": "5",
+            "right": "11",
+            "bottom": "5",
+            "left": "11"
+          }
+        }
+      }
+    },
+    {
+      "name": "Real Save and reload confirm both persisted modes and values",
+      "passed": true,
+      "detail": {
+        "saved": {
+          "status": "Saved to database",
+          "httpStatus": 200,
+          "modes": {
+            "item_margin": "pairs",
+            "item_padding": "pairs",
+            "panel_margin": "pairs",
+            "panel_padding": "pairs",
+            "divider_margin": "pairs"
+          },
+          "spacing": {
+            "item_margin": {
+              "top": 4,
+              "left": 7,
+              "right": 7,
+              "bottom": 4
+            },
+            "item_padding": {
+              "top": 16,
+              "left": 24,
+              "right": 24,
+              "bottom": 16
+            },
+            "panel_margin": {
+              "top": 8,
+              "left": 10,
+              "right": 10,
+              "bottom": 8
+            },
+            "panel_padding": {
+              "top": 9,
+              "left": 13,
+              "right": 13,
+              "bottom": 9
+            },
+            "divider_margin": {
+              "top": 5,
+              "left": 11,
+              "right": 11,
+              "bottom": 5
+            }
+          }
+        },
+        "groups": {
+          "panel_padding": {
+            "mode": "pairs",
+            "checked": "pairs",
+            "status": "Top & Bottom and Right & Left linked separately",
+            "unit": "px",
+            "values": {
+              "top": "9",
+              "right": "13",
+              "bottom": "9",
+              "left": "13"
+            }
+          },
+          "panel_margin": {
+            "mode": "pairs",
+            "checked": "pairs",
+            "status": "Top & Bottom and Right & Left linked separately",
+            "unit": "px",
+            "values": {
+              "top": "8",
+              "right": "10",
+              "bottom": "8",
+              "left": "10"
+            }
+          },
+          "item_padding": {
+            "mode": "pairs",
+            "checked": "pairs",
+            "status": "Top & Bottom and Right & Left linked separately",
+            "unit": "px",
+            "values": {
+              "top": "16",
+              "right": "24",
+              "bottom": "16",
+              "left": "24"
+            }
+          },
+          "item_margin": {
+            "mode": "pairs",
+            "checked": "pairs",
+            "status": "Top & Bottom and Right & Left linked separately",
+            "unit": "px",
+            "values": {
+              "top": "4",
+              "right": "7",
+              "bottom": "4",
+              "left": "7"
+            }
+          },
+          "divider_margin": {
+            "mode": "pairs",
+            "checked": "pairs",
+            "status": "Top & Bottom and Right & Left linked separately",
+            "unit": "px",
+            "values": {
+              "top": "5",
+              "right": "11",
+              "bottom": "5",
+              "left": "11"
+            }
+          }
+        },
+        "screenshot": "editor-after-reload.png"
+      }
+    }
+  ],
+  "requestStatuses": [
+    200
+  ],
+  "restoration": {
+    "beforeSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "result": "Original rows and menu fingerprint verified.",
+    "afterSha256": "86e5df1892c587ac30f18b516ed5d11dff71bca061cef8f1396de745383f80ba",
+    "verified": true
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\backups\\header-navigation-menu-live-spacing-responsive-cOhFKl\\original-settings.json",
+  "assetSha256": "945e38fcf4277a60d5f0f6df11219a96067d072d2011c8dda33b6b2ffe064aac",
+  "responsivePresets": [
+    {
+      "name": "tablet",
+      "width": 820,
+      "height": 759
+    },
+    {
+      "name": "mobile",
+      "width": 430,
+      "height": 759
+    }
+  ],
+  "failure": "Error: browsingContext.setViewport timed out\n    at Timeout._onTimeout (file:///D:/Laragon/www/laravel-13-phoenix/project-artifacts/header-navigation-spacing-pairs-responsive-20261201/verify-firefox.mjs:49:20)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)"
+}

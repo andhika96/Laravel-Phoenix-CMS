@@ -8,6 +8,23 @@ const DEFAULT_FONT_FAMILY = 'Nunito';
 const DEFAULT_FONT_SIZE = 14;
 const DEFAULT_FONT_SIZE_UNIT = 'px';
 const ROOT_FONT_SIZE_PX = 16;
+const SITE_BRANDING_FIELDS = { icon: 'site_logo', logo: 'site_brand_logo' };
+
+function siteBrandingArtwork(saved = {})
+{
+	return {
+		name: saved.name || '',
+		src: saved.src || '',
+		width: saved.width ?? 100,
+		unit: saved.unit || '%',
+		details: saved.name ? 'File tersimpan' : 'Digunakan sampai file kustom dipilih',
+		file: null,
+		remove: false,
+		error: '',
+		version: 0,
+		loading: false,
+	};
+}
 
 const SiteConfigVue3 = createApp(
 {
@@ -28,19 +45,18 @@ const SiteConfigVue3 = createApp(
 			},
 			siteLogo:
 			{
-				hasLogo: true,
-				hasCustomLogo: false,
-				src: '',
+				mode: 'name',
+				savedMode: null,
+				iconLayout: 'with-name',
+				gap: 10,
+				assets: { icon: siteBrandingArtwork(), logo: siteBrandingArtwork() },
 				defaultSrc: '',
-				name: '',
-				details: '',
-				widthValue: 100,
-				widthUnit: '%',
-				remove: 0,
 				isDragging: false,
 				isCollapsed: false,
-				objectUrl: '',
-				siteName: 'LaraPhoenix CMS'
+				editing: false,
+				submitting: false,
+				previewWidth: null,
+				siteName: 'LaraPhoenix CMS',
 			},
 			siteTypography:
 			{
@@ -64,11 +80,55 @@ const SiteConfigVue3 = createApp(
 	{
 		vSelect: window["vue-select"]
 	},
+	computed:
+	{
+		siteBrandingAsset()
+		{
+			return this.siteLogo.assets[this.siteLogo.mode];
+		},
+		siteBrandingDisplay()
+		{
+			const { mode, iconLayout, isCollapsed } = this.siteLogo;
+			if (mode === 'icon') return isCollapsed || iconLayout === 'only' ? 'icon' : 'icon-name';
+			return isCollapsed ? 'initial' : mode;
+		},
+		siteBrandingInitial()
+		{
+			return (Array.from(this.siteLogo.siteName)[0] || '').toUpperCase();
+		},
+		siteBrandingDisplayLabel()
+		{
+			return {
+				name: 'Nama situs',
+				logo: 'Logo saja',
+				icon: 'Ikon saja',
+				'icon-name': 'Ikon + nama situs',
+				initial: 'Inisial ' + this.siteBrandingInitial,
+			}[this.siteBrandingDisplay];
+		},
+		siteBrandingWidthReadout()
+		{
+			const artwork = this.siteBrandingAsset;
+			if (!artwork) return '';
+			const setting = this.siteLogoWidthValue(artwork) + artwork.unit;
+			if (this.siteLogo.isCollapsed)
+			{
+				return setting + (this.siteLogo.mode === 'icon' ? ' · 28 px otomatis saat Collapsed' : ' · Tampil saat Expanded');
+			}
+			return setting + ' · ' + (this.siteLogo.previewWidth === null
+				? this.siteLogoCssWidth(artwork)
+				: this.siteLogo.previewWidth + ' px') + ' di preview';
+		},
+	},
 	methods:
 	{
 		submitData: function(event) 
 		{
 			event.preventDefault();
+			if (this.siteLogo.submitting || Object.values(this.siteLogo.assets).some(artwork => artwork.loading))
+			{
+				return;
+			}
 
 			// Get id form submit
 			let getIdFormSubmit = document.getElementById("ph-form-config-data");
@@ -79,6 +139,8 @@ const SiteConfigVue3 = createApp(
 
 			// FormData objects are used to capture HTML form and submit it using fetch or another network method.
 			let formData = new FormData(this.$refs.formHTML);
+			this.appendSiteBrandingFormData(formData);
+			this.siteLogo.submitting = true;
 
 			// Disabled for experimental
 			// for (const item of this.$refs.formHTML)
@@ -117,6 +179,7 @@ const SiteConfigVue3 = createApp(
 					this.responseMessageAfterSubmit = response.data.message;
 					this.applySiteTypographySettings();
 					this.commitSiteThumbnailPreview();
+					if (response.data.branding) this.loadSiteBranding(response.data.branding);
 
 					if ( ! response.data.redirect_url)
 					{
@@ -195,8 +258,8 @@ const SiteConfigVue3 = createApp(
 				// We set default responStatus to text-bg-danger because absolutely output JSON is error or failed
 				this.responseStatus = 'ph-callout-danger';
 
-				if (error.response.data.message instanceof Object == true ||
-					error.response.data.message instanceof Array == true) 
+				const message = error.response?.data?.message ?? error.message;
+				if (message instanceof Object)
 				{
 					this.isArrayMessageAfterSubmit = 1;
 				}
@@ -205,14 +268,7 @@ const SiteConfigVue3 = createApp(
 					this.isArrayMessageAfterSubmit = 0;
 				}
 
-				if (error.response !== undefined) 
-				{
-					this.responseMessageAfterSubmit = error.response.data.message;
-				}
-				else 
-				{
-					this.responseMessageAfterSubmit = error.message;
-				}
+				this.responseMessageAfterSubmit = message;
 
 				// We use setTimeout to give responseStatus time set status in Toast and then show the Toast
 				// base on responStatus
@@ -229,7 +285,8 @@ const SiteConfigVue3 = createApp(
 
 				document.getElementsByClassName("btn-submit-loading")[0].insertAdjacentHTML("beforebegin", "<input type=\"submit\" class=\"btn ph-btn-theme btn-submit-data\" value=\"Submit\">");
 				document.getElementsByClassName("btn-submit-loading")[0].remove();
-			});
+			})
+			.finally(() => { this.siteLogo.submitting = false; });
 		},
 		listData: async function()
 		{
@@ -547,172 +604,211 @@ const SiteConfigVue3 = createApp(
 		},
 		initSiteLogoSettings: function()
 		{
-			if (this.$refs.siteLogoSettings === undefined)
+			const settings = this.$refs.siteLogoSettings;
+			if (!settings) return;
+
+			this.loadSiteBranding(JSON.parse(settings.dataset.branding));
+			const previewImage = this.$refs.siteBrandingPreviewImage;
+			if (previewImage)
 			{
-				return;
+				new ResizeObserver(() => this.measureSiteBrandingWidth()).observe(previewImage);
+			}
+		},
+		loadSiteBranding: function(saved)
+		{
+			for (const mode of Object.keys(SITE_BRANDING_FIELDS))
+			{
+				this.releaseSiteLogo(this.siteLogo.assets[mode]);
+				this.siteLogo.assets[mode] = siteBrandingArtwork(saved.assets[mode]);
 			}
 
-			this.siteLogo.hasCustomLogo = this.$refs.siteLogoSettings.dataset.hasCustomLogo === '1';
-			this.siteLogo.defaultSrc = this.$refs.siteLogoSettings.dataset.defaultLogoUrl;
-			this.siteLogo.src = this.siteLogo.hasCustomLogo
-				? this.$refs.siteLogoSettings.dataset.logoUrl
-				: this.siteLogo.defaultSrc;
-			this.siteLogo.name = this.siteLogo.hasCustomLogo
-				? this.$refs.siteLogoSettings.dataset.logoName
-				: 'Phoenix default logo';
-			this.siteLogo.details = this.siteLogo.hasCustomLogo ? 'Saved logo' : 'Used until a custom logo is uploaded';
-			this.siteLogo.widthValue = Number.parseFloat(this.$refs.siteLogoSettings.dataset.logoWidthValue) || 100;
-			this.siteLogo.widthUnit = ALLOWED_LOGO_UNITS.includes(this.$refs.siteLogoSettings.dataset.logoWidthUnit)
-				? this.$refs.siteLogoSettings.dataset.logoWidthUnit
-				: '%';
-			this.siteLogo.siteName = this.$refs.siteName.value.trim() || 'LaraPhoenix CMS';
+			this.siteLogo.savedMode = saved.mode;
+			this.siteLogo.mode = saved.mode || (saved.assets.icon.name ? 'icon' : 'name');
+			this.siteLogo.iconLayout = saved.iconLayout;
+			this.siteLogo.gap = saved.gap;
+			this.siteLogo.defaultSrc = saved.defaultSrc;
+			this.siteLogo.siteName = this.$refs.siteName.value.trim() || saved.siteName;
+			this.siteLogo.editing = false;
+			this.renderLiveSiteLogo();
+		},
+		appendSiteBrandingFormData: function(formData)
+		{
+			for (const mode of Object.keys(SITE_BRANDING_FIELDS))
+			{
+				formData.delete(SITE_BRANDING_FIELDS[mode]);
+			}
+			for (const field of ['site_branding_type', 'site_branding_icon_layout', 'site_branding_gap'])
+			{
+				formData.delete(field);
+			}
 
-			this.normalizeSiteLogoWidth();
+			// Saving another settings section must not opt a legacy sidebar into the new layout.
+			if (!this.siteLogo.savedMode && !this.siteLogo.editing) return;
+
+			formData.set('site_branding_type', this.siteLogo.mode);
+			formData.set('site_branding_icon_layout', this.siteLogo.iconLayout);
+			formData.set('site_branding_gap', this.siteBrandingGap());
+			for (const [mode, field] of Object.entries(SITE_BRANDING_FIELDS))
+			{
+				const artwork = this.siteLogo.assets[mode];
+				formData.set(field + '_width_value', this.siteLogoWidthValue(artwork));
+				formData.set(field + '_width_unit', artwork.unit);
+				if (artwork.file) formData.set(field, artwork.file);
+				if (artwork.remove) formData.set('remove_' + field, '1');
+			}
 		},
 		logoWidthMaxForUnit: function(unit)
 		{
 			return unit === '%' ? 100 : 500;
 		},
-		siteLogoCssWidth: function()
+		siteLogoWidthValue: function(artwork)
 		{
-			let value = Number.parseFloat(this.siteLogo.widthValue);
-			let unit = ALLOWED_LOGO_UNITS.includes(this.siteLogo.widthUnit) ? this.siteLogo.widthUnit : '%';
-			let maxValue = this.logoWidthMaxForUnit(unit);
-
-			value = Number.isFinite(value) ? Math.min(maxValue, Math.max(1, value)) : 100;
-
-			if (unit === '%')
-			{
-				return Number((DEFAULT_LOGO_WIDTH_PX * (value / 100)).toFixed(2))+'px';
-			}
-
-			return value+unit;
+			const value = Number.parseFloat(artwork.width);
+			return Number.isFinite(value) ? Math.min(this.logoWidthMaxForUnit(artwork.unit), Math.max(1, value)) : 100;
+		},
+		siteLogoCssWidth: function(artwork = this.siteBrandingAsset)
+		{
+			if (!artwork) return '34px';
+			const value = this.siteLogoWidthValue(artwork);
+			const unit = ALLOWED_LOGO_UNITS.includes(artwork.unit) ? artwork.unit : '%';
+			return unit === '%' ? Number((DEFAULT_LOGO_WIDTH_PX * value / 100).toFixed(2)) + 'px' : value + unit;
 		},
 		normalizeSiteLogoWidth: function()
 		{
-			let maxValue = this.logoWidthMaxForUnit(this.siteLogo.widthUnit);
-			let value = Number.parseFloat(this.siteLogo.widthValue);
-
-			if (Number.isFinite(value))
-			{
-				this.siteLogo.widthValue = Math.min(maxValue, Math.max(1, value));
-			}
-
+			this.siteBrandingAsset.width = this.siteLogoWidthValue(this.siteBrandingAsset);
+			this.editSiteBranding();
+		},
+		siteBrandingGap: function()
+		{
+			const gap = Number.parseFloat(this.siteLogo.gap);
+			return Number.isFinite(gap) ? Math.min(32, Math.max(0, Math.round(gap))) : 10;
+		},
+		normalizeSiteBrandingGap: function()
+		{
+			this.siteLogo.gap = this.siteBrandingGap();
+			this.editSiteBranding();
+		},
+		editSiteBranding: function()
+		{
+			this.siteLogo.editing = true;
 			this.renderLiveSiteLogo();
+			this.$nextTick(() => this.measureSiteBrandingWidth());
 		},
 		chooseSiteLogo: function()
 		{
-			this.$refs.siteLogoInput.click();
+			const input = this.siteLogo.mode === 'logo' ? this.$refs.siteBrandLogoInput : this.$refs.siteIconInput;
+			input.click();
 		},
-		handleSiteLogoInput: function(event)
+		handleSiteLogoInput: function(event, mode)
 		{
-			if (event.target.files && event.target.files[0])
-			{
-				this.applySiteLogoFile(event.target.files[0]);
-			}
+			const file = event.target.files[0];
+			event.target.value = '';
+			if (file) this.applySiteLogoFile(file, mode);
 		},
 		handleSiteLogoDrop: function(event)
 		{
 			this.siteLogo.isDragging = false;
-
-			if (event.dataTransfer.files && event.dataTransfer.files[0])
-			{
-				let transfer = new DataTransfer();
-				transfer.items.add(event.dataTransfer.files[0]);
-				this.$refs.siteLogoInput.files = transfer.files;
-				this.applySiteLogoFile(event.dataTransfer.files[0]);
-			}
+			const file = event.dataTransfer.files[0];
+			if (file) this.applySiteLogoFile(file, this.siteLogo.mode);
 		},
-		applySiteLogoFile: function(file)
+		applySiteLogoFile: async function(file, mode)
 		{
-			let validationMessage = '';
-
-			if ( ! ALLOWED_LOGO_TYPES.includes(file.type))
+			const artwork = this.siteLogo.assets[mode];
+			const version = ++artwork.version;
+			artwork.loading = false;
+			if (!ALLOWED_LOGO_TYPES.includes(file.type) || file.size > MAX_LOGO_FILE_SIZE)
 			{
-				validationMessage = 'Choose a PNG, JPG, or WebP image.';
-			}
-			else if (file.size > MAX_LOGO_FILE_SIZE)
-			{
-				validationMessage = 'The logo file may not be greater than 5 MB.';
-			}
-
-			if (validationMessage !== '')
-			{
-				this.$refs.siteLogoInput.setCustomValidity(validationMessage);
-				this.$refs.siteLogoInput.reportValidity();
-
+				artwork.error = file.size > MAX_LOGO_FILE_SIZE ? 'Ukuran file melebihi 5 MB.' : 'Gunakan gambar PNG, JPG, atau WebP.';
 				return;
 			}
 
-			this.$refs.siteLogoInput.setCustomValidity('');
-			this.revokeSiteLogoObjectUrl();
-			this.siteLogo.objectUrl = URL.createObjectURL(file);
-			this.siteLogo.hasLogo = true;
-			this.siteLogo.hasCustomLogo = true;
-			this.siteLogo.src = this.siteLogo.objectUrl;
-			this.siteLogo.name = file.name;
-			this.siteLogo.details = Math.max(1, Math.round(file.size / 1024))+' KB · Ready to upload';
-			this.siteLogo.remove = 0;
+			artwork.error = '';
+			artwork.loading = true;
+			const source = URL.createObjectURL(file);
+			const image = new Image();
+			image.src = source;
+			try
+			{
+				await image.decode();
+			}
+			catch
+			{
+				URL.revokeObjectURL(source);
+				if (artwork.version === version)
+				{
+					artwork.loading = false;
+					artwork.error = 'Gambar tidak bisa dibuka. Coba pilih file lain.';
+				}
+				return;
+			}
+			if (artwork.version !== version)
+			{
+				URL.revokeObjectURL(source);
+				return;
+			}
 
-			this.renderLiveSiteLogo();
+			this.releaseSiteLogo(artwork);
+			artwork.loading = false;
+			artwork.file = file;
+			artwork.remove = false;
+			artwork.name = file.name;
+			artwork.src = source;
+			artwork.details = Math.max(1, Math.round(file.size / 1024)) + ' KB · ' +
+				image.naturalWidth + ' × ' + image.naturalHeight + ' px · Siap diunggah';
+			this.editSiteBranding();
 		},
 		removeSiteLogo: function()
 		{
-			this.revokeSiteLogoObjectUrl();
-			this.siteLogo.hasLogo = true;
-			this.siteLogo.hasCustomLogo = false;
-			this.siteLogo.src = this.siteLogo.defaultSrc;
-			this.siteLogo.name = 'Phoenix default logo';
-			this.siteLogo.details = 'Used until a custom logo is uploaded';
-			this.siteLogo.remove = 1;
-			this.$refs.siteLogoInput.value = '';
-
-			this.renderLiveSiteLogo();
+			const artwork = this.siteBrandingAsset;
+			artwork.version++;
+			this.releaseSiteLogo(artwork);
+			artwork.loading = false;
+			artwork.src = '';
+			artwork.name = '';
+			artwork.file = null;
+			artwork.remove = true;
+			artwork.error = '';
+			artwork.details = 'Digunakan sampai file kustom dipilih';
+			this.editSiteBranding();
+			this.$nextTick(() => document.getElementById('chooseSiteLogo')?.focus());
 		},
 		updateSiteLogoName: function(event)
 		{
 			this.siteLogo.siteName = event.target.value.trim() || 'LaraPhoenix CMS';
-
 			this.renderLiveSiteLogo();
 		},
-		setSiteLogoPreviewMode: function(isCollapsed)
+		measureSiteBrandingWidth: function()
 		{
-			this.siteLogo.isCollapsed = isCollapsed;
+			const image = this.$refs.siteBrandingPreviewImage;
+			if (!image) return;
+			const { width, height } = image.getBoundingClientRect();
+			const visibleWidth = image.naturalHeight ? Math.min(width, height * image.naturalWidth / image.naturalHeight) : width;
+			this.siteLogo.previewWidth = width > 0 ? Number(visibleWidth.toFixed(2)) : null;
 		},
 		renderLiveSiteLogo: function()
 		{
-			let brand = document.querySelector('#sidebar > .ph-sidebar-logo-container');
+			const brand = document.querySelector('#sidebar > .ph-sidebar-logo-container[data-site-branding]');
+			if (!brand) return;
 
-			if (brand === null)
-			{
-				return;
-			}
-
-			let image = brand.querySelector('.ph-app-logo-icon img');
-			let name = brand.querySelector('.ph-app-logo-text');
-			let initial = brand.querySelector('.ph-app-logo-initial');
-
-			brand.classList.toggle('has-logo', this.siteLogo.hasCustomLogo);
-			brand.style.setProperty('--ph-site-logo-width', this.siteLogoCssWidth());
-			name.textContent = this.siteLogo.siteName;
-			initial.textContent = this.siteLogo.siteName.charAt(0).toUpperCase();
-
-			if (this.siteLogo.hasCustomLogo)
-			{
-				image.src = this.siteLogo.src;
-			}
-			else
-			{
-				image.removeAttribute('src');
-			}
+			const mode = this.siteLogo.editing ? this.siteLogo.mode : this.siteLogo.savedMode;
+			const artwork = this.siteLogo.assets[mode === 'logo' ? 'logo' : 'icon'];
+			const image = brand.querySelector('.ph-app-logo-icon img');
+			const source = mode === 'name' ? '' : artwork.src || (mode ? this.siteLogo.defaultSrc : '');
+			brand.dataset.siteBranding = mode || '';
+			brand.dataset.siteBrandingLayout = this.siteLogo.iconLayout;
+			brand.classList.toggle('has-logo', Boolean(source));
+			brand.style.setProperty('--ph-site-logo-width', this.siteLogoCssWidth(artwork));
+			brand.style.setProperty('--ph-site-branding-gap', this.siteBrandingGap() + 'px');
+			brand.setAttribute('aria-label', this.siteLogo.siteName);
+			brand.querySelector('.ph-app-logo-text').textContent = this.siteLogo.siteName;
+			brand.querySelector('.ph-app-logo-initial').textContent = this.siteBrandingInitial;
+			image.alt = this.siteLogo.siteName;
+			if (source) image.src = source;
+			else image.removeAttribute('src');
 		},
-		revokeSiteLogoObjectUrl: function()
+		releaseSiteLogo: function(artwork)
 		{
-			if (this.siteLogo.objectUrl !== '')
-			{
-				URL.revokeObjectURL(this.siteLogo.objectUrl);
-				this.siteLogo.objectUrl = '';
-			}
+			if (artwork.src.startsWith('blob:')) URL.revokeObjectURL(artwork.src);
 		}
 	},
 	mounted()

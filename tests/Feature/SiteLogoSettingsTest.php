@@ -15,23 +15,27 @@ class SiteLogoSettingsTest extends TestCase
 {
 	public function test_real_site_config_page_contains_interactive_logo_settings_below_general_settings(): void
 	{
-		$view = file_get_contents(resource_path('views/awesome_admin/awesome_admin_config.blade.php'));
+		$page = file_get_contents(resource_path('views/awesome_admin/awesome_admin_config.blade.php'));
+		$view = file_get_contents(resource_path('views/awesome_admin/sidebar_branding_settings.blade.php'));
 		$scriptPath = public_path('assets/js/vue3/manage_config/vueV3-manage-config-2026.js');
 
 		$this->assertFileExists($scriptPath);
 		$script = file_get_contents($scriptPath);
 
-		$generalPosition = strpos($view, 'id="generalSettingsSection"');
-		$logoPosition = strpos($view, 'id="logoSettingsSection"');
+		$generalPosition = strpos($page, 'id="generalSettingsSection"');
+		$logoPosition = strpos($page, "@include('awesome_admin.sidebar_branding_settings')");
 
 		$this->assertNotFalse($generalPosition);
 		$this->assertNotFalse($logoPosition);
 		$this->assertGreaterThan($generalPosition, $logoPosition);
+		$this->assertStringContainsString('id="logoSettingsSection"', $view);
 		$this->assertStringContainsString('name="site_logo"', $view);
-		$this->assertStringContainsString('name="site_logo_width_value"', $view);
-		$this->assertStringContainsString('name="site_logo_width_unit"', $view);
-		$this->assertStringContainsString('name="remove_site_logo"', $view);
-		$this->assertStringContainsString('data-default-logo-url="{{ asset(\'assets/logos/laraphoenix_onlybird_colored_2.png\') }}"', $view);
+		$this->assertStringContainsString('name="site_brand_logo"', $view);
+		$this->assertStringContainsString('id="siteLogoWidthValue"', $view);
+		$this->assertStringContainsString('id="siteLogoWidthUnit"', $view);
+		$this->assertStringContainsString('id="siteLogoWidthReadout"', $view);
+		$this->assertStringContainsString('id="removeSiteLogo"', $view);
+		$this->assertSame(3, substr_count($view, '<svg viewBox="0 0 24 24"'));
 		$this->assertStringContainsString('site-logo-preview-controls', $view);
 		$this->assertStringContainsString('site-logo-preview-stage', $view);
 		$this->assertStringContainsString("{{ t('Manage Articles') }}", $view);
@@ -93,6 +97,95 @@ class SiteLogoSettingsTest extends TestCase
 		}
 	}
 
+	public function test_branding_saves_two_independent_assets_and_removal_preserves_the_other(): void
+	{
+		$this->actingAsAdministrator();
+		Storage::fake('public');
+		$originalConfig = Site_Config::findOrFail(1)->getAttributes();
+		$route = route('cms.admin.awesome_admin.config.update');
+
+		try
+		{
+			$this->postJson($route, [
+				'site_branding_type' => 'icon',
+				'site_branding_icon_layout' => 'with-name',
+				'site_branding_gap' => 22,
+				'site_logo' => UploadedFile::fake()->image('icon.png', 96, 96),
+				'site_logo_width_value' => 75,
+				'site_logo_width_unit' => '%',
+				'site_brand_logo' => UploadedFile::fake()->image('wordmark.png', 260, 70),
+				'site_brand_logo_width_value' => 135,
+				'site_brand_logo_width_unit' => 'px',
+			])->assertOk()->assertJsonPath('branding.mode', 'icon');
+
+			$config = Site_Config::findOrFail(1);
+			$this->assertSame('with-name', $config->site_branding_icon_layout);
+			$this->assertSame(22, (int) $config->site_branding_gap);
+			$this->assertSame(135.0, (float) $config->site_brand_logo_width_value);
+			$this->assertSame(75.0, (float) $config->site_logo_width_value);
+			$this->assertNotSame($config->site_logo, $config->site_brand_logo);
+			Storage::disk('public')->assertExists('site-logo/'.$config->site_logo);
+			Storage::disk('public')->assertExists('site-logo/'.$config->site_brand_logo);
+			$this->get(route('cms.admin.awesome_admin.config.logo', ['fileName' => $config->site_brand_logo]))
+				->assertOk()->assertHeader('content-type', 'image/png');
+
+			$this->postJson($route, ['site_branding_type' => 'logo', 'remove_site_brand_logo' => 1])
+				->assertOk()->assertJsonPath('branding.mode', 'logo')->assertJsonPath('branding.assets.logo.name', null);
+			$updated = $config->fresh();
+			$this->assertNull($updated->site_brand_logo);
+			$this->assertSame($config->site_logo, $updated->site_logo);
+			$this->assertSame(135.0, (float) $updated->site_brand_logo_width_value);
+			Storage::disk('public')->assertExists('site-logo/'.$config->site_logo);
+			Storage::disk('public')->assertMissing('site-logo/'.$config->site_brand_logo);
+		}
+		finally
+		{
+			DB::table('site_config')->where('id', 1)->update(collect($originalConfig)->except('id')->all());
+		}
+	}
+
+	public function test_branding_validates_mode_layout_gap_and_logo_width(): void
+	{
+		$this->actingAsAdministrator();
+
+		$this->postJson(route('cms.admin.awesome_admin.config.update'), [
+			'site_branding_type' => 'unknown',
+			'site_branding_icon_layout' => 'unknown',
+			'site_branding_gap' => 33,
+			'site_brand_logo_width_value' => 101,
+			'site_brand_logo_width_unit' => '%',
+		])->assertUnprocessable()->assertJsonValidationErrors([
+			'site_branding_type', 'site_branding_icon_layout', 'site_branding_gap', 'site_brand_logo_width_value',
+		]);
+	}
+
+	public function test_branding_failed_save_preserves_existing_file_and_discards_new_upload(): void
+	{
+		$this->actingAsAdministrator();
+		Storage::fake('public');
+		$originalConfig = Site_Config::findOrFail(1)->getAttributes();
+
+		try
+		{
+			DB::table('site_config')->where('id', 1)->update(['site_logo' => 'saved-icon.png']);
+			Storage::disk('public')->put('site-logo/saved-icon.png', 'existing icon');
+			Site_Config::saving(static fn (Site_Config $config) => (int) $config->site_branding_gap !== 17);
+
+			$this->postJson(route('cms.admin.awesome_admin.config.update'), [
+				'site_branding_type' => 'icon',
+				'site_branding_gap' => 17,
+				'site_logo' => UploadedFile::fake()->image('replacement.png'),
+			])->assertStatus(500)->assertJsonPath('success', false);
+
+			$this->assertSame('saved-icon.png', Site_Config::findOrFail(1)->site_logo);
+			$this->assertSame(['site-logo/saved-icon.png'], Storage::disk('public')->allFiles('site-logo'));
+		}
+		finally
+		{
+			DB::table('site_config')->where('id', 1)->update(collect($originalConfig)->except('id')->all());
+		}
+	}
+
 	public function test_logo_percent_width_cannot_exceed_one_hundred(): void
 	{
 		$this->actingAsAdministrator();
@@ -103,24 +196,36 @@ class SiteLogoSettingsTest extends TestCase
 		])->assertUnprocessable()->assertJsonValidationErrors('site_logo_width_value');
 	}
 
-	public function test_arunika_aurora_sidebar_only_uses_custom_logo_and_keeps_live_width_in_sync(): void
+	public function test_existing_arunika_sidebars_render_legacy_and_explicit_branding(): void
 	{
-		$layout = file_get_contents(resource_path('views/themes/arunika_aurora/cms/cms_layout.blade.php'));
-		$styles = file_get_contents(public_path('assets/css/themes/arunika_aurora/arunika_aurora.css'));
-		$script = file_get_contents(public_path('assets/js/vue3/manage_config/vueV3-manage-config-2026.js'));
+		foreach (['arunika_aurora', 'arunika_prism', 'arunika_equinox'] as $theme)
+		{
+			$layout = file_get_contents(resource_path("views/themes/$theme/cms/cms_layout.blade.php"));
+			$this->assertStringContainsString("@include('components.cms.sidebar-branding')", $layout);
+			$this->assertStringContainsString('sidebar-branding.css', $layout);
+		}
 
-		$this->assertStringContainsString('filled($siteConfig->site_logo)', $layout);
-		$this->assertStringContainsString("route('cms.admin.awesome_admin.config.logo'", $layout);
-		$this->assertStringNotContainsString("asset('assets/logos/laraphoenix_onlybird_colored_2.png')", $layout);
-		$this->assertStringContainsString('class="ph-sidebar-logo-container{{ $hasCustomSiteLogo ? \' has-logo\' : \'\' }}"', $layout);
-		$this->assertStringContainsString('<img @if($hasCustomSiteLogo) src="{{ $siteLogoUrl }}" @endif', $layout);
-		$this->assertStringContainsString('ph-app-logo-text', $layout);
-		$this->assertStringContainsString('ph-app-logo-initial', $layout);
-		$this->assertStringContainsString('--ph-site-logo-width', $styles);
-		$this->assertStringContainsString('.ph-sidebar-logo-container.has-logo .ph-app-logo-icon', $styles);
-		$this->assertStringContainsString("brand.classList.toggle('has-logo', this.siteLogo.hasCustomLogo);", $script);
-		$this->assertStringContainsString("brand.style.setProperty('--ph-site-logo-width', this.siteLogoCssWidth());", $script);
-		$this->assertStringContainsString("image.removeAttribute('src');", $script);
+		$config = new Site_Config(['site_name' => 'élara Studio', 'site_logo_width_value' => 75]);
+		$render = static fn () => view('components.cms.sidebar-branding', ['siteConfig' => $config])->render();
+		$this->assertStringNotContainsString(' src=', $render());
+		$config->site_logo = 'legacy.png';
+		$legacy = $render();
+		$this->assertStringContainsString('data-site-branding=""', $legacy);
+		$this->assertStringContainsString('/config/logo/legacy.png', $legacy);
+		$this->assertStringContainsString('--ph-site-logo-width: 25.5px', $legacy);
+		$this->assertStringContainsString('>É</span>', $legacy);
+
+		$config->site_branding_type = 'logo';
+		$this->assertStringContainsString('laraphoenix_onlybird_colored_2.png', $render());
+		$config->site_brand_logo = 'wordmark.png';
+		$this->assertStringContainsString('/config/logo/wordmark.png', $render());
+		$config->site_branding_type = 'icon';
+		$config->site_branding_icon_layout = 'only';
+		$config->site_branding_gap = 0;
+		$icon = $render();
+		$this->assertStringContainsString('/config/logo/legacy.png', $icon);
+		$this->assertStringContainsString('data-site-branding-layout="only"', $icon);
+		$this->assertStringContainsString('--ph-site-branding-gap: 0px', $icon);
 	}
 
 	protected function actingAsAdministrator(): Account

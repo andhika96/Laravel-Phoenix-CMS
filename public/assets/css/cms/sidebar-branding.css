@@ -1,0 +1,37 @@
+#sidebar .ph-sidebar-logo-container:is([data-site-branding="icon"], [data-site-branding="logo"]) .ph-app-logo-icon {
+	margin: 0;
+	max-width: 100%;
+	flex: 0 1 auto;
+}
+
+#sidebar.ph-expanded .ph-sidebar-logo-container[data-site-branding="icon"][data-site-branding-layout="with-name"] .ph-app-logo-icon {
+	margin-inline-end: var(--ph-site-branding-gap, 10px);
+}
+
+#sidebar .ph-sidebar-logo-container:is([data-site-branding="logo"], [data-site-branding="icon"][data-site-branding-layout="only"]) .ph-app-logo-text,
+#sidebar:not(.ph-expanded) .ph-sidebar-logo-container:is([data-site-branding="name"], [data-site-branding="icon"]) .ph-app-logo-text,
+#sidebar:not(.ph-expanded) .ph-sidebar-logo-container[data-site-branding="logo"] .ph-app-logo-icon,
+#sidebar.ph-expanded .ph-sidebar-logo-container:is([data-site-branding="name"], [data-site-branding="logo"]) .ph-app-logo-initial,
+#sidebar .ph-sidebar-logo-container[data-site-branding="icon"] .ph-app-logo-initial {
+	display: none;
+}
+
+#sidebar.ph-expanded .ph-sidebar-logo-container[data-site-branding="logo"] .ph-app-logo-icon img {
+	height: 44px;
+	max-width: 100%;
+	object-position: left center;
+}
+
+#sidebar:not(.ph-expanded) .ph-sidebar-logo-container:is([data-site-branding="name"], [data-site-branding="logo"]) .ph-app-logo-initial {
+	display: inline-flex;
+}
+
+#sidebar:not(.ph-expanded) .ph-sidebar-logo-container[data-site-branding="icon"] .ph-app-logo-icon img {
+	width: 28px !important; /* The theme declares the configured width as important. */
+	height: 28px;
+}
+
+#sidebar .ph-sidebar-logo-container[data-site-branding]:not([data-site-branding=""]) .ph-mobile-sidebar-close {
+	margin-inline-start: auto;
+	flex: none;
+}

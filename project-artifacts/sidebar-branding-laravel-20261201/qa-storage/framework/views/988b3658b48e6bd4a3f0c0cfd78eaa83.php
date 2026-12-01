@@ -1,0 +1,2 @@
+<?php echo $__env->make('components.notice-toast', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php /**PATH D:\Laragon\www\laravel-13-phoenix\resources\views/auth/modern/notice.blade.php ENDPATH**/ ?>

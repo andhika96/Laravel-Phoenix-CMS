@@ -2,20 +2,7 @@
 
 @php
 	$siteConfig = site_config();
-	$siteName = $siteConfig->site_name;
 	$siteTypography = app(\App\Support\SiteTypography::class)->resolve($siteConfig);
-	$hasCustomSiteLogo = filled($siteConfig->site_logo);
-	$siteLogoWidthUnit = in_array($siteConfig->site_logo_width_unit ?? '%', ['%', 'px', 'em', 'rem', 'pt'], true)
-		? $siteConfig->site_logo_width_unit
-		: '%';
-	$siteLogoWidthMax = $siteLogoWidthUnit === '%' ? 100 : 500;
-	$siteLogoWidthValue = min($siteLogoWidthMax, max(1, (float) ($siteConfig->site_logo_width_value ?? 100)));
-	$siteLogoCssWidth = $siteLogoWidthUnit === '%'
-		? round(34 * ($siteLogoWidthValue / 100), 2).'px'
-		: rtrim(rtrim(number_format($siteLogoWidthValue, 2, '.', ''), '0'), '.').$siteLogoWidthUnit;
-	$siteLogoUrl = $hasCustomSiteLogo
-		? route('cms.admin.awesome_admin.config.logo', ['fileName' => $siteConfig->site_logo])
-		: '';
 	$currentUserRole = auth()->user()->getRoleNames()->first() ?: t('Account');
 @endphp
 
@@ -50,6 +37,7 @@
 		<link href="{{ asset('assets/css/themes/arunika_equinox/mobile-v2.css?v=').time() }}" rel="stylesheet">
 
 		<link href="{{ asset('assets/css/cms/cms-bootstrap-theme.css') }}?v={{ filemtime(public_path('assets/css/cms/cms-bootstrap-theme.css')) }}" rel="stylesheet">
+		<link href="{{ asset('assets/css/cms/sidebar-branding.css') }}?v={{ filemtime(public_path('assets/css/cms/sidebar-branding.css')) }}" rel="stylesheet">
 		@stack('css')
 
 		<title>@yield('title', site_config()->site_name) - {{ site_config()->site_name }}</title>
@@ -105,21 +93,7 @@
 				})();
 				</script>
 				
-				<div class="ph-sidebar-logo-container{{ $hasCustomSiteLogo ? ' has-logo' : '' }}" aria-label="{{ $siteName }}" style="--ph-site-logo-width: {{ $siteLogoCssWidth }}">
-					<div class="ph-app-logo-icon">
-						<img @if($hasCustomSiteLogo) src="{{ $siteLogoUrl }}" @endif alt="{{ $siteName }}">
-					</div>
-
-					<span class="ph-app-logo-initial" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim($siteName), 0, 1)) }}</span>
-					<span class="ph-app-logo-text">{{ $siteName }}</span>
-					<button class="ph-mobile-sidebar-close" type="button" onclick="toggleSidebar()" aria-label="{{ t('Close navigation') }}">
-						<svg class="ph-sidebar-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
-							<rect x="2.75" y="2.75" width="18.5" height="18.5" rx="4"></rect>
-							<path d="M8.25 3.25V20.75"></path>
-							<path class="ph-sidebar-toggle-chevron" d="M16 8.75L12.75 12L16 15.25"></path>
-						</svg>
-					</button>
-				</div>
+				@include('components.cms.sidebar-branding')
 
 				<div id="sidebar-scroll-content">
 					
