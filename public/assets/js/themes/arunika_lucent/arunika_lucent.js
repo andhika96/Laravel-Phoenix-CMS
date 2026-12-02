@@ -111,6 +111,10 @@ const scrollContent = document.getElementById('sidebar-scroll-content');
 const sidebarToggle = document.getElementById('sidebar-toggle');
 const lucentSidebarToggle = document.getElementById('ph-lucent-sidebar-toggle');
 const mobileSidebarTrigger = document.querySelector('.ph-mobile-sidebar-trigger');
+const accountHeader = sidebar.querySelector('.ph-lucent-sidebar-account');
+const accountRail = sidebar.querySelector('.ph-lucent-sidebar-account-rail');
+const accountProfile = accountHeader.querySelector('.ph-sidebar-profile');
+const accountMenuButton = accountProfile.querySelector('.ph-lucent-account-menu-button');
 const MOBILE_SIDEBAR_BREAKPOINT = 768;
 let sidebarWasMobile = window.innerWidth <= MOBILE_SIDEBAR_BREAKPOINT;
 let sbInstance = null;
@@ -203,15 +207,24 @@ function updateSidebarToggleState()
 		mobileSidebarTrigger.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
 	}
 
+	syncLucentAccountMenu();
+}
+
+function syncLucentAccountMenu()
+{
+	const inRail = window.innerWidth > MOBILE_SIDEBAR_BREAKPOINT && !sidebar.classList.contains('ph-expanded');
+	const container = inRail ? accountRail : accountHeader;
+	if (accountProfile.parentElement === container) return;
+
+	const restoreFocus = accountProfile.contains(document.activeElement);
+	window.bootstrap?.Dropdown.getInstance(accountMenuButton)?.hide();
+	container.insertBefore(accountProfile, inRail ? null : lucentSidebarToggle);
+	accountRail.hidden = !inRail;
+	if (restoreFocus) accountMenuButton.focus({preventScroll: true});
 }
 
 function syncSidebarForViewport()
 {
-	if (window.PhoenixMobileNavigation?.isMobile())
-	{
-		return;
-	}
-
 	const isMobile = window.innerWidth <= MOBILE_SIDEBAR_BREAKPOINT;
 
 	if (isMobile === sidebarWasMobile)
@@ -223,6 +236,7 @@ function syncSidebarForViewport()
 
 	if (isMobile)
 	{
+		if (window.PhoenixMobileNavigation) return;
 		sidebar.classList.remove('ph-expanded');
 	}
 	else
@@ -235,7 +249,11 @@ function syncSidebarForViewport()
 	notifyLayoutResize();
 }
 
-window.addEventListener('resize', syncSidebarForViewport);
+window.addEventListener('resize', () =>
+{
+	syncSidebarForViewport();
+	syncLucentAccountMenu();
+});
 
 function normalizeSidebarPath(url)
 {
@@ -274,132 +292,15 @@ function syncSidebarActiveLinks()
 	});
 }
 
-// --- 3. TOOLTIP & POPOVER LOGIC (INSTANT SWITCH FIX) ---
-// UPDATE: Selector tetap menggunakan class .ph-sidebar .list-group-item
 const navLinkItems = document.querySelectorAll('.ph-sidebar .list-group-item');
 
-// Helper 1: Cari elemen popover (sibling)
-function getPopover(currentItem)
+accountProfile.addEventListener('show.bs.dropdown', () =>
 {
-	let nextEl = currentItem.nextElementSibling;
-	while (nextEl)
+	if (accountProfile.parentElement === accountRail)
 	{
-		// UPDATE: Selector updated to 'ph-floating-submenu'
-		if (nextEl.classList.contains('ph-floating-submenu')) return nextEl;
-
-		// Jangan menyeberang ke item menu berikutnya. DOM tagName selalu uppercase,
-		// sehingga perbandingan lama dengan string 'a' tidak pernah menghentikan loop.
-		if (nextEl.matches('a.list-group-item')) return null;
-
-		nextEl = nextEl.nextElementSibling;
+		const bottom = Math.max(12, window.innerHeight - accountMenuButton.getBoundingClientRect().bottom);
+		accountRail.style.setProperty('--ph-lucent-account-rail-bottom', bottom + 'px');
 	}
-	return null;
-}
-
-// Helper 2: Tutup paksa semua popover LAIN yang sedang terbuka
-function closeAllOtherPopovers(exceptPopover)
-{
-	// UPDATE: Selector updated
-	const allPopovers = document.querySelectorAll('.ph-floating-submenu.ph-show-popover');
-
-	allPopovers.forEach(p =>
-	{
-		if (p !== exceptPopover)
-		{
-			p.classList.remove('ph-show-popover'); // UPDATE: Selector updated
-
-			if (p.dataset.timeoutId)
-			{
-				clearTimeout(parseInt(p.dataset.timeoutId));
-				p.dataset.timeoutId = '';
-			}
-		}
-	});
-
-	// Opsional: Tutup juga semua tooltip lain agar bersih
-	const allTooltips = document.querySelectorAll('.ph-custom-tooltip.ph-show-tooltip');
-	allTooltips.forEach(t => t.classList.remove('ph-show-tooltip'));
-}
-
-navLinkItems.forEach(item =>
-{
-	// --- 1. MOUSE ENTER (MASUK) ---
-	item.addEventListener('mouseenter', function()
-	{
-		if (sidebar.classList.contains('ph-expanded')) return; // UPDATE: ph-expanded
-
-		const rect = this.getBoundingClientRect();
-		const tooltip = this.querySelector('.ph-custom-tooltip'); // UPDATE
-		const popover = getPopover(this);
-
-		// A. MATIKAN POPOVER LAIN SEBELUM MEMBUKA YANG BARU
-		closeAllOtherPopovers(popover);
-
-		// B. LOGIC TOOLTIP
-		if (tooltip && ! popover)
-		{
-			const topPos = rect.top + (rect.height / 2) - (tooltip.offsetHeight / 2);
-			tooltip.style.top = topPos + 'px';
-			tooltip.style.left = sidebar.getBoundingClientRect().right + 'px';
-			tooltip.classList.add('ph-show-tooltip'); // UPDATE
-		}
-
-		// C. LOGIC POPOVER
-		if (popover)
-		{
-			// Reset timer popover sendiri
-			if (popover.dataset.timeoutId)
-			{
-				clearTimeout(parseInt(popover.dataset.timeoutId));
-				popover.dataset.timeoutId = '';
-			}
-
-			// Tampilkan
-			popover.style.top = rect.top + 'px';
-			popover.style.left = sidebar.getBoundingClientRect().right + 'px';
-			popover.classList.add('ph-show-popover'); // UPDATE
-
-			// Setup listener pada popover (Hanya sekali per elemen)
-			if ( ! popover.dataset.hasListener)
-			{
-				popover.addEventListener('mouseenter', function()
-				{
-					if (this.dataset.timeoutId) {
-						clearTimeout(parseInt(this.dataset.timeoutId));
-						this.dataset.timeoutId = '';
-					}
-				});
-
-				popover.addEventListener('mouseleave', function()
-				{
-					this.classList.remove('ph-show-popover'); // UPDATE
-				});
-
-				popover.dataset.hasListener = 'true';
-			}
-		}
-	});
-
-	// --- 2. MOUSE LEAVE (KELUAR) ---
-	item.addEventListener('mouseleave', function()
-	{
-		 const tooltip = this.querySelector('.ph-custom-tooltip');
-		 const popover = getPopover(this);
-
-		 // Tooltip langsung hilang
-		 if (tooltip) tooltip.classList.remove('ph-show-tooltip'); // UPDATE
-
-		 // Popover hilang pakai DELAY
-		 if (popover)
-		 {
-			const timeoutId = setTimeout(() =>
-			{
-				popover.classList.remove('ph-show-popover'); // UPDATE
-			}, 300);
-
-			popover.dataset.timeoutId = timeoutId;
-		 }
-	});
 });
 
 // --- 4. THEME & INIT ---

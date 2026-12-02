@@ -1,0 +1,13 @@
+arunika_lucent passed
+arunika_aurora passed
+arunika_prism passed
+arunika_equinox passed
+locator.evaluate: Error: The rendered CMS supplied at least one submenu
+    at assertBrowser (eval at evaluate (:370:30), <anonymous>:51:35)
+    at eval (eval at evaluate (:370:30), <anonymous>:9:9)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at prepareRows (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-implementation-20261202\check-all-themes.cjs:38:20)
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-implementation-20261202\check-all-themes.cjs:102:39) {
+  log: []
+}

@@ -1,0 +1,65 @@
+{
+  "new_sources": [
+    "public/assets/css/cms/sidebar-hover.css",
+    "public/assets/js/themes/sidebar-hover.js",
+    "resources/views/components/cms/sidebar-hover-assets.blade.php"
+  ],
+  "changed_code": [
+    "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+    "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+    "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+    "public/assets/js/themes/arunika_prism/arunika_prism.js",
+    "public/assets/js/themes/sidebar-hover.js",
+    "resources/views/components/cms/sidebar-hover-assets.blade.php",
+    "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+    "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+    "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+    "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+    "resources/views/themes/calm_green/cms/cms_layout.blade.php",
+    "resources/views/themes/default/cms/cms_layout.blade.php",
+    "tests/arunika-lucent-theme-static.test.mjs",
+    "tests/arunika-prism-collapsed-menu-static.test.mjs"
+  ],
+  "changed_stylesheets": [
+    "public/assets/css/cms/sidebar-hover.css",
+    "public/assets/css/themes/arunika_lucent/arunika_lucent.css"
+  ],
+  "matched_scope": [
+    "resources/views/themes/arunika_aurora/components/menu.blade.php",
+    "resources/views/themes/arunika_equinox/components/menu.blade.php",
+    "resources/views/themes/arunika_lucent/components/menu.blade.php",
+    "resources/views/themes/arunika_prism/components/menu.blade.php",
+    "resources/views/themes/calm_green/components/menu.blade.php",
+    "resources/views/themes/default/components/menu.blade.php"
+  ],
+  "baseline_graph_sha256": "262a8b3f8c021e8427225e5e5dd1a6b90d77a6b358b0a473f594f42da1f9442d",
+  "source_sha256": {
+    "public/assets/css/cms/sidebar-branding.css": "546e65f1163873acd43aa2e5c58212b1cda4b8bbfdef41be808d59fddfa19854",
+    "public/assets/css/cms/sidebar-hover.css": "900c75be25901511e5c9ab4a1dd3553dc2cfcec3dbf991bcdeac00b27a68227f",
+    "public/assets/css/themes/arunika_lucent/arunika_lucent.css": "38e920fd6ce342db595287439ef95e649f378ba0d09f11440eec5504acd86e55",
+    "public/assets/js/themes/arunika_aurora/arunika_aurora.js": "0842605a8d3544ef37d75bd6b193b388d6088c56667238bbef5aeb1fae565b7d",
+    "public/assets/js/themes/arunika_equinox/arunika_equinox.js": "49f08cbc39125db538ee4243e4776601d20259a67a4520fd5342d9445eb56c2f",
+    "public/assets/js/themes/arunika_lucent/arunika_lucent.js": "c4aae7b3efb99ffb31a3e516a0a5753782c55235e69bd5ed7c8175446710175e",
+    "public/assets/js/themes/arunika_prism/arunika_prism.js": "7668411966f9ff188c1169a866ea677eb86d5c9bba39390032250ed15117f79f",
+    "public/assets/js/themes/sidebar-hover.js": "11a952e59fc976d8d1dcfa1382a62063348d04aa434cd05afea5e60a2086c0f5",
+    "resources/views/components/cms/sidebar-branding.blade.php": "3ea1c5795888bd1ed176d8f6d513d9e132d7c1cd253622766d20b1057c8f4067",
+    "resources/views/components/cms/sidebar-hover-assets.blade.php": "a731babe6098cc54061a5599c9cb845f0b33a06ccdb4bafb98e19d16e087fcad",
+    "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php": "e334058036bdebb4d2c106697a65af0bb267d9dfdee7b72128d01329d41b9356",
+    "resources/views/themes/arunika_aurora/components/menu.blade.php": "929752b5975a78fdde5d1ffb19132b29cd4ac06364a1260411d243e0d2f159db",
+    "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php": "6429a458e070d0cd18796bd31c138ea1f19275e21471be24a5104af3ac97521b",
+    "resources/views/themes/arunika_equinox/components/menu.blade.php": "929752b5975a78fdde5d1ffb19132b29cd4ac06364a1260411d243e0d2f159db",
+    "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php": "1b9dd0b6cfaaa829b87f6826a029f60be9825ab993651c916ddc021526fe933b",
+    "resources/views/themes/arunika_lucent/components/menu.blade.php": "0ed4a8038fbffec1a0444b6eb278bdab2440f4226c61f910ccda286664deba0d",
+    "resources/views/themes/arunika_prism/cms/cms_layout.blade.php": "87e4e8db6d272138166f55720785f6c5a6b69cd97e09424862fa16330c94f924",
+    "resources/views/themes/arunika_prism/components/menu.blade.php": "929752b5975a78fdde5d1ffb19132b29cd4ac06364a1260411d243e0d2f159db",
+    "resources/views/themes/calm_green/cms/cms_layout.blade.php": "865a1974bdca540cccf2ca9980f94cd12aa549f76cfd82c64e7f301d2338fafb",
+    "resources/views/themes/calm_green/components/menu.blade.php": "0ef2249fec9c7a6b8adb3d1b75fb5e821485f5a0d859fa97bc08e2cbbaa8ebee",
+    "resources/views/themes/default/cms/cms_layout.blade.php": "99bdaff5a941ada1fccbd009dc6256836cb5ce1a78c1ccd3587eac26a85735c0",
+    "resources/views/themes/default/components/menu.blade.php": "0ef2249fec9c7a6b8adb3d1b75fb5e821485f5a0d859fa97bc08e2cbbaa8ebee",
+    "tests/arunika-lucent-theme-static.test.mjs": "811e24c0a7ec5002ecf568155a3625153e2b29232f32353a7b90485e1ee27339",
+    "tests/arunika-prism-collapsed-menu-static.test.mjs": "1a8d7ed6491df587fc8e98f523c345de9b9e11d3a0a4650fc88dca5abde34cce"
+  },
+  "head": "207b263006524e7d0bc737dba455dc43b330fda9",
+  "baseline_nodes": 22150,
+  "baseline_edges": 40055
+}

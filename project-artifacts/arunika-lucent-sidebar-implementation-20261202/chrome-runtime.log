@@ -1,0 +1,12 @@
+locator.boundingBox: Error: strict mode violation: locator('#sidebar').locator('.ph-lucent-sidebar-utilities a[href$="/account"]') resolved to 2 elements:
+    1) <a href="https://laravel-13-phoenix.aruna/account">…</a> aka getByRole('link').filter({ hasText: 'Settings' })
+    2) <a class="dropdown-item" href="https://laravel-13-phoenix.aruna/account">…</a> aka locator('a').filter({ hasText: 'Settings' }).nth(1)
+
+Call log:
+  - waiting for locator('#sidebar').locator('.ph-lucent-sidebar-utilities a[href$="/account"]')
+
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-implementation-20261202\check-browser.cjs:34:60) {
+  log: [
+    `  - waiting for locator('#sidebar').locator('.ph-lucent-sidebar-utilities a[href$="/account"]')`
+  ]
+}

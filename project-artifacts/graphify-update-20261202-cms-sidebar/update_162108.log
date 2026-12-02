@@ -1,0 +1,7 @@
+Verified 12 backups. Extracting 14 code files and recording 2 stylesheets.
+  warning: 1 code file(s) yielded no symbols (0.00 MB) — a data file, or source this extractor models no symbols for: resources/views/components/cms/sidebar-hover-assets.blade.php
+[graphify] Replaced 117 node(s) from re-extracted source file(s).
+Graph has 22161 nodes (above 5000 limit). Building aggregated community view...
+graph.html written (aggregated: 1550 community nodes, 1299 cross-community edges)
+Tip: run with --obsidian for full node-level detail.
+{"mode": "scoped incremental local static Graphify", "before_nodes": 22150, "nodes": 22161, "before_edges": 40055, "edges": 40105, "code_extracted": 14, "stylesheet_metadata_updated": 2, "unaffected_nodes_preserved": 21781, "unaffected_edges_preserved": 39887, "duplicate_nodes": 0, "duplicate_edges": 0, "dangling_edges": 0, "source_hash_mismatches": 0, "literal_references_verified": 40, "symbols_verified": 8, "confidence": {"EXTRACTED": 38711, "INFERRED": 1394}, "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261202-cms-sidebar\\backup_20261202_162109\\graphify-out", "verified_backups": 12, "graph_sha256": "f0548668d6aac8cac3c03fac44d78a44d82a8f4a86b759ed7b58e5630ab48907", "offline_scripts": ["./vis-network.min.js"], "git_and_source_preserved": true}

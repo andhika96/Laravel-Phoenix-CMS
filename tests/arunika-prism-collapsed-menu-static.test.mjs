@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 const source = readFileSync(
-  path.join(process.cwd(), 'public/assets/js/themes/arunika_prism/arunika_prism.js'),
+  path.join(process.cwd(), 'public/assets/js/themes/sidebar-hover.js'),
   'utf8',
 );
 
@@ -24,7 +24,7 @@ test('collapsed menu popover lookup stops at the next navigation anchor', () => 
 test('a collapsed navigation item never opens tooltip and submenu popover together', () => {
   assert.match(
     source,
-    /if\s*\(tooltip\s*&&\s*!\s*popover\)/,
+    /activePanel\s*=\s*popover\s*\|\|\s*item\?\.querySelector\('\.ph-custom-tooltip'\)/,
     'Tooltip and parent-menu popover must be mutually exclusive.',
   );
 });

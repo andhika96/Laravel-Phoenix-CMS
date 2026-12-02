@@ -112,8 +112,8 @@ test('Arunika Lucent uses a neutral Swiss shell with existing green semantic act
   assert.match(css, /\.ph-theme-arunika-lucent\s+\.ph-mobile-sidebar-close[\s\S]*?display:\s*none/i);
   assert.match(faithfulShell, /--ph-lucent-sidebar-icon-size:\s*clamp\(15px,\s*calc\(var\(--ph-adaptive-font-size, 14px\) \+ 2px\),\s*16px\)/i);
   assert.match(faithfulShell, /\.ph-theme-arunika-lucent\s+\.ph-nav-icon[\s\S]*?font-size:\s*var\(--ph-lucent-sidebar-icon-size\)/i);
-  assert.match(faithfulShell, /\.ph-theme-arunika-lucent\s+\.ph-sidebar:not\(\.ph-expanded\)\s+\.ph-lucent-sidebar-utilities\s+span[\s\S]*?display:\s*none/i);
-  assert.match(faithfulShell, /\.ph-theme-arunika-lucent\s+\.ph-sidebar:not\(\.ph-expanded\)\s+\.ph-lucent-sidebar-utilities\s+a[\s\S]*?width:\s*40px/i);
+  assert.match(faithfulShell, /\.ph-theme-arunika-lucent\s+\.ph-sidebar:not\(\.ph-expanded\)\s+\.ph-lucent-sidebar-utilities\s+>\s+a\s+span[\s\S]*?display:\s*none/i);
+  assert.match(faithfulShell, /\.ph-theme-arunika-lucent\s+\.ph-sidebar:not\(\.ph-expanded\)\s+\.ph-lucent-sidebar-utilities\s+>\s+a[\s\S]*?width:\s*40px/i);
   assert.match(faithfulShell, /@media\s*\(max-width:\s*768px\)[\s\S]*?\.ph-theme-arunika-lucent\s+\.ph-section\s*\{[^}]*padding:\s*16px/s);
   assert.match(faithfulShell, /@media\s*\(max-width:\s*768px\)[\s\S]*?\.ph-theme-arunika-lucent\s+\.ph-scrollable-content\s*\{[^}]*padding:\s*18px\s+14px\s+28px/s);
   assert.doesNotMatch(css, /\.ph-theme-arunika-lucent\s+a\s*,[\s\S]*?color:\s*var\(--ph-lucent-accent\)\s*!important/s);

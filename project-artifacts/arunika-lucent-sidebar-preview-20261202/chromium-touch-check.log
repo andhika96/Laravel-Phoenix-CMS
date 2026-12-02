@@ -1,0 +1,10 @@
+locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator('iframe').contentFrame().getByRole('heading', { name: 'File Manager' }) to be visible
+
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-preview-20261202\verify-preview.cjs:114:65) {
+  log: [
+    "  - waiting for locator('iframe').contentFrame().getByRole('heading', { name: 'File Manager' }) to be visible"
+  ],
+  name: 'TimeoutError'
+}

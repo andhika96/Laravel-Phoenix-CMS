@@ -328,5 +328,6 @@
 
 		<script src="{{ url('assets/js/themes/arunika_prism/arunika_prism.js?v=').time() }}"></script>
 		<script src="{{ asset('assets/js/themes/arunika-mobile-navigation-v2.js?v=').time() }}"></script>
+		@include('components.cms.sidebar-hover-assets')
 	</body>
 </html>

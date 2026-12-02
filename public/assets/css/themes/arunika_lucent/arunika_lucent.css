@@ -4663,7 +4663,7 @@ html[data-bs-theme=dark] body.ph-theme-arunika-lucent
 	padding: 12px 20px 24px;
 }
 
-.ph-theme-arunika-lucent .ph-lucent-sidebar-utilities a
+.ph-theme-arunika-lucent .ph-lucent-sidebar-utilities > a
 {
 	min-height: 40px;
 	display: flex;
@@ -4677,13 +4677,13 @@ html[data-bs-theme=dark] body.ph-theme-arunika-lucent
 	text-decoration: none;
 }
 
-.ph-theme-arunika-lucent .ph-lucent-sidebar-utilities a:hover,
-.ph-theme-arunika-lucent .ph-lucent-sidebar-utilities a:focus-visible
+.ph-theme-arunika-lucent .ph-lucent-sidebar-utilities > a:hover,
+.ph-theme-arunika-lucent .ph-lucent-sidebar-utilities > a:focus-visible
 {
 	background: var(--ph-lucent-hover);
 }
 
-.ph-theme-arunika-lucent .ph-lucent-sidebar-utilities i
+.ph-theme-arunika-lucent .ph-lucent-sidebar-utilities > a i
 {
 	width: 18px;
 	color: var(--ph-lucent-muted);
@@ -4719,7 +4719,7 @@ html[data-bs-theme=dark] body.ph-theme-arunika-lucent
 	overflow: hidden;
 }
 
-.ph-theme-arunika-lucent .ph-sidebar:not(.ph-expanded) .ph-lucent-sidebar-utilities a
+.ph-theme-arunika-lucent .ph-sidebar:not(.ph-expanded) .ph-lucent-sidebar-utilities > a
 {
 	width: 40px;
 	height: 40px;
@@ -4728,12 +4728,12 @@ html[data-bs-theme=dark] body.ph-theme-arunika-lucent
 	padding: 0;
 }
 
-.ph-theme-arunika-lucent .ph-sidebar:not(.ph-expanded) .ph-lucent-sidebar-utilities span
+.ph-theme-arunika-lucent .ph-sidebar:not(.ph-expanded) .ph-lucent-sidebar-utilities > a span
 {
 	display: none;
 }
 
-.ph-theme-arunika-lucent .ph-sidebar:not(.ph-expanded) .ph-lucent-sidebar-utilities i
+.ph-theme-arunika-lucent .ph-sidebar:not(.ph-expanded) .ph-lucent-sidebar-utilities > a i
 {
 	width: 18px;
 	font-size: var(--ph-lucent-sidebar-icon-size);
@@ -5120,6 +5120,36 @@ html[data-bs-theme=dark] body.ph-theme-arunika-lucent
 {
 	background: var(--ph-lucent-hover);
 	color: var(--ph-lucent-text);
+}
+
+@media (min-width: 769px)
+{
+	.ph-theme-arunika-lucent .ph-lucent-sidebar-account-rail .ph-sidebar-user-card
+	{
+		display: none;
+	}
+
+	.ph-theme-arunika-lucent .ph-lucent-sidebar-account-rail .ph-lucent-account-menu-button
+	{
+		width: 40px;
+		height: 40px;
+		font-size: var(--ph-lucent-sidebar-icon-size);
+	}
+
+	.ph-theme-arunika-lucent .ph-lucent-sidebar-account-rail .ph-lucent-account-menu-button[aria-expanded="true"]
+	{
+		background: var(--ph-lucent-hover);
+		color: var(--ph-lucent-text);
+	}
+
+	.ph-theme-arunika-lucent .ph-lucent-sidebar-account-rail .ph-sidebar-profile-menu
+	{
+		position: fixed !important;
+		left: calc(var(--ph-sidebar-width-collapsed) + 8px) !important;
+		bottom: var(--ph-lucent-account-rail-bottom, 16px) !important;
+		max-height: calc(100dvh - var(--ph-lucent-account-rail-bottom, 16px) - 12px);
+		overflow-y: auto;
+	}
 }
 
 .ph-theme-arunika-lucent .ph-lucent-sidebar-account .ph-lucent-sidebar-toggle

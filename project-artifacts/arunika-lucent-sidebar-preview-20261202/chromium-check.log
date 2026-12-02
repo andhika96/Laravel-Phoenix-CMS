@@ -1,0 +1,56 @@
+locator.tap: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator('iframe').contentFrame().locator('#lc-themes-title')
+    - locator resolved to <h1 id="lc-themes-title">Manage Themes</h1>
+  - attempting tap action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <button type="button" data-page="Settings" class="lc-option cursor-interaction">…</button> from <aside class="lc-sidebar" aria-label="CMS sidebar">…</aside> subtree intercepts pointer events
+    - retrying tap action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <button type="button" data-page="Settings" class="lc-option cursor-interaction">…</button> from <aside class="lc-sidebar" aria-label="CMS sidebar">…</aside> subtree intercepts pointer events
+    - retrying tap action
+      - waiting 100ms
+    11 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <button type="button" data-page="Settings" class="lc-option cursor-interaction">…</button> from <aside class="lc-sidebar" aria-label="CMS sidebar">…</aside> subtree intercepts pointer events
+     - retrying tap action
+       - waiting 500ms
+
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-preview-20261202\verify-preview.cjs:110:50) {
+  log: [
+    "  - waiting for locator('iframe').contentFrame().locator('#lc-themes-title')",
+    '    - locator resolved to <h1 id="lc-themes-title">Manage Themes</h1>',
+    '  - attempting tap action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <button type="button" data-page="Settings" class="lc-option cursor-interaction">…</button> from <aside class="lc-sidebar" aria-label="CMS sidebar">…</aside> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <button type="button" data-page="Settings" class="lc-option cursor-interaction">…</button> from <aside class="lc-sidebar" aria-label="CMS sidebar">…</aside> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 100ms',
+    '    11 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <button type="button" data-page="Settings" class="lc-option cursor-interaction">…</button> from <aside class="lc-sidebar" aria-label="CMS sidebar">…</aside> subtree intercepts pointer events',
+    '     - retrying tap action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

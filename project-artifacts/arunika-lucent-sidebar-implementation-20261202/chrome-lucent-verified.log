@@ -1,0 +1,8 @@
+page.waitForURL: Timeout 6000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "https://laravel-13-phoenix.aruna/auth/login" until "load"
+============================================================
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-implementation-20261202\check-browser.cjs:147:33) {
+  log: [],
+  name: 'TimeoutError'
+}

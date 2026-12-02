@@ -453,6 +453,7 @@
 			@stack('js')
 
 			<script src="{{ url('assets/js/vueV3-theme-2025.js?v=').time() }}"></script>
+			@include('components.cms.sidebar-hover-assets')
 			<script src="{{ url('assets/js/vueV3-awesome-admin-2025.js?v=').time() }}"></script>
 
 			<script type="text/javascript">

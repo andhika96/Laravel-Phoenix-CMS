@@ -1,0 +1,107 @@
+{
+  "version": "158.0.8127.38",
+  "themes": {
+    "arunika_lucent": {
+      "checks": [
+        "single menu reached",
+        "diagonal crossed sibling",
+        "vertical movement switched",
+        "keyboard open and Escape"
+      ],
+      "errors": [],
+      "missingAssets": [],
+      "fixture": {
+        "legacy": false,
+        "addedSibling": true,
+        "addedLinks": 2,
+        "linkSelector": ".ph-floating-link"
+      }
+    },
+    "arunika_aurora": {
+      "checks": [
+        "single menu reached",
+        "diagonal crossed sibling",
+        "vertical movement switched",
+        "keyboard open and Escape"
+      ],
+      "errors": [],
+      "missingAssets": [],
+      "fixture": {
+        "legacy": false,
+        "addedSibling": true,
+        "addedLinks": 2,
+        "linkSelector": ".ph-floating-link"
+      }
+    },
+    "arunika_prism": {
+      "checks": [
+        "single menu reached",
+        "diagonal crossed sibling",
+        "vertical movement switched",
+        "keyboard open and Escape"
+      ],
+      "errors": [],
+      "missingAssets": [],
+      "fixture": {
+        "legacy": false,
+        "addedSibling": true,
+        "addedLinks": 2,
+        "linkSelector": ".ph-floating-link"
+      }
+    },
+    "arunika_equinox": {
+      "checks": [
+        "single menu reached",
+        "diagonal crossed sibling",
+        "vertical movement switched",
+        "keyboard open and Escape"
+      ],
+      "errors": [],
+      "missingAssets": [],
+      "fixture": {
+        "legacy": false,
+        "addedSibling": true,
+        "addedLinks": 2,
+        "linkSelector": ".ph-floating-link"
+      }
+    },
+    "default": {
+      "checks": [
+        "single menu reached",
+        "diagonal crossed sibling",
+        "vertical movement switched",
+        "keyboard open and Escape"
+      ],
+      "errors": [],
+      "missingAssets": [
+        "/assets/js/vueV3-awesome-admin-2025.js",
+        "/assets/js/vueV3-theme-2025.js"
+      ],
+      "fixture": {
+        "legacy": true,
+        "addedSibling": true,
+        "addedLinks": 2,
+        "linkSelector": ".ph-list-group-subitem[href]"
+      }
+    },
+    "calm_green": {
+      "checks": [
+        "single menu reached",
+        "diagonal crossed sibling",
+        "vertical movement switched",
+        "keyboard open and Escape"
+      ],
+      "errors": [],
+      "missingAssets": [
+        "/assets/js/c/themes/calm_green/vueV3-calm-green-theme-2025.js",
+        "/assets/js/c/vue3/vueV3-awesome-admin-2025.js"
+      ],
+      "fixture": {
+        "legacy": true,
+        "addedSibling": true,
+        "addedLinks": 2,
+        "linkSelector": ".ph-list-group-subitem[href]"
+      }
+    }
+  }
+}

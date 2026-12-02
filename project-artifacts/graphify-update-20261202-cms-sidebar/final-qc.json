@@ -1,0 +1,62 @@
+{
+  "mode": "scoped incremental local static Graphify",
+  "before_nodes": 22150,
+  "nodes": 22161,
+  "before_edges": 40055,
+  "edges": 40105,
+  "code_extracted": 14,
+  "stylesheet_metadata_updated": 2,
+  "features": {
+    "Sidebar CMS": [
+      "public/assets/css/cms/sidebar-hover.css",
+      "public/assets/css/themes/arunika_lucent/arunika_lucent.css",
+      "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "public/assets/js/themes/sidebar-hover.js",
+      "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "resources/views/themes/calm_green/cms/cms_layout.blade.php",
+      "resources/views/themes/default/cms/cms_layout.blade.php",
+      "tests/arunika-lucent-theme-static.test.mjs",
+      "tests/arunika-prism-collapsed-menu-static.test.mjs"
+    ]
+  },
+  "unaffected_nodes_preserved": 21781,
+  "unaffected_edges_preserved": 39887,
+  "duplicate_nodes": 0,
+  "duplicate_edges": 0,
+  "dangling_edges": 0,
+  "source_hash_mismatches": 0,
+  "literal_references_verified": 40,
+  "symbols_verified": 8,
+  "confidence": {
+    "EXTRACTED": 38711,
+    "INFERRED": 1394
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261202-cms-sidebar\\backup_20261202_162109\\graphify-out",
+  "verified_backups": 12,
+  "outputs": [
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.html",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\GRAPH_REPORT.md",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\README.md",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\manifest.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\metadata-manifest.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_analysis.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_labels.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_labels.json.sig",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_ast.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_extract.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_detect.json"
+  ],
+  "graph_sha256": "f0548668d6aac8cac3c03fac44d78a44d82a8f4a86b759ed7b58e5630ab48907",
+  "offline_scripts": [
+    "./vis-network.min.js"
+  ],
+  "git_and_source_preserved": true
+}

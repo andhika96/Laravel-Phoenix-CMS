@@ -1,0 +1,435 @@
+{
+  "references": [
+    {
+      "source": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "line": 303,
+      "target": "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-hover-assets')",
+      "source_node": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "target_node": "resources_views_components_cms_sidebar_hover_assets_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "line": 1,
+      "target": "resources/views/themes/arunika_aurora/components/menu.blade.php",
+      "relation": "includes",
+      "literal": "@include('themes.arunika_aurora.components.menu')",
+      "source_node": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "target_node": "resources_views_themes_arunika_aurora_components_menu_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "line": 269,
+      "target": "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-hover-assets')",
+      "source_node": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "target_node": "resources_views_components_cms_sidebar_hover_assets_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "line": 1,
+      "target": "resources/views/themes/arunika_equinox/components/menu.blade.php",
+      "relation": "includes",
+      "literal": "@include('themes.arunika_equinox.components.menu')",
+      "source_node": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "target_node": "resources_views_themes_arunika_equinox_components_menu_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "line": 288,
+      "target": "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-hover-assets')",
+      "source_node": "resources_views_themes_arunika_lucent_cms_cms_layout_blade",
+      "target_node": "resources_views_components_cms_sidebar_hover_assets_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "line": 1,
+      "target": "resources/views/themes/arunika_lucent/components/menu.blade.php",
+      "relation": "includes",
+      "literal": "@include('themes.arunika_lucent.components.menu')",
+      "source_node": "resources_views_themes_arunika_lucent_cms_cms_layout_blade",
+      "target_node": "resources_views_themes_arunika_lucent_components_menu_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "line": 331,
+      "target": "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-hover-assets')",
+      "source_node": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "target_node": "resources_views_components_cms_sidebar_hover_assets_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "line": 1,
+      "target": "resources/views/themes/arunika_prism/components/menu.blade.php",
+      "relation": "includes",
+      "literal": "@include('themes.arunika_prism.components.menu')",
+      "source_node": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "target_node": "resources_views_themes_arunika_prism_components_menu_blade"
+    },
+    {
+      "source": "resources/views/themes/calm_green/cms/cms_layout.blade.php",
+      "line": 502,
+      "target": "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-hover-assets')",
+      "source_node": "resources_views_themes_calm_green_cms_cms_layout_blade",
+      "target_node": "resources_views_components_cms_sidebar_hover_assets_blade"
+    },
+    {
+      "source": "resources/views/themes/calm_green/cms/cms_layout.blade.php",
+      "line": 1,
+      "target": "resources/views/themes/calm_green/components/menu.blade.php",
+      "relation": "includes",
+      "literal": "@include('themes.calm_green.components.menu')",
+      "source_node": "resources_views_themes_calm_green_cms_cms_layout_blade",
+      "target_node": "resources_views_themes_calm_green_components_menu_blade"
+    },
+    {
+      "source": "resources/views/themes/default/cms/cms_layout.blade.php",
+      "line": 456,
+      "target": "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-hover-assets')",
+      "source_node": "resources_views_themes_default_cms_cms_layout_blade",
+      "target_node": "resources_views_components_cms_sidebar_hover_assets_blade"
+    },
+    {
+      "source": "resources/views/themes/default/cms/cms_layout.blade.php",
+      "line": 1,
+      "target": "resources/views/themes/default/components/menu.blade.php",
+      "relation": "includes",
+      "literal": "@include('themes.default.components.menu')",
+      "source_node": "resources_views_themes_default_cms_cms_layout_blade",
+      "target_node": "resources_views_themes_default_components_menu_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "line": 301,
+      "target": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "relation": "loads_script",
+      "literal": "assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_node": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "target_node": "public_assets_js_themes_arunika_aurora_arunika_aurora"
+    },
+    {
+      "source": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "line": 267,
+      "target": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "relation": "loads_script",
+      "literal": "assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_node": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "target_node": "public_assets_js_themes_arunika_equinox_arunika_equinox"
+    },
+    {
+      "source": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "line": 286,
+      "target": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "relation": "loads_script",
+      "literal": "assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_node": "resources_views_themes_arunika_lucent_cms_cms_layout_blade",
+      "target_node": "public_assets_js_themes_arunika_lucent_arunika_lucent"
+    },
+    {
+      "source": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "line": 329,
+      "target": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "relation": "loads_script",
+      "literal": "assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_node": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "target_node": "public_assets_js_themes_arunika_prism_arunika_prism"
+    },
+    {
+      "source": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "line": 36,
+      "target": "public/assets/css/themes/arunika_lucent/arunika_lucent.css",
+      "relation": "references_stylesheet",
+      "literal": "assets/css/themes/arunika_lucent/arunika_lucent.css",
+      "source_node": "resources_views_themes_arunika_lucent_cms_cms_layout_blade",
+      "target_node": "local_metadata_public_assets_css_themes_arunika_lucent_arunika_lucent_css"
+    },
+    {
+      "source": "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "line": 2,
+      "target": "public/assets/js/themes/sidebar-hover.js",
+      "relation": "loads_script",
+      "literal": "asset('assets/js/themes/sidebar-hover.js')",
+      "source_node": "resources_views_components_cms_sidebar_hover_assets_blade",
+      "target_node": "public_assets_js_themes_sidebar_hover"
+    },
+    {
+      "source": "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "line": 1,
+      "target": "public/assets/css/cms/sidebar-hover.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/sidebar-hover.css')",
+      "source_node": "resources_views_components_cms_sidebar_hover_assets_blade",
+      "target_node": "local_metadata_public_assets_css_cms_sidebar_hover_css"
+    },
+    {
+      "source": "tests/arunika-prism-collapsed-menu-static.test.mjs",
+      "line": 7,
+      "target": "public/assets/js/themes/sidebar-hover.js",
+      "relation": "tests",
+      "literal": "'public/assets/js/themes/sidebar-hover.js'",
+      "source_node": "tests_arunika_prism_collapsed_menu_static_test",
+      "target_node": "public_assets_js_themes_sidebar_hover"
+    },
+    {
+      "source": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "line": 94,
+      "target": "resources/views/components/cms/sidebar-branding.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-branding')",
+      "source_node": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "target_node": "resources_views_components_cms_sidebar_branding_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "line": 40,
+      "target": "public/assets/css/cms/sidebar-branding.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/sidebar-branding.css')",
+      "source_node": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "target_node": "local_metadata_public_assets_css_cms_sidebar_branding_css"
+    },
+    {
+      "source": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "line": 96,
+      "target": "resources/views/components/cms/sidebar-branding.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-branding')",
+      "source_node": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "target_node": "resources_views_components_cms_sidebar_branding_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "line": 40,
+      "target": "public/assets/css/cms/sidebar-branding.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/sidebar-branding.css')",
+      "source_node": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "target_node": "local_metadata_public_assets_css_cms_sidebar_branding_css"
+    },
+    {
+      "source": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "line": 94,
+      "target": "resources/views/components/cms/sidebar-branding.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-branding')",
+      "source_node": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "target_node": "resources_views_components_cms_sidebar_branding_blade"
+    },
+    {
+      "source": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "line": 40,
+      "target": "public/assets/css/cms/sidebar-branding.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/sidebar-branding.css')",
+      "source_node": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "target_node": "local_metadata_public_assets_css_cms_sidebar_branding_css"
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 34,
+      "target": "resources/views/themes/arunika_aurora/components/menu.blade.php",
+      "relation": "matches_submenu_markup",
+      "literal": "nextEl.classList.contains('ph-floating-submenu')",
+      "source_node": "public_assets_js_themes_sidebar_hover_getpopover",
+      "target_node": "resources_views_themes_arunika_aurora_components_menu_blade",
+      "target_line": 471,
+      "target_literal": "class=\"ph-floating-submenu\""
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 34,
+      "target": "resources/views/themes/arunika_equinox/components/menu.blade.php",
+      "relation": "matches_submenu_markup",
+      "literal": "nextEl.classList.contains('ph-floating-submenu')",
+      "source_node": "public_assets_js_themes_sidebar_hover_getpopover",
+      "target_node": "resources_views_themes_arunika_equinox_components_menu_blade",
+      "target_line": 471,
+      "target_literal": "class=\"ph-floating-submenu\""
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 34,
+      "target": "resources/views/themes/arunika_lucent/components/menu.blade.php",
+      "relation": "matches_submenu_markup",
+      "literal": "nextEl.classList.contains('ph-floating-submenu')",
+      "source_node": "public_assets_js_themes_sidebar_hover_getpopover",
+      "target_node": "resources_views_themes_arunika_lucent_components_menu_blade",
+      "target_line": 471,
+      "target_literal": "class=\"ph-floating-submenu\""
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 34,
+      "target": "resources/views/themes/arunika_prism/components/menu.blade.php",
+      "relation": "matches_submenu_markup",
+      "literal": "nextEl.classList.contains('ph-floating-submenu')",
+      "source_node": "public_assets_js_themes_sidebar_hover_getpopover",
+      "target_node": "resources_views_themes_arunika_prism_components_menu_blade",
+      "target_line": 471,
+      "target_literal": "class=\"ph-floating-submenu\""
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 27,
+      "target": "resources/views/themes/calm_green/components/menu.blade.php",
+      "relation": "matches_submenu_markup",
+      "literal": "wrapper.querySelector('.ph-list-group-submenu, .ph-list-group-submenu-single')",
+      "source_node": "public_assets_js_themes_sidebar_hover_getpopover",
+      "target_node": "resources_views_themes_calm_green_components_menu_blade",
+      "target_line": 88,
+      "target_literal": "class=\"list-group ph-list-group-submenu list-group-flush py-2\""
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 27,
+      "target": "resources/views/themes/default/components/menu.blade.php",
+      "relation": "matches_submenu_markup",
+      "literal": "wrapper.querySelector('.ph-list-group-submenu, .ph-list-group-submenu-single')",
+      "source_node": "public_assets_js_themes_sidebar_hover_getpopover",
+      "target_node": "resources_views_themes_default_components_menu_blade",
+      "target_line": 88,
+      "target_literal": "class=\"list-group ph-list-group-submenu list-group-flush py-2\""
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 61,
+      "target": "resources/views/themes/arunika_aurora/components/menu.blade.php",
+      "relation": "matches_single_menu_markup",
+      "literal": "item?.querySelector('.ph-custom-tooltip')",
+      "source_node": "public_assets_js_themes_sidebar_hover_showmenu",
+      "target_node": "resources_views_themes_arunika_aurora_components_menu_blade",
+      "target_line": 524,
+      "target_literal": "class=\"ph-custom-tooltip\""
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 61,
+      "target": "resources/views/themes/arunika_equinox/components/menu.blade.php",
+      "relation": "matches_single_menu_markup",
+      "literal": "item?.querySelector('.ph-custom-tooltip')",
+      "source_node": "public_assets_js_themes_sidebar_hover_showmenu",
+      "target_node": "resources_views_themes_arunika_equinox_components_menu_blade",
+      "target_line": 524,
+      "target_literal": "class=\"ph-custom-tooltip\""
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 61,
+      "target": "resources/views/themes/arunika_lucent/components/menu.blade.php",
+      "relation": "matches_single_menu_markup",
+      "literal": "item?.querySelector('.ph-custom-tooltip')",
+      "source_node": "public_assets_js_themes_sidebar_hover_showmenu",
+      "target_node": "resources_views_themes_arunika_lucent_components_menu_blade",
+      "target_line": 524,
+      "target_literal": "class=\"ph-custom-tooltip\""
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 61,
+      "target": "resources/views/themes/arunika_prism/components/menu.blade.php",
+      "relation": "matches_single_menu_markup",
+      "literal": "item?.querySelector('.ph-custom-tooltip')",
+      "source_node": "public_assets_js_themes_sidebar_hover_showmenu",
+      "target_node": "resources_views_themes_arunika_prism_components_menu_blade",
+      "target_line": 524,
+      "target_literal": "class=\"ph-custom-tooltip\""
+    },
+    {
+      "source": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "line": 221,
+      "target": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "relation": "moves_account_dropdown_to_sidebar_slot",
+      "literal": "container.insertBefore(accountProfile, inRail ? null : lucentSidebarToggle)",
+      "source_node": "public_assets_js_themes_arunika_lucent_arunika_lucent_synclucentaccountmenu",
+      "target_node": "resources_views_themes_arunika_lucent_cms_cms_layout_blade",
+      "target_line": 201,
+      "target_literal": "class=\"ph-lucent-sidebar-account-rail\""
+    },
+    {
+      "source": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "line": 302,
+      "target": "public/assets/css/themes/arunika_lucent/arunika_lucent.css",
+      "relation": "sets_dropdown_offset",
+      "literal": "accountRail.style.setProperty('--ph-lucent-account-rail-bottom'",
+      "source_node": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target_node": "local_metadata_public_assets_css_themes_arunika_lucent_arunika_lucent_css",
+      "target_line": 5149,
+      "target_literal": "bottom: var(--ph-lucent-account-rail-bottom"
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 69,
+      "target": "public/assets/css/cms/sidebar-hover.css",
+      "relation": "controls_collapsed_panel_visibility",
+      "literal": "classList.add('ph-sidebar-hover-visible')",
+      "source_node": "public_assets_js_themes_sidebar_hover_showmenu",
+      "target_node": "local_metadata_public_assets_css_cms_sidebar_hover_css",
+      "target_line": 14,
+      "target_literal": ".multi-collapse.ph-sidebar-hover-visible"
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "line": 119,
+      "target": "public/assets/css/cms/sidebar-hover.css",
+      "relation": "controls_hover_highlight",
+      "literal": "sidebar.classList.add('ph-sidebar-aiming')",
+      "source_node": "public_assets_js_themes_sidebar_hover",
+      "target_node": "local_metadata_public_assets_css_cms_sidebar_hover_css",
+      "target_line": 6,
+      "target_literal": ".ph-sidebar-hover-managed.ph-sidebar-aiming"
+    }
+  ],
+  "symbols": [
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "symbol": "getPopover()",
+      "location": "L20"
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "symbol": "itemAt()",
+      "location": "L39"
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "symbol": "clearAim()",
+      "location": "L45"
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "symbol": "showMenu()",
+      "location": "L51"
+    },
+    {
+      "source": "public/assets/js/themes/sidebar-hover.js",
+      "symbol": "aimsAtMenu()",
+      "location": "L81"
+    },
+    {
+      "source": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "symbol": "syncLucentAccountMenu()",
+      "location": "L213"
+    },
+    {
+      "source": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "symbol": "updateSidebarToggleState()",
+      "location": "L188"
+    },
+    {
+      "source": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "symbol": "toggleSidebar()",
+      "location": "L135"
+    }
+  ],
+  "vue_members": 0
+}

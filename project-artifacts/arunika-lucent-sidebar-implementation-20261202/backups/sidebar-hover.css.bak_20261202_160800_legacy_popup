@@ -1,0 +1,17 @@
+@media (min-width: 769px) {
+	.ph-sidebar-hover-managed:is(.ph-sidebar:not(.ph-expanded), .arv7-sidebar-collapsed) .list-group-item-action.ph-sidebar-hover-owner {
+		background: var(--ph-bg-hover, var(--bs-list-group-action-hover-bg));
+	}
+
+	.ph-sidebar-hover-managed.ph-sidebar-aiming .list-group-item-action:hover:not(.ph-sidebar-hover-owner, .active, .ph-list-group-subitem) {
+		background: transparent !important;
+	}
+
+	.arv7-sidebar-collapsed.ph-sidebar-hover-managed > .arv7-menu .ph-list-group-menu .multi-collapse:not(.ph-sidebar-hover-visible) {
+		display: none !important;
+	}
+
+	.arv7-sidebar-collapsed.ph-sidebar-hover-managed > .arv7-menu .ph-list-group-menu .multi-collapse.ph-sidebar-hover-visible {
+		display: block !important;
+	}
+}

@@ -1,0 +1,16 @@
+arunika_lucent passed
+arunika_aurora passed
+arunika_prism passed
+arunika_equinox passed
+locator.waitFor: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#sidebar, #ph-app-sidebar-menu.arv7-sidebar').locator('[data-qa-single-panel]') to be visible
+    14 × locator resolved to hidden <div data-qa-single-panel="yes" class="multi-collapse collapse position-relative ph-sidebar-hover-visible">…</div>
+
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-implementation-20261202\check-all-themes.cjs:113:35) {
+  log: [
+    "  - waiting for locator('#sidebar, #ph-app-sidebar-menu.arv7-sidebar').locator('[data-qa-single-panel]') to be visible",
+    '    14 × locator resolved to hidden <div data-qa-single-panel="yes" class="multi-collapse collapse position-relative ph-sidebar-hover-visible">…</div>'
+  ],
+  name: 'TimeoutError'
+}

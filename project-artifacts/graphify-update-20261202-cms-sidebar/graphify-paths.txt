@@ -1,0 +1,36 @@
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php -> resources/views/components/cms/sidebar-hover-assets.blade.php
+Shortest path (1 hops):
+  arunika_aurora/cms/cms_layout.blade.php --includes [EXTRACTED]--> sidebar-hover-assets.blade.php
+
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php -> resources/views/components/cms/sidebar-hover-assets.blade.php
+Shortest path (1 hops):
+  arunika_equinox/cms/cms_layout.blade.php --includes [EXTRACTED]--> sidebar-hover-assets.blade.php
+
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php -> resources/views/components/cms/sidebar-hover-assets.blade.php
+Shortest path (1 hops):
+  arunika_lucent/cms/cms_layout.blade.php --includes [EXTRACTED]--> sidebar-hover-assets.blade.php
+
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php -> resources/views/components/cms/sidebar-hover-assets.blade.php
+Shortest path (1 hops):
+  arunika_prism/cms/cms_layout.blade.php --includes [EXTRACTED]--> sidebar-hover-assets.blade.php
+
+resources/views/themes/calm_green/cms/cms_layout.blade.php -> resources/views/components/cms/sidebar-hover-assets.blade.php
+Shortest path (1 hops):
+  calm_green/cms/cms_layout.blade.php --includes [EXTRACTED]--> sidebar-hover-assets.blade.php
+
+resources/views/themes/default/cms/cms_layout.blade.php -> resources/views/components/cms/sidebar-hover-assets.blade.php
+Shortest path (1 hops):
+  default/cms/cms_layout.blade.php --includes [EXTRACTED]--> sidebar-hover-assets.blade.php
+
+resources/views/components/cms/sidebar-hover-assets.blade.php -> public/assets/js/themes/sidebar-hover.js
+Shortest path (1 hops):
+  sidebar-hover-assets.blade.php --loads_script [EXTRACTED]--> sidebar-hover.js
+
+resources/views/components/cms/sidebar-hover-assets.blade.php -> public/assets/css/cms/sidebar-hover.css
+Shortest path (1 hops):
+  sidebar-hover-assets.blade.php --references_stylesheet [EXTRACTED]--> public/assets/css/cms/sidebar-hover.css
+
+public/assets/js/themes/arunika_lucent/arunika_lucent.js -> resources/views/themes/arunika_lucent/cms/cms_layout.blade.php
+Shortest path (1 hops):
+  syncLucentAccountMenu() --moves_account_dropdown_to_sidebar_slot [EXTRACTED]--> arunika_lucent/cms/cms_layout.blade.php
+

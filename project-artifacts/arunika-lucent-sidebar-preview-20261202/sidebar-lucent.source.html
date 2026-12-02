@@ -1,0 +1,462 @@
+<div id="lucent-sidebar-preview" data-sidebar="collapsed" data-theme="light">
+  <div class="lc-shell">
+    <aside class="lc-sidebar" aria-label="CMS sidebar">
+      <div class="lc-account">
+        <div class="lc-account-bar">
+          <div class="lc-identity"><img src="@@AVATAR@@" alt=""><strong>Administrator</strong></div>
+          <button type="button" class="lc-icon lc-account-trigger cursor-interaction" aria-label="Open profile menu" aria-controls="lc-profile-menu" aria-expanded="false"><i data-lucide="ellipsis-vertical" aria-hidden="true"></i></button>
+          <button type="button" class="lc-icon lc-sidebar-toggle cursor-interaction" aria-label="Show sidebar" aria-expanded="false" aria-controls="lc-navigation"><i data-lucide="panel-left-close" aria-hidden="true"></i></button>
+        </div>
+        <section class="lc-profile lc-popover" id="lc-profile-menu" aria-label="Profile menu" hidden>
+          <div class="lc-profile-user"><img src="@@AVATAR@@" alt=""><div><strong>Administrator</strong><span>Super Admin</span></div></div>
+          <button type="button" class="lc-option cursor-interaction" data-page="Profile"><i data-lucide="circle-user-round" aria-hidden="true"></i>Profile</button>
+          <button type="button" class="lc-option cursor-interaction" data-page="Settings"><i data-lucide="settings" aria-hidden="true"></i>Settings</button>
+          <button type="button" class="lc-option lc-mode cursor-interaction" aria-pressed="false"><i data-lucide="sun" aria-hidden="true"></i>Dark Mode<span class="lc-switch" aria-hidden="true"></span></button>
+          <button type="button" class="lc-option lc-color-toggle cursor-interaction" aria-expanded="false" aria-controls="lc-colors"><i data-lucide="palette" aria-hidden="true"></i>Theme Color<span class="lc-end"><i data-lucide="chevron-right" aria-hidden="true"></i></span></button>
+          <div class="lc-colors" id="lc-colors" hidden>
+            <button type="button" class="lc-swatch cursor-interaction" data-color="#1fa675" style="--swatch:#1fa675" aria-label="Green" aria-pressed="true"></button>
+            <button type="button" class="lc-swatch cursor-interaction" data-color="#4977da" style="--swatch:#4977da" aria-label="Blue" aria-pressed="false"></button>
+            <button type="button" class="lc-swatch cursor-interaction" data-color="#7254c7" style="--swatch:#7254c7" aria-label="Purple" aria-pressed="false"></button>
+            <button type="button" class="lc-swatch cursor-interaction" data-color="#e08042" style="--swatch:#e08042" aria-label="Orange" aria-pressed="false"></button>
+          </div>
+          <div class="lc-profile-footer"><button type="button" class="lc-option lc-logout cursor-interaction"><i data-lucide="log-out" aria-hidden="true"></i>Logout</button></div>
+        </section>
+      </div>
+      <nav id="lc-navigation" aria-label="CMS navigation">
+        <div class="lc-nav-list" aria-label="Menus"></div>
+        <div class="lc-nav-footer" aria-label="Administration and settings"></div>
+      </nav>
+    </aside>
+
+    <main class="lc-main">
+      <div class="lc-breadcrumb"><button type="button" class="cursor-interaction" data-page="Awesome Admin">Awesome Admin</button><i data-lucide="chevron-right" aria-hidden="true"></i><span>Manage Themes</span></div>
+      <section class="lc-page lc-themes" aria-labelledby="lc-themes-title">
+        <header class="lc-page-head">
+          <div>
+            <div class="lc-kicker"><i data-lucide="palette" aria-hidden="true"></i>Appearance</div>
+            <h1 id="lc-themes-title">Manage Themes</h1>
+            <p>Choose the visual foundation for your CMS. Review each theme before applying changes across the administration area.</p>
+          </div>
+          <span class="lc-theme-count"><i data-lucide="layers" aria-hidden="true"></i>4 themes installed</span>
+        </header>
+        <div class="lc-theme-section">
+          <div class="lc-theme-copy"><h2>CMS interface theme</h2><p>Select the theme used throughout your CMS dashboard. The current theme remains active until you save the new selection.</p></div>
+          <div class="lc-theme-grid">
+            <article class="lc-theme-tile">
+              <img src="@@PRISM@@" alt="">
+              <div class="lc-theme-tile-body"><h3>Arunika Prism</h3><span>Available</span><p>A commerce-inspired dashboard with compact navigation and a clean profile header.</p></div>
+            </article>
+            <article class="lc-theme-tile">
+              <img src="@@AURORA@@" alt="">
+              <div class="lc-theme-tile-body"><h3>Arunika Aurora</h3><span>Available</span><p>A refined interface with improved navigation and modern responsive controls.</p></div>
+            </article>
+            <article class="lc-theme-tile lc-theme-active">
+              <img src="@@LUCENT@@" alt="">
+              <div class="lc-theme-tile-body"><h3>Arunika Lucent</h3><span>Active</span><p>A clean Swiss-inspired admin shell with a bright canvas and a calm green action system.</p></div>
+            </article>
+            <article class="lc-theme-tile">
+              <img src="@@EQUINOX@@" alt="">
+              <div class="lc-theme-tile-body"><h3>Arunika Equinox</h3><span>Available</span><p>A soft green workspace with comfortable contrast for everyday administration.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="lc-page lc-destination" hidden>
+        <header class="lc-page-head"><div><h1></h1><button type="button" class="lc-back cursor-interaction" data-page="Manage Themes"><i data-lucide="arrow-left" aria-hidden="true"></i>Back to Manage Themes</button></div></header>
+      </section>
+    </main>
+    <div class="lc-triangle" aria-hidden="true" hidden></div>
+  </div>
+  <section class="lc-signed-out" hidden>
+    <img src="@@AVATAR@@" alt="">
+    <h1>Signed out</h1>
+    <button type="button" class="lc-sign-in cursor-interaction">Sign in to preview</button>
+  </section>
+  <label class="lc-preview-option"><input type="checkbox">Tampilkan area safe triangle</label>
+</div>
+
+<style>
+  #lucent-sidebar-preview {
+    color-scheme: light;
+    --lc-brand: #1fa675;
+    --lc-accent: color-mix(in srgb, var(--lc-brand), #10291f 24%);
+    --lc-nav: light-dark(#f8f8f8, #171c19);
+    --lc-paper: light-dark(#fff, #1d2420);
+    --lc-canvas: light-dark(#fff, #141915);
+    --lc-text: light-dark(#19221f, #e7eee9);
+    --lc-muted: light-dark(#526059, #acb8b1);
+    --lc-border: light-dark(#e1e7e3, #36443c);
+    --lc-tint: color-mix(in srgb, var(--lc-brand) 10%, var(--lc-paper));
+    --lc-hover: color-mix(in srgb, var(--lc-brand) 15%, var(--lc-paper));
+    --lc-danger: light-dark(#d6263e, #ff9aa8);
+    --lc-shadow: 0 16px 38px rgba(26,38,31,.16);
+    --lc-rail: 76px;
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--lc-text);
+  }
+  #lucent-sidebar-preview[data-theme="dark"] {
+    color-scheme: dark;
+    --lc-accent: color-mix(in srgb, var(--lc-brand), #ecfff6 36%);
+    --lc-shadow: 0 16px 38px rgba(0,0,0,.32);
+  }
+  #lucent-sidebar-preview * { box-sizing: border-box; }
+  #lucent-sidebar-preview [hidden] { display: none !important; }
+  #lucent-sidebar-preview button { font: inherit; color: inherit; display: inline-flex; align-items: center; }
+  #lucent-sidebar-preview h1,#lucent-sidebar-preview h2,#lucent-sidebar-preview h3,#lucent-sidebar-preview p { margin: 0; color: inherit; }
+  #lucent-sidebar-preview svg { width: 17px; height: 17px; flex: 0 0 17px; stroke-width: 1.75; }
+  #lucent-sidebar-preview .lc-shell { position: relative; display: grid; grid-template-columns: var(--lc-rail) minmax(0,1fr); background: var(--lc-canvas); border: 1px solid var(--lc-border); border-radius: 13px; min-height: 608px; isolation: isolate; }
+  #lucent-sidebar-preview[data-sidebar="expanded"] .lc-shell { --lc-rail: 250px; }
+  #lucent-sidebar-preview .lc-sidebar { position: relative; z-index: 3; display: flex; flex-direction: column; min-width: 0; padding: 22px 15px 16px; background: var(--lc-nav); border-right: 1px solid var(--lc-border); border-radius: 13px 0 0 13px; }
+  #lucent-sidebar-preview .lc-account { position: relative; z-index: 9; }
+  #lucent-sidebar-preview .lc-account-bar { display: grid; grid-template-columns: minmax(0,1fr) 40px 40px; gap: 8px; align-items: center; }
+  #lucent-sidebar-preview .lc-identity { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  #lucent-sidebar-preview .lc-identity strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+  #lucent-sidebar-preview .lc-identity img,#lucent-sidebar-preview .lc-profile-user img,#lucent-sidebar-preview .lc-signed-out img { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--lc-border); background: #fff; padding: 4px; object-fit: contain; }
+  #lucent-sidebar-preview .lc-icon { width: 40px; height: 40px; justify-content: center; padding: 0; border: 0; border-radius: 9px; background: transparent; color: var(--lc-muted); }
+  #lucent-sidebar-preview .lc-icon:hover,#lucent-sidebar-preview .lc-account-trigger[aria-expanded="true"] { background: var(--lc-hover); color: var(--lc-text); }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-account-bar { grid-template-columns: 1fr; justify-items: center; gap: 5px; }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-identity { display: none; }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-account-trigger { background: var(--lc-tint); color: var(--lc-accent); }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-account-trigger:hover,#lucent-sidebar-preview[data-sidebar="collapsed"] .lc-account-trigger[aria-expanded="true"] { background: var(--lc-hover); }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-sidebar-toggle svg { transform: scaleX(-1); }
+  #lucent-sidebar-preview .lc-popover { position: absolute; background: var(--lc-paper); border: 1px solid var(--lc-border); box-shadow: var(--lc-shadow); }
+  #lucent-sidebar-preview .lc-profile { left: 0; top: calc(100% + 12px); width: min(270px,calc(100vw - 38px)); padding: 7px; border-radius: 14px; }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-profile { top: 0; left: calc(100% + 25px); width: min(258px,calc(100vw - 99px)); }
+  #lucent-sidebar-preview .lc-profile-user { display: flex; gap: 9px; align-items: center; padding: 9px; border: 1px solid var(--lc-border); border-radius: 9px; background: var(--lc-tint); margin-bottom: 7px; }
+  #lucent-sidebar-preview .lc-profile-user span { display: block; font-size: 12px; color: var(--lc-muted); }
+  #lucent-sidebar-preview .lc-option { min-height: 40px; width: 100%; padding: 8px 10px; gap: 11px; border: 0; border-radius: 7px; text-align: left; background: transparent; white-space: normal; }
+  #lucent-sidebar-preview .lc-option:hover { background: var(--lc-tint); }
+  #lucent-sidebar-preview .lc-end,#lucent-sidebar-preview .lc-switch { margin-left: auto; }
+  #lucent-sidebar-preview .lc-switch { width: 32px; height: 18px; border-radius: 18px; background: var(--lc-border); flex: 0 0 32px; padding: 2px; }
+  #lucent-sidebar-preview .lc-switch::before { display: block; content: ""; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px #0003; }
+  #lucent-sidebar-preview .lc-mode[aria-pressed="true"] .lc-switch { background: var(--lc-brand); }
+  #lucent-sidebar-preview .lc-mode[aria-pressed="true"] .lc-switch::before { transform: translateX(14px); }
+  #lucent-sidebar-preview .lc-colors { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px 8px; }
+  #lucent-sidebar-preview .lc-swatch { width: 29px; height: 29px; justify-content: center; padding: 0; border: 1px solid var(--lc-border); border-radius: 50%; background: var(--lc-paper); }
+  #lucent-sidebar-preview .lc-swatch::before { content: ""; background: var(--swatch); border-radius: 50%; width: 15px; height: 15px; }
+  #lucent-sidebar-preview .lc-swatch[aria-pressed="true"] { border-color: var(--swatch); }
+  #lucent-sidebar-preview .lc-profile-footer { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--lc-border); }
+  #lucent-sidebar-preview .lc-logout { color: var(--lc-danger); }
+  #lucent-sidebar-preview .lc-logout:hover { background: color-mix(in srgb, var(--lc-danger) 8%, var(--lc-paper)); }
+  #lucent-sidebar-preview #lc-navigation { display: flex; flex: 1; flex-direction: column; gap: 20px; padding-top: 22px; }
+  #lucent-sidebar-preview .lc-nav-list,#lucent-sidebar-preview .lc-nav-footer { display: grid; gap: 3px; }
+  #lucent-sidebar-preview .lc-nav-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--lc-border); }
+  #lucent-sidebar-preview .lc-nav-row { position: relative; min-width: 0; }
+  #lucent-sidebar-preview .lc-nav-button { position: relative; gap: 11px; width: 100%; min-height: 44px; padding: 0 11px; text-align: left; border: 0; border-radius: 8px; background: transparent; }
+  #lucent-sidebar-preview .lc-nav-button:hover,#lucent-sidebar-preview .lc-nav-button[aria-expanded="true"],#lucent-sidebar-preview .lc-nav-button[aria-current="page"] { color: var(--lc-accent); background: var(--lc-tint); }
+  #lucent-sidebar-preview .lc-nav-button .lc-item-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-nav-button { justify-content: center; padding: 0; }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-nav-button .lc-item-name,#lucent-sidebar-preview[data-sidebar="collapsed"] .lc-nav-button .lc-end { display: none; }
+  #lucent-sidebar-preview[data-aiming="true"] .lc-nav-button:hover:not([aria-expanded="true"]) { color: inherit; background: transparent; }
+  #lucent-sidebar-preview .lc-flyout { padding: 5px; }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-flyout { position: absolute; z-index: 7; left: calc(100% + 25px); top: var(--flyout-top,0px); width: min(220px,calc(100vw - 99px)); border: 1px solid var(--lc-border); border-radius: 10px; background: var(--lc-paper); box-shadow: var(--lc-shadow); }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-flyout.lc-single { width: max-content; max-width: calc(100vw - 99px); min-width: 114px; }
+  #lucent-sidebar-preview[data-sidebar="collapsed"] .lc-flyout::before { content: ""; position: absolute; top: 0; bottom: 0; left: -13px; width: 13px; }
+  #lucent-sidebar-preview[data-sidebar="expanded"] .lc-flyout { margin-left: 15px; border-left: 1px solid var(--lc-border); }
+  #lucent-sidebar-preview .lc-flyout-title { display: block; padding: 7px 10px; font-size: 12px; color: var(--lc-muted); }
+  #lucent-sidebar-preview .lc-flyout .lc-option { min-height: 36px; padding: 7px 10px; }
+  #lucent-sidebar-preview .lc-triangle { position: absolute; pointer-events: none; inset: 0; z-index: 6; background: color-mix(in srgb,var(--lc-brand) 24%,transparent); }
+  #lucent-sidebar-preview .lc-main { min-width: 0; padding: 23px clamp(12px,2.4vw,30px) 24px; container: lc-content / inline-size; }
+  #lucent-sidebar-preview .lc-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 18px; color: var(--lc-muted); font-size: 13px; }
+  #lucent-sidebar-preview .lc-breadcrumb button,#lucent-sidebar-preview .lc-back { background: transparent; color: var(--lc-accent); border: 0; padding: 0; }
+  #lucent-sidebar-preview .lc-breadcrumb svg { width: 13px; height: 13px; flex-basis: 13px; }
+  #lucent-sidebar-preview .lc-page { min-width: 0; border: 1px solid var(--lc-border); border-radius: 11px; background: var(--lc-paper); overflow: hidden; }
+  #lucent-sidebar-preview .lc-page-head { padding: clamp(16px,3vw,27px); display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  #lucent-sidebar-preview .lc-page-head > div { flex: 1 1 285px; }
+  #lucent-sidebar-preview .lc-kicker { display: flex; align-items: center; gap: 7px; color: var(--lc-accent); text-transform: uppercase; font-size: 11px; letter-spacing: .11em; font-weight: 750; margin-bottom: 5px; }
+  #lucent-sidebar-preview h1 { font-size: clamp(21px,3.5vw,30px); line-height: 1.2; font-weight: 740; letter-spacing: -.025em; }
+  #lucent-sidebar-preview p { color: var(--lc-muted); }
+  #lucent-sidebar-preview .lc-page-head p { margin-top: 8px; max-width: 570px; }
+  #lucent-sidebar-preview .lc-theme-count { display: inline-flex; gap: 6px; align-items: center; padding: 6px 9px; border: 1px solid var(--lc-border); border-radius: 8px; color: var(--lc-accent); background: var(--lc-tint); white-space: nowrap; font-size: 11px; font-weight: 650; }
+  #lucent-sidebar-preview .lc-theme-section { display: grid; grid-template-columns: minmax(115px, .7fr) minmax(0,2fr); align-items: start; gap: clamp(12px,2vw,23px); border-top: 1px solid var(--lc-border); padding: clamp(14px,3vw,26px); }
+  #lucent-sidebar-preview .lc-theme-copy h2 { margin-bottom: 6px; font-size: 14px; }
+  #lucent-sidebar-preview .lc-theme-copy p { font-size: 12px; }
+  #lucent-sidebar-preview .lc-theme-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
+  #lucent-sidebar-preview .lc-theme-tile { min-width: 0; overflow: hidden; border: 1px solid var(--lc-border); border-radius: 11px; }
+  #lucent-sidebar-preview .lc-theme-tile img { width: 100%; aspect-ratio: 1.73; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--lc-border); }
+  #lucent-sidebar-preview .lc-theme-tile-body { display: grid; gap: 6px; justify-items: start; padding: 11px; }
+  #lucent-sidebar-preview .lc-theme-tile h3 { font-size: 13px; }
+  #lucent-sidebar-preview .lc-theme-tile span { background: var(--lc-tint); color: var(--lc-muted); padding: 2px 6px; border-radius: 12px; font-size: 10px; font-weight: 650; }
+  #lucent-sidebar-preview .lc-theme-tile p { font-size: 11px; }
+  #lucent-sidebar-preview .lc-theme-active { border-color: var(--lc-brand); box-shadow: 0 0 0 2px var(--lc-hover); }
+  #lucent-sidebar-preview .lc-theme-active span { color: var(--lc-accent); }
+  #lucent-sidebar-preview .lc-back { margin-top: 14px; gap: 7px; min-height: 37px; }
+  #lucent-sidebar-preview .lc-signed-out { text-align: center; background: var(--lc-paper); padding: 58px 16px; border: 1px solid var(--lc-border); border-radius: 12px; }
+  #lucent-sidebar-preview .lc-signed-out img { width: 52px; height: 52px; margin-bottom: 9px; }
+  #lucent-sidebar-preview .lc-sign-in { justify-content: center; min-height: 44px; padding: 0 14px; margin-top: 16px; border: 0; border-radius: 8px; background: var(--lc-hover); color: var(--lc-accent); }
+  #lucent-sidebar-preview .lc-preview-option { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--muted-foreground, #596660); font-size: 12px; }
+  #lucent-sidebar-preview .lc-preview-option input { accent-color: var(--lc-brand); width: 15px; height: 15px; }
+  @container lc-content (max-width: 620px) {
+    #lucent-sidebar-preview .lc-theme-section { grid-template-columns: 1fr; }
+  }
+  @container lc-content (max-width: 470px) {
+    #lucent-sidebar-preview .lc-theme-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @container lc-content (max-width: 300px) {
+    #lucent-sidebar-preview .lc-theme-grid { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (max-width: 560px) {
+    #lucent-sidebar-preview[data-sidebar="expanded"] .lc-shell { grid-template-columns: minmax(0,1fr); }
+    #lucent-sidebar-preview[data-sidebar="expanded"] .lc-sidebar { position: absolute; inset: 0 auto 0 0; width: min(250px,calc(100% - 42px)); }
+    #lucent-sidebar-preview .lc-sidebar { padding-left: 11px; padding-right: 11px; }
+    #lucent-sidebar-preview .lc-profile { left: 0; }
+  }
+  @media (pointer: coarse) {
+    #lucent-sidebar-preview .lc-icon,#lucent-sidebar-preview .lc-option,#lucent-sidebar-preview .lc-flyout .lc-option { min-height: 44px; }
+    #lucent-sidebar-preview .lc-swatch { width: 44px; height: 44px; }
+    #lucent-sidebar-preview .lc-preview-option { min-height: 44px; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('lucent-sidebar-preview');
+  const shell = root.querySelector('.lc-shell');
+  const sidebar = root.querySelector('.lc-sidebar');
+  const list = root.querySelector('.lc-nav-list');
+  const footer = root.querySelector('.lc-nav-footer');
+  const profile = root.querySelector('.lc-profile');
+  const account = root.querySelector('.lc-account-trigger');
+  const sidebarToggle = root.querySelector('.lc-sidebar-toggle');
+  const darkMode = root.querySelector('.lc-mode');
+  const colorToggle = root.querySelector('.lc-color-toggle');
+  const colors = root.querySelector('.lc-colors');
+  const triangle = root.querySelector('.lc-triangle');
+  const showTriangle = root.querySelector('.lc-preview-option input');
+  const themes = root.querySelector('.lc-themes');
+  const destination = root.querySelector('.lc-destination');
+  const crumb = root.querySelector('.lc-breadcrumb span');
+  const signedOut = root.querySelector('.lc-signed-out');
+  const signIn = root.querySelector('.lc-sign-in');
+  const collapsed = () => root.dataset.sidebar === 'collapsed';
+  const navigation = [
+    { name: 'Dashboard', icon: 'house' },
+    { name: 'View site', icon: 'external-link' },
+    { name: 'Manage Content', icon: 'panels-top-left', children: [
+      { name: 'Manage Articles', icon: 'newspaper' },
+      { name: 'Manage Cover Image', icon: 'image' },
+      { name: 'Manage Events', icon: 'calendar-days' },
+      { name: 'File Manager', icon: 'folder-open' }
+    ] },
+    { name: 'Workflow Editor', icon: 'workflow' },
+    { name: 'Testing', icon: 'flask-conical', children: [
+      { name: 'Testing Pages', icon: 'files' },
+      { name: 'Testing Forms', icon: 'clipboard-list' }
+    ] },
+    { name: 'Awesome Admin', icon: 'shield-check', utility: true },
+    { name: 'Settings', icon: 'settings', utility: true }
+  ];
+
+  navigation.forEach((entry, index) => {
+    const row = document.createElement('div');
+    row.className = 'lc-nav-row';
+    row.dataset.row = String(index);
+    const panelId = 'lc-flyout-' + index;
+    const icon = name => '<i data-lucide="' + name + '" aria-hidden="true"></i>';
+    const buttons = (entry.children ?? [entry]).map(item =>
+      '<button type="button" class="lc-option cursor-interaction" data-page="' + item.name + '">' + icon(item.icon) + item.name + '</button>'
+    ).join('');
+    row.innerHTML =
+      '<button type="button" class="lc-nav-button cursor-interaction" aria-label="' + entry.name + '" aria-expanded="false" aria-controls="' + panelId + '" data-nav="' + index + '">' +
+        icon(entry.icon) + '<span class="lc-item-name">' + entry.name + '</span>' +
+        (entry.children ? '<span class="lc-end">' + icon('chevron-down') + '</span>' : '') +
+      '</button><div class="lc-flyout' + (entry.children ? '' : ' lc-single') + '" id="' + panelId + '" aria-label="' + entry.name + '" hidden>' +
+        (entry.children ? '<strong class="lc-flyout-title">' + entry.name + '</strong>' : '') + buttons + '</div>';
+    (entry.utility ? footer : list).append(row);
+    entry.button = row.querySelector('.lc-nav-button');
+    entry.panel = row.querySelector('.lc-flyout');
+  });
+  window.lucide?.createIcons();
+
+  let active = null;
+  let source = null;
+  let previous = null;
+  let aimTimer;
+  let usingKeyboard = false;
+
+  function clearAim() {
+    clearTimeout(aimTimer);
+    delete root.dataset.aiming;
+    triangle.hidden = true;
+  }
+
+  function openNavigation(next) {
+    clearAim();
+    if (active === next) return;
+    if (active) {
+      active.panel.hidden = true;
+      active.button.setAttribute('aria-expanded', 'false');
+    }
+    active = next;
+    source = null;
+    if (!active) return;
+    active.panel.style.removeProperty('--flyout-top');
+    active.panel.hidden = false;
+    active.button.setAttribute('aria-expanded', 'true');
+    if (collapsed()) {
+      const panel = active.panel.getBoundingClientRect();
+      const footerEdge = shell.getBoundingClientRect().bottom - 10;
+      active.panel.style.setProperty('--flyout-top', Math.min(0, footerEdge - panel.bottom) + 'px');
+    }
+  }
+
+  function entryAt(target) {
+    const button = target?.closest('[data-nav]');
+    return button ? navigation[Number(button.dataset.nav)] : null;
+  }
+
+  function profileOpen(show) {
+    if (show) openNavigation(null);
+    profile.hidden = !show;
+    account.setAttribute('aria-expanded', String(show));
+  }
+
+  function navigate(name) {
+    profileOpen(false);
+    openNavigation(null);
+    const showThemes = name === 'Manage Themes' || name === 'Awesome Admin';
+    themes.hidden = !showThemes;
+    destination.hidden = showThemes;
+    crumb.textContent = showThemes ? 'Manage Themes' : name;
+    destination.querySelector('h1').textContent = name;
+    navigation.forEach(entry => {
+      if (entry.name === name) entry.button.setAttribute('aria-current', 'page');
+      else entry.button.removeAttribute('aria-current');
+    });
+  }
+
+  function setSidebar(state) {
+    profileOpen(false);
+    openNavigation(null);
+    root.dataset.sidebar = state;
+    sidebarToggle.setAttribute('aria-label', state === 'expanded' ? 'Hide sidebar' : 'Show sidebar');
+    sidebarToggle.setAttribute('aria-expanded', String(state === 'expanded'));
+  }
+
+  function drawTriangle(start, edge) {
+    triangle.hidden = !showTriangle.checked;
+    const frame = shell.getBoundingClientRect();
+    const left = edge.left - frame.left;
+    triangle.style.clipPath = 'polygon(' + (start.x - frame.left) + 'px ' + (start.y - frame.top) + 'px, ' +
+      left + 'px ' + (edge.top - frame.top) + 'px, ' + left + 'px ' + (edge.bottom - frame.top) + 'px)';
+  }
+
+  function aimingAt(point, edge, last) {
+    if (!source || point.x <= source.x + 1 || point.x > edge.left || (last && point.x < last.x - 3)) return false;
+    const progress = (point.x - source.x) / (edge.left - source.x);
+    const top = source.y + progress * (edge.top - source.y);
+    const bottom = source.y + progress * (edge.bottom - source.y);
+    return point.y >= top - 5 && point.y <= bottom + 5;
+  }
+
+  shell.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || !collapsed() || !profile.hidden) return;
+    usingKeyboard = false;
+    const point = {x: event.clientX, y: event.clientY};
+    const last = previous;
+    previous = point;
+    const entry = entryAt(event.target);
+
+    if (active?.panel.contains(event.target)) {
+      clearAim();
+      source = null;
+      return;
+    }
+    if (entry && entry === active) {
+      clearAim();
+      source = point;
+      return;
+    }
+    if (active && source) {
+      const edge = active.panel.getBoundingClientRect();
+      if (aimingAt(point, edge, last)) {
+        clearTimeout(aimTimer);
+        root.dataset.aiming = 'true';
+        drawTriangle(source, edge);
+        aimTimer = setTimeout(() => {
+          const target = document.elementFromPoint(point.x,point.y);
+          openNavigation(entryAt(target));
+        }, 240);
+        return;
+      }
+    }
+    openNavigation(entry);
+    source = entry ? point : null;
+  });
+
+  shell.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch' && collapsed() && !usingKeyboard) openNavigation(null);
+  });
+  showTriangle.addEventListener('change', () => {
+    if (!showTriangle.checked) triangle.hidden = true;
+    else if (source && active && root.dataset.aiming) drawTriangle(source,active.panel.getBoundingClientRect());
+  });
+  shell.addEventListener('pointerdown', event => {
+    if (!profile.hidden && !event.target.closest('.lc-account')) profileOpen(false);
+    if (collapsed() && active && !event.target.closest('.lc-nav-row')) openNavigation(null);
+  });
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const entry = entryAt(button);
+    if (entry) {
+      if (!entry.children) navigate(entry.name);
+      else if (collapsed()) openNavigation(active === entry && event.pointerType === 'touch' ? null : entry);
+      else openNavigation(active === entry ? null : entry);
+    } else if (button === account) {
+      profileOpen(profile.hidden);
+    } else if (button === sidebarToggle) {
+      setSidebar(collapsed() ? 'expanded' : 'collapsed');
+    } else if (button === darkMode) {
+      const dark = root.dataset.theme !== 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      darkMode.setAttribute('aria-pressed', String(dark));
+    } else if (button === colorToggle) {
+      colors.hidden = !colors.hidden;
+      colorToggle.setAttribute('aria-expanded', String(!colors.hidden));
+    } else if (button.dataset.color) {
+      root.style.setProperty('--lc-brand', button.dataset.color);
+      colors.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    } else if (button.classList.contains('lc-logout')) {
+      profileOpen(false);
+      shell.hidden = true;
+      signedOut.hidden = false;
+      signIn.focus();
+    } else if (button === signIn) {
+      signedOut.hidden = true;
+      shell.hidden = false;
+      navigate('Manage Themes');
+      account.focus();
+    } else if (button.dataset.page) {
+      navigate(button.dataset.page);
+    }
+  });
+
+  root.addEventListener('keydown', event => {
+    usingKeyboard = true;
+    if (event.key === 'Escape') {
+      if (!profile.hidden) {
+        profileOpen(false);
+        account.focus();
+      } else if (active) {
+        const button = active.button;
+        openNavigation(null);
+        button.focus();
+      }
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      const entry = entryAt(event.target);
+      if (entry && (collapsed() || entry.children)) {
+        event.preventDefault();
+        openNavigation(entry);
+        entry.panel.querySelector('button').focus();
+      }
+    }
+  });
+  sidebar.addEventListener('focusout', event => {
+    if (!usingKeyboard) return;
+    if (active && !event.relatedTarget?.closest('[data-row="' + active.button.dataset.nav + '"]')) openNavigation(null);
+    if (!profile.hidden && !event.relatedTarget?.closest('.lc-account')) profileOpen(false);
+  });
+})();
+</script>

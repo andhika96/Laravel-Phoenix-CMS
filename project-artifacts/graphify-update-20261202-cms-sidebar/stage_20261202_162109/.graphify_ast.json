@@ -1,0 +1,3039 @@
+{
+  "nodes": [
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "label": "arunika_aurora.js",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_colormainlist",
+      "label": "colorMainList",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_pickercontainers",
+      "label": "pickerContainers",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_patterns",
+      "label": "patterns",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_applymaincolor",
+      "label": "applyMainColor()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L86",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_changemaincolor",
+      "label": "changeMainColor()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L105",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_sidebar",
+      "label": "sidebar",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L112",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_scrollcontent",
+      "label": "scrollContent",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L113",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_sidebartoggle",
+      "label": "sidebarToggle",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L114",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_initsimplebar",
+      "label": "initSimpleBar()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L117",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_togglesidebar",
+      "label": "toggleSidebar()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L130",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_notifylayoutresize",
+      "label": "notifyLayoutResize()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L159",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_updatesidebartogglestate",
+      "label": "updateSidebarToggleState()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L182",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_normalizesidebarpath",
+      "label": "normalizeSidebarPath()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L194",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_syncsidebaractivelinks",
+      "label": "syncSidebarActiveLinks()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L207",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_navlinkitems",
+      "label": "navLinkItems",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L231",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_syncthemecontrols",
+      "label": "syncThemeControls()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L234",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_toggletheme",
+      "label": "toggleTheme()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L252",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_aurora_arunika_aurora_changepattern",
+      "label": "changePattern()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L264",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "label": "arunika_equinox.js",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_colormainlist",
+      "label": "colorMainList",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_pickercontainer",
+      "label": "pickerContainer",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_patterns",
+      "label": "patterns",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_synccolorpickerselection",
+      "label": "syncColorPickerSelection()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L73",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_rendercolorpicker",
+      "label": "renderColorPicker()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L91",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_applymaincolor",
+      "label": "applyMainColor()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L124",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_changemaincolor",
+      "label": "changeMainColor()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L143",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_sidebar",
+      "label": "sidebar",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L151",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_scrollcontent",
+      "label": "scrollContent",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L152",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_sidebartoggle",
+      "label": "sidebarToggle",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L153",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_mobilesidebartrigger",
+      "label": "mobileSidebarTrigger",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L154",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_initsimplebar",
+      "label": "initSimpleBar()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L159",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_togglesidebar",
+      "label": "toggleSidebar()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L172",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_notifylayoutresize",
+      "label": "notifyLayoutResize()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L202",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_updatesidebartogglestate",
+      "label": "updateSidebarToggleState()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L225",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncsidebarforviewport",
+      "label": "syncSidebarForViewport()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L242",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_normalizesidebarpath",
+      "label": "normalizeSidebarPath()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L274",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncsidebaractivelinks",
+      "label": "syncSidebarActiveLinks()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L287",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_navlinkitems",
+      "label": "navLinkItems",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L311",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncthemecontrols",
+      "label": "syncThemeControls()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L314",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_toggletheme",
+      "label": "toggleTheme()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L332",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_equinox_arunika_equinox_changepattern",
+      "label": "changePattern()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L344",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "label": "arunika_lucent.js",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_colormainlist",
+      "label": "colorMainList",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_pickercontainer",
+      "label": "pickerContainer",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_patterns",
+      "label": "patterns",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_applymaincolor",
+      "label": "applyMainColor()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L83",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_changemaincolor",
+      "label": "changeMainColor()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L102",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_sidebar",
+      "label": "sidebar",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L109",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_scrollcontent",
+      "label": "scrollContent",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L110",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_sidebartoggle",
+      "label": "sidebarToggle",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L111",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_lucentsidebartoggle",
+      "label": "lucentSidebarToggle",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L112",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_mobilesidebartrigger",
+      "label": "mobileSidebarTrigger",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L113",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_accountheader",
+      "label": "accountHeader",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L114",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_accountrail",
+      "label": "accountRail",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L115",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_accountprofile",
+      "label": "accountProfile",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L116",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_accountmenubutton",
+      "label": "accountMenuButton",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L117",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_initsimplebar",
+      "label": "initSimpleBar()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L122",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_togglesidebar",
+      "label": "toggleSidebar()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L135",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_notifylayoutresize",
+      "label": "notifyLayoutResize()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L165",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_updatesidebartogglestate",
+      "label": "updateSidebarToggleState()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L188",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_synclucentaccountmenu",
+      "label": "syncLucentAccountMenu()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L213",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncsidebarforviewport",
+      "label": "syncSidebarForViewport()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L226",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_normalizesidebarpath",
+      "label": "normalizeSidebarPath()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L258",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncsidebaractivelinks",
+      "label": "syncSidebarActiveLinks()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L271",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_navlinkitems",
+      "label": "navLinkItems",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L295",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncthemecontrols",
+      "label": "syncThemeControls()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L307",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_toggletheme",
+      "label": "toggleTheme()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L325",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_lucent_arunika_lucent_changepattern",
+      "label": "changePattern()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L337",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "label": "arunika_prism.js",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_colormainlist",
+      "label": "colorMainList",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_pickercontainers",
+      "label": "pickerContainers",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_patterns",
+      "label": "patterns",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_applymaincolor",
+      "label": "applyMainColor()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L86",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_changemaincolor",
+      "label": "changeMainColor()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L105",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_sidebar",
+      "label": "sidebar",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L112",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_scrollcontent",
+      "label": "scrollContent",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L113",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_sidebartoggle",
+      "label": "sidebarToggle",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L114",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_mobilesidebartrigger",
+      "label": "mobileSidebarTrigger",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L115",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_initsimplebar",
+      "label": "initSimpleBar()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L120",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_togglesidebar",
+      "label": "toggleSidebar()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L133",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_notifylayoutresize",
+      "label": "notifyLayoutResize()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L163",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_updatesidebartogglestate",
+      "label": "updateSidebarToggleState()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L186",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_syncsidebarforviewport",
+      "label": "syncSidebarForViewport()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L203",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_normalizesidebarpath",
+      "label": "normalizeSidebarPath()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L235",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_syncsidebaractivelinks",
+      "label": "syncSidebarActiveLinks()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L248",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_navlinkitems",
+      "label": "navLinkItems",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L272",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_syncthemecontrols",
+      "label": "syncThemeControls()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L275",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_toggletheme",
+      "label": "toggleTheme()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L293",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_arunika_prism_arunika_prism_changepattern",
+      "label": "changePattern()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L305",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_sidebar_hover",
+      "label": "sidebar-hover.js",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_sidebar_hover_getpopover",
+      "label": "getPopover()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_sidebar_hover_itemat",
+      "label": "itemAt()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L39",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_sidebar_hover_clearaim",
+      "label": "clearAim()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_sidebar_hover_showmenu",
+      "label": "showMenu()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L51",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "public_assets_js_themes_sidebar_hover_aimsatmenu",
+      "label": "aimsAtMenu()",
+      "file_type": "code",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L81",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_components_cms_sidebar_hover_assets_blade",
+      "label": "sidebar-hover-assets.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/components/cms/sidebar-hover-assets.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "label": "cms_layout.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "themes_arunika_aurora_components_menu",
+      "label": "themes.arunika_aurora.components.menu",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_aurora_cms_cms_layout_blade_php_components_cms_sidebar_branding",
+      "label": "components.cms.sidebar-branding",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_aurora_cms_cms_layout_blade_php_components_cms_realtime_notification",
+      "label": "components.cms-realtime-notification",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_aurora_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "label": "components.cms.sidebar-hover-assets",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "label": "cms_layout.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "themes_arunika_equinox_components_menu",
+      "label": "themes.arunika_equinox.components.menu",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_equinox_cms_cms_layout_blade_php_components_cms_sidebar_branding",
+      "label": "components.cms.sidebar-branding",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_equinox_cms_cms_layout_blade_php_components_cms_realtime_notification",
+      "label": "components.cms-realtime-notification",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_equinox_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "label": "components.cms.sidebar-hover-assets",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_lucent_cms_cms_layout_blade",
+      "label": "cms_layout.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "themes_arunika_lucent_components_menu",
+      "label": "themes.arunika_lucent.components.menu",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_lucent_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "label": "components.cms.sidebar-hover-assets",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "label": "cms_layout.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "themes_arunika_prism_components_menu",
+      "label": "themes.arunika_prism.components.menu",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_prism_cms_cms_layout_blade_php_components_cms_sidebar_branding",
+      "label": "components.cms.sidebar-branding",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_prism_cms_cms_layout_blade_php_components_cms_realtime_notification",
+      "label": "components.cms-realtime-notification",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_arunika_prism_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "label": "components.cms.sidebar-hover-assets",
+      "file_type": "code",
+      "source_file": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_calm_green_cms_cms_layout_blade",
+      "label": "cms_layout.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/themes/calm_green/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "themes_calm_green_components_menu",
+      "label": "themes.calm_green.components.menu",
+      "file_type": "code",
+      "source_file": "resources/views/themes/calm_green/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_calm_green_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "label": "components.cms.sidebar-hover-assets",
+      "file_type": "code",
+      "source_file": "resources/views/themes/calm_green/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_default_cms_cms_layout_blade",
+      "label": "cms_layout.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/themes/default/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "themes_default_components_menu",
+      "label": "themes.default.components.menu",
+      "file_type": "code",
+      "source_file": "resources/views/themes/default/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_themes_default_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "label": "components.cms.sidebar-hover-assets",
+      "file_type": "code",
+      "source_file": "resources/views/themes/default/cms/cms_layout.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_arunika_lucent_theme_static_test",
+      "label": "arunika-lucent-theme-static.test.mjs",
+      "file_type": "code",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_arunika_lucent_theme_static_test_root",
+      "label": "root",
+      "file_type": "code",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_arunika_lucent_theme_static_test_paths",
+      "label": "paths",
+      "file_type": "code",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_arunika_lucent_theme_static_test_read",
+      "label": "read()",
+      "file_type": "code",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_arunika_prism_collapsed_menu_static_test",
+      "label": "arunika-prism-collapsed-menu-static.test.mjs",
+      "file_type": "code",
+      "source_file": "tests/arunika-prism-collapsed-menu-static.test.mjs",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_arunika_prism_collapsed_menu_static_test_source",
+      "label": "source",
+      "file_type": "code",
+      "source_file": "tests/arunika-prism-collapsed-menu-static.test.mjs",
+      "source_location": "L6",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_colormainlist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_pickercontainers",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_patterns",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_applymaincolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_changemaincolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_sidebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_scrollcontent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_sidebartoggle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_initsimplebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_togglesidebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_notifylayoutresize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_updatesidebartogglestate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L182",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_normalizesidebarpath",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L194",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_syncsidebaractivelinks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L207",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_navlinkitems",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L231",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_syncthemecontrols",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L234",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_toggletheme",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L252",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_changepattern",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L264",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora_changemaincolor",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_applymaincolor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora_togglesidebar",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora_togglesidebar",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_notifylayoutresize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L146",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora_syncsidebaractivelinks",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_normalizesidebarpath",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L209",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora_toggletheme",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_syncthemecontrols",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L260",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_syncthemecontrols",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L290",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_changepattern",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L294",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L299",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_syncsidebaractivelinks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L300",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_aurora_arunika_aurora",
+      "target": "public_assets_js_themes_arunika_aurora_arunika_aurora_initsimplebar",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_aurora/arunika_aurora.js",
+      "source_location": "L301",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_colormainlist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_pickercontainer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_patterns",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_synccolorpickerselection",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_rendercolorpicker",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_applymaincolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_changemaincolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_sidebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_scrollcontent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_sidebartoggle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_mobilesidebartrigger",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_initsimplebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_togglesidebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L172",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_notifylayoutresize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L202",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_updatesidebartogglestate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L225",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncsidebarforviewport",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_normalizesidebarpath",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L274",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncsidebaractivelinks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L287",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_navlinkitems",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L311",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncthemecontrols",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L314",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_toggletheme",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L332",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_changepattern",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L344",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_rendercolorpicker",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_changemaincolor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_rendercolorpicker",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_synccolorpickerselection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L119",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_changemaincolor",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_applymaincolor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L145",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_changemaincolor",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_synccolorpickerselection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L147",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_togglesidebar",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_notifylayoutresize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L187",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_togglesidebar",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L190",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncsidebarforviewport",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L268",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncsidebarforviewport",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_notifylayoutresize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L269",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncsidebaractivelinks",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_normalizesidebarpath",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L289",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox_toggletheme",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncthemecontrols",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L340",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_applymaincolor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L373",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_synccolorpickerselection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L374",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncthemecontrols",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L375",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_changepattern",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L379",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L384",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncsidebaractivelinks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L385",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_initsimplebar",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L386",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_equinox_arunika_equinox",
+      "target": "public_assets_js_themes_arunika_equinox_arunika_equinox_syncsidebarforviewport",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "public/assets/js/themes/arunika_equinox/arunika_equinox.js",
+      "source_location": "L272",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_colormainlist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_pickercontainer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_patterns",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_applymaincolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_changemaincolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_sidebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_scrollcontent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_sidebartoggle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_lucentsidebartoggle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_mobilesidebartrigger",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_accountheader",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_accountrail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_accountprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_accountmenubutton",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_initsimplebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_togglesidebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L135",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_notifylayoutresize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_updatesidebartogglestate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_synclucentaccountmenu",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L213",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncsidebarforviewport",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L226",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_normalizesidebarpath",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L258",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncsidebaractivelinks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L271",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_navlinkitems",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L295",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncthemecontrols",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L307",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_toggletheme",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L325",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_changepattern",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L337",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent_changemaincolor",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_applymaincolor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent_togglesidebar",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_notifylayoutresize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent_togglesidebar",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent_updatesidebartogglestate",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_synclucentaccountmenu",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L210",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncsidebarforviewport",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L248",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncsidebarforviewport",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_notifylayoutresize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L249",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncsidebarforviewport",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L254",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_synclucentaccountmenu",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L255",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncsidebaractivelinks",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_normalizesidebarpath",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L273",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent_toggletheme",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncthemecontrols",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L333",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncthemecontrols",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L363",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_changepattern",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L367",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L372",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_syncsidebaractivelinks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L373",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_lucent_arunika_lucent",
+      "target": "public_assets_js_themes_arunika_lucent_arunika_lucent_initsimplebar",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_lucent/arunika_lucent.js",
+      "source_location": "L374",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_colormainlist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_pickercontainers",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_patterns",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_applymaincolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_changemaincolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_sidebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_scrollcontent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_sidebartoggle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_mobilesidebartrigger",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_initsimplebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_togglesidebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_notifylayoutresize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L163",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_updatesidebartogglestate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L186",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_syncsidebarforviewport",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L203",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_normalizesidebarpath",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L235",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_syncsidebaractivelinks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L248",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_navlinkitems",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L272",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_syncthemecontrols",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L275",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_toggletheme",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L293",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_changepattern",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L305",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism_changemaincolor",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_applymaincolor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism_togglesidebar",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_notifylayoutresize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L148",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism_togglesidebar",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism_syncsidebarforviewport",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L229",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism_syncsidebarforviewport",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_notifylayoutresize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L230",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism_syncsidebaractivelinks",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_normalizesidebarpath",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L250",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism_toggletheme",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_syncthemecontrols",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L301",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_syncthemecontrols",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L331",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_changepattern",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L335",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_updatesidebartogglestate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L340",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_syncsidebaractivelinks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L341",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_initsimplebar",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L342",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_arunika_prism_arunika_prism",
+      "target": "public_assets_js_themes_arunika_prism_arunika_prism_syncsidebarforviewport",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "public/assets/js/themes/arunika_prism/arunika_prism.js",
+      "source_location": "L233",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_getpopover",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_itemat",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_clearaim",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_showmenu",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_aimsatmenu",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover_showmenu",
+      "target": "public_assets_js_themes_sidebar_hover_clearaim",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover_showmenu",
+      "target": "public_assets_js_themes_sidebar_hover_getpopover",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_clearaim",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_itemat",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_aimsatmenu",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_showmenu",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "public_assets_js_themes_sidebar_hover",
+      "target": "public_assets_js_themes_sidebar_hover_getpopover",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "public/assets/js/themes/sidebar-hover.js",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "target": "themes_arunika_aurora_components_menu",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_aurora_cms_cms_layout_blade_php_components_cms_sidebar_branding",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_aurora_cms_cms_layout_blade_php_components_cms_realtime_notification",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_aurora_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_aurora_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "target": "themes_arunika_equinox_components_menu",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_equinox_cms_cms_layout_blade_php_components_cms_sidebar_branding",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_equinox_cms_cms_layout_blade_php_components_cms_realtime_notification",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_equinox_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_equinox_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_lucent_cms_cms_layout_blade",
+      "target": "themes_arunika_lucent_components_menu",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_lucent_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_lucent_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_lucent/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "target": "themes_arunika_prism_components_menu",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_prism_cms_cms_layout_blade_php_components_cms_sidebar_branding",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_prism_cms_cms_layout_blade_php_components_cms_realtime_notification",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_arunika_prism_cms_cms_layout_blade",
+      "target": "resources_views_themes_arunika_prism_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_calm_green_cms_cms_layout_blade",
+      "target": "themes_calm_green_components_menu",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/calm_green/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_calm_green_cms_cms_layout_blade",
+      "target": "resources_views_themes_calm_green_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/calm_green/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_default_cms_cms_layout_blade",
+      "target": "themes_default_components_menu",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/default/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_themes_default_cms_cms_layout_blade",
+      "target": "resources_views_themes_default_cms_cms_layout_blade_php_components_cms_sidebar_hover_assets",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/themes/default/cms/cms_layout.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_lucent_theme_static_test",
+      "target": "ref_node_assert",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_lucent_theme_static_test",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_lucent_theme_static_test",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_lucent_theme_static_test",
+      "target": "ref_node_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_lucent_theme_static_test",
+      "target": "tests_arunika_lucent_theme_static_test_root",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_lucent_theme_static_test",
+      "target": "tests_arunika_lucent_theme_static_test_paths",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_lucent_theme_static_test",
+      "target": "tests_arunika_lucent_theme_static_test_read",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_lucent_theme_static_test",
+      "target": "tests_arunika_lucent_theme_static_test_read",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-lucent-theme-static.test.mjs",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_prism_collapsed_menu_static_test",
+      "target": "ref_node_assert",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-prism-collapsed-menu-static.test.mjs",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_prism_collapsed_menu_static_test",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-prism-collapsed-menu-static.test.mjs",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_prism_collapsed_menu_static_test",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-prism-collapsed-menu-static.test.mjs",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_prism_collapsed_menu_static_test",
+      "target": "ref_node_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-prism-collapsed-menu-static.test.mjs",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_arunika_prism_collapsed_menu_static_test",
+      "target": "tests_arunika_prism_collapsed_menu_static_test_source",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/arunika-prism-collapsed-menu-static.test.mjs",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "extracted_sources": [
+    "D:\\Laragon\\www\\laravel-13-phoenix\\public\\assets\\js\\themes\\arunika_aurora\\arunika_aurora.js",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\public\\assets\\js\\themes\\arunika_equinox\\arunika_equinox.js",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\public\\assets\\js\\themes\\arunika_lucent\\arunika_lucent.js",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\public\\assets\\js\\themes\\arunika_prism\\arunika_prism.js",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\public\\assets\\js\\themes\\sidebar-hover.js",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\components\\cms\\sidebar-hover-assets.blade.php",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\themes\\arunika_aurora\\cms\\cms_layout.blade.php",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\themes\\arunika_equinox\\cms\\cms_layout.blade.php",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\themes\\arunika_lucent\\cms\\cms_layout.blade.php",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\themes\\arunika_prism\\cms\\cms_layout.blade.php",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\themes\\calm_green\\cms\\cms_layout.blade.php",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\resources\\views\\themes\\default\\cms\\cms_layout.blade.php",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\tests\\arunika-lucent-theme-static.test.mjs",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\tests\\arunika-prism-collapsed-menu-static.test.mjs"
+  ]
+}

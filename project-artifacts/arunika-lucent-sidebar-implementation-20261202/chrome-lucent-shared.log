@@ -1,0 +1,15 @@
+{
+  "browser": "158.0.8127.38",
+  "checks": [
+    "The single account dropdown sits directly below Settings when collapsed, with all five existing actions",
+    "Single navigation label stays open across the gap and dismisses away from the menu",
+    "Safe triangle preserves a submenu across an actual sibling icon and releases for intentional vertical movement",
+    "Expanded sidebar and mobile drawer still open the original profile menu, including after resizing",
+    "Logout from the collapsed dropdown ended the isolated real CMS session"
+  ],
+  "errors": [],
+  "hoverFixture": {
+    "addedSibling": true,
+    "addedLinks": 1
+  }
+}

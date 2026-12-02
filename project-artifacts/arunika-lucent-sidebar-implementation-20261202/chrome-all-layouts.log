@@ -1,0 +1,54 @@
+arunika_lucent passed
+arunika_aurora passed
+arunika_prism passed
+arunika_equinox passed
+locator.hover: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#sidebar, #ph-app-sidebar-menu.arv7-sidebar').locator('[data-qa-single-panel]').locator('.ph-list-group-submenu-single')
+    - locator resolved to <div class="list-group ph-list-group-submenu-single list-group-flush py-2">…</div>
+  - attempting hover action
+    - waiting for element to be visible and stable
+    - element is visible and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <a target="_blank" data-qa-single="yes" href="https://laravel-13-phoenix.aruna" class="list-group-item ph-list-group-item ph-list-group-item-with-icon list-group-item-action d-flex align-items-center align-self-center">…</a> intercepts pointer events
+  - retrying hover action
+    - waiting for element to be visible and stable
+    - element is not visible
+  - retrying hover action
+    - waiting 20ms
+    2 × waiting for element to be visible and stable
+      - element is not visible
+    - retrying hover action
+      - waiting 100ms
+    9 × waiting for element to be visible and stable
+      - element is not visible
+    - retrying hover action
+      - waiting 500ms
+
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-implementation-20261202\check-all-themes.cjs:115:36) {
+  log: [
+    "  - waiting for locator('#sidebar, #ph-app-sidebar-menu.arv7-sidebar').locator('[data-qa-single-panel]').locator('.ph-list-group-submenu-single')",
+    '    - locator resolved to <div class="list-group ph-list-group-submenu-single list-group-flush py-2">…</div>',
+    '  - attempting hover action',
+    '    - waiting for element to be visible and stable',
+    '    - element is visible and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <a target="_blank" data-qa-single="yes" href="https://laravel-13-phoenix.aruna" class="list-group-item ph-list-group-item ph-list-group-item-with-icon list-group-item-action d-flex align-items-center align-self-center">…</a> intercepts pointer events',
+    '  - retrying hover action',
+    '    - waiting for element to be visible and stable',
+    '    - element is not visible',
+    '  - retrying hover action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible and stable',
+    '      - element is not visible',
+    '    - retrying hover action',
+    '      - waiting 100ms',
+    '    9 × waiting for element to be visible and stable',
+    '      - element is not visible',
+    '    - retrying hover action',
+    '      - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

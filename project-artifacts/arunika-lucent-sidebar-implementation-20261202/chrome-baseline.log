@@ -1,0 +1,10 @@
+locator.waitFor: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator('#sidebar').locator('.ph-lucent-sidebar-utilities .ph-lucent-account-menu-button') to be visible
+
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-implementation-20261202\check-browser.cjs:33:27) {
+  log: [
+    "  - waiting for locator('#sidebar').locator('.ph-lucent-sidebar-utilities .ph-lucent-account-menu-button') to be visible"
+  ],
+  name: 'TimeoutError'
+}

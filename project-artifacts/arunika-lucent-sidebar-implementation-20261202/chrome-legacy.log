@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: default opens the same submenu via native keyboard activation
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\arunika-lucent-sidebar-implementation-20261202\check-all-themes.cjs:147:17) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

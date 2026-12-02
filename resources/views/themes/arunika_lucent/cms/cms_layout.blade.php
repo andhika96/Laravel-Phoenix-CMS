@@ -198,6 +198,7 @@
 						<i class="fal fa-cog" aria-hidden="true"></i>
 						<span>{{ t('Settings') }}</span>
 					</a>
+					<div class="ph-lucent-sidebar-account-rail" hidden></div>
 					<a class="ph-lucent-sidebar-logout" href="{{ url('auth/logout') }}">
 						<i class="fal fa-sign-out-alt" aria-hidden="true"></i>
 						<span>{{ t('Logout') }}</span>
@@ -284,6 +285,7 @@
 
 		<script src="{{ url('assets/js/themes/arunika_lucent/arunika_lucent.js?v=').time() }}"></script>
 		<script src="{{ asset('assets/js/themes/arunika-mobile-navigation-v2.js?v=').time() }}"></script>
+		@include('components.cms.sidebar-hover-assets')
 	</body>
 </html>
 

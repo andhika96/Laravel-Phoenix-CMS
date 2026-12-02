@@ -1,0 +1,12 @@
+{
+  "engine": "chromium",
+  "version": "158.0.8127.38",
+  "checks": [
+    "Expanded and collapsed profile menus open from the same ellipsis and close with Escape",
+    "Single menu flyout remains interactive after leaving the icon",
+    "Diagonal pointer travel crosses a sibling while preserving the intended submenu, and vertical travel switches immediately",
+    "Keyboard can reach a submenu and logout is simulated without leaving the preview",
+    "Menu actions and navigation are usable by touch at 320 px without horizontal overflow"
+  ],
+  "errors": []
+}

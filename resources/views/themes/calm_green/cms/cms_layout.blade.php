@@ -499,6 +499,7 @@
 			@stack('js')
 
 			<script src="{{ url('assets/js/c/themes/calm_green/vueV3-calm-green-theme-2025.js?v=').time() }}"></script>
+			@include('components.cms.sidebar-hover-assets')
 			<script src="{{ url('assets/js/c/vue3/vueV3-awesome-admin-2025.js?v=').time() }}"></script>
 
 			<script type="text/javascript">
