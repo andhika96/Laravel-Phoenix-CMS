@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Awesome_Admin\AccountSession;
 use App\Services\FileManagerV2\FileManagerV2Storage;
 use App\Services\Event\EventReminderService;
 use Illuminate\Foundation\Inspiring;
@@ -23,3 +24,6 @@ Artisan::command('filemanager-v2:prune-uploads', function (FileManagerV2Storage 
 
     $this->info("Removed {$deleted} expired File Manager V2 upload session(s).");
 })->purpose('Remove expired File Manager V2 chunk upload sessions')->hourly();
+
+Schedule::call(fn () => AccountSession::query()->where('expires_at', '<', now()->subDays(30))->delete())
+    ->name('account-sessions:prune')->daily();

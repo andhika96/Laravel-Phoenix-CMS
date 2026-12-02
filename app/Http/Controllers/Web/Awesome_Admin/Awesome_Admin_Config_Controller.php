@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 
 use App\Models\Awesome_Admin\Account;
 use App\Models\Awesome_Admin\Site_Config;
+use App\Services\Account\LoginDeviceLimit;
 use App\Support\SiteBranding;
 
 use Illuminate\Http\Request;
@@ -100,6 +101,7 @@ class Awesome_Admin_Config_Controller extends Controller
 			'font_family' => ['sometimes', 'required', 'string', 'max:32', Rule::in($availableFontFamilies)],
 			'font_size' => ['sometimes', 'required', 'numeric', 'min:'.$fontSizeMin, 'max:'.$fontSizeMax],
 			'font_size_unit' => ['sometimes', 'required', Rule::in(['px', 'em', 'rem'])],
+			'device_login_limit' => ['sometimes', 'required', 'integer', 'min:1', 'max:'.LoginDeviceLimit::MAXIMUM],
 		]);
 
 		$newLogoFiles = [];

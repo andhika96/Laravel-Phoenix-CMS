@@ -1,0 +1,13 @@
+{
+  "browser": "chromium",
+  "version": "158.0.8127.38",
+  "checks": [
+    "Activation from the rendered authenticator QR with independent TOTP, manual key, and recovery-code download",
+    "Vue login opens the two-factor challenge before Device Limit, and only the selected browser is signed out",
+    "Passport requires 2FA before quotas or tokens, rejects spent recovery codes, and consumes the continuation once",
+    "Authenticator login shows success before the dashboard when a slot is available and recovers from a network failure",
+    "Invalidated verification shows a danger Notice, then returns to login without creating a session",
+    "Recovery-code regeneration and turning off 2FA require re-authentication"
+  ],
+  "errors": []
+}

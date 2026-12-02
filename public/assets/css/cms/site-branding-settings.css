@@ -16,61 +16,26 @@
     --ph-rail-line: light-dark(#e3dcec, #4b4158);
     --ph-shadow: light-dark(#39245320, #0b08145c);
     --ph-error: light-dark(#a12649, #ff9ab1);
-    --ph-radius: 20px;
-    --ph-pad: clamp(14px, 3vw, 28px);
     width: 100%;
     container-type: inline-size;
-    color: var(--ph-text);
-    font: 400 0.875rem/1.45 var(--ph-font-family, system-ui);
     color-scheme: light;
 
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    h5, h6, p, ul { margin: 0; }
+    h6, p, ul { margin: 0; }
     button, input, select { font: inherit; }
     button { -webkit-tap-highlight-color: transparent; }
     button { color: inherit; }
     [v-cloak] { visibility: hidden; }
 
-    &.ph-settings {
-      background: var(--ph-surface);
-      border: 1px solid var(--ph-line);
-      border-radius: var(--ph-radius);
-    }
-
-    .ph-heading {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-height: 82px;
-      padding: 16px var(--ph-pad);
-      border-bottom: 1px solid var(--ph-line);
-    }
-
-    .ph-heading-mark {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      flex: none;
-      border-radius: 13px;
-      background: var(--ph-accent-soft);
-      color: var(--ph-accent);
-    }
-
-    .ph-heading-mark { font-size: 19px; }
-    .ph-location { color: var(--ph-muted); font-size: 12px; font-weight: 700; }
-    .ph-heading h5 { font-size: clamp(23px, 3.3vw, 29px); line-height: 1.15; letter-spacing: -0.045em; }
-
     .ph-columns {
       display: grid;
       grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr);
       align-items: start;
-      gap: clamp(20px, 3vw, 34px);
-      padding: 24px var(--ph-pad);
+      gap: clamp(1rem, 2vw, 1.5rem);
     }
 
-    .ph-form { display: grid; gap: 17px; margin: 0; padding: 0; border: 0; min-width: 0; }
+    .ph-form { display: grid; gap: 1rem; margin: 0; padding: 0; border: 0; min-width: 0; }
     .ph-form fieldset { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
     .ph-form legend { float: none; padding: 0; margin-bottom: 8px; font: inherit; font-weight: 700; }
     .ph-field-label { display: block; margin-bottom: 7px; font-weight: 700; }
@@ -102,13 +67,13 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
-      min-height: 80px;
+      min-height: 72px;
       height: 100%;
-      padding: 10px;
+      padding: 8px;
       border: 1px solid var(--ph-choice-line);
       border-radius: 11px;
       background: var(--ph-surface);
-      font-size: 13px;
+      font-size: inherit;
       font-weight: 700;
       line-height: 1.2;
       overflow-wrap: anywhere;
@@ -131,8 +96,8 @@
       display: grid;
       place-items: center;
       flex: none;
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       border: 1px solid var(--ph-line);
       border-radius: 7px;
       color: var(--ph-accent);
@@ -168,10 +133,10 @@
       background: var(--ph-accent);
     }
 
-    .ph-hint { color: var(--ph-muted); font-size: 12px; line-height: 1.45; }
+    .ph-hint { color: var(--ph-muted); font-size: .875em; line-height: 1.45; }
     .ph-mode-hint { margin-top: 8px; }
     .ph-sub-options { display: flex; flex-wrap: wrap; gap: 6px 15px; align-items: center; }
-    .ph-sub-option { display: inline-flex; align-items: center; min-height: 29px; gap: 7px; font-size: 13px; font-weight: 600; }
+    .ph-sub-option { display: inline-flex; align-items: center; min-height: 29px; gap: 7px; font-weight: 600; }
     .ph-sub-option > input { width: 16px; height: 16px; margin: 0; accent-color: var(--ph-accent); }
     .ph-icon-gap-row {
       display: grid;
@@ -213,7 +178,7 @@
     .ph-file-meta { min-width: 0; }
     .ph-file-meta strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ph-file-meta strong { font-weight: 700; }
-    .ph-file-meta small { display: block; font-size: 12px; color: var(--ph-muted); overflow-wrap: anywhere; }
+    .ph-file-meta small { display: block; font-size: .875em; color: var(--ph-muted); overflow-wrap: anywhere; }
     .ph-file-status {
       align-self: start;
       padding: 3px 7px;
@@ -236,7 +201,7 @@
       border-radius: 8px;
       background: var(--ph-accent-soft);
       color: var(--ph-accent);
-      font-size: 12px;
+      font-size: .875em;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -276,6 +241,8 @@
       border-radius: 15px;
       min-width: 0;
       background: var(--ph-field);
+      color: var(--ph-text);
+      font: 400 0.875rem/1.45 var(--ph-font-family, system-ui);
     }
     .ph-live-header {
       display: flex;

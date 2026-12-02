@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="DeviceLoginLimitTest" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-2fa-implementation-20261202\qa\DeviceLoginLimitTest.php" tests="6" assertions="125" errors="0" failures="0" skipped="0" time="3.837357">
+    <testcase name="test_site_default_can_be_changed_and_applies_to_accounts_without_an_override" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-2fa-implementation-20261202\qa\DeviceLoginLimitTest.php" line="120" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="23" time="2.135373"/>
+    <testcase name="test_an_admin_can_set_and_clear_the_limit_of_one_account" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-2fa-implementation-20261202\qa\DeviceLoginLimitTest.php" line="140" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="23" time="0.370477"/>
+    <testcase name="test_full_web_login_is_guest_until_confirmation_and_signs_out_only_the_selected_session" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-2fa-implementation-20261202\qa\DeviceLoginLimitTest.php" line="166" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="30" time="0.292720"/>
+    <testcase name="test_lowering_a_limit_requires_enough_selections_and_can_replace_a_legacy_app_session" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-2fa-implementation-20261202\qa\DeviceLoginLimitTest.php" line="195" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="17" time="0.312050"/>
+    <testcase name="test_expired_or_stale_challenges_cannot_remove_sessions" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-2fa-implementation-20261202\qa\DeviceLoginLimitTest.php" line="214" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="17" time="0.302202"/>
+    <testcase name="test_app_login_uses_the_same_web_and_app_quota_and_requires_valid_credentials" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-2fa-implementation-20261202\qa\DeviceLoginLimitTest.php" line="233" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="15" time="0.424534"/>
+  </testsuite>
+</testsuites>

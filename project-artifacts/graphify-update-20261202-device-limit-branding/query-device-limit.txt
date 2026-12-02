@@ -1,0 +1,6 @@
+Ambiguous: 'LoginDeviceLimit' matches 2 nodes in different files.
+  app/Services/Account/LoginDeviceLimit.php
+    id: app_services_account_logindevicelimit_logindevicelimit
+  app/Services/Account/AccountDeviceSessions.php
+    id: app_services_account_accountdevicesessions_accountdevicesessions_logindevicelimit
+Retry with path::symbol using one of the paths above (e.g. <path>::LoginDeviceLimit) or the full node id.

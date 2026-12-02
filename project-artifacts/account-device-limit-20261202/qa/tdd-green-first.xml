@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="DeviceLoginLimitTest" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" tests="6" assertions="76" errors="0" failures="6" skipped="0" time="10.788323">
+    <testcase name="test_site_default_can_be_changed_and_applies_to_accounts_without_an_override" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="119" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="15" time="5.766719">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">DeviceLoginLimitTest::test_site_default_can_be_changed_and_applies_to_accounts_without_an_override&#13;
+Failed asserting that 3 is identical to 2.
+&#13;
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php:135</failure>
+    </testcase>
+    <testcase name="test_an_admin_can_set_and_clear_the_limit_of_one_account" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="139" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="17" time="0.863874">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">DeviceLoginLimitTest::test_an_admin_can_set_and_clear_the_limit_of_one_account&#13;
+Expected response status code [403] but received 200.
+Failed asserting that 200 is identical to 403.
+&#13;
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:141
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php:158</failure>
+    </testcase>
+    <testcase name="test_full_web_login_is_guest_until_confirmation_and_signs_out_only_the_selected_session" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="165" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="10" time="1.196617">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">DeviceLoginLimitTest::test_full_web_login_is_guest_until_confirmation_and_signs_out_only_the_selected_session&#13;
+Expected response status code [401] but received 200.
+Failed asserting that 200 is identical to 401.
+&#13;
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:121
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php:174</failure>
+    </testcase>
+    <testcase name="test_lowering_a_limit_requires_enough_selections_and_can_replace_a_legacy_app_session" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="194" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="12" time="0.934662">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">DeviceLoginLimitTest::test_lowering_a_limit_requires_enough_selections_and_can_replace_a_legacy_app_session&#13;
+Failed asserting that 4 is identical to 3.
+&#13;
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php:205</failure>
+    </testcase>
+    <testcase name="test_expired_or_stale_challenges_cannot_remove_sessions" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="213" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="17" time="1.407871">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">DeviceLoginLimitTest::test_expired_or_stale_challenges_cannot_remove_sessions&#13;
+Failed asserting that 5 is identical to 3.
+&#13;
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php:229</failure>
+    </testcase>
+    <testcase name="test_app_login_uses_the_same_web_and_app_quota_and_requires_valid_credentials" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="232" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="5" time="0.618579">
+      <failure type="PHPUnit\Framework\ExpectationFailedException">DeviceLoginLimitTest::test_app_login_uses_the_same_web_and_app_quota_and_requires_valid_credentials&#13;
+Expected response status code [401] but received 302.
+Failed asserting that 302 is identical to 401.
+&#13;
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:121
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php:241</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -5,6 +5,9 @@
 @endsection
 
 @section('content')
+	@if ($notice = session('device_login_success'))
+		@include('components.notice-toast', ['noticeMessage' => $notice])
+	@endif
 	<div id="ph-app-echarts" class="ph-dashboard-page">
 		<div class="mb-4 ph-dashboard-summary">
 			<h4 class="ph-dashboard-title"><i class="fad fa-tachometer-alt fa-fw me-1" aria-hidden="true"></i><span>{{ t('Dashboard') }}</span></h4>

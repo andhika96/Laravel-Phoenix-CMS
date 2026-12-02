@@ -1,0 +1,709 @@
+{
+  "references": [
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 166,
+      "target": "resources/views/account/two-factor.blade.php",
+      "relation": "includes",
+      "literal": "@include('account.two-factor')",
+      "source_node": "resources_views_account_account_blade",
+      "target_node": "resources_views_account_two_factor_blade"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 180,
+      "target": "public/assets/js/account/two-factor.js",
+      "relation": "loads_script",
+      "literal": "asset('assets/js/account/two-factor.js')",
+      "source_node": "resources_views_account_account_blade",
+      "target_node": "public_assets_js_account_two_factor"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 159,
+      "target": "resources/views/components/notice-toast.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.notice-toast'",
+      "source_node": "resources_views_account_account_blade",
+      "target_node": "resources_views_components_notice_toast_blade"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 9,
+      "target": "public/assets/css/cms/account-two-factor.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/account-two-factor.css')",
+      "source_node": "resources_views_account_account_blade",
+      "target_node": "local_metadata_public_assets_css_cms_account_two_factor_css"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 179,
+      "target": "public/assets/js/account/settings-tabs.js",
+      "relation": "loads_script",
+      "literal": "asset('assets/js/account/settings-tabs.js')",
+      "source_node": "resources_views_account_account_blade",
+      "target_node": "public_assets_js_account_settings_tabs"
+    },
+    {
+      "source": "resources/views/account/two-factor.blade.php",
+      "line": 15,
+      "target": "resources/views/components/notice-toast.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.notice-toast'",
+      "source_node": "resources_views_account_two_factor_blade",
+      "target_node": "resources_views_components_notice_toast_blade"
+    },
+    {
+      "source": "resources/views/account/two-factor.blade.php",
+      "line": 117,
+      "target": "routes/web/route_account.php",
+      "relation": "posts_to_route",
+      "literal": "route('cms.core.account.two-factor.confirm')",
+      "source_node": "resources_views_account_two_factor_blade",
+      "target_node": "routes_web_route_account"
+    },
+    {
+      "source": "resources/views/auth/two-factor.blade.php",
+      "line": 42,
+      "target": "resources/views/components/notice-toast.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.notice-toast'",
+      "source_node": "resources_views_auth_two_factor_blade",
+      "target_node": "resources_views_components_notice_toast_blade"
+    },
+    {
+      "source": "resources/views/auth/two-factor.blade.php",
+      "line": 1,
+      "target": "resources/views/auth/auth_layout.blade.php",
+      "relation": "extends",
+      "literal": "@extends('auth.auth_layout')",
+      "source_node": "resources_views_auth_two_factor_blade",
+      "target_node": "resources_views_auth_auth_layout_blade"
+    },
+    {
+      "source": "resources/views/auth/two-factor.blade.php",
+      "line": 81,
+      "target": "public/assets/js/account/two-factor.js",
+      "relation": "loads_script",
+      "literal": "asset('assets/js/account/two-factor.js')",
+      "source_node": "resources_views_auth_two_factor_blade",
+      "target_node": "public_assets_js_account_two_factor"
+    },
+    {
+      "source": "resources/views/auth/two-factor.blade.php",
+      "line": 54,
+      "target": "routes/web/route_auth.php",
+      "relation": "posts_to_route",
+      "literal": "route('cms.core.auth.login.two-factor.verify')",
+      "source_node": "resources_views_auth_two_factor_blade",
+      "target_node": "routes_web_route_auth"
+    },
+    {
+      "source": "resources/views/auth/two-factor.blade.php",
+      "line": 19,
+      "target": "public/assets/css/auth/device-limit.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/auth/device-limit.css')",
+      "source_node": "resources_views_auth_two_factor_blade",
+      "target_node": "local_metadata_public_assets_css_auth_device_limit_css"
+    },
+    {
+      "source": "resources/views/auth/auth_layout.blade.php",
+      "line": 84,
+      "target": "public/assets/js/vue3/auth/vueV3-auth-2026.js",
+      "relation": "loads_script",
+      "literal": "assets/js/vue3/auth/vueV3-auth-2026.js",
+      "source_node": "resources_views_auth_auth_layout_blade",
+      "target_node": "public_assets_js_vue3_auth_vuev3_auth_2026"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "line": 185,
+      "target": "resources/views/account/two-factor.blade.php",
+      "relation": "renders_view",
+      "literal": "->view('account.two-factor'",
+      "source_node": "app_http_controllers_web_account_account_controller",
+      "target_node": "resources_views_account_two_factor_blade"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "line": 55,
+      "target": "resources/views/account/account.blade.php",
+      "relation": "renders_view",
+      "literal": "->view('account.account'",
+      "source_node": "app_http_controllers_web_account_account_controller",
+      "target_node": "resources_views_account_account_blade"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "line": 14,
+      "target": "app/Services/Account/TwoFactorAuthentication.php",
+      "relation": "imports",
+      "literal": "use App\\Services\\Account\\TwoFactorAuthentication;",
+      "source_node": "app_http_controllers_web_account_account_controller",
+      "target_node": "app_services_account_twofactorauthentication"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "line": 172,
+      "target": "resources/views/auth/two-factor.blade.php",
+      "relation": "renders_view",
+      "literal": "->view('auth.two-factor'",
+      "source_node": "app_http_controllers_web_auth_auth_controller",
+      "target_node": "resources_views_auth_two_factor_blade"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "line": 18,
+      "target": "app/Services/Account/TwoFactorLoginChallenge.php",
+      "relation": "imports",
+      "literal": "use App\\Services\\Account\\TwoFactorLoginChallenge;",
+      "source_node": "app_http_controllers_web_auth_auth_controller",
+      "target_node": "app_services_account_twofactorloginchallenge"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "line": 17,
+      "target": "app/Services/Account/TwoFactorAuthentication.php",
+      "relation": "imports",
+      "literal": "use App\\Services\\Account\\TwoFactorAuthentication;",
+      "source_node": "app_http_controllers_web_auth_auth_controller",
+      "target_node": "app_services_account_twofactorauthentication"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "line": 250,
+      "target": "resources/views/auth/device-limit.blade.php",
+      "relation": "renders_view",
+      "literal": "->view('auth.device-limit'",
+      "source_node": "app_http_controllers_web_auth_auth_controller",
+      "target_node": "resources_views_auth_device_limit_blade"
+    },
+    {
+      "source": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "line": 20,
+      "target": "app/Services/Account/TwoFactorLoginChallenge.php",
+      "relation": "imports",
+      "literal": "use App\\Services\\Account\\TwoFactorLoginChallenge;",
+      "source_node": "app_http_controllers_api_v1_auth_auth_controller",
+      "target_node": "app_services_account_twofactorloginchallenge"
+    },
+    {
+      "source": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "line": 19,
+      "target": "app/Services/Account/TwoFactorAuthentication.php",
+      "relation": "imports",
+      "literal": "use App\\Services\\Account\\TwoFactorAuthentication;",
+      "source_node": "app_http_controllers_api_v1_auth_auth_controller",
+      "target_node": "app_services_account_twofactorauthentication"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorLoginChallenge.php",
+      "line": 11,
+      "target": "app/Services/Account/TwoFactorAuthentication.php",
+      "relation": "injects",
+      "literal": "private TwoFactorAuthentication $twoFactor",
+      "source_node": "app_services_account_twofactorloginchallenge",
+      "target_node": "app_services_account_twofactorauthentication"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "line": 6,
+      "target": "app/Models/Awesome_Admin/AccountTwoFactor.php",
+      "relation": "imports",
+      "literal": "use App\\Models\\Awesome_Admin\\AccountTwoFactor;",
+      "source_node": "app_services_account_twofactorauthentication",
+      "target_node": "app_models_awesome_admin_accounttwofactor"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "line": 33,
+      "target": "app/Services/Account/TwoFactorAuthentication.php",
+      "relation": "injects",
+      "literal": "private TwoFactorAuthentication $twoFactor",
+      "source_node": "app_services_account_accountdevicesessions",
+      "target_node": "app_services_account_twofactorauthentication"
+    },
+    {
+      "source": "tests/Feature/AccountTwoFactorAuthenticationTest.php",
+      "line": 6,
+      "target": "app/Services/Account/TwoFactorAuthentication.php",
+      "relation": "tests",
+      "literal": "use App\\Services\\Account\\TwoFactorAuthentication;",
+      "source_node": "tests_feature_accounttwofactorauthenticationtest",
+      "target_node": "app_services_account_twofactorauthentication"
+    },
+    {
+      "source": "tests/Feature/AccountTwoFactorAuthenticationTest.php",
+      "line": 7,
+      "target": "app/Services/Account/TwoFactorLoginChallenge.php",
+      "relation": "tests",
+      "literal": "use App\\Services\\Account\\TwoFactorLoginChallenge;",
+      "source_node": "tests_feature_accounttwofactorauthenticationtest",
+      "target_node": "app_services_account_twofactorloginchallenge"
+    },
+    {
+      "source": "routes/web/route_auth.php",
+      "line": 14,
+      "target": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "relation": "references_controller",
+      "literal": "App\\Http\\Controllers\\Web\\Auth\\Auth_Controller::class",
+      "source_node": "routes_web_route_auth",
+      "target_node": "app_http_controllers_web_auth_auth_controller"
+    },
+    {
+      "source": "routes/api/route_v1_auth.php",
+      "line": 8,
+      "target": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "relation": "references_controller",
+      "literal": "Auth\\Auth_Controller::class",
+      "source_node": "routes_api_route_v1_auth",
+      "target_node": "app_http_controllers_api_v1_auth_auth_controller"
+    },
+    {
+      "source": "routes/web/route_account.php",
+      "line": 10,
+      "target": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "relation": "references_controller",
+      "literal": "\\Account_Controller::class",
+      "source_node": "routes_web_route_account",
+      "target_node": "app_http_controllers_web_account_account_controller"
+    },
+    {
+      "source": "bootstrap/app.php",
+      "line": 33,
+      "target": "app/Http/Middleware/TrackWebAccountSession.php",
+      "relation": "references",
+      "literal": "->appendToGroup('web', TrackWebAccountSession::class)",
+      "source_node": "bootstrap_app",
+      "target_node": "app_http_middleware_trackwebaccountsession"
+    },
+    {
+      "source": "app/Http/Middleware/TrackWebAccountSession.php",
+      "line": 6,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "use App\\Services\\Account\\AccountDeviceSessions;",
+      "source_node": "app_http_middleware_trackwebaccountsession",
+      "target_node": "app_services_account_accountdevicesessions"
+    },
+    {
+      "source": "app/Http/Middleware/ApiV1Json.php",
+      "line": 20,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "app(AccountDeviceSessions::class)->trackApi(",
+      "source_node": "app_http_middleware_apiv1json",
+      "target_node": "app_services_account_accountdevicesessions"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "line": 213,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "$sessions->signInWeb(",
+      "source_node": "app_http_controllers_web_auth_auth_controller",
+      "target_node": "app_services_account_accountdevicesessions"
+    },
+    {
+      "source": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "line": 73,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "$sessions->issueApiToken(",
+      "source_node": "app_http_controllers_api_v1_auth_auth_controller",
+      "target_node": "app_services_account_accountdevicesessions"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php",
+      "line": 688,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "$sessions->defaultLoginLimit(",
+      "source_node": "app_http_controllers_web_awesome_admin_awesome_admin_user_controller",
+      "target_node": "app_services_account_accountdevicesessions"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "line": 113,
+      "target": "app/Services/Account/LoginDeviceLimit.php",
+      "relation": "references",
+      "literal": "new LoginDeviceLimit(",
+      "source_node": "app_services_account_accountdevicesessions",
+      "target_node": "app_services_account_logindevicelimit"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "line": 6,
+      "target": "app/Models/Awesome_Admin/AccountSession.php",
+      "relation": "references",
+      "literal": "use App\\Models\\Awesome_Admin\\AccountSession;",
+      "source_node": "app_services_account_accountdevicesessions",
+      "target_node": "app_models_awesome_admin_accountsession"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "line": 54,
+      "target": "resources/views/account/devices.blade.php",
+      "relation": "references",
+      "literal": "view('account.devices'",
+      "source_node": "app_http_controllers_web_account_account_controller",
+      "target_node": "resources_views_account_devices_blade"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 150,
+      "target": "resources/views/account/devices.blade.php",
+      "relation": "includes",
+      "literal": "@include('account.devices')",
+      "source_node": "resources_views_account_account_blade",
+      "target_node": "resources_views_account_devices_blade"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 178,
+      "target": "public/assets/js/account/device-sessions.js",
+      "relation": "references",
+      "literal": "asset('assets/js/account/device-sessions.js')",
+      "source_node": "resources_views_account_account_blade",
+      "target_node": "public_assets_js_account_device_sessions"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 8,
+      "target": "public/assets/css/cms/account-devices.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/account-devices.css')",
+      "source_node": "resources_views_account_account_blade",
+      "target_node": "local_metadata_public_assets_css_cms_account_devices_css"
+    },
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "line": 5,
+      "target": "resources/views/account/two-factor.blade.php",
+      "relation": "selects_spinner",
+      "literal": "querySelector('[data-two-factor-spinner]')",
+      "source_node": "public_assets_js_account_two_factor_setspinner",
+      "target_node": "resources_views_account_two_factor_blade",
+      "target_line": 98,
+      "target_literal": "data-two-factor-spinner"
+    },
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "line": 5,
+      "target": "resources/views/auth/two-factor.blade.php",
+      "relation": "selects_spinner",
+      "literal": "querySelector('[data-two-factor-spinner]')",
+      "source_node": "public_assets_js_account_two_factor_setspinner",
+      "target_node": "resources_views_auth_two_factor_blade",
+      "target_line": 67,
+      "target_literal": "data-two-factor-spinner"
+    },
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "line": 11,
+      "target": "resources/views/components/notice-toast.blade.php",
+      "relation": "shows_cms_notice",
+      "literal": "querySelector('[data-ph-flash-notice]')",
+      "source_node": "public_assets_js_account_two_factor_shownotice",
+      "target_node": "resources_views_components_notice_toast_blade",
+      "target_line": 13,
+      "target_literal": "show\" data-ph-flash-notice"
+    },
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "line": 126,
+      "target": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "relation": "requests_account_panel",
+      "literal": "'X-Account-Panel': 'two-factor'",
+      "source_node": "public_assets_js_account_two_factor_load",
+      "target_node": "app_http_controllers_web_account_account_controller_account_controller_twofactorpanel",
+      "target_line": 184,
+      "target_literal": "header('X-Account-Panel') === 'two-factor'"
+    },
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "line": 50,
+      "target": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "relation": "handles_expired_verification",
+      "literal": "result.status === 'two_factor_expired'",
+      "source_node": "public_assets_js_account_two_factor",
+      "target_node": "app_http_controllers_web_auth_auth_controller_auth_controller_verifytwofactor",
+      "target_line": 201,
+      "target_literal": "'status' => 'two_factor_expired'"
+    },
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "line": 168,
+      "target": "public/assets/js/account/settings-tabs.js",
+      "relation": "listens_to_event",
+      "literal": "addEventListener('account:tab'",
+      "source_node": "public_assets_js_account_two_factor",
+      "target_node": "public_assets_js_account_settings_tabs_showtab",
+      "target_line": 59,
+      "target_literal": "new CustomEvent('account:tab'"
+    },
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "line": 153,
+      "target": "resources/views/account/account.blade.php",
+      "relation": "reads_notice_template",
+      "literal": "panel.querySelector('[data-two-factor-request-error]')",
+      "source_node": "public_assets_js_account_two_factor_load",
+      "target_node": "resources_views_account_account_blade",
+      "target_line": 158,
+      "target_literal": "data-two-factor-request-error"
+    },
+    {
+      "source": "public/assets/js/vue3/auth/vueV3-auth-2026.js",
+      "line": 122,
+      "target": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "relation": "handles_verification_redirect",
+      "literal": "'two_factor_required'",
+      "source_node": "public_assets_js_vue3_auth_vuev3_auth_2026_vue_methods_login",
+      "target_node": "app_http_controllers_web_auth_auth_controller",
+      "target_line": 128,
+      "target_literal": "'status' => 'two_factor_required'"
+    },
+    {
+      "source": "app/Models/Awesome_Admin/AccountTwoFactor.php",
+      "line": 9,
+      "target": "database/migrations/2026_12_02_000004_create_account_two_factors_table.php",
+      "relation": "maps_database_table",
+      "literal": "'account_two_factors'",
+      "source_node": "app_models_awesome_admin_accounttwofactor_accounttwofactor",
+      "target_node": "database_migrations_2026_12_02_000004_create_account_two_factors_table",
+      "target_line": 11,
+      "target_literal": "Schema::create('account_two_factors'"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "line": 16,
+      "target": "composer.json",
+      "relation": "uses_declared_dependency",
+      "literal": "use PragmaRX\\Google2FA\\Google2FA;",
+      "source_node": "app_services_account_twofactorauthentication_twofactorauthentication",
+      "target_node": "composer_require_pragmarx_google2fa",
+      "target_line": 27,
+      "target_literal": "\"pragmarx/google2fa\""
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "line": 10,
+      "target": "composer.json",
+      "relation": "uses_declared_dependency",
+      "literal": "use BaconQrCode\\Writer;",
+      "source_node": "app_services_account_twofactorauthentication_twofactorauthentication",
+      "target_node": "composer_require_bacon_bacon_qr_code",
+      "target_line": 9,
+      "target_literal": "\"bacon/bacon-qr-code\""
+    },
+    {
+      "source": "routes/web/route_auth.php",
+      "line": 20,
+      "target": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "relation": "maps_route",
+      "literal": "'verifyTwoFactor')->name('cms.core.auth.login.two-factor.verify')",
+      "source_node": "routes_web_route_auth",
+      "target_node": "app_http_controllers_web_auth_auth_controller_auth_controller_verifytwofactor",
+      "target_line": 176,
+      "target_literal": "function verifyTwoFactor("
+    },
+    {
+      "source": "routes/api/route_v1_auth.php",
+      "line": 12,
+      "target": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "relation": "maps_route",
+      "literal": "'/login/2fa', 'verifyTwoFactor'",
+      "source_node": "routes_api_route_v1_auth",
+      "target_node": "app_http_controllers_api_v1_auth_auth_controller_auth_controller_verifytwofactor",
+      "target_line": 122,
+      "target_literal": "function verifyTwoFactor("
+    },
+    {
+      "source": "routes/web/route_account.php",
+      "line": 24,
+      "target": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "relation": "maps_route",
+      "literal": "'/confirm', 'confirmTwoFactor'",
+      "source_node": "routes_web_route_account",
+      "target_node": "app_http_controllers_web_account_account_controller_account_controller_confirmtwofactor",
+      "target_line": 97,
+      "target_literal": "function confirmTwoFactor("
+    }
+  ],
+  "symbols": [
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "symbol": "setSpinner()",
+      "location": "L2"
+    },
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "symbol": "showNotice()",
+      "location": "L8"
+    },
+    {
+      "source": "public/assets/js/account/two-factor.js",
+      "symbol": "load()",
+      "location": "L108"
+    },
+    {
+      "source": "public/assets/js/vue3/auth/vueV3-auth-2026.js",
+      "symbol": "login()",
+      "location": "L82"
+    },
+    {
+      "source": "public/assets/js/account/settings-tabs.js",
+      "symbol": "showTab()",
+      "location": "L47"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "symbol": "twoFactor()",
+      "location": "L73"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "symbol": "beginTwoFactor()",
+      "location": "L81"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "symbol": "confirmTwoFactor()",
+      "location": "L97"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "symbol": "manageTwoFactor()",
+      "location": "L121"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "symbol": "twoFactorPanel()",
+      "location": "L161"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "symbol": "showTwoFactor()",
+      "location": "L164"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "symbol": "verifyTwoFactor()",
+      "location": "L176"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "symbol": "finishWebLogin()",
+      "location": "L211"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "symbol": "beginDeviceLogin()",
+      "location": "L284"
+    },
+    {
+      "source": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "symbol": "verifyTwoFactor()",
+      "location": "L122"
+    },
+    {
+      "source": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "symbol": "confirmLoginDevices()",
+      "location": "L145"
+    },
+    {
+      "source": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "symbol": "finishTwoFactorLogin()",
+      "location": "L157"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "symbol": "signInWeb()",
+      "location": "L116"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "symbol": "issueApiToken()",
+      "location": "L158"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "symbol": "verifiedAccount()",
+      "location": "L185"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "symbol": "TwoFactorAuthentication",
+      "location": "L18"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "symbol": "beginSetup()",
+      "location": "L47"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "symbol": "qrDataUri()",
+      "location": "L70"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "symbol": "confirmSetup()",
+      "location": "L79"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "symbol": "verifyLogin()",
+      "location": "L111"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "symbol": "acceptFactor()",
+      "location": "L208"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorAuthentication.php",
+      "symbol": "newRecoveryCodes()",
+      "location": "L239"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorLoginChallenge.php",
+      "symbol": "TwoFactorLoginChallenge",
+      "location": "L9"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorLoginChallenge.php",
+      "symbol": "verify()",
+      "location": "L40"
+    },
+    {
+      "source": "app/Services/Account/TwoFactorLoginChallenge.php",
+      "symbol": "takeApiContinuation()",
+      "location": "L79"
+    },
+    {
+      "source": "app/Models/Awesome_Admin/AccountTwoFactor.php",
+      "symbol": "AccountTwoFactor",
+      "location": "L7"
+    },
+    {
+      "source": "tests/Feature/AccountTwoFactorAuthenticationTest.php",
+      "symbol": "AccountTwoFactorAuthenticationTest",
+      "location": "L15"
+    },
+    {
+      "source": "composer.json",
+      "symbol": "pragmarx/google2fa",
+      "location": "L27"
+    },
+    {
+      "source": "composer.json",
+      "symbol": "bacon/bacon-qr-code",
+      "location": "L9"
+    }
+  ],
+  "vue_members": 0
+}

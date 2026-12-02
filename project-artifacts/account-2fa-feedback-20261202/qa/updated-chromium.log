@@ -1,0 +1,15 @@
+Activation from the rendered authenticator QR with independent TOTP, manual key, and recovery-code download
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForURL: Timeout 30000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "https://laravel-13-phoenix.aruna/auth/login/devices" until "load"
+============================================================
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-2fa-feedback-20261202\qa\check-browser.cjs:183:38) {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.21.0

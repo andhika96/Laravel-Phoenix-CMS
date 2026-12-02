@@ -1,0 +1,575 @@
+<div id="phoenix-2fa-preview" aria-label="Preview Two-Factor Authentication Phoenix">
+  <header class="demo-bar">
+    <div class="demo-modes" role="group" aria-label="Halaman preview">
+      <button type="button" data-view="account" aria-pressed="true">Account</button>
+      <button type="button" data-view="login" aria-pressed="false">Sign-in</button>
+    </div>
+    <button type="button" class="demo-theme cursor-interaction" data-action="theme" aria-label="Ganti mode terang atau gelap">
+      <i data-lucide="moon" aria-hidden="true"></i><span>Mode gelap</span>
+    </button>
+  </header>
+
+  <div class="phoenix-window">
+    <div class="phoenix-rail" aria-hidden="true">
+      <span class="rail-logo">L</span>
+      <i data-lucide="house"></i>
+      <i data-lucide="newspaper"></i>
+      <i data-lucide="settings"></i>
+      <span class="rail-account"><i data-lucide="user-round"></i></span>
+    </div>
+
+    <div class="phoenix-body">
+      <header class="phoenix-top">
+        <span><i data-lucide="panel-left" aria-hidden="true"></i> LaraPhoenix CMS</span>
+        <span class="preview-label">Akun demo</span>
+      </header>
+      <main class="settings-area" data-account>
+        <h1><i data-lucide="settings" aria-hidden="true"></i>Account Settings</h1>
+        <div class="account-grid">
+          <nav class="settings-nav" aria-label="Account Settings">
+            <button type="button" data-tab="general"><i data-lucide="user-round" aria-hidden="true"></i>General</button>
+            <button type="button" data-tab="password"><i data-lucide="lock-keyhole" aria-hidden="true"></i>Password</button>
+            <button type="button" data-tab="devices"><i data-lucide="laptop" aria-hidden="true"></i>Signed-in Devices</button>
+            <button type="button" data-tab="2fa" aria-current="page"><i data-lucide="shield-check" aria-hidden="true"></i>Two-Factor Authentication</button>
+          </nav>
+          <section class="settings-panel" data-panel aria-label="Pengaturan akun"></section>
+        </div>
+      </main>
+      <main class="sign-in-area" data-signin hidden></main>
+    </div>
+
+    <div class="phoenix-notice" data-notice hidden role="status" aria-live="polite">
+      <span class="notice-icon"><i data-lucide="check" aria-hidden="true"></i></span>
+      <div><strong>Notice</strong><p data-notice-text></p></div>
+      <button type="button" class="control quiet notice-close" data-action="dismiss" aria-label="Tutup Notice"><i data-lucide="x" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</div>
+
+<style>
+  #phoenix-2fa-preview {
+    --ph-base: light-dark(#f4f2fa, #24212e);
+    --ph-panel: light-dark(#fff, #211f29);
+    --ph-raised: light-dark(#f9f8fd, #2b2736);
+    --ph-text: light-dark(#211c32, #f7f4ff);
+    --ph-muted: light-dark(#625c73, #c5bed5);
+    --ph-rule: light-dark(#e2ddec, #443d53);
+    --ph-action: light-dark(#5b43bd, #b8a8ff);
+    --ph-action-text: light-dark(#fff, #251955);
+    --ph-accent: light-dark(#f0ebff, #372b55);
+    --ph-good: light-dark(#12634f, #a5e9d1);
+    --ph-good-bg: light-dark(#e5f6ed, #203931);
+    --ph-danger: light-dark(#a3274d, #ffabc2);
+    --ph-danger-bg: light-dark(#fff0f3, #492838);
+    --ph-radius: 12px;
+    color-scheme: light dark;
+    color: var(--ph-text);
+    font: 14px/1.48 system-ui, -apple-system, "Segoe UI", sans-serif;
+    container-type: inline-size;
+  }
+  #phoenix-2fa-preview[data-theme="light"] { color-scheme: light; }
+  #phoenix-2fa-preview[data-theme="dark"] { color-scheme: dark; }
+  #phoenix-2fa-preview *, #phoenix-2fa-preview *::before, #phoenix-2fa-preview *::after { box-sizing: border-box; }
+  #phoenix-2fa-preview [hidden] { display: none !important; }
+  #phoenix-2fa-preview h1, #phoenix-2fa-preview h2, #phoenix-2fa-preview h3, #phoenix-2fa-preview p { margin: 0; }
+  #phoenix-2fa-preview h1 { font-size: 23px; font-weight: 720; letter-spacing: -.025em; }
+  #phoenix-2fa-preview h2 { font-size: 20px; font-weight: 700; line-height: 1.26; letter-spacing: -.022em; }
+  #phoenix-2fa-preview h3 { font-size: 15px; font-weight: 680; line-height: 1.35; }
+  #phoenix-2fa-preview p { color: var(--ph-muted); }
+  #phoenix-2fa-preview button, #phoenix-2fa-preview input, #phoenix-2fa-preview textarea { font: inherit; color: inherit; }
+  #phoenix-2fa-preview button:focus-visible, #phoenix-2fa-preview input:focus-visible, #phoenix-2fa-preview textarea:focus-visible { outline: 2px solid var(--ph-action); outline-offset: 2px; }
+  #phoenix-2fa-preview svg { flex: none; width: 17px; height: 17px; }
+  #phoenix-2fa-preview .demo-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-block-end: 12px; padding-inline-end: min(88px, 12cqw); }
+  #phoenix-2fa-preview .demo-modes { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--ph-rule); border-radius: 10px; background: var(--ph-panel); }
+  #phoenix-2fa-preview .demo-bar button { border: 0; background: transparent; padding: 5px 10px; border-radius: 7px; color: var(--ph-muted); font-size: 13px; font-weight: 650; }
+  #phoenix-2fa-preview .demo-modes button[aria-pressed="true"] { color: var(--ph-action); background: var(--ph-accent); }
+  #phoenix-2fa-preview .demo-bar .demo-theme { display: flex; gap: 6px; align-items: center; margin-inline-start: auto; background: var(--ph-panel); border: 1px solid var(--ph-rule); }
+  #phoenix-2fa-preview .demo-theme:hover { background: var(--ph-accent); }
+  #phoenix-2fa-preview .phoenix-window { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); border: 1px solid var(--ph-rule); background: var(--ph-base); border-radius: 15px; }
+  #phoenix-2fa-preview .phoenix-rail { display: grid; justify-items: center; grid-template-rows: repeat(4, auto) 1fr; align-content: start; align-items: start; gap: 23px; padding: 17px 0; color: var(--ph-muted); border-inline-end: 1px solid var(--ph-rule); }
+  #phoenix-2fa-preview .rail-logo { font-weight: 800; color: var(--ph-text); font-size: 17px; }
+  #phoenix-2fa-preview .rail-account { background: var(--ph-accent); color: var(--ph-action); padding: 6px; border-radius: 100%; display: grid; place-items: center; }
+  #phoenix-2fa-preview .phoenix-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--ph-rule); background: var(--ph-panel); border-radius: 0 14px 0 0; }
+  #phoenix-2fa-preview .phoenix-top > span:first-child { display: flex; align-items: center; gap: 8px; font-weight: 660; }
+  #phoenix-2fa-preview .preview-label { flex: none; font-size: 12px; color: var(--ph-muted); }
+  #phoenix-2fa-preview .settings-area { padding: 23px; }
+  #phoenix-2fa-preview .settings-area h1 { display: flex; gap: 10px; align-items: center; margin-block-end: 17px; }
+  #phoenix-2fa-preview .settings-area h1 svg { width: 20px; height: 20px; }
+  #phoenix-2fa-preview .account-grid { display: grid; grid-template-columns: minmax(195px, .36fr) minmax(0, 1fr); gap: 13px; align-items: start; }
+  #phoenix-2fa-preview .settings-nav { border: 1px solid var(--ph-rule); border-radius: var(--ph-radius); background: var(--ph-panel); overflow: hidden; }
+  #phoenix-2fa-preview .settings-nav button { display: flex; align-items: center; gap: 9px; text-align: start; width: 100%; min-height: 44px; padding: 8px 11px; color: var(--ph-muted); background: transparent; border: 0; border-inline-start: 3px solid transparent; }
+  #phoenix-2fa-preview .settings-nav button + button { border-top: 1px solid var(--ph-rule); }
+  #phoenix-2fa-preview .settings-nav button[aria-current], #phoenix-2fa-preview .settings-nav button:hover { color: var(--ph-action); background: var(--ph-accent); }
+  #phoenix-2fa-preview .settings-nav button[aria-current] { border-inline-start-color: var(--ph-action); font-weight: 680; }
+  #phoenix-2fa-preview .settings-nav button:focus-visible { outline-offset: -3px; }
+  #phoenix-2fa-preview .settings-panel, #phoenix-2fa-preview .login-panel { min-width: 0; display: grid; gap: 17px; padding: 20px; border: 1px solid var(--ph-rule); border-radius: var(--ph-radius); background: var(--ph-panel); }
+  #phoenix-2fa-preview .panel-header { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+  #phoenix-2fa-preview .panel-header > div { display: grid; gap: 4px; }
+  #phoenix-2fa-preview .panel-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 11px; color: var(--ph-action); background: var(--ph-accent); }
+  #phoenix-2fa-preview .settings-row { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; padding: 13px 0; border-block: 1px solid var(--ph-rule); }
+  #phoenix-2fa-preview .settings-row > div { display: grid; gap: 4px; }
+  #phoenix-2fa-preview .status { flex: none; min-height: 24px; padding: 3px 9px; border-radius: 99px; background: var(--ph-raised); color: var(--ph-muted); font-size: 12px; font-weight: 680; }
+  #phoenix-2fa-preview .status.enabled { color: var(--ph-good); background: var(--ph-good-bg); }
+  #phoenix-2fa-preview .action-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  #phoenix-2fa-preview .control { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 7px 11px; border: 1px solid var(--ph-rule); border-radius: 8px; background: var(--ph-panel); font-weight: 650; }
+  #phoenix-2fa-preview .control:hover { background: var(--ph-raised); }
+  #phoenix-2fa-preview .control.primary { background: var(--ph-action); border-color: var(--ph-action); color: var(--ph-action-text); }
+  #phoenix-2fa-preview .control.primary:hover { filter: brightness(.96); }
+  #phoenix-2fa-preview .control.danger { color: var(--ph-danger); background: var(--ph-danger-bg); border-color: transparent; }
+  #phoenix-2fa-preview .control.quiet { background: transparent; border-color: transparent; color: var(--ph-action); }
+  #phoenix-2fa-preview .control.quiet:hover { background: var(--ph-accent); }
+  #phoenix-2fa-preview .control:disabled { opacity: .53; }
+  #phoenix-2fa-preview form, #phoenix-2fa-preview .form-field { display: grid; gap: 8px; }
+  #phoenix-2fa-preview form { gap: 13px; }
+  #phoenix-2fa-preview .form-field label { font-weight: 650; }
+  #phoenix-2fa-preview input:not([type="radio"]):not([type="checkbox"]), #phoenix-2fa-preview textarea { width: 100%; min-height: 42px; padding: 8px 10px; background: var(--ph-panel); border: 1px solid var(--ph-rule); border-radius: 7px; font-size: 16px; }
+  #phoenix-2fa-preview input[aria-invalid="true"] { border-color: var(--ph-danger); }
+  #phoenix-2fa-preview .form-field .field-error { color: var(--ph-danger); }
+  #phoenix-2fa-preview .demo-help { display: flex; gap: 5px 8px; align-items: center; flex-wrap: wrap; color: var(--ph-muted); font-size: 12px; }
+  #phoenix-2fa-preview .demo-help .control { padding: 4px 7px; min-height: 28px; font-size: 12px; }
+  #phoenix-2fa-preview .setup-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 17px; align-items: start; }
+  #phoenix-2fa-preview .qr-tile { display: grid; justify-items: center; gap: 5px; margin: 0; color: var(--ph-muted); font-size: 11px; }
+  #phoenix-2fa-preview .qr-tile canvas { display: block; max-width: 100%; width: 128px; height: auto; padding: 5px; border-radius: 8px; border: 1px solid var(--ph-rule); background: #fff; }
+  #phoenix-2fa-preview .scan-actions, #phoenix-2fa-preview .managed-actions { display: grid; gap: 9px; }
+  #phoenix-2fa-preview .key-box { display: grid; gap: 6px; padding: 9px; border: 1px solid var(--ph-rule); border-radius: 8px; background: var(--ph-raised); }
+  #phoenix-2fa-preview .key-box code { overflow-wrap: anywhere; letter-spacing: .04em; }
+  #phoenix-2fa-preview .recovery-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding: 12px; margin: 0; list-style: none; border: 1px solid var(--ph-rule); border-radius: 9px; background: var(--ph-raised); }
+  #phoenix-2fa-preview .recovery-list code { overflow-wrap: anywhere; }
+  #phoenix-2fa-preview .text-preview { display: grid; gap: 7px; }
+  #phoenix-2fa-preview .text-preview textarea { font: 13px/1.4 ui-monospace, monospace; }
+  #phoenix-2fa-preview .sign-in-area { display: grid; place-items: center; padding: 24px; }
+  #phoenix-2fa-preview .login-panel { width: min(100%, 474px); }
+  #phoenix-2fa-preview .demo-toggle { display: flex; gap: 8px; align-items: center; min-height: 44px; color: var(--ph-muted); }
+  #phoenix-2fa-preview input[type="checkbox"], #phoenix-2fa-preview input[type="radio"] { accent-color: var(--ph-action); flex: none; margin: 0; }
+  #phoenix-2fa-preview .device-set { display: grid; gap: 8px; padding: 0; margin: 0; border: 0; }
+  #phoenix-2fa-preview .device-row { display: flex; align-items: center; gap: 8px; padding: 9px 10px; min-height: 44px; border: 1px solid var(--ph-rule); border-radius: 8px; }
+  #phoenix-2fa-preview .device-row:has(input:checked) { border-color: var(--ph-action); background: var(--ph-accent); }
+  #phoenix-2fa-preview .device-row span { min-width: 0; }
+  #phoenix-2fa-preview .phoenix-notice { position: absolute; inset: 9px 9px auto auto; z-index: 1; width: min(288px, calc(100% - 18px)); display: flex; align-items: start; gap: 8px; padding: 9px 10px; background: var(--ph-panel); border: 1px solid var(--ph-rule); border-top: 3px solid var(--ph-good); border-radius: 9px; box-shadow: 0 5px 16px light-dark(#3827591a, #141019a0); }
+  #phoenix-2fa-preview .phoenix-notice p { font-size: 12px; }
+  #phoenix-2fa-preview .notice-icon { display: grid; place-items: center; padding: 3px; border-radius: 50%; color: var(--ph-good); background: var(--ph-good-bg); }
+  #phoenix-2fa-preview .notice-close { padding: 2px; min-height: 24px; margin-inline-start: auto; color: var(--ph-muted); }
+  #phoenix-2fa-preview .notice-close svg, #phoenix-2fa-preview .notice-icon svg { width: 13px; height: 13px; }
+  @container (max-width: 650px) {
+    #phoenix-2fa-preview .account-grid { grid-template-columns: 1fr; }
+    #phoenix-2fa-preview .settings-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #phoenix-2fa-preview .settings-nav button + button { border-top: 0; }
+    #phoenix-2fa-preview .settings-nav button:nth-child(n+3) { border-top: 1px solid var(--ph-rule); }
+  }
+  @container (max-width: 460px) {
+    #phoenix-2fa-preview .phoenix-window { grid-template-columns: minmax(0, 1fr); }
+    #phoenix-2fa-preview .phoenix-rail { display: none; }
+    #phoenix-2fa-preview .phoenix-top { border-radius: 14px 14px 0 0; padding-inline: 12px; }
+    #phoenix-2fa-preview .settings-area, #phoenix-2fa-preview .sign-in-area { padding: 12px; }
+    #phoenix-2fa-preview .settings-area h1 { font-size: 20px; margin-block-end: 12px; }
+    #phoenix-2fa-preview .settings-nav { grid-template-columns: minmax(0, 1fr); }
+    #phoenix-2fa-preview .settings-nav button + button { border-top: 1px solid var(--ph-rule); }
+    #phoenix-2fa-preview .settings-panel, #phoenix-2fa-preview .login-panel { padding: 14px; }
+    #phoenix-2fa-preview .setup-grid { grid-template-columns: 1fr; }
+    #phoenix-2fa-preview .qr-tile { justify-self: start; }
+    #phoenix-2fa-preview .demo-bar { padding-inline-end: 0; }
+  }
+  @media (pointer: coarse) {
+    #phoenix-2fa-preview .control, #phoenix-2fa-preview .demo-bar button, #phoenix-2fa-preview .demo-help .control { min-height: 44px; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('phoenix-2fa-preview');
+  const panel = root.querySelector('[data-panel]');
+  const account = root.querySelector('[data-account]');
+  const signIn = root.querySelector('[data-signin]');
+  const notice = root.querySelector('[data-notice]');
+  const demoPassword = 'phoenix-demo';
+  const demoOtp = '123456';
+  const demoKey = 'PHOENIX2FADEMOSETUPKEY';
+  const devices = ['Firefox · Desktop', 'Safari · iPhone'];
+  const state = { view: 'account', tab: '2fa', accountStep: 'summary', loginStep: 'start',
+    theme: '', enabled: false, activatedOn: '', manual: false, file: false, full: true, generation: 0,
+    recovery: [], recoveryMode: false, selected: -1, signedOut: '' };
+  let noticeTimer;
+
+  const icon = name => '<i data-lucide="' + name + '" aria-hidden="true"></i>';
+  const buttons = (label, action, style = '') =>
+    '<button type="button" class="control cursor-interaction ' + style + '" data-action="' + action + '">' + label + '</button>';
+  const heading = (title, detail, glyph = 'shield-check') =>
+    '<header class="panel-header"><span class="panel-icon">' + icon(glyph) + '</span><div><h2>' + title + '</h2><p>' + detail + '</p></div></header>';
+  const actions = (...items) => '<div class="action-row">' + items.join('') + '</div>';
+  const submit = (label, style = 'primary') => '<button type="button" data-submit class="control cursor-interaction ' + style + '">' + label + '</button>';
+
+  function field(kind, label, formName, placeholder) {
+    const id = 'phoenix-preview-' + formName + '-' + kind;
+    const mode = kind === 'password'
+      ? 'type="password" autocomplete="off"'
+      : kind === 'otp'
+        ? 'type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"'
+        : 'type="text" autocomplete="off" maxlength="40"';
+    const hint = kind === 'password' ? demoPassword : kind === 'otp' ? demoOtp : state.recovery[0];
+    return '<div class="form-field"><label for="' + id + '">' + label + '</label>' +
+      '<input name="' + kind + '" id="' + id + '" ' + mode + ' placeholder="' + placeholder + '" aria-describedby="' + id + '-error">' +
+      (hint ? '<div class="demo-help">Demo <code>' + hint + '</code>' + buttons(kind === 'password' ? 'Isi kata sandi demo' : 'Isi kode demo', 'fill-' + kind, 'quiet') + '</div>' : '') +
+      '<p class="field-error" id="' + id + '-error" role="alert" hidden></p></div>';
+  }
+
+  function setError(form, name, text) {
+    const input = form.elements[name];
+    const note = root.querySelector('#' + input.id + '-error');
+    note.textContent = text;
+    note.hidden = text === '';
+    input.setAttribute('aria-invalid', String(text !== ''));
+    if (text) input.focus();
+  }
+
+  function toast(text) {
+    clearTimeout(noticeTimer);
+    notice.querySelector('[data-notice-text]').textContent = text;
+    notice.hidden = false;
+    noticeTimer = setTimeout(() => { notice.hidden = true; }, 3600);
+  }
+
+  function drawDemoQr() {
+    const canvas = root.querySelector('[data-demo-qr]');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const count = 25;
+    const size = 4;
+    const margin = 12;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#201a37';
+    for (let y = 0; y < count; y++) {
+      for (let x = 0; x < count; x++) {
+        const anchor = [[0,0], [18,0], [0,18]].find(([a, b]) => x >= a-1 && x <= a+7 && y >= b-1 && y <= b+7);
+        let on;
+        if (anchor) {
+          const dx = x - anchor[0], dy = y - anchor[1];
+          on = dx >= 0 && dx < 7 && dy >= 0 && dy < 7 &&
+            (dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4));
+        } else {
+          on = x === 6 || y === 6 ? (x+y)%2 === 0 : ((x*17 + y*13 + x*y*7 + (x^y)) % 11) < 5;
+        }
+        if (on) ctx.fillRect(margin+x*size, margin+y*size, size, size);
+      }
+    }
+  }
+
+  function refreshIcons() {
+    globalThis.lucide?.createIcons?.({ attrs: { width: 17, height: 17 } });
+  }
+
+  function codes() {
+    state.generation += 1;
+    state.file = false;
+    state.recovery = Array.from({ length: 8 }, (_, index) =>
+      'DEMO-' + (state.generation * 1307 + index * 7919).toString(36).toUpperCase().padStart(4, '0') + '-' + (index + 1));
+  }
+
+  function renderAccount() {
+    root.querySelectorAll('[data-tab]').forEach(button => {
+      if (button.dataset.tab === state.tab) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+    if (state.tab === 'general') {
+      panel.innerHTML = heading('General', 'Profil akun demo.', 'user-round') +
+        '<div class="settings-row"><div><h3>Email address</h3><p>demo@example.test</p></div></div>';
+    } else if (state.tab === 'password') {
+      panel.innerHTML = heading('Password', 'Pengaturan kata sandi akun Phoenix.', 'lock-keyhole');
+    } else if (state.tab === 'devices') {
+      panel.innerHTML = heading('Signed-in Devices', 'Perangkat yang sedang masuk pada akun demo.', 'laptop') +
+        devices.map(name => '<div class="device-row">' + icon('monitor') + '<span>' + name + '</span></div>').join('');
+    } else if (state.accountStep === 'password') {
+      panel.innerHTML = heading('Confirm your password', 'Konfirmasi kata sandi sebelum menambahkan autentikator.', 'lock-keyhole') +
+        '<form novalidate data-form="setup-password">' + field('password', 'Current password', 'setup', 'Masukkan kata sandi demo') +
+        actions(submit('Continue'), buttons('Cancel', 'account-cancel')) + '</form>';
+    } else if (state.accountStep === 'scan') {
+      panel.innerHTML = heading('Set up authenticator', 'Tambahkan akun di Google Authenticator atau aplikasi TOTP pilihan Anda.', 'scan-line') +
+        '<div class="setup-grid"><figure class="qr-tile"><canvas width="124" height="124" data-demo-qr role="img" aria-label="Contoh tampilan kode QR demo"></canvas><figcaption>QR demo</figcaption></figure>' +
+        '<div class="scan-actions"><p>Pindai QR dengan aplikasi autentikator, atau masukkan kunci secara manual.</p>' +
+        actions(buttons('Enter setup key manually', 'manual', 'quiet')) +
+        '<div class="key-box" data-key-box hidden><code>' + demoKey + '</code>' + actions(buttons('Copy key', 'copy-key')) + '</div>' +
+        '<form novalidate data-form="enable">' + field('otp', 'Authentication code', 'enable', '000000') +
+        actions(submit('Verify and enable'), buttons('Cancel', 'account-cancel')) + '</form></div></div>';
+      panel.querySelector('[data-key-box]').hidden = !state.manual;
+      panel.querySelector('[data-action="manual"]').setAttribute('aria-expanded', String(state.manual));
+      drawDemoQr();
+    } else if (state.accountStep === 'codes') {
+      panel.innerHTML = heading('Recovery codes', 'Simpan kode ini di tempat aman. Setiap kode dapat dipakai sekali.', 'key-round') +
+        '<ul class="recovery-list">' + state.recovery.map(code => '<li><code>' + code + '</code></li>').join('') + '</ul>' +
+        actions(buttons('Copy codes', 'copy-codes'), buttons('Download codes', 'file-preview'), buttons('Done', 'account-cancel', 'primary')) +
+        '<div class="text-preview" data-file-preview hidden><label for="phoenix-recovery-file">Preview file recovery codes (.txt)</label>' +
+        '<textarea id="phoenix-recovery-file" rows="4" readonly></textarea></div>';
+      const file = panel.querySelector('[data-file-preview]');
+      file.hidden = !state.file;
+      file.querySelector('textarea').value = state.recovery.join('\n');
+    } else if (state.accountStep === 'regenerate' || state.accountStep === 'disable') {
+      const disable = state.accountStep === 'disable';
+      panel.innerHTML = heading(disable ? 'Turn off 2FA' : 'Generate new recovery codes',
+        disable ? 'Login berikutnya akan memakai kata sandi.' : 'Set baru akan menggantikan semua kode yang lama.', 'shield-alert') +
+        '<form novalidate data-form="manage">' + field('password', 'Current password', 'manage', 'Masukkan kata sandi demo') +
+        field('otp', 'Authentication code', 'manage', '000000') +
+        actions(submit(disable ? 'Turn off 2FA' : 'Generate new codes', disable ? 'danger' : 'primary'), buttons('Cancel', 'account-cancel')) + '</form>';
+    } else {
+      panel.innerHTML = heading('Two-Factor Authentication', 'Lindungi akun dengan kode dari aplikasi autentikator.') +
+        '<div class="settings-row"><div><h3>Authenticator app</h3><p>' +
+        (state.enabled ? 'Aktif sejak ' + state.activatedOn + '. ' + state.recovery.length + ' recovery code tersisa.' : 'Gunakan Google Authenticator atau aplikasi TOTP lain.') + '</p></div>' +
+        '<span class="status' + (state.enabled ? ' enabled">Enabled' : '">Not set up') + '</span></div>' +
+        (state.enabled ? actions(buttons('Generate new recovery codes', 'regenerate'), buttons('Turn off 2FA', 'disable', 'danger')) :
+          actions(buttons('Set up authenticator', 'setup', 'primary')));
+    }
+  }
+
+  function afterVerification() {
+    state.loginStep = state.full ? 'devices' : 'signed-in';
+    state.selected = -1;
+    state.signedOut = '';
+  }
+
+  function renderSignIn() {
+    let body;
+    if (state.loginStep === 'start') {
+      body = heading('Sign in', state.enabled ? 'Kata sandi benar. Lanjutkan ke verifikasi kedua.' : '2FA belum aktif untuk akun demo ini.', 'log-in') +
+        '<label class="demo-toggle"><input type="checkbox" data-limit ' + (state.full ? 'checked' : '') + '>Simulasikan Device Limit penuh</label>' +
+        actions(buttons('Simulate sign-in', 'begin-login', 'primary'), state.enabled ? '' : buttons('Set up 2FA', 'account-setup'));
+    } else if (state.loginStep === 'verify') {
+      const factor = state.recoveryMode ? 'recovery' : 'otp';
+      body = heading('Verify your sign-in', state.recoveryMode ? 'Masukkan salah satu recovery code yang belum dipakai.' :
+        'Masukkan kode enam digit dari aplikasi autentikator.', 'shield-check') +
+        '<form novalidate data-form="verify">' +
+        field(factor, state.recoveryMode ? 'Recovery code' : 'Authentication code', 'signin', state.recoveryMode ? 'Recovery code' : '000000') +
+        actions(submit('Verify and continue'), buttons('Back to sign in', 'restart-login')) +
+        actions(buttons(state.recoveryMode ? 'Use authenticator code' : 'Use a recovery code', 'factor', 'quiet')) + '</form>';
+    } else if (state.loginStep === 'devices') {
+      body = heading('Device limit reached', 'Pilih satu sesi untuk dikeluarkan sebelum melanjutkan.', 'laptop') +
+        '<form data-form="devices"><fieldset class="device-set"><legend class="ph-screen-reader">Pilih sesi</legend>' +
+        devices.map((name, index) => '<label class="device-row"><input type="radio" name="device" value="' +
+          index + '"><span>' + name + '</span></label>').join('') + '</fieldset>' +
+        actions('<button class="control primary cursor-interaction" type="button" data-submit disabled>Sign out and continue</button>',
+          buttons('Back to sign in', 'restart-login')) + '</form>';
+    } else {
+      body = heading("You're signed in", state.signedOut ? 'Sesi ' + state.signedOut + ' telah dikeluarkan.' : 'Sesi demo baru siap digunakan.', 'circle-check') +
+        actions(buttons('Back to Account', 'go-account', 'primary'), buttons('Try another sign-in', 'restart-login'));
+    }
+    signIn.innerHTML = '<section class="login-panel" aria-label="Preview masuk">' + body + '</section>';
+  }
+
+  function render() {
+    account.hidden = state.view !== 'account';
+    signIn.hidden = state.view !== 'login';
+    root.querySelectorAll('[data-view]').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
+    if (state.view === 'account') renderAccount();
+    else renderSignIn();
+    refreshIcons();
+  }
+
+  function applyTheme() {
+    if (state.theme) root.dataset.theme = state.theme;
+    else delete root.dataset.theme;
+    const dark = state.theme === 'dark' || (!state.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.querySelector('[data-action="theme"]').innerHTML =
+      icon(dark ? 'sun' : 'moon') + '<span>' + (dark ? 'Mode terang' : 'Mode gelap') + '</span>';
+    refreshIcons();
+  }
+
+  function rememberUi() {
+    window.openai?.setWidgetState?.({ modelContent: { view: state.view, theme: state.theme } })?.catch(() => {});
+  }
+
+  function restoreUi(saved) {
+    const prefs = saved?.modelContent ?? saved;
+    if (!prefs) return;
+    if (['account', 'login'].includes(prefs.view)) state.view = prefs.view;
+    if (['', 'light', 'dark'].includes(prefs.theme)) state.theme = prefs.theme;
+  }
+
+  async function copy(text, message) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        toast(message);
+        return;
+      }
+    } catch {}
+    const textArea = document.createElement('textarea');
+    textArea.setAttribute('aria-label', 'Teks demo untuk disalin');
+    textArea.value = text;
+    textArea.readOnly = true;
+    textArea.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none';
+    root.appendChild(textArea);
+    textArea.select();
+    try {
+      if (document.execCommand('copy')) {
+        toast(message);
+        return;
+      }
+    } catch {} finally {
+      textArea.remove();
+    }
+    const target = state.accountStep === 'codes' ? panel.querySelector('[data-file-preview]') : panel.querySelector('[data-key-box]');
+    if (target) {
+      target.hidden = false;
+      const copyTarget = target.querySelector('textarea,code');
+      if (copyTarget.tagName === 'TEXTAREA') copyTarget.select();
+      else {
+        const range = document.createRange();
+        range.selectNodeContents(copyTarget);
+        window.getSelection()?.removeAllRanges();
+        window.getSelection()?.addRange(range);
+      }
+    }
+    toast('Teks dipilih. Gunakan perintah Salin.');
+  }
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || !root.contains(button)) return;
+    if (button.hasAttribute('data-submit')) { handleForm(button.closest('form')); return; }
+    if (button.dataset.view) {
+      if (state.view === button.dataset.view) return;
+      state.view = button.dataset.view;
+      state.accountStep = 'summary';
+      state.loginStep = 'start';
+      notice.hidden = true;
+      render();
+      rememberUi();
+      return;
+    }
+    if (button.dataset.tab) {
+      if (state.tab === button.dataset.tab) return;
+      state.tab = button.dataset.tab;
+      state.accountStep = 'summary';
+      notice.hidden = true;
+      render();
+      return;
+    }
+    const action = button.dataset.action;
+    if (!action) return;
+    if (action.startsWith('fill-')) {
+      const kind = action.slice(5);
+      const form = button.closest('form');
+      const input = form.elements[kind];
+      input.value = kind === 'password' ? demoPassword : kind === 'otp' ? demoOtp : state.recovery[0] || '';
+      setError(form, kind, '');
+      input.focus();
+      return;
+    }
+    if (action === 'theme') {
+      const dark = state.theme === 'dark' || (!state.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+      state.theme = dark ? 'light' : 'dark';
+      applyTheme();
+      rememberUi();
+      return;
+    }
+    if (action === 'dismiss') { notice.hidden = true; return; }
+    if (action === 'copy-key') { copy(demoKey, 'Setup key demo disalin.'); return; }
+    if (action === 'copy-codes') { copy(state.recovery.join('\n'), 'Recovery codes demo disalin.'); return; }
+    if (action === 'manual' || action === 'file-preview') {
+      const isKey = action === 'manual';
+      const target = panel.querySelector(isKey ? '[data-key-box]' : '[data-file-preview]');
+      target.hidden = !target.hidden;
+      if (isKey) state.manual = !target.hidden;
+      else state.file = !target.hidden;
+      button.setAttribute('aria-expanded', String(!target.hidden));
+      return;
+    }
+    if (action === 'setup') { state.accountStep = 'password'; state.manual = false; }
+    if (action === 'account-cancel') { state.accountStep = 'summary'; }
+    if (action === 'regenerate' || action === 'disable') { state.accountStep = action; }
+    if (action === 'account-setup' || action === 'go-account') {
+      state.view = 'account'; state.tab = '2fa'; state.accountStep = action === 'account-setup' ? 'password' : 'summary';
+      rememberUi();
+    }
+    if (action === 'restart-login') { state.loginStep = 'start'; }
+    if (action === 'begin-login') {
+      state.recoveryMode = false;
+      if (state.enabled) state.loginStep = 'verify';
+      else afterVerification();
+    }
+    if (action === 'factor') state.recoveryMode = !state.recoveryMode;
+    notice.hidden = true;
+    render();
+    if (action !== 'theme') root.querySelector('main:not([hidden]) form input:not([type="radio"])')?.focus();
+  });
+
+  root.addEventListener('change', event => {
+    if (event.target.matches('[data-limit]')) state.full = event.target.checked;
+    if (event.target.matches('input[name="device"]')) {
+      state.selected = Number(event.target.value);
+      event.target.form.querySelector('[data-submit]').disabled = false;
+    }
+  });
+
+  function handleForm(form) {
+    const data = new FormData(form);
+    const action = form.dataset.form;
+    if (form.elements.password && data.get('password') !== demoPassword) {
+      setError(form, 'password', 'Kata sandi demo belum sesuai.');
+      return;
+    }
+    if (form.elements.otp && data.get('otp') !== demoOtp) {
+      setError(form, 'otp', 'Kode demo belum sesuai. Coba 123456.');
+      return;
+    }
+    let feedback = '';
+    if (action === 'setup-password') state.accountStep = 'scan';
+    if (action === 'enable') {
+      state.enabled = true;
+      state.activatedOn = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' }).format(new Date());
+      codes();
+      state.accountStep = 'codes';
+      feedback = 'Two-factor authentication enabled.';
+    }
+    if (action === 'manage') {
+      if (state.accountStep === 'disable') {
+        state.enabled = false;
+        state.recovery = [];
+        state.accountStep = 'summary';
+        feedback = 'Two-factor authentication turned off.';
+      } else {
+        codes();
+        state.accountStep = 'codes';
+        feedback = 'Recovery codes replaced.';
+      }
+    }
+    if (action === 'verify') {
+      if (state.recoveryMode) {
+        const index = state.recovery.indexOf(String(data.get('recovery')).trim().toUpperCase());
+        if (index === -1) {
+          setError(form, 'recovery', 'Recovery code tidak valid atau sudah dipakai.');
+          return;
+        }
+        state.recovery.splice(index, 1);
+      }
+      afterVerification();
+    }
+    if (action === 'devices') {
+      if (state.selected < 0) return;
+      state.signedOut = devices[state.selected];
+      state.loginStep = 'signed-in';
+      feedback = 'Selected device signed out.';
+    }
+    render();
+    if (feedback) toast(feedback);
+    if (action === 'setup-password') panel.querySelector('input')?.focus();
+  }
+
+  root.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || !event.target.matches('form[data-form] input')) return;
+    event.preventDefault();
+    handleForm(event.target.form);
+  });
+
+  restoreUi(window.openai?.widgetState);
+  render();
+  applyTheme();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+  window.addEventListener('openai:set_globals', event => {
+    const previousView = state.view;
+    restoreUi(event.detail?.globals?.widgetState);
+    if (previousView !== state.view) render();
+    applyTheme();
+  });
+})();
+</script>

@@ -1,0 +1,200 @@
+.device-limit-screen {
+    --device-limit-background: var(--bs-tertiary-bg);
+    --device-limit-surface: var(--bs-body-bg);
+    --device-limit-text: var(--bs-body-color);
+    --device-limit-line: color-mix(in srgb, var(--device-limit-text) 18%, var(--device-limit-surface));
+    --device-limit-subtle: color-mix(in srgb, var(--device-limit-text) 72%, var(--device-limit-surface));
+    --device-limit-accent-soft: color-mix(in srgb, var(--auth-primary) 14%, var(--device-limit-surface));
+    --ph-primary-bg-subtle: var(--device-limit-accent-soft);
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: clamp(.75rem, 3vw, 2rem);
+    color: var(--device-limit-text);
+    background-color: var(--device-limit-background);
+}
+
+.device-limit-wrap {
+    width: min(100%, 760px);
+    min-width: 0;
+}
+
+.device-limit-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    margin-bottom: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.device-limit-brand img {
+    width: var(--device-limit-logo-size, 34px);
+    height: var(--device-limit-logo-size, 34px);
+    object-fit: contain;
+    flex: none;
+}
+
+.device-limit-card {
+    padding: clamp(.9rem, 3vw, 1.6rem);
+    border: 1px solid var(--device-limit-line);
+    border-radius: 1.15rem;
+    background: var(--device-limit-surface);
+    box-shadow: 0 .85rem 2.25rem color-mix(in srgb, var(--device-limit-background) 84%, #000);
+}
+
+.device-limit-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .8rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--device-limit-line);
+}
+
+.device-limit-heading h1 {
+    margin: 0 0 .25rem;
+    font-size: clamp(1.2rem, 2.9vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.device-limit-mark, .device-limit-quota {
+    background: var(--device-limit-accent-soft);
+    border-radius: .65rem;
+}
+
+.device-limit-mark {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+}
+
+.device-limit-quota {
+    padding: .3rem .55rem;
+    font-size: .82em;
+    font-weight: 650;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.device-limit-muted {
+    color: var(--device-limit-subtle);
+}
+
+.device-limit-list {
+    display: grid;
+    gap: .45rem;
+}
+
+.device-limit-row {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) minmax(0, auto);
+    gap: .75rem;
+    align-items: center;
+    min-height: 44px;
+    padding: .65rem .75rem;
+    border: 1px solid var(--device-limit-line);
+    border-radius: .7rem;
+    cursor: pointer;
+}
+
+.device-limit-row:hover {
+    border-color: var(--auth-primary);
+}
+
+.device-limit-row:has(input:checked) {
+    background: var(--device-limit-accent-soft);
+    border-color: var(--auth-primary);
+}
+
+.device-limit-row:focus-within {
+    outline: 2px solid var(--auth-primary);
+    outline-offset: -2px;
+}
+
+.device-limit-row .account-device-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--device-limit-text);
+    background: var(--device-limit-accent-soft);
+}
+
+.device-limit-row .form-check-input:not(:checked) {
+    background-color: var(--device-limit-surface);
+    border-color: var(--device-limit-subtle);
+}
+
+.device-limit-activity {
+    overflow-wrap: anywhere;
+    text-align: end;
+}
+
+.device-limit-footer, .device-limit-actions {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+
+.device-limit-footer {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-top: .85rem;
+    border-top: 1px solid var(--device-limit-line);
+}
+
+.device-limit-actions {
+    margin-inline-start: auto;
+}
+
+.device-limit-card .btn, #login-device-limit-confirm .btn {
+    min-height: 44px;
+}
+
+.device-limit-secondary {
+    --bs-btn-color: var(--device-limit-text);
+    --bs-btn-border-color: var(--device-limit-line);
+    --bs-btn-hover-color: var(--device-limit-text);
+    --bs-btn-hover-bg: var(--device-limit-accent-soft);
+    --bs-btn-hover-border-color: var(--device-limit-line);
+}
+
+#login-device-limit-confirm {
+    --bs-modal-bg: var(--device-limit-surface);
+    --bs-modal-color: var(--device-limit-text);
+    --bs-modal-border-color: var(--device-limit-line);
+    --bs-modal-header-border-color: var(--device-limit-line);
+    --bs-modal-footer-border-color: var(--device-limit-line);
+}
+
+@media (max-width: 575.98px) {
+    .device-limit-heading {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: .55rem;
+    }
+
+    .device-limit-quota {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .device-limit-row {
+        grid-template-columns: auto auto minmax(0, 1fr);
+        gap: .45rem;
+    }
+
+    .device-limit-activity {
+        grid-column: 3;
+        text-align: start;
+    }
+
+    .device-limit-actions {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        width: 100%;
+    }
+}

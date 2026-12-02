@@ -1,0 +1,62 @@
+The "9.1" constraint for "pragmarx/google2fa" appears too strict and will likely not match what you want. See https://getcomposer.org/constraints
+The "3.1" constraint for "bacon/bacon-qr-code" appears too strict and will likely not match what you want. See https://getcomposer.org/constraints
+./composer.json has been updated
+Running composer update pragmarx/google2fa bacon/bacon-qr-code
+Loading composer repositories with package information
+Updating dependencies
+Your requirements could not be resolved to an installable set of packages.
+
+  Problem 1
+    - Root composer.json requires laravel/framework ^13.0, found laravel/framework[v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 2
+    - brokenice/laravel-mysql-partition is locked to version 2.0.3 and an update of this package was not requested.
+    - brokenice/laravel-mysql-partition 2.0.3 requires illuminate/database ^5.2|^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0 -> found illuminate/database[v5.2.0, ..., v5.8.36, v6.0.0, ..., v6.20.44, v7.0.0, ..., v7.30.6, v8.0.0, ..., v8.83.27, v9.0.0, ..., v9.52.16, v10.0.0, ..., v10.49.0, v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 3
+    - climactic/laravel-credits is locked to version v1.4.2 and an update of this package was not requested.
+    - climactic/laravel-credits v1.4.2 requires illuminate/contracts ^12.43.1 || ^13.1 -> found illuminate/contracts[v12.43.1, ..., v12.75.0, v13.1.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 4
+    - dedoc/scramble is locked to version v0.13.47 and an update of this package was not requested.
+    - dedoc/scramble v0.13.47 requires illuminate/contracts ^10.0|^11.0|^12.0|^13.0 -> found illuminate/contracts[v10.0.0, ..., v10.49.0, v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 5
+    - diglactic/laravel-breadcrumbs is locked to version v10.1.0 and an update of this package was not requested.
+    - diglactic/laravel-breadcrumbs v10.1.0 requires laravel/framework ^10.0 || ^11.0 || ^12.0 || ^13.0 -> found laravel/framework[v10.0.0, ..., v10.50.5, v11.0.0, ..., v11.57.2, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 6
+    - josiasmontag/laravel-recaptchav3 is locked to version 1.0.5 and an update of this package was not requested.
+    - josiasmontag/laravel-recaptchav3 1.0.5 requires illuminate/container ~5.7.0|~5.8.0|^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0 -> found illuminate/container[v5.7.0, ..., v5.8.36, v6.0.0, ..., v6.20.44, v7.0.0, ..., v7.30.6, v8.0.0, ..., v8.83.27, v9.0.0, ..., v9.52.16, v10.0.0, ..., v10.49.0, v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 7
+    - laravel/octane is locked to version v2.21.0 and an update of this package was not requested.
+    - laravel/octane v2.21.0 requires laravel/framework ^10.10.1|^11.0|^12.0|^13.0 -> found laravel/framework[v10.10.1, ..., v10.50.5, v11.0.0, ..., v11.57.2, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 8
+    - laravel/passport is locked to version v13.9.0 and an update of this package was not requested.
+    - laravel/passport v13.9.0 requires illuminate/auth ^11.35|^12.0|^13.0 -> found illuminate/auth[v11.35.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 9
+    - laravel/reverb is locked to version v1.12.0 and an update of this package was not requested.
+    - laravel/reverb v1.12.0 requires illuminate/console ^10.47|^11.0|^12.0|^13.0 -> found illuminate/console[v10.47.0, ..., v10.49.0, v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 10
+    - laravel/socialite is locked to version v5.31.0 and an update of this package was not requested.
+    - laravel/socialite v5.31.0 requires illuminate/contracts ^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0 -> found illuminate/contracts[v6.0.0, ..., v6.20.44, v7.0.0, ..., v7.30.6, v8.0.0, ..., v8.83.27, v9.0.0, ..., v9.52.16, v10.0.0, ..., v10.49.0, v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 11
+    - laravel/tinker is locked to version v3.0.2 and an update of this package was not requested.
+    - laravel/tinker v3.0.2 requires illuminate/console ^8.0|^9.0|^10.0|^11.0|^12.0|^13.0 -> found illuminate/console[v8.0.0, ..., v8.83.27, v9.0.0, ..., v9.52.16, v10.0.0, ..., v10.49.0, v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 12
+    - spatie/laravel-permission is locked to version 6.25.0 and an update of this package was not requested.
+    - spatie/laravel-permission 6.25.0 requires illuminate/auth ^8.12|^9.0|^10.0|^11.0|^12.0|^13.0 -> found illuminate/auth[v8.12.0, ..., v8.83.27, v9.0.0, ..., v9.52.16, v10.0.0, ..., v10.49.0, v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 13
+    - torann/geoip is locked to version 3.0.10 and an update of this package was not requested.
+    - torann/geoip 3.0.10 requires illuminate/cache ^8.0|^9.0|^10.0|^11.0|^12.0|^13.0 -> found illuminate/cache[v8.0.0, ..., v8.83.27, v9.0.0, ..., v9.52.16, v10.0.0, ..., v10.49.0, v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 14
+    - kitloong/laravel-migrations-generator is locked to version v7.4.0 and an update of this package was not requested.
+    - kitloong/laravel-migrations-generator v7.4.0 requires illuminate/support ^11.0|^12.0|^13.0 -> found illuminate/support[v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 15
+    - laravel/sail is locked to version v1.68.0 and an update of this package was not requested.
+    - laravel/sail v1.68.0 requires illuminate/console ^9.52.16|^10.0|^11.0|^12.0|^13.0 -> found illuminate/console[v9.52.16, v10.0.0, ..., v10.49.0, v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 16
+    - spatie/laravel-ignition is locked to version 2.12.0 and an update of this package was not requested.
+    - spatie/laravel-ignition 2.12.0 requires illuminate/support ^11.0|^12.0|^13.0 -> found illuminate/support[v11.0.0, ..., v11.51.0, v12.0.0, ..., v12.75.0, v13.0.0, ..., v13.45.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-yxbx-3c9s-cjt9") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 17
+    - league/flysystem-aws-s3-v3 is locked to version 3.35.3 and an update of this package was not requested.
+    - aws/aws-sdk-php 3.400.0 requires symfony/filesystem ^v5.4.45 || ^v6.4.3 || ^v7.1.0 || ^v8.0.0 -> found symfony/filesystem[v5.4.45, v5.4.54, v5.4.56, v6.4.3, ..., v6.4.50, v7.1.0, ..., v7.4.25, v8.0.0, ..., v8.2.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-455j-x2ky-s2n8") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+    - league/flysystem-aws-s3-v3 3.35.3 requires aws/aws-sdk-php ^3.371.5 -> satisfiable by aws/aws-sdk-php[3.400.0].
+
+
+Installation failed, reverting ./composer.json and ./composer.lock to their original content.

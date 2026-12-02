@@ -1,0 +1,23 @@
+Collecting zxing-cpp
+  Downloading zxing_cpp-3.2.0.post1.tar.gz (1.4 MB)
+     ---------------------------------------- 1.4/1.4 MB 5.7 MB/s eta 0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting Pillow
+  Downloading pillow-12.3.0-cp310-cp310-win_amd64.whl (7.2 MB)
+     ---------------------------------------- 7.2/7.2 MB 28.9 MB/s eta 0:00:00
+Building wheels for collected packages: zxing-cpp
+  Building wheel for zxing-cpp (pyproject.toml): started
+  Building wheel for zxing-cpp (pyproject.toml): still running...
+  Building wheel for zxing-cpp (pyproject.toml): finished with status 'done'
+  Created wheel for zxing-cpp: filename=zxing_cpp-3.2.0.post1-cp310-cp310-win_amd64.whl size=1021487 sha256=bdde62c3aaffaa28fb07f30ae0effd3dece6562451138e2dc6b55e3308e04779
+  Stored in directory: c:\users\aruna\appdata\local\pip\cache\wheels\02\e4\b7\35ea5ae360e649bdd76705ef72d9c7e659e42cddb7fad1a33e
+Successfully built zxing-cpp
+Installing collected packages: zxing-cpp, Pillow
+Successfully installed Pillow-12.3.0 zxing-cpp-3.2.0.post1

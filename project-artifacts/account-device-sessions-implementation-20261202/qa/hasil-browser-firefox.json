@@ -1,0 +1,21 @@
+{
+  "engine": "firefox",
+  "checks": [
+    "Navigation, device labels, current device, and the 320px layout",
+    "Cancel and individual browser/app sign-out preserve other sessions",
+    "Sign-out-all ends current plus remote web and Passport sessions, scoped to the account",
+    "Password validation preserves sessions and an unchecked save keeps web and API signed in",
+    "Three-second themed re-login modal, focus, and old/new password verification",
+    "Server-side password submit and re-login fallback work without JavaScript"
+  ],
+  "errors": [],
+  "darkModal": {
+    "millis": 4708,
+    "theme": "dark",
+    "accent": "#6C5CE7",
+    "surface": "rgb(36, 35, 40)",
+    "inViewport": true,
+    "buttonFill": "color(srgb 0.381176 0.324706 0.815294)",
+    "buttonContrast": 5.743364627791229
+  }
+}

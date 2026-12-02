@@ -1,0 +1,41 @@
+{
+  "engine": "chromium",
+  "desktopSizes": [
+    {
+      "height": 44,
+      "fontSize": 12.1875
+    },
+    {
+      "height": 44,
+      "fontSize": 12.1875
+    },
+    {
+      "height": 44,
+      "fontSize": 12.1875
+    }
+  ],
+  "mobileSizes": [
+    {
+      "height": 44,
+      "fontSize": 12.2812
+    },
+    {
+      "height": 44,
+      "fontSize": 12.2812
+    },
+    {
+      "height": 44,
+      "fontSize": 12.2812
+    }
+  ],
+  "tabDocumentRequests": 0,
+  "errors": [],
+  "checks": [
+    "keyboard navigation and history",
+    "preserved form draft and successful General save",
+    "fresh device list and inline retry",
+    "logout confirmation and remote session revocation",
+    "320px dark layout",
+    "direct URLs without JavaScript"
+  ]
+}

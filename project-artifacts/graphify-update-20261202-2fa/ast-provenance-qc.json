@@ -1,0 +1,22 @@
+{
+  "import_stubs_with_existing_source": [
+    "app_http_requests_api_auth_loginaccountrequest",
+    "app_http_requests_api_auth_signupaccountrequest",
+    "app_http_requests_api_auth_recoveryaccountpasswordrequest",
+    "app_models_awesome_admin_account",
+    "app_services_account_logindevicelimit",
+    "app_http_requests_account_updateforuseraccountrequest",
+    "app_http_requests_account_checkdataaccountrequest",
+    "app_models_awesome_admin_roles",
+    "app_models_awesome_admin_accountsession",
+    "app_models_awesome_admin_site_config",
+    "app_http_middleware_arunapermission",
+    "app_http_middleware_checksuspended",
+    "app_http_middleware_trackwebaccountsession"
+  ],
+  "false_self_calls_removed": [],
+  "shared_blade_references_preserved": {
+    "themes": "resources/views/awesome_admin/awesome_admin_storage.blade.php",
+    "auth_auth_layout": "resources/views/auth/device-limit.blade.php"
+  }
+}

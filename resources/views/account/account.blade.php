@@ -4,31 +4,49 @@
 	{{ t('Account Settings') }}
 @endsection
 
+@pushonce('css')
+	<link rel="stylesheet" href="{{ asset('assets/css/cms/account-devices.css') }}?v={{ filemtime(public_path('assets/css/cms/account-devices.css')) }}">
+		<link rel="stylesheet" href="{{ asset('assets/css/cms/account-two-factor.css') }}?v={{ filemtime(public_path('assets/css/cms/account-two-factor.css')) }}">
+@endpushonce
+
 @section('content')
-	<div id="ph-app-account">
+	<div data-account-settings>
 		<div class="mb-4">
 			<h4 class="mb-3"><i class="fad fa-cogs fa-fw me-1"></i> {{ t('Account Settings') }}</h4>
 		</div>
 
 		<div class="row g-3">
 			<div class="col-md-4">
-				<div class="ph-content rounded">
-					<ul class="list-group list-group-flush">
-						<a href="javascript:void(0)" v-on:click="changeUserEditTab('general')" class="list-group-item list-group-item-action p-3 text-decoration-none rounded-top">
-							<i class="fas fa-cog fa-fw me-1"></i> {{ t('General') }}
+				<nav class="ph-content rounded account-settings-nav" data-account-tabs aria-label="{{ t('Account Settings') }}">
+					<div class="list-group list-group-flush">
+						<a href="{{ route('cms.core.account') }}" data-account-tab="general" aria-controls="ph-app-account"
+							@if($settingsTab === 'general') aria-current="page" @endif class="list-group-item list-group-item-action text-decoration-none rounded-top">
+							<i class="fas fa-cog fa-fw" aria-hidden="true"></i> {{ t('General') }}
 						</a>
 						
-						<a href="javascript:void(0)" v-on:click="changeUserEditTab('password')" class="list-group-item list-group-item-action p-3 text-decoration-none rounded-bottom">
-							<i class="fas fa-lock-alt fa-fw me-1"></i> {{ t('Password') }}
+						<a href="{{ route('cms.core.account', ['tab' => 'password']) }}" data-account-tab="password" aria-controls="account-password-panel"
+							@if($settingsTab === 'password') aria-current="page" @endif class="list-group-item list-group-item-action text-decoration-none">
+							<i class="fas fa-lock-alt fa-fw" aria-hidden="true"></i> {{ t('Password') }}
 						</a>
-					</ul>
-				</div>
+
+						<a href="{{ route('cms.core.account.devices') }}" data-account-tab="devices" aria-controls="account-devices-panel"
+							@if($settingsTab === 'devices') aria-current="page" @endif class="list-group-item list-group-item-action text-decoration-none">
+							<i class="fas fa-laptop fa-fw" aria-hidden="true"></i> {{ t('Signed-in Devices') }}
+						</a>
+						<a href="{{ route('cms.core.account.two-factor') }}" data-account-tab="two-factor" aria-controls="account-two-factor-panel"
+							@if($settingsTab === 'two-factor') aria-current="page" @endif class="list-group-item list-group-item-action text-decoration-none rounded-bottom">
+							<i class="fas fa-shield-alt fa-fw" aria-hidden="true"></i> {{ t('Two-Factor Authentication') }}
+						</a>
+					</div>
+				</nav>
 			</div>
 
 			<div class="col-md-8">
+				<div data-account-panel="general" id="ph-app-account" @if($settingsTab !== 'general') hidden @endif>
 				<div class="ph-content rounded p-4" id="edit-user-page">
 					<div id="ph-form-submit-data">
 						<form action="{{ route('cms.core.account.update2') }}" method="post" ref="formHTML" @submit.prevent="submitData">
+							@csrf
 							
 							<div class="ph-notice" v-cloak>
 								<div aria-live="polite" aria-atomic="true" class="position-relative">
@@ -86,42 +104,27 @@
 
 										<div class="col-md-6">
 											<label class="form-label">{{ t('Birthdate') }}</label>
-											<input type="date" name="birthdate" class="form-control font-size-inherit" value="{{ $data_information->birthdate }}">
+											<input type="date" name="birthdate" class="form-control font-size-inherit" value="{{ $data_information?->birthdate }}">
 										</div>
 
 										<div class="col-md-6">
 											<label class="form-label">{{ t('Gender') }}</label>
 											<select name="gender" class="form-select font-size-inherit">
 												<option value="">{{ t('Select Gender') }}</option>
-												<option value="1" {{ ($data_information->gender == 1) ? 'selected' : '' }}>{{ t('Male') }}</option>
-												<option value="2" {{ ($data_information->gender == 2) ? 'selected' : '' }}>{{ t('Female') }}</option>
+												<option value="1" @selected($data_information?->gender == 1)>{{ t('Male') }}</option>
+												<option value="2" @selected($data_information?->gender == 2)>{{ t('Female') }}</option>
 											</select>
 										</div>
 
 										<div class="col-md-6">
 											<label class="form-label">{{ t('Phone Number') }}</label>
-											<input type="text" name="phone_number" class="form-control font-size-inherit" value="{{ $data_information->phone_number }}">
+											<input type="text" name="phone_number" class="form-control font-size-inherit" value="{{ $data_information?->phone_number }}">
 										</div>
 									</div>
 
 									<input type="hidden" name="submitType" value="general">
 								</div>
 
-								<div v-else-if="editUserTabActive == 'password'">
-									<div class="row g-3 mb-4">
-										<div class="col-md-12">
-											<label class="form-label">{{ t('Enter New Password') }}</label>
-											<input type="text" name="password" class="form-control font-size-inherit">
-										</div>
-
-										<div class="col-md-12">
-											<label class="form-label">{{ t('Re-type New Password') }}</label>
-											<input type="text" name="password_confirmation" class="form-control font-size-inherit">
-										</div>
-									</div>
-
-									<input type="hidden" name="submitType" value="password">
-								</div>
 							</div>
 
 							<div class="form-group text-end">
@@ -130,11 +133,49 @@
 						</form>
 					</div>
 				</div>
+				</div>
+
+				<div data-account-panel="password" id="account-password-panel" @if($settingsTab !== 'password') hidden @endif>
+					@include('account.password')
+				</div>
+
+				<div data-account-panel="devices" id="account-devices-panel" @if($settingsTab !== 'devices') hidden @endif>
+					<div class="ph-content rounded p-3 mb-3" data-account-devices-status hidden role="status"
+						data-loading="{{ t('Loading signed-in devices…') }}" data-error="{{ t('Could not load signed-in devices.') }}">
+						<span></span>
+						<button class="btn btn-outline-secondary btn-sm ms-2" type="button" data-account-devices-retry hidden>{{ t('Retry') }}</button>
+					</div>
+					<div data-account-devices-content>
+						@if ($settingsTab === 'devices')
+							@include('account.devices')
+						@endif
+					</div>
+				</div>
+					<div data-account-panel="two-factor" id="account-two-factor-panel" @if($settingsTab !== 'two-factor') hidden @endif>
+						<p class="alert alert-warning" role="status" data-two-factor-load-status hidden
+							data-loading="{{ t('Loading two-factor authentication…') }}"
+							data-error="{{ t('Could not load two-factor authentication. Try again.') }}"></p>
+						<template data-two-factor-request-error>
+							@include('components.notice-toast', [
+								'noticeMessage' => t('Could not submit your request. Try again.'),
+								'noticeTone' => 'danger',
+							])
+						</template>
+						<div data-two-factor-panel>
+							@if ($settingsTab === 'two-factor')
+								@include('account.two-factor')
+							@endif
+						</div>
+					</div>
 			</div>
 		</div>
 	</div>
+	@include('account.device-confirmation')
 @endsection
 
 @pushonce('js')
 	<script src="{{ url('assets/js/vue3/account/vueV3-account-2026.js?v=').time() }}"></script>
+	<script src="{{ asset('assets/js/account/device-sessions.js') }}?v={{ filemtime(public_path('assets/js/account/device-sessions.js')) }}"></script>
+	<script src="{{ asset('assets/js/account/settings-tabs.js') }}?v={{ filemtime(public_path('assets/js/account/settings-tabs.js')) }}"></script>
+	<script src="{{ asset('assets/js/account/two-factor.js') }}?v={{ filemtime(public_path('assets/js/account/two-factor.js')) }}"></script>
 @endpushonce

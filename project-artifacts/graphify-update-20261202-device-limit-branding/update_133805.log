@@ -1,0 +1,7 @@
+Verified 12 backups. Extracting 47 code files and recording 4 stylesheets.
+  warning: 9 code file(s) yielded no symbols (0.03 MB) — a data file, or source this extractor models no symbols for: public/assets/js/account/device-sessions.js, resources/views/account/device-confirmation.blade.php, resources/views/account/devices.blade.php, resources/views/account/password.blade.php, resources/views/account/relogin.blade.php (+4 more)
+[graphify] Replaced 146 node(s) from re-extracted source file(s).
+Graph has 22070 nodes (above 5000 limit). Building aggregated community view...
+graph.html written (aggregated: 1564 community nodes, 1308 cross-community edges)
+Tip: run with --obsidian for full node-level detail.
+{"mode": "scoped incremental local static Graphify", "before_nodes": 21898, "nodes": 22070, "before_edges": 39284, "edges": 39775, "code_extracted": 47, "stylesheet_metadata_updated": 4, "unaffected_nodes_preserved": 21525, "unaffected_edges_preserved": 38724, "duplicate_nodes": 0, "duplicate_edges": 0, "dangling_edges": 0, "source_hash_mismatches": 0, "literal_references_verified": 43, "symbols_verified": 16, "confidence": {"EXTRACTED": 38390, "INFERRED": 1385}, "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261202-device-limit-branding\\backup_20261202_133634\\graphify-out", "verified_backups": 12, "graph_sha256": "009721cf1218ba9f56e450e10e866b0773be9d1ed80776c6cd69dc858cb41fb2", "offline_scripts": ["./vis-network.min.js"], "git_and_source_preserved": true}

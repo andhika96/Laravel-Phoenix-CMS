@@ -8,6 +8,7 @@ use Illuminate\Session\Middleware\StartSession;
 
 use App\Http\Middleware\ArunaPermission;
 use App\Http\Middleware\CheckSuspended;
+use App\Http\Middleware\TrackWebAccountSession;
 
 use Dotenv\Dotenv;
 
@@ -29,6 +30,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
 		// Added by Andhika Adhitia N - Date 15-01-2025
 		$middleware->redirectGuestsTo('/auth/login');
+		$middleware->appendToGroup('web', TrackWebAccountSession::class);
+		$middleware->prependToPriorityList(\Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class, TrackWebAccountSession::class);
 
 		$middleware->alias(
 		[
@@ -43,5 +46,5 @@ return Application::configure(basePath: dirname(__DIR__))
 	})
 	->withExceptions(function (Exceptions $exceptions) 
 	{
-		//
+		$exceptions->dontFlash(['code', 'recovery_code', 'challenge_id', 'continuation_id']);
 	})->create();

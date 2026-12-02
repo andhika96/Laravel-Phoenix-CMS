@@ -1,0 +1,71 @@
+.device-limit-screen {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 1rem;
+    background: var(--bs-tertiary-bg);
+}
+
+.device-limit-card {
+    width: min(100%, 46rem);
+    padding: clamp(1rem, 4vw, 1.75rem);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+    background: var(--bs-body-bg);
+}
+
+.device-limit-row {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) minmax(0, auto);
+    gap: .75rem;
+    align-items: center;
+    min-height: 44px;
+    padding: .65rem .75rem;
+    cursor: pointer;
+}
+
+.device-limit-row + .device-limit-row {
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.device-limit-row:has(input:checked) {
+    background: var(--ph-primary-bg-subtle);
+}
+
+.device-limit-row:focus-within {
+    outline: 2px solid var(--auth-primary);
+    outline-offset: -2px;
+}
+
+.device-limit-row .account-device-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.device-limit-activity {
+    overflow-wrap: anywhere;
+    text-align: end;
+}
+
+.device-limit-card .btn, #login-device-limit-confirm .btn {
+    min-height: 44px;
+}
+
+[data-bs-theme="dark"] .device-limit-secondary {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-color: var(--bs-body-color);
+    --bs-btn-hover-bg: var(--bs-tertiary-bg);
+}
+
+@media (max-width: 575.98px) {
+    .device-limit-row {
+        grid-template-columns: auto auto minmax(0, 1fr);
+        gap: .45rem;
+    }
+
+    .device-limit-activity {
+        grid-column: 3;
+        text-align: start;
+    }
+}

@@ -1,0 +1,81 @@
+{
+  "browser": "Firefox",
+  "version": "159.0",
+  "settingsSizing": {
+    "branding": {
+      "padding": "24px",
+      "radius": "10px",
+      "title": "16.8px",
+      "label": "13px",
+      "width": 1222
+    },
+    "privacy": {
+      "padding": "24px",
+      "radius": "10px",
+      "title": "16.8px",
+      "label": "13px",
+      "width": 1222
+    }
+  },
+  "previewSizing": {
+    "title": "15px",
+    "stagePadding": "19px 13px",
+    "stageMinHeight": "322px",
+    "brandHeight": "61px",
+    "rowHeight": "32px"
+  },
+  "deviceAppearance": {
+    "light": {
+      "mode": "light",
+      "theme": "midnight_story",
+      "accent": "#44B284",
+      "background": "rgb(248, 249, 250)",
+      "surface": "rgb(255, 255, 255)",
+      "logoOffset": 0.00835418701171875,
+      "logoGap": 20.8,
+      "logoWidth": 52,
+      "title": "20px",
+      "subtitle": "13px",
+      "legend": "14px",
+      "action": "13px",
+      "actionHeight": 44,
+      "cancelLabelOffset": 0.000030517578125,
+      "cancelLabelDifference": 0,
+      "cancelBottomDifference": 0,
+      "cancelMarginBottom": "0px",
+      "pixelRatio": 1.350000023841858
+    },
+    "dark": {
+      "mode": "dark",
+      "theme": "midnight_story",
+      "accent": "#44B284",
+      "background": "rgb(43, 48, 53)",
+      "surface": "rgb(33, 37, 41)",
+      "logoOffset": 0.008331298828125,
+      "logoGap": 20.8,
+      "logoWidth": 52,
+      "title": "18px",
+      "subtitle": "13px",
+      "legend": "14px",
+      "action": "13px",
+      "actionHeight": 44,
+      "cancelLabelOffset": 0,
+      "cancelLabelDifference": 0,
+      "cancelBottomDifference": 0,
+      "cancelMarginBottom": "0px",
+      "pixelRatio": 1
+    }
+  },
+  "checks": [
+    "The sidebar preview restores its previous proportions and the Branding Sidebar section matches Privacy",
+    "Privacy & Security placement and isolated row modal with Save, Cancel, and persistent override",
+    "The default account shares three slots across web and API v1, including verified API replacement",
+    "Device selection uses compact typography and a larger centered logo in light desktop and dark 320px layouts",
+    "Cancel is vertically centered, aligned with Review selection and has no bottom margin",
+    "The full web login stays a guest until confirmation, then revokes only the chosen app and shows success",
+    "A selected browser session is signed out and redirected to login after the Dashboard success notice",
+    "Returning the override to the site default opens the inherited slot",
+    "Two simultaneous candidates for the final slot produce one sign-in and one pending session"
+  ],
+  "errors": []
+}

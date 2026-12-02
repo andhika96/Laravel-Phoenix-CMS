@@ -1,0 +1,28 @@
+./composer.json has been updated
+Running composer update pragmarx/google2fa bacon/bacon-qr-code
+Loading composer repositories with package information
+Updating dependencies
+Your requirements could not be resolved to an installable set of packages.
+
+  Problem 1
+    - laravel/framework is locked to version v13.35.0 and an update of this package was not requested.
+    - laravel/framework v13.35.0 requires symfony/http-foundation ^7.4.0 || ^8.0.0 -> found symfony/http-foundation[v7.4.0, ..., v7.4.25, v8.0.0, ..., v8.2.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-7b9s-mkdg-qfhs", "PKSA-qgp8-6q73-5w6n", "PKSA-mfk7-7n9q-vfyt", "PKSA-24ph-xkrh-y79j", "PKSA-nxjs-s6hn-vb6m") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 2
+    - laravel/passport is locked to version v13.9.0 and an update of this package was not requested.
+    - laravel/passport v13.9.0 requires phpseclib/phpseclib ^4.0 -> found phpseclib/phpseclib[4.0.0, ..., 4.0.4] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-h7cz-q7zq-mdkt") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 3
+    - laravel/reverb is locked to version v1.12.0 and an update of this package was not requested.
+    - laravel/reverb v1.12.0 requires symfony/http-foundation ^6.3|^7.0|^8.0 -> found symfony/http-foundation[v6.3.0, ..., v6.4.51, v7.0.0, ..., v7.4.25, v8.0.0, ..., v8.2.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-7b9s-mkdg-qfhs", "PKSA-qgp8-6q73-5w6n", "PKSA-mfk7-7n9q-vfyt", "PKSA-24ph-xkrh-y79j", "PKSA-nxjs-s6hn-vb6m") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 4
+    - laravel/socialite is locked to version v5.31.0 and an update of this package was not requested.
+    - laravel/socialite v5.31.0 requires phpseclib/phpseclib ^4.0 -> found phpseclib/phpseclib[4.0.0, ..., 4.0.4] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-h7cz-q7zq-mdkt") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 5
+    - laravel/sail is locked to version v1.68.0 and an update of this package was not requested.
+    - laravel/sail v1.68.0 requires symfony/yaml ^6.0|^7.0|^8.0 -> found symfony/yaml[v6.0.0, ..., v6.4.51, v7.0.0, ..., v7.4.25, v8.0.0, ..., v8.2.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-nktx-f1n1-b4yd") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+  Problem 6
+    - spatie/laravel-ignition is locked to version 2.12.0 and an update of this package was not requested.
+    - laravel/framework v13.35.0 requires symfony/http-foundation ^7.4.0 || ^8.0.0 -> found symfony/http-foundation[v7.4.0, ..., v7.4.25, v8.0.0, ..., v8.2.0] but these were not loaded, because they are affected by security advisories. To ignore the advisories, add ("PKSA-7b9s-mkdg-qfhs", "PKSA-qgp8-6q73-5w6n", "PKSA-mfk7-7n9q-vfyt", "PKSA-24ph-xkrh-y79j", "PKSA-nxjs-s6hn-vb6m") to the audit "ignore" config. To turn the feature off entirely, you can set "block-insecure" to false in your "audit" config.
+    - spatie/laravel-ignition 2.12.0 requires illuminate/support ^11.0|^12.0|^13.0 -> satisfiable by laravel/framework[v13.35.0].
+
+
+Installation failed, reverting ./composer.json and ./composer.lock to their original content.

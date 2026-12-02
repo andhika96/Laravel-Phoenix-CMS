@@ -245,6 +245,10 @@ Route::name('cms.admin.')
 			// Edit
 			Route::get('/user/edit/{idOrSlug}', 'edit')->name('awesome_admin.user.edit')->middleware('auth', 'checkSuspended');
 			Route::post('/user/update', 'update')->name('awesome_admin.user.update')->middleware('auth', 'checkSuspended');
+			Route::get('/user/{account}/device-limit', 'deviceLimit')->whereNumber('account')
+				->name('awesome_admin.user.device-limit')->middleware('auth', 'checkSuspended');
+			Route::put('/user/{account}/device-limit', 'updateDeviceLimit')->whereNumber('account')
+				->name('awesome_admin.user.device-limit.update')->middleware('auth', 'checkSuspended');
 			// Route::post('/user/edit/{idOrSlug}', 'update')->name('awesome_admin.user.update')->middleware('auth', 'checkSuspended');
 
 			// Delete

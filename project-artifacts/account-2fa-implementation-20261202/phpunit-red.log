@@ -1,0 +1,35 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[31;1mE[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.605, Memory: 66.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\AccountTwoFactorAuthenticationTest::test_confirmation_uses_standard_totp_and_consumes_recovery_codes_once
+Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Services\Account\TwoFactorAuthentication] does not exist.
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:1149
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\AccountTwoFactorAuthenticationTest.php:43
+
+Caused by
+ReflectionException: Class "App\Services\Account\TwoFactorAuthentication" does not exist
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:1147
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\AccountTwoFactorAuthenticationTest.php:43
+
+[37;41mERRORS![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 0[0m[37;41m, Errors: 1[0m[37;41m.[0m

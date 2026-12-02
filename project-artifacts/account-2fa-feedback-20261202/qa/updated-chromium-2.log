@@ -1,0 +1,14 @@
+Activation from the rendered authenticator QR with independent TOTP, manual key, and recovery-code download
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Verify and continue', exact: true })
+    - locator resolved to <button type="submit" class="btn btn-larapx">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+    - click action done
+    - waiting for scheduled navigations to finish
+

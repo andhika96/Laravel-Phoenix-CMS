@@ -1,0 +1,625 @@
+<style>
+  #phoenix-device-preview {
+    --pv-surface: light-dark(#fff, #221f29);
+    --pv-base: light-dark(#faf9fc, #2a2632);
+    --pv-text: light-dark(#252035, #f6f1fc);
+    --pv-muted: light-dark(#625b71, #c0b6cf);
+    --pv-line: light-dark(#e7e1ed, #42394e);
+    --pv-input-line: light-dark(#998cae, #7f7292);
+    --pv-accent: light-dark(#583eb8, #cbbeff);
+    --pv-solid: light-dark(#5d42c5, #bca8ff);
+    --pv-on-solid: light-dark(#fff, #24153e);
+    --pv-tint: light-dark(#f1ebff, #382d50);
+    --pv-danger: light-dark(#a42748, #ffabc0);
+    --pv-danger-solid: light-dark(#a42748, #ffa4bb);
+    --pv-danger-on: light-dark(#fff, #3b1421);
+    --pv-danger-tint: light-dark(#fff0f4, #452632);
+    --pv-success: light-dark(#246348, #a6e3c2);
+    --pv-success-tint: light-dark(#e9f7ee, #254037);
+    --pv-shadow: light-dark(#2013332c, #0e071c7a);
+    --pv-pad: clamp(14px, 3vw, 25px);
+    color: var(--pv-text);
+    font: 400 14px/1.45 "Segoe UI", system-ui, sans-serif;
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    h1, h2, p, ul { margin: 0; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    :is(button, input, select):focus-visible { outline: 2px solid var(--pv-accent); outline-offset: 3px; }
+
+    .pv-window {
+      min-width: 0;
+      border: 1px solid var(--pv-line);
+      border-radius: 19px;
+      background: var(--pv-surface);
+    }
+    .pv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 16px var(--pv-pad);
+      border-bottom: 1px solid var(--pv-line);
+    }
+    .pv-title { display: flex; align-items: center; min-width: 0; gap: 11px; }
+    .pv-title-mark, .pv-state-mark {
+      display: grid; place-items: center; flex: none;
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: var(--pv-tint);
+      color: var(--pv-accent);
+    }
+    .pv-title p { color: var(--pv-muted); font-size: 12px; font-weight: 600; }
+    .pv-title h1 { font-size: 23px; line-height: 1.18; letter-spacing: -.035em; }
+    .pv-theme { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--pv-muted); }
+    .pv-theme select {
+      min-height: 34px;
+      padding: 5px 7px;
+      border: 1px solid var(--pv-input-line);
+      border-radius: 8px;
+      background: var(--pv-base);
+      color: var(--pv-text);
+      font-weight: 600;
+    }
+
+    .pv-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 15px;
+      padding-inline: var(--pv-pad);
+      border-bottom: 1px solid var(--pv-line);
+      background: var(--pv-base);
+    }
+    .pv-tabs button {
+      min-height: 44px;
+      padding: 8px 2px 7px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--pv-muted);
+      font-weight: 600;
+      text-align: start;
+    }
+    .pv-tabs button[aria-pressed="true"] { color: var(--pv-accent); border-bottom-color: var(--pv-accent); }
+    .pv-content { padding: 19px var(--pv-pad) 23px; }
+    .pv-content h2, .pv-dialog h2 { font-size: 21px; line-height: 1.24; letter-spacing: -.028em; }
+    .pv-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+    .pv-subtle { color: var(--pv-muted); font-size: 12px; }
+    .pv-panel-head .pv-subtle { margin-top: 3px; }
+
+    .pv-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--pv-input-line);
+      border-radius: 8px;
+      background: var(--pv-surface);
+      color: var(--pv-text);
+      font-weight: 650;
+      text-align: center;
+    }
+    .pv-button:hover { background: var(--pv-base); }
+    .pv-button:disabled { opacity: .55; }
+    .pv-primary, .pv-primary:hover { border-color: var(--pv-solid); background: var(--pv-solid); color: var(--pv-on-solid); }
+    .pv-critical, .pv-critical:hover { border-color: var(--pv-danger-solid); background: var(--pv-danger-solid); color: var(--pv-danger-on); }
+    .pv-logout { color: var(--pv-danger); border-color: color-mix(in srgb, var(--pv-danger) 45%, var(--pv-line)); }
+    .pv-logout:hover { background: var(--pv-danger-tint); }
+
+    .pv-list {
+      padding: 0; list-style: none;
+      border: 1px solid var(--pv-line);
+      border-radius: 12px;
+    }
+    .pv-device {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) minmax(112px, .42fr) auto;
+      align-items: center;
+      gap: 4px 11px;
+      min-height: 68px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--pv-line);
+    }
+    .pv-device:last-of-type { border-bottom: 0; }
+    .pv-device-icon {
+      grid-row: 1;
+      display: grid; place-items: center;
+      align-self: center;
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--pv-tint);
+      color: var(--pv-accent);
+    }
+    .pv-device-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; overflow-wrap: anywhere; }
+    .pv-device-title strong { font-weight: 650; }
+    .pv-current {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--pv-tint);
+      color: var(--pv-accent);
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .pv-device-time { color: var(--pv-muted); font-size: 12px; }
+    .pv-device-time[data-active="true"] { color: var(--pv-success); font-weight: 650; }
+    .pv-device-time[data-active="true"]::before {
+      display: inline-block; width: 6px; height: 6px; margin-inline-end: 5px;
+      border-radius: 50%; background: currentColor; content: "";
+      vertical-align: .1em;
+    }
+    .pv-device button { min-height: 34px; padding-inline: 10px; font-size: 12px; }
+    .pv-feedback {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--pv-success-tint);
+      color: var(--pv-success);
+      font-size: 13px;
+    }
+    .pv-feedback:empty { display: none; }
+
+    .pv-glyph { position: relative; display: block; flex: none; }
+    .pv-glyph:is([data-kind="laptop"], [data-kind="phone"], [data-kind="tablet"], [data-kind="desktop"]) {
+      width: 18px; height: 13px; border: 1.6px solid currentColor; border-radius: 3px;
+    }
+    .pv-glyph[data-kind="laptop"]::after {
+      position: absolute; left: -4px; right: -4px; bottom: -4px;
+      height: 2px; border-radius: 2px; background: currentColor; content: "";
+    }
+    .pv-glyph[data-kind="phone"] { width: 12px; height: 19px; }
+    .pv-glyph[data-kind="tablet"] { width: 16px; height: 19px; }
+    .pv-glyph:is([data-kind="phone"], [data-kind="tablet"])::after {
+      position: absolute; left: calc(50% - 2px); bottom: 2px;
+      width: 4px; height: 1.5px; border-radius: 2px; background: currentColor; content: "";
+    }
+    .pv-glyph[data-kind="desktop"]::before, .pv-glyph[data-kind="desktop"]::after {
+      position: absolute; left: calc(50% - 1px); bottom: -5px; width: 2px; height: 4px; background: currentColor; content: "";
+    }
+    .pv-glyph[data-kind="desktop"]::after { left: calc(50% - 5px); width: 10px; height: 1.5px; }
+    .pv-glyph[data-kind="app"] {
+      width: 15px; height: 15px; transform: rotate(45deg); border: 1.6px solid currentColor; border-radius: 4px;
+    }
+    .pv-glyph[data-kind="app"]::after {
+      position: absolute; inset: 4px; border-radius: 2px; background: currentColor; content: "";
+    }
+    .pv-glyph[data-kind="lock"] { width: 16px; height: 12px; margin-top: 5px; border: 1.6px solid currentColor; border-radius: 3px; }
+    .pv-glyph[data-kind="lock"]::before {
+      position: absolute; width: 9px; height: 7px; left: 2px; top: -8px;
+      border: 1.6px solid currentColor; border-bottom: 0; border-radius: 7px 7px 0 0; content: "";
+    }
+
+    .pv-fields {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 13px;
+      max-width: 570px;
+    }
+    .pv-wide-field { grid-column: 1 / -1; }
+    .pv-fields label { display: grid; align-content: start; gap: 5px; font-weight: 600; }
+    .pv-fields input {
+      width: 100%; min-width: 0; min-height: 40px;
+      padding: 7px 10px;
+      border: 1px solid var(--pv-input-line); border-radius: 8px;
+      background: var(--pv-surface); color: var(--pv-text);
+    }
+    .pv-fields input[aria-invalid="true"] { border-color: var(--pv-danger); }
+    .pv-fields .pv-subtle { font-weight: 400; }
+    .pv-checkbox {
+      display: flex; align-items: flex-start; gap: 9px;
+      margin: 13px 0; max-width: 570px; padding: 11px;
+      border: 1px solid var(--pv-line); border-radius: 10px; background: var(--pv-base);
+    }
+    .pv-checkbox input { width: 17px; height: 17px; flex: none; margin: 2px 0 0; accent-color: var(--pv-accent); }
+    .pv-checkbox strong { display: block; font-weight: 650; }
+    .pv-checkbox small { display: block; margin-top: 2px; }
+    .pv-error { color: var(--pv-danger); font-size: 13px; font-weight: 600; margin-bottom: 9px; }
+    .pv-error:empty { display: none; }
+    .pv-password-feedback { max-width: 570px; }
+
+    .pv-state {
+      display: grid; justify-items: start; gap: 9px; padding-block: 27px;
+    }
+    .pv-state-mark { width: 46px; height: 46px; }
+    .pv-state h2 { margin-top: 2px; }
+    .pv-state p { color: var(--pv-muted); }
+    .pv-progress {
+      overflow: hidden; width: min(100%, 238px); height: 4px; margin-top: 5px;
+      border-radius: 8px; background: var(--pv-tint);
+    }
+    .pv-progress::after {
+      display: block; width: 100%; height: 100%; background: var(--pv-solid);
+      transform-origin: left; animation: pv-device-delay 3s linear forwards; content: "";
+    }
+
+    .pv-dialog {
+      width: min(420px, calc(100% - 28px)); max-width: none;
+      margin: auto; padding: 20px;
+      border: 1px solid var(--pv-line); border-radius: 16px;
+      background: var(--pv-surface); color: var(--pv-text);
+      box-shadow: 0 18px 58px var(--pv-shadow);
+    }
+    .pv-dialog::backdrop { background: #17112475; }
+    .pv-dialog .pv-state-mark { margin-bottom: 12px; }
+    .pv-dialog h2 { margin-bottom: 6px; }
+    .pv-dialog p { color: var(--pv-muted); }
+    .pv-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .pv-dialog-danger .pv-state-mark { background: var(--pv-danger-tint); color: var(--pv-danger); }
+
+    @media (max-width: 510px) {
+      .pv-device { grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 8px; }
+      .pv-device-icon { grid-row: 1 / 3; width: 34px; height: 34px; }
+      .pv-device-identity { grid-column: 2; }
+      .pv-device-time { grid-column: 2; grid-row: 2; }
+      .pv-device button { grid-column: 3; grid-row: 1 / 3; padding-inline: 8px; }
+      .pv-fields { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (pointer: coarse) {
+      .pv-button, .pv-device button, .pv-theme select, .pv-fields input { min-height: 44px; }
+      .pv-fields input { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pv-progress::after { animation: none; }
+    }
+  }
+  #phoenix-device-preview[data-appearance="light"] { color-scheme: light; }
+  #phoenix-device-preview[data-appearance="dark"] { color-scheme: dark; }
+  @keyframes pv-device-delay { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+</style>
+
+<div id="phoenix-device-preview" lang="id">
+  <section class="pv-window" aria-labelledby="pv-title">
+    <header class="pv-header">
+      <div class="pv-title">
+        <span class="pv-title-mark" aria-hidden="true"><span class="pv-glyph" data-kind="lock"></span></span>
+        <div>
+          <p>Akun</p>
+          <h1 id="pv-title">Keamanan akun</h1>
+        </div>
+      </div>
+      <label class="pv-theme">
+        Tema
+        <select data-appearance>
+          <option value="system">Ikuti sistem</option>
+          <option value="light">Terang</option>
+          <option value="dark">Gelap</option>
+        </select>
+      </label>
+    </header>
+
+    <div data-account-area>
+      <nav class="pv-tabs" aria-label="Pengaturan keamanan akun">
+        <button class="cursor-interaction" data-tab="devices" aria-pressed="true" aria-controls="pv-devices" type="button">Perangkat yang login</button>
+        <button class="cursor-interaction" data-tab="password" aria-pressed="false" aria-controls="pv-password" type="button">Ubah kata sandi</button>
+      </nav>
+
+      <section class="pv-content" id="pv-devices" data-panel="devices" aria-labelledby="pv-devices-title">
+        <header class="pv-panel-head">
+          <div>
+            <h2 id="pv-devices-title">Perangkat yang login</h2>
+            <p class="pv-subtle" data-device-count></p>
+          </div>
+          <button class="pv-button pv-logout cursor-interaction" type="button" data-logout-all>Keluar dari semua perangkat</button>
+        </header>
+        <ul class="pv-list" data-device-list aria-label="Sesi aktif"></ul>
+        <p class="pv-feedback" data-device-feedback role="status"></p>
+      </section>
+
+      <section class="pv-content" id="pv-password" data-panel="password" aria-labelledby="pv-password-title" hidden>
+        <header class="pv-panel-head">
+          <div>
+            <h2 id="pv-password-title">Ubah kata sandi</h2>
+            <p class="pv-subtle">Isian demo sudah tersedia untuk dicoba.</p>
+          </div>
+        </header>
+        <div data-password-fields role="form" aria-labelledby="pv-password-title">
+          <div class="pv-fields">
+            <label class="pv-wide-field">Kata sandi saat ini
+              <input data-current-password type="password" autocomplete="off" aria-describedby="pv-password-error">
+            </label>
+            <label>Kata sandi baru
+              <input data-new-password type="password" autocomplete="off" aria-describedby="pv-min-password pv-password-error">
+              <small class="pv-subtle" id="pv-min-password" aria-hidden="true">Minimal 6 karakter.</small>
+            </label>
+            <label>Konfirmasi kata sandi baru
+              <input data-confirm-password type="password" autocomplete="off" aria-describedby="pv-password-error">
+            </label>
+          </div>
+          <label class="pv-checkbox cursor-interaction">
+            <input type="checkbox" data-revoke-on-password aria-describedby="pv-revoke-description">
+            <span>
+              <strong>Keluar dari semua perangkat setelah kata sandi diganti</strong>
+              <small class="pv-subtle" id="pv-revoke-description">Perangkat ini juga akan diminta masuk kembali.</small>
+            </span>
+          </label>
+          <p class="pv-error" id="pv-password-error" data-password-error role="alert"></p>
+          <button class="pv-button pv-primary cursor-interaction" type="button" data-save-password>Simpan kata sandi</button>
+          <p class="pv-feedback pv-password-feedback" data-password-feedback role="status"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="pv-content pv-state" data-transition aria-labelledby="pv-transition-title" hidden>
+      <span class="pv-state-mark" aria-hidden="true"><span class="pv-glyph" data-kind="lock"></span></span>
+      <h2 id="pv-transition-title">Kata sandi berhasil diganti</h2>
+      <p role="status">Semua sesi sudah diakhiri. Modal masuk ulang terbuka dalam <span data-seconds>3</span> detik.</p>
+      <div class="pv-progress" aria-hidden="true"></div>
+    </section>
+
+    <section class="pv-content pv-state" data-signed-out aria-labelledby="pv-signed-out-title" hidden>
+      <span class="pv-state-mark" aria-hidden="true"><span class="pv-glyph" data-kind="lock"></span></span>
+      <h2 id="pv-signed-out-title">Masuk kembali</h2>
+      <p data-signed-out-note></p>
+      <button class="pv-button pv-primary cursor-interaction" type="button" data-replay>Mulai ulang simulasi</button>
+    </section>
+  </section>
+
+  <template data-device-template>
+    <li class="pv-device">
+      <span class="pv-device-icon" aria-hidden="true"><span class="pv-glyph"></span></span>
+      <div class="pv-device-identity">
+        <div class="pv-device-title"><strong data-device-name></strong><span class="pv-current" data-current-device hidden>Perangkat ini</span></div>
+        <p class="pv-subtle" data-device-meta></p>
+      </div>
+      <p class="pv-device-time" data-device-time></p>
+      <button class="pv-button cursor-interaction" type="button" data-logout-device>Keluar</button>
+    </li>
+  </template>
+
+  <dialog class="pv-dialog pv-dialog-danger" data-confirm-dialog aria-labelledby="pv-confirm-title" aria-describedby="pv-confirm-message">
+    <span class="pv-state-mark" aria-hidden="true"><span class="pv-glyph" data-kind="lock"></span></span>
+    <h2 id="pv-confirm-title"></h2>
+    <p id="pv-confirm-message"></p>
+    <div class="pv-dialog-actions">
+      <button class="pv-button cursor-interaction" type="button" data-cancel-logout autofocus>Batal</button>
+      <button class="pv-button pv-critical cursor-interaction" type="button" data-confirm-logout>Keluar</button>
+    </div>
+  </dialog>
+
+  <dialog class="pv-dialog" data-login-dialog aria-labelledby="pv-login-title" aria-describedby="pv-login-message">
+    <span class="pv-state-mark" aria-hidden="true"><span class="pv-glyph" data-kind="lock"></span></span>
+    <h2 id="pv-login-title"></h2>
+    <p id="pv-login-message"></p>
+    <div class="pv-dialog-actions">
+      <button class="pv-button pv-primary cursor-interaction" type="button" data-open-login autofocus>Masuk kembali</button>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById("phoenix-device-preview");
+    const find = (selector) => root.querySelector(selector);
+    const devices = [
+      { id: "laptop", kind: "laptop", name: "Laptop Windows", meta: "Chrome · Windows 11", time: "Aktif sekarang", current: true },
+      { id: "phone", kind: "phone", name: "iPhone 15", meta: "Safari · iOS", time: "20 menit lalu" },
+      { id: "tablet", kind: "tablet", name: "Tablet Android", meta: "Chrome · Android", time: "1 jam lalu" },
+      { id: "desktop", kind: "desktop", name: "Komputer Mac", meta: "Firefox · macOS", time: "Kemarin, 18.45" },
+      { id: "app", kind: "app", name: "Perangkat tidak dikenali", meta: "Klien aplikasi", time: "Kemarin, 09.12" }
+    ];
+    const startPassword = "ContohAwal12!";
+    const examplePassword = "ContohBaru12!";
+    const logoutDelay = 3000;
+    const tabButtons = root.querySelectorAll("[data-tab]");
+    const panels = root.querySelectorAll("[data-panel]");
+    const appearance = find("[data-appearance]");
+    const deviceList = find("[data-device-list]");
+    const template = find("[data-device-template]");
+    const deviceCount = find("[data-device-count]");
+    const deviceFeedback = find("[data-device-feedback]");
+    const confirmDialog = find("[data-confirm-dialog]");
+    const loginDialog = find("[data-login-dialog]");
+    const currentField = find("[data-current-password]");
+    const newField = find("[data-new-password]");
+    const confirmField = find("[data-confirm-password]");
+    const revoke = find("[data-revoke-on-password]");
+    const passwordFields = [currentField, newField, confirmField];
+    const passwordError = find("[data-password-error]");
+    const passwordFeedback = find("[data-password-feedback]");
+    const countdown = find("[data-seconds]");
+    const active = new Set(devices.map((device) => device.id));
+    let tab = "devices";
+    let phase = "account";
+    let password = startPassword;
+    let selectedDevice = null;
+    let timer = 0;
+
+    function applyAppearance(theme) {
+      appearance.value = theme;
+      if (theme === "system") delete root.dataset.appearance;
+      else root.dataset.appearance = theme;
+    }
+
+    function showTab(next) {
+      tab = next;
+      tabButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.tab === next)));
+      panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== next; });
+    }
+
+    function restorePreferences(state) {
+      const settings = state?.privateContent;
+      if (["system", "light", "dark"].includes(settings?.appearance)) applyAppearance(settings.appearance);
+      if (phase === "account" && ["devices", "password"].includes(settings?.tab)) showTab(settings.tab);
+    }
+
+    function rememberPreferences() {
+      window.openai?.setWidgetState?.({ privateContent: { appearance: appearance.value, tab } })?.catch(() => {});
+    }
+
+    function renderDevices() {
+      deviceList.replaceChildren();
+      deviceCount.textContent = active.size + " sesi aktif";
+      for (const device of devices) {
+        if (!active.has(device.id)) continue;
+        const row = template.content.cloneNode(true);
+        row.querySelector(".pv-glyph").dataset.kind = device.kind;
+        row.querySelector("[data-device-name]").textContent = device.name;
+        row.querySelector("[data-current-device]").hidden = !device.current;
+        row.querySelector("[data-device-meta]").textContent = device.meta;
+        const time = row.querySelector("[data-device-time]");
+        time.textContent = device.time;
+        time.dataset.active = String(Boolean(device.current));
+        const button = row.querySelector("[data-logout-device]");
+        button.setAttribute("aria-label", "Keluar dari " + device.name);
+        button.addEventListener("click", () => askLogout(device));
+        deviceList.append(row);
+      }
+    }
+
+    function showPhase(next) {
+      phase = next;
+      find("[data-account-area]").hidden = next !== "account";
+      find("[data-transition]").hidden = next !== "transition";
+      find("[data-signed-out]").hidden = next !== "signed-out";
+    }
+
+    function askLogout(device) {
+      selectedDevice = device;
+      find("#pv-confirm-title").textContent = device ? "Keluar dari " + device.name + "?" : "Keluar dari semua perangkat?";
+      find("#pv-confirm-message").textContent = device
+        ? (device.current
+            ? "Perangkat ini akan keluar. Sesi pada perangkat lain tetap aktif."
+            : "Sesi pada perangkat yang dipilih akan diakhiri. Sesi lain tetap aktif.")
+        : "Aksi ini mengakhiri " + active.size + " sesi aktif, termasuk perangkat ini.";
+      find("[data-confirm-logout]").textContent = device ? "Keluar" : "Keluar semua";
+      confirmDialog.showModal();
+    }
+
+    function showLoginDialog(reason) {
+      const changedPassword = reason === "password";
+      find("#pv-login-title").textContent = changedPassword ? "Kata sandi berhasil diganti" : "Anda sudah keluar";
+      find("#pv-login-message").textContent = changedPassword
+        ? "Akun Anda sudah keluar dari semua perangkat. Masuk kembali dengan kata sandi baru."
+        : (reason === "all"
+            ? "Semua sesi, termasuk perangkat ini, sudah diakhiri. Masuk kembali untuk melanjutkan."
+            : "Sesi perangkat ini sudah diakhiri. Masuk kembali untuk melanjutkan.");
+      find("[data-signed-out-note]").textContent = active.size
+        ? active.size + " sesi di perangkat lain masih aktif. Mulai ulang untuk mencoba alur lain."
+        : "Semua sesi sudah berakhir. Mulai ulang untuk mencoba alur lain.";
+      showPhase("signed-out");
+      loginDialog.showModal();
+    }
+
+    function finishLogout() {
+      const device = selectedDevice;
+      confirmDialog.close();
+      if (!device) {
+        active.clear();
+        showLoginDialog("all");
+      } else {
+        active.delete(device.id);
+        if (device.current) {
+          showLoginDialog("current");
+        } else {
+          renderDevices();
+          deviceFeedback.textContent = device.name + " sudah keluar.";
+          find("[data-logout-all]").focus();
+        }
+      }
+    }
+
+    function clearValidation() {
+      passwordError.textContent = "";
+      passwordFields.forEach((field) => field.removeAttribute("aria-invalid"));
+    }
+
+    function resetPasswordFields() {
+      currentField.value = password;
+      newField.value = examplePassword === password ? startPassword : examplePassword;
+      confirmField.value = newField.value;
+      revoke.checked = false;
+      clearValidation();
+    }
+
+    function showPasswordError(field, message) {
+      field.setAttribute("aria-invalid", "true");
+      passwordError.textContent = message;
+      field.focus();
+    }
+
+    function waitForLogin() {
+      let remaining = logoutDelay;
+      const end = performance.now() + logoutDelay;
+      countdown.textContent = String(Math.ceil(remaining / 1000));
+      showPhase("transition");
+
+      function tick() {
+        remaining = Math.max(0, end - performance.now());
+        if (remaining === 0) {
+          showLoginDialog("password");
+          return;
+        }
+        countdown.textContent = String(Math.ceil(remaining / 1000));
+        timer = window.setTimeout(tick, Math.min(remaining, 250));
+      }
+      timer = window.setTimeout(tick, 250);
+    }
+
+    function savePassword() {
+      if (phase !== "account") return;
+      clearValidation();
+      passwordFeedback.textContent = "";
+
+      if (currentField.value !== password) {
+        showPasswordError(currentField, "Kata sandi saat ini tidak cocok dengan akun demo.");
+      } else if (newField.value.length < 6 || newField.value === password) {
+        showPasswordError(newField, "Gunakan kata sandi baru yang berbeda dan minimal 6 karakter.");
+      } else if (confirmField.value !== newField.value) {
+        showPasswordError(confirmField, "Konfirmasi kata sandi baru belum cocok.");
+      } else {
+        const revokeAll = revoke.checked;
+        password = newField.value;
+        resetPasswordFields();
+        if (revokeAll) {
+          active.clear();
+          waitForLogin();
+        } else {
+          passwordFeedback.textContent = "Kata sandi berhasil diganti. Sesi perangkat tetap aktif.";
+        }
+      }
+    }
+
+    appearance.addEventListener("change", () => { applyAppearance(appearance.value); rememberPreferences(); });
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => { showTab(button.dataset.tab); rememberPreferences(); });
+    });
+    find("[data-logout-all]").addEventListener("click", () => askLogout(null));
+    find("[data-cancel-logout]").addEventListener("click", () => confirmDialog.close());
+    find("[data-confirm-logout]").addEventListener("click", finishLogout);
+    find("[data-save-password]").addEventListener("click", savePassword);
+    find("[data-password-fields]").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && passwordFields.includes(event.target)) {
+        event.preventDefault();
+        savePassword();
+      }
+    });
+    passwordFields.forEach((field) => field.addEventListener("input", clearValidation));
+    find("[data-open-login]").addEventListener("click", () => loginDialog.close());
+    loginDialog.addEventListener("close", () => find("[data-replay]").focus());
+    find("[data-replay]").addEventListener("click", () => {
+      window.clearTimeout(timer);
+      devices.forEach((device) => active.add(device.id));
+      password = startPassword;
+      resetPasswordFields();
+      deviceFeedback.textContent = "";
+      passwordFeedback.textContent = "";
+      renderDevices();
+      showPhase("account");
+      showTab("devices");
+      tabButtons[0].focus();
+      rememberPreferences();
+    });
+    window.addEventListener("openai:set_globals", (event) => restorePreferences(event.detail?.globals?.widgetState));
+
+    renderDevices();
+    resetPasswordFields();
+    restorePreferences(window.openai?.widgetState);
+  })();
+</script>

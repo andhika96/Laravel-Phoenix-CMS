@@ -852,6 +852,26 @@
 												{{ t('You can limit signup requests per IP Address per minute if a user fails to login') }}
 											</div>
 										</div>
+
+										<div class="col-12">
+											<div class="border-top pt-3">
+												<label for="site-device-login-limit" class="form-label">
+													<i class="fas fa-laptop me-1" aria-hidden="true"></i>{{ t('Maximum signed-in devices per account') }}
+												</label>
+												<div class="input-group">
+													<input id="site-device-login-limit" class="form-control font-size-inherit" name="device_login_limit"
+														type="number" min="1" max="{{ \App\Services\Account\LoginDeviceLimit::MAXIMUM }}" step="1" inputmode="numeric" required
+														aria-describedby="site-device-login-limit-help" value="{{ old('device_login_limit', $data->device_login_limit ?? \App\Services\Account\LoginDeviceLimit::DEFAULT) }}">
+													<span class="input-group-text">{{ t('active sessions') }}</span>
+												</div>
+												<div id="site-device-login-limit-help" class="form-text">
+													{{ t('Site default for accounts using the shared limit. Browser and app sessions count together.') }}
+												</div>
+												<a class="d-inline-block mt-2" href="{{ route('cms.admin.awesome_admin.user') }}">
+													{{ t('Manage per-account limits') }} <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+												</a>
+											</div>
+										</div>
 									</div>
 								</div>
 							</div>

@@ -1,0 +1,66 @@
+[
+  {
+    "path": "app/Services/Account/AccountDeviceSessions.php",
+    "sha256": "8E2B85B3C8C0635E62DB08E0ECCAE0830161DED6DC1F79316383BA356B84CB63"
+  },
+  {
+    "path": "app/Models/Awesome_Admin/Account.php",
+    "sha256": "4DDAC26D565E7485DC1F3569A87B7F83BC78FC9011540C9D9209B36618D5C928"
+  },
+  {
+    "path": "app/Models/Awesome_Admin/AccountSession.php",
+    "sha256": "C98B3F8BCA0C33FE501F2F2AD74BC015A40B0625C1B373AEBB4BDC152EB2A6D0"
+  },
+  {
+    "path": "app/Http/Middleware/TrackWebAccountSession.php",
+    "sha256": "BB6DFEF69129C4855867BF86D86C3805456FEE205521585C85813E2164486AD0"
+  },
+  {
+    "path": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+    "sha256": "AD59FBAB64C04CB1FCC348DCF19381B4A79B2E09A1E41C5E5511169188164232"
+  },
+  {
+    "path": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+    "sha256": "69DB22150FF3FC4CD1869757C632D835D0595823774800ECABCDBF51B765E26E"
+  },
+  {
+    "path": "app/Http/Requests/Api/Auth/LoginAccountRequest.php",
+    "sha256": "FB284FD5AF8B97401516A71FBC1779FF5D0A77DADC2FC3432EFA3C1C9A1E361C"
+  },
+  {
+    "path": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Config_Controller.php",
+    "sha256": "39A68D10D14F6869F727F2BC282610250C0C8FEC4C7697184A9CE97602633B49"
+  },
+  {
+    "path": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php",
+    "sha256": "8CCAFCBF0D861DAFB314BFA9E5C395143EF0E024B59B2B5E6CFFD26689991216"
+  },
+  {
+    "path": "routes/web/route_auth.php",
+    "sha256": "9C030E98384E34DBA83D2ED876785E765F2509FAA766CCC85E7D50135C155D7A"
+  },
+  {
+    "path": "routes/web/route_awesome_admin.php",
+    "sha256": "143FDEC1F6F293F433A11B600D09819F5A03A1092939F38BFE14904ADF70821F"
+  },
+  {
+    "path": "resources/views/awesome_admin/awesome_admin_config.blade.php",
+    "sha256": "E51FAFDC25B8F7C42A8675CBE12C49425516836A9C5BBF7D370E297621970135"
+  },
+  {
+    "path": "resources/views/awesome_admin/awesome_admin_user.blade.php",
+    "sha256": "4914D2F1FC872E4273077B1A49D801F407037B9E1F8CDABFEC677EBD0EAFEA86"
+  },
+  {
+    "path": "resources/views/account/devices.blade.php",
+    "sha256": "0430B03FEE584F5ECBF7A87C7A931A00A724EBFA443AEB3D97B1DE2415027748"
+  },
+  {
+    "path": "resources/views/dashboard/dashboard.blade.php",
+    "sha256": "EA52CE48A226371B82F5BFEFA9868A081AF72D0129ED2FA411E99A92482B1CBC"
+  },
+  {
+    "path": "public/assets/js/vue3/auth/vueV3-auth-2026.js",
+    "sha256": "7B72EBC66020BCA04D908A002539CA35EEEB3079805DE9A23F86E5755D95B0AD"
+  }
+]

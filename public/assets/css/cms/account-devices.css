@@ -1,0 +1,172 @@
+.account-settings-nav .list-group-item {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    font-size: .9375em;
+    line-height: 1.35;
+}
+
+.account-settings-nav .list-group-item:focus-visible {
+    outline: 2px solid var(--cms-bs-primary, var(--bs-primary));
+    outline-offset: -2px;
+}
+
+.account-settings-nav [aria-current="page"] {
+    background: var(--cms-bs-soft, var(--bs-tertiary-bg));
+    color: var(--cms-bs-emphasis, var(--bs-body-color));
+    font-weight: 600;
+}
+
+.account-password-signout, .account-device-list {
+    border: 1px solid var(--ph-border-color, var(--bs-border-color));
+    border-radius: .75rem;
+}
+
+.account-password-signout {
+    background: var(--bs-tertiary-bg);
+}
+
+.account-password-signout label {
+    cursor: pointer;
+}
+
+.account-devices-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.account-device-action {
+    min-height: 44px;
+}
+
+.account-device-count {
+    padding: .65rem .9rem;
+    border-radius: .75rem .75rem 0 0;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+}
+
+.account-device-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, .8fr) auto;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem .9rem;
+    border-top: 1px solid var(--ph-border-color, var(--bs-border-color));
+}
+
+.account-device-identity, .account-device-activity {
+    overflow-wrap: anywhere;
+}
+
+.account-device-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .75rem;
+    color: var(--cms-bs-emphasis, var(--bs-body-color));
+    background: var(--cms-bs-soft, var(--bs-tertiary-bg));
+}
+
+.account-device-row > .account-device-icon {
+    width: 2.375rem;
+    height: 2.375rem;
+}
+
+.account-device-icon-danger {
+    color: var(--bs-danger-text-emphasis);
+    background: var(--bs-danger-bg-subtle);
+}
+
+.account-device-current {
+    border-radius: 1rem;
+    padding: .15rem .55rem;
+    font-size: .75em;
+    font-weight: 650;
+    color: var(--bs-success-text-emphasis);
+    background: var(--bs-success-bg-subtle);
+}
+
+.account-device-dialog {
+    --bs-modal-width: 28rem;
+}
+
+.account-device-dialog .modal-content, .account-relogin-card {
+    background: var(--cms-bs-surface, var(--bs-body-bg));
+    color: var(--cms-bs-ink, var(--bs-body-color));
+    border: 1px solid var(--ph-border-color, var(--bs-border-color));
+    border-radius: 1.25rem;
+}
+
+.account-relogin-body {
+    min-height: 100vh;
+    font-family: var(--ph-font-family, system-ui, sans-serif);
+    background: var(--ph-bg-gradient, var(--bs-tertiary-bg));
+}
+
+.account-relogin-screen {
+    display: grid;
+    min-height: 100svh;
+    place-items: center;
+    padding: 1rem;
+}
+
+.account-relogin-card {
+    width: min(100%, 28rem);
+    padding: clamp(1.25rem, 5vw, 2rem);
+    box-shadow: var(--bs-box-shadow);
+}
+
+.account-relogin-icon {
+    position: relative;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.3rem;
+    border-radius: 1rem;
+}
+
+.account-relogin-check {
+    position: absolute;
+    right: -.2rem;
+    bottom: -.2rem;
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    border: 2px solid var(--cms-bs-surface, var(--bs-body-bg));
+    background: var(--bs-success-bg-subtle);
+    color: var(--bs-success-text-emphasis);
+    font-size: .6rem;
+}
+
+@media (max-width: 991.98px) {
+    .account-device-row {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+    .account-device-activity {
+        grid-column: 2;
+    }
+    .account-device-row .account-device-action {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+    }
+}
+
+@media (max-width: 375px) {
+    .account-device-row {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+    .account-device-row .account-device-action {
+        grid-column: 2;
+        grid-row: auto;
+        justify-self: start;
+    }
+}

@@ -159,8 +159,10 @@
 		</div>
 
 		<div id="ph-app-list-user">
-			<div class="ph-fetch-listdata" id="ph-form-submit-data" data-url="{{ url('awesome_admin/user/listdata') }}">
+			<div class="ph-fetch-listdata" id="ph-form-submit-data" data-url="{{ url('awesome_admin/user/listdata') }}"
+				v-on:device-limit-saved="showDeviceLimitNotice($event.detail)">
 				<form action="{{ route('cms.admin.awesome_admin.user.bulk_update') }}" method="post" ref="formHTML" auto-refresh="true" auto-lock-button="false" auto-block-button-mobile="true" custom-button-value="Submit" @submit.prevent="submitData">
+					@include('components.notice-toast', ['noticeTeleport' => false])
 
 					<div class="ph-content rounded p-3 mb-3">
 
@@ -251,34 +253,6 @@
 							</div>
 
 							<div v-else>								
-								<div class="ph-notice" v-cloak>
-									<div aria-live="polite" aria-atomic="true" class="position-relative">
-										<div class="toast-container position-fixed top-0 end-0 p-3">
-											<div :class="'toast ph-notice-toast ph-callout-no-border '+responseStatusToast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
-												<div :class="'toast-header '+responseStatusToast+' pe-3 pt-3 pb-1 border-0'">
-													<strong class="toast-header-title toast-header-icon me-auto">{{ t('Notice') }}</strong>
-													<small>{{ t('just now') }}</small>
-													<button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close" style="margin-right: calc(-.1 * var(--bs-toast-padding-x));"></button>
-												</div>
-											
-												<div class="toast-body p-3 text-start">
-													<div v-if="isArrayMessageAfterSubmit == 1">
-														<ul class="ps-3 m-0">
-															<li v-for="(item, index) in responseMessageAfterSubmit">
-																@{{ item[0] }}
-															</li>
-														</ul>
-													</div>
-
-													<div v-else>
-														@{{ responseMessageAfterSubmit }}
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-
 								<div class="rounded-top overflow-scroll w-100" id="ph-user-table-wrapper">
 									<table class="table table-hover rounded w-100 mb-0">
 										<thead>
@@ -345,6 +319,10 @@
 													<td class="align-middle text-nowrap" data-col-idx="6" v-show="!isColHidden(6)">
 														<a :href="'{{ url('awesome_admin/user/edit/\'+info.id+\'') }}'" class="d-none">{{ t('Edit') }}</a>
 														<a href="javascript:void(0)" :class="'ph-fetch-userdata-'+info.id" data-url="{{ url('awesome_admin/user/getdata') }}" v-on:click="modalEditUser(info.id)">{{ t('Edit') }}</a>
+														<button type="button" class="btn btn-link font-size-inherit ms-2 p-0 align-baseline"
+															data-bs-toggle="modal" data-bs-target="#modalDeviceLimit" aria-haspopup="dialog"
+															:aria-label="@js(t('Device Limit')) + ' · ' + info.fullname"
+															:data-device-limit-url="'{{ url('awesome_admin/user') }}/' + info.id + '/device-limit'">{{ t('Device Limit') }}</button>
 													</td>
 												</tr>
 
@@ -757,6 +735,8 @@
 					</div>
 				</Teleport>
 
+				@include('awesome_admin.partials.device-limit-modal')
+
 			</div>
 		</div>
 	</div>
@@ -764,4 +744,5 @@
 
 @push('js')
 	<script src="{{ url('assets/js/vue3/manage_user/vueV3-manage-user-2026.js?v=').time() }}"></script>
+	<script src="{{ asset('assets/js/account/admin-device-limit.js') }}?v={{ filemtime(public_path('assets/js/account/admin-device-limit.js')) }}"></script>
 @endpush

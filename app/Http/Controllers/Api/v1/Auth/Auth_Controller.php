@@ -14,6 +14,10 @@ use App\Mail\ForgotPasswordMail;
 use App\Models\Awesome_Admin\Account;
 use App\Models\Awesome_Admin\Account_Status;
 use App\Models\Awesome_Admin\Account_Information;
+use App\Services\Account\AccountDeviceSessions;
+use App\Services\Account\LoginDeviceLimit;
+use App\Services\Account\TwoFactorAuthentication;
+use App\Services\Account\TwoFactorLoginChallenge;
 
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Validation\ValidationException;
@@ -35,7 +39,10 @@ use Illuminate\Support\Facades\RateLimiter;
 
 class Auth_Controller extends Controller
 {
-	public function __construct()
+	public function __construct(
+		private TwoFactorAuthentication $twoFactor,
+		private TwoFactorLoginChallenge $twoFactorChallenge,
+	)
 	{
 		$this->jsonResponse = new Base_API_Rev_Controller();
 	}
@@ -43,28 +50,28 @@ class Auth_Controller extends Controller
 	/**
 	 * @authenticate
 	 */
-	public function authenticate(LoginAccountRequest $request): JsonResponse
+	public function authenticate(LoginAccountRequest $request, AccountDeviceSessions $sessions): JsonResponse
 	{
 		try 
 		{	
-			if (Auth::attempt($request->validated())) 
+			$guard = Auth::guard('web');
+			if ($guard->validate($request->safe()->only(['email', 'password']))
+				&& ($user = $guard->getLastAttempted()) instanceof Account)
 			{
 				if (site_config()->enable_ratelimit_login == 0)
 				{
 					RateLimiter::clear($this->throttleKey($request));
 				}
 
-				$user = $request->user();
-				$token = $user->createToken('api')->accessToken;
-
-				$response = $this->jsonResponse->respondOK(
-				[
-					'success'		=> true,
-					'status' 		=> 'success',
-					'message'		=> t('User login successfully'),
-					'data'			=> $user,
-					'token'			=> $token
-				]);
+				if (! $user->suspended() && $this->twoFactor->enabled($user))
+				{
+					return $this->jsonResponse->generateResponse(202, [
+						'status' => 'two_factor_required',
+						'challenge_id' => $this->twoFactorChallenge->begin($user, 'api'),
+					], t('Two-factor authentication is required.'), false)->header('Cache-Control', 'no-store');
+				}
+				$token = $sessions->issueApiToken($request, $user, $request->validated('device_ids', []), $request->input('password'));
+				$response = $this->loginResponse($user, $token);
 			}
 			else
 			{
@@ -106,18 +113,91 @@ class Auth_Controller extends Controller
 		} 
 		catch (\Throwable $th) 
 		{
-			$response = $this->jsonResponse->respondInternalError(['message' => $th->getMessage()]);
+			report($th);
+			$response = $this->jsonResponse->respondInternalError(['message' => t('Unable to sign in. Please try again.')]);
 		} 
-		finally 
+		return $response;
+	}
+
+	public function verifyTwoFactor(Request $request, AccountDeviceSessions $sessions): JsonResponse
+	{
+		$validated = $request->validate([
+			'challenge_id' => ['required', 'string', 'size:64'],
+			'code' => ['nullable', 'required_without:recovery_code', 'string', 'max:6'],
+			'recovery_code' => ['nullable', 'required_without:code', 'string', 'max:40'],
+		]);
+		$verified = $this->twoFactorChallenge->verify(
+			$validated['challenge_id'], 'api', $validated['code'] ?? null, $validated['recovery_code'] ?? null,
+		);
+		if ($verified === false)
 		{
-			return $response;
+			return $this->jsonResponse->generateResponse(422, ['status' => 'two_factor_invalid'],
+				t('Enter a fresh authentication code or an unused recovery code. If you tried several times, wait five minutes.'), false);
 		}
+		if ($verified === null)
+		{
+			return $this->jsonResponse->respondUnauthorized(['message' => t('Please sign in again.')]);
+		}
+
+		return $this->finishTwoFactorLogin($request, $sessions, $verified);
+	}
+
+	public function confirmLoginDevices(Request $request, AccountDeviceSessions $sessions): JsonResponse
+	{
+		$validated = $request->validate(['continuation_id' => ['required', 'string', 'size:64']] + LoginDeviceLimit::SELECTION_RULES);
+		$verified = $this->twoFactorChallenge->takeApiContinuation($validated['continuation_id']);
+		if (! $verified)
+		{
+			return $this->jsonResponse->respondUnauthorized(['message' => t('Please sign in again.')]);
+		}
+
+		return $this->finishTwoFactorLogin($request, $sessions, $verified, $validated['device_ids'] ?? []);
+	}
+
+	private function finishTwoFactorLogin(Request $request, AccountDeviceSessions $sessions, array $verified, array $deviceIds = []): JsonResponse
+	{
+		$token = $sessions->issueApiToken($request, $verified['account'], $deviceIds, proof: $verified['proof']);
+		$continuation = $token instanceof LoginDeviceLimit ? $this->twoFactorChallenge->continueOnApi($verified) : null;
+
+		return $this->loginResponse($verified['account'], $token, $continuation)->header('Cache-Control', 'no-store');
+	}
+
+	private function loginResponse(Account $account, string|LoginDeviceLimit|null $token, #[\SensitiveParameter] ?string $continuation = null): JsonResponse
+	{
+		if ($token instanceof LoginDeviceLimit)
+		{
+			$data = [
+				'status' => 'device_limit_reached',
+				'limit' => $token->limit,
+				'required' => $token->needed(),
+				'devices' => $token->devices->map(fn ($device) => $device->only([
+					'id', 'channel', 'device_type', 'device_name', 'client_name', 'platform',
+					'login_city', 'login_region', 'login_country', 'last_activity_at', 'signed_in_at',
+				])),
+			];
+			if ($continuation !== null)
+			{
+				$data['continuation_id'] = $continuation;
+			}
+
+			return $this->jsonResponse->generateResponse(409, $data,
+				t('Device limit reached. Select sessions to sign out before signing in.'), false);
+		}
+
+		return $token === null
+			? $this->jsonResponse->respondUnauthorized(['message' => t('Please sign in again.')])
+			: $this->jsonResponse->respondOK([
+				'success' => true,
+				'status' => 'success',
+				'message' => t('User login successfully'),
+				'data' => $account,
+				'token' => $token,
+			]);
 	}
 
 	/**
-	 * Signup process 
+	 * Signup process
 	 */
-	
 	public function signupProcess(SignupAccountRequest $request): JsonResponse
 	{
 		DB::beginTransaction();	

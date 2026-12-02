@@ -1,0 +1,11 @@
+Verified 12 backups. Extracting 47 code files and recording 4 stylesheets.
+  warning: 9 code file(s) yielded no symbols (0.03 MB) — a data file, or source this extractor models no symbols for: public/assets/js/account/device-sessions.js, resources/views/account/device-confirmation.blade.php, resources/views/account/devices.blade.php, resources/views/account/password.blade.php, resources/views/account/relogin.blade.php (+4 more)
+[graphify] Replaced 146 node(s) from re-extracted source file(s).
+Traceback (most recent call last):
+  File "D:\Laragon\www\laravel-13-phoenix\project-artifacts\graphify-update-20261202-device-limit-branding\update-graph.py", line 155, in <module>
+    evidence = literal_links(graph, nodes, scope['literal_references'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Laragon\www\laravel-13-phoenix\project-artifacts\graphify-update-20261202-device-limit-branding\update-graph.py", line 64, in literal_links
+    assert location, f'Current source reference not found in {source}: {token}'
+           ^^^^^^^^
+AssertionError: Current source reference not found in app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php: $sessions->loginDeviceLimit(

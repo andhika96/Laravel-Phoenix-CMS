@@ -24,9 +24,6 @@ class UpdateForUserAccountRequest extends FormRequest
 	 */
 	public function rules(): array
 	{		
-		$user = auth()->user();
-		$userId = $user->isAdmin() ? $this->route('idOrSlug') : $user->id;
-
 		$output = [];
 
 		if ($this->input('submitType') == 'general')
@@ -55,7 +52,9 @@ class UpdateForUserAccountRequest extends FormRequest
 		{
 			$output = 
 			[
-				'password' => 'min:6|confirmed'
+				'current_password' => 'required|string|max:255',
+				'password' => 'required|string|min:6|max:255|confirmed',
+				'logout_all_devices' => 'sometimes|boolean',
 			];
 		}
 
@@ -64,6 +63,16 @@ class UpdateForUserAccountRequest extends FormRequest
 
 	protected function failedValidation(Validator $validator)
 	{
+		if ($this->input('submitType') === 'password' && ! $this->wantsJson())
+		{
+			parent::failedValidation($validator);
+		}
+
 		throw new HttpResponseException(response()->json(['status' => 'failed', 'message' => $validator->errors()], 422));
+	}
+
+	protected function getRedirectUrl()
+	{
+		return route('cms.core.account', ['tab' => 'password']);
 	}
 }

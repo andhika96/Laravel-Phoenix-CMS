@@ -1,0 +1,22 @@
+Node: LoginDeviceLimit
+  ID:        app_services_account_logindevicelimit_logindevicelimit
+  Source:    app/Services/Account/LoginDeviceLimit.php L7
+  Type:      code
+  Community: app/Services/Account
+  Degree:    14
+
+Connections (14):
+  <-- Web/Auth/Auth_Controller.php [imports] [EXTRACTED] app/Http/Controllers/Web/Auth/Auth_Controller.php:L16
+  <-- v1/Auth/Auth_Controller.php [imports] [EXTRACTED] app/Http/Controllers/Api/v1/Auth/Auth_Controller.php:L18
+  <-- Awesome_Admin_User_Controller.php [imports] [EXTRACTED] app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php:L26
+  <-- Awesome_Admin_Config_Controller.php [imports] [EXTRACTED] app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Config_Controller.php:L10
+  --> Illuminate\Database\Eloquent\Collection [references] [EXTRACTED] app/Services/Account/LoginDeviceLimit.php:L18
+  <-- LoginAccountRequest.php [imports] [EXTRACTED] app/Http/Requests/Api/Auth/LoginAccountRequest.php:L5
+  <-- .loginDeviceLimit() [references] [EXTRACTED] app/Services/Account/AccountDeviceSessions.php:L102
+  <-- .releaseLoginSlots() [references] [EXTRACTED] app/Services/Account/AccountDeviceSessions.php:L192
+  <-- .signInWeb() [references] [EXTRACTED] app/Services/Account/AccountDeviceSessions.php:L114
+  <-- .issueApiToken() [references] [EXTRACTED] app/Services/Account/AccountDeviceSessions.php:L155
+  <-- LoginDeviceLimit.php [contains] [EXTRACTED] app/Services/Account/LoginDeviceLimit.php:L7
+  <-- .defaultLoginLimit() [references_constant] [EXTRACTED] app/Services/Account/AccountDeviceSessions.php:L99
+  --> .__construct() [method] [EXTRACTED] app/Services/Account/LoginDeviceLimit.php:L18
+  --> .needed() [method] [EXTRACTED] app/Services/Account/LoginDeviceLimit.php:L20

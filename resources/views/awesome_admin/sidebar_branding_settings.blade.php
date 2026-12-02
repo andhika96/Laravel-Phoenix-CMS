@@ -1,11 +1,7 @@
 @php($branding = \App\Support\SiteBranding::resolve($data))
-<section id="logoSettingsSection" class="ph-settings mb-4" aria-labelledby="site-branding-title">
-	<header class="ph-heading">
-		<span class="ph-heading-mark" aria-hidden="true"><i class="far fa-window-maximize"></i></span>
-		<div>
-			<p class="ph-location">{{ t('Logo Settings') }}</p>
-			<h5 id="site-branding-title">{{ t('Branding Sidebar') }}</h5>
-		</div>
+<section id="logoSettingsSection" class="ph-content rounded p-4 mb-4" aria-labelledby="site-branding-title">
+	<header class="border-bottom pb-3 mb-4">
+		<h5 id="site-branding-title"><i class="far fa-window-maximize fa-fw me-1" aria-hidden="true"></i> {{ t('Branding Sidebar') }}</h5>
 	</header>
 
 	<div id="siteLogoSettings" ref="siteLogoSettings" data-branding="{{ json_encode($branding, JSON_INVALID_UTF8_SUBSTITUTE) }}" class="ph-columns" v-cloak>

@@ -1,0 +1,36 @@
+Node: TwoFactorAuthentication
+  ID:        app_services_account_twofactorauthentication_twofactorauthentication
+  Source:    app/Services/Account/TwoFactorAuthentication.php L18
+  Type:      code
+  Community: app/Services/Account
+  Degree:    43
+
+Connections (43):
+  <-- AccountDeviceSessions [references] [EXTRACTED] app/Services/Account/AccountDeviceSessions.php:L33
+  <-- Web/Auth/Auth_Controller.php [imports] [EXTRACTED] app/Http/Controllers/Web/Auth/Auth_Controller.php:L17
+  <-- v1/Auth/Auth_Controller.php [imports] [EXTRACTED] app/Http/Controllers/Api/v1/Auth/Auth_Controller.php:L19
+  <-- Auth_Controller [references] [EXTRACTED] app/Http/Controllers/Web/Auth/Auth_Controller.php:L52
+  <-- Account_Controller.php [imports] [EXTRACTED] app/Http/Controllers/Web/Account/Account_Controller.php:L14
+  <-- TwoFactorAuthentication.php [contains] [EXTRACTED] app/Services/Account/TwoFactorAuthentication.php:L18
+  <-- TwoFactorLoginChallenge [references] [EXTRACTED] app/Services/Account/TwoFactorLoginChallenge.php:L11
+  <-- Auth_Controller [references] [EXTRACTED] app/Http/Controllers/Api/v1/Auth/Auth_Controller.php:L42
+  <-- AccountTwoFactorAuthenticationTest.php [imports] [EXTRACTED] tests/Feature/AccountTwoFactorAuthenticationTest.php:L6
+  <-- .twoFactorPanel() [references_constant] [EXTRACTED] app/Http/Controllers/Web/Account/Account_Controller.php:L181
+  --> .settings() [method] [EXTRACTED] app/Services/Account/TwoFactorAuthentication.php:L24
+  --> .fingerprintFor() [method] [EXTRACTED] app/Services/Account/TwoFactorAuthentication.php:L176
+  --> .recentProofIsValid() [method] [EXTRACTED] app/Services/Account/TwoFactorAuthentication.php:L168
+  --> .acceptFactor() [method] [EXTRACTED] app/Services/Account/TwoFactorAuthentication.php:L208
+  <-- .confirmTwoFactor() [references] [EXTRACTED] app/Http/Controllers/Web/Account/Account_Controller.php:L97
+  --> .enabled() [method] [EXTRACTED] app/Services/Account/TwoFactorAuthentication.php:L29
+  --> .fingerprint() [method] [EXTRACTED] app/Services/Account/TwoFactorAuthentication.php:L34
+  --> .beginSetup() [method] [EXTRACTED] app/Services/Account/TwoFactorAuthentication.php:L47
+  <-- .manageTwoFactor() [references_constant] [EXTRACTED] app/Http/Controllers/Web/Account/Account_Controller.php:L123
+  <-- .rememberTwoFactorProof() [references_constant] [EXTRACTED] app/Http/Controllers/Web/Account/Account_Controller.php:L155
+  ... and 23 more (--all lists all 43)
+  Grouped by file:
+    --> app/Services/Account/TwoFactorAuthentication.php: 15 connections
+    <-- app/Http/Controllers/Web/Account/Account_Controller.php: 3 connections
+    <-- app/Http/Controllers/Web/Auth/Auth_Controller.php: 2 connections
+    <-- app/Http/Controllers/Api/v1/Auth/Auth_Controller.php: 1 connection
+    <-- app/Services/Account/AccountDeviceSessions.php: 1 connection
+    <-- app/Services/Account/TwoFactorLoginChallenge.php: 1 connection

@@ -1,0 +1,7 @@
+Verified 12 backups. Extracting 20 code files and recording 1 stylesheets.
+[graphify] Replaced 183 node(s) from re-extracted source file(s).
+Traceback (most recent call last):
+  File "D:\Laragon\www\laravel-13-phoenix\project-artifacts\graphify-update-20261202-2fa\update-graph.py", line 253, in <module>
+    assert all(current_sources.get(node) == source for node, source in unchanged.items()), 'An unaffected node is missing'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: An unaffected node is missing

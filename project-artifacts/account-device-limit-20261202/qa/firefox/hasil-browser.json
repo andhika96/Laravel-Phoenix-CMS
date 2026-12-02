@@ -1,0 +1,13 @@
+{
+  "browser": "Firefox",
+  "version": "159.0",
+  "checks": [
+    "Privacy & Security placement and isolated row modal with Save, Cancel, and persistent override",
+    "The default account shares three slots across web and API v1, including verified API replacement",
+    "The full web login stays a guest until confirmation, then revokes only the chosen app and shows success",
+    "A selected browser session is signed out and redirected to login after the Dashboard success notice",
+    "Returning the override to the site default opens the inherited slot",
+    "Two simultaneous candidates for the final slot produce one sign-in and one pending session"
+  ],
+  "errors": []
+}

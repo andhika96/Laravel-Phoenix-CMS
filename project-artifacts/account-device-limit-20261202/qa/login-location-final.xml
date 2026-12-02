@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="AccountDeviceLoginLocationTest" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-login-location-20261202\qa\AccountDeviceLoginLocationTest.php" tests="4" assertions="34" errors="0" failures="0" skipped="0" time="1.496823">
+    <testcase name="test_sign_in_stores_location_once_using_the_local_mmdb" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-login-location-20261202\qa\AccountDeviceLoginLocationTest.php" line="51" class="AccountDeviceLoginLocationTest" classname="AccountDeviceLoginLocationTest" assertions="7" time="1.202083"/>
+    <testcase name="test_country_only_records_and_private_or_unlisted_addresses_have_safe_fallbacks" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-login-location-20261202\qa\AccountDeviceLoginLocationTest.php" line="70" class="AccountDeviceLoginLocationTest" classname="AccountDeviceLoginLocationTest" assertions="16" time="0.131732"/>
+    <testcase name="test_an_old_session_or_unreadable_database_does_not_invent_a_sign_in_location" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-login-location-20261202\qa\AccountDeviceLoginLocationTest.php" line="90" class="AccountDeviceLoginLocationTest" classname="AccountDeviceLoginLocationTest" assertions="6" time="0.093074"/>
+    <testcase name="test_devices_view_shows_city_region_country_and_unavailable_labels" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-login-location-20261202\qa\AccountDeviceLoginLocationTest.php" line="106" class="AccountDeviceLoginLocationTest" classname="AccountDeviceLoginLocationTest" assertions="5" time="0.069934"/>
+  </testsuite>
+</testsuites>

@@ -12,6 +12,10 @@ use App\Mail\ForgotPasswordMail;
 use App\Models\Awesome_Admin\Account;
 use App\Models\Awesome_Admin\Account_Status;
 use App\Models\Awesome_Admin\Account_Information;
+use App\Services\Account\AccountDeviceSessions;
+use App\Services\Account\LoginDeviceLimit;
+use App\Services\Account\TwoFactorAuthentication;
+use App\Services\Account\TwoFactorLoginChallenge;
 use App\Support\CkfinderSessionBridge;
 
 use Illuminate\Auth\Events\Lockout;
@@ -27,6 +31,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\RateLimiter;
@@ -41,7 +46,13 @@ use Carbon\Carbon;
 
 class Auth_Controller extends Controller
 {
-	public function __construct()
+	private const PENDING_DEVICE_LOGIN = 'account.pending_device_login';
+	private const PENDING_TWO_FACTOR = 'account.pending_two_factor';
+
+	public function __construct(
+		private TwoFactorAuthentication $twoFactor,
+		private TwoFactorLoginChallenge $twoFactorChallenge,
+	)
 	{
 		// We manually set timezone to Asia Jakarta, Indonesia
 		date_default_timezone_set('Asia/Jakarta');
@@ -53,6 +64,9 @@ class Auth_Controller extends Controller
 		{
 			return redirect()->intended('/dashboard');
 		}
+
+		$this->forgetDeviceLogin($request);
+		$this->forgetTwoFactorLogin($request);
 
 		if (url()->previous() !== url()->current())
 		{
@@ -75,28 +89,21 @@ class Auth_Controller extends Controller
 		return view($dynamicView);
 	}
 
-	public function authenticate(LoginAccountRequest $request)
-	{	
-		if (Auth::attempt($request->validated())) 
+	public function authenticate(LoginAccountRequest $request, AccountDeviceSessions $sessions)
+	{
+		$this->forgetDeviceLogin($request);
+		$this->forgetTwoFactorLogin($request);
+		$guard = Auth::guard('web');
+		if ($guard->validate($request->validated()) && ($account = $guard->getLastAttempted()) instanceof Account)
 		{
-			$continueToSignin = 0;
-
 			if (site_config()->enable_recaptcha_signin == 0 &&
 				site_config()->recaptcha_site_key !== null &&
 				site_config()->recaptcha_secret_key !== null)
-			{				
+			{
 				$score = RecaptchaV3::verify($request->get('g-recaptcha-response'), 'login');
 
-				if ($score > env('RECAPTCHAV3_DEFAULT_SCORE', 0.5))
+				if (! ($score > env('RECAPTCHAV3_DEFAULT_SCORE', 0.5)))
 				{
-					$continueToSignin = 0;
-				}
-				else
-				{
-					$continueToSignin = 1;
-
-					Auth::logout();
-
 					if (site_config()->enable_ratelimit_login == 0)
 					{
 						RateLimiter::clear($this->throttleKey($request));
@@ -106,45 +113,22 @@ class Auth_Controller extends Controller
 				}
 			}
 
-			if ($continueToSignin == 0)
+			if (site_config()->enable_ratelimit_login == 0)
 			{
-				// Regerenate session for user login
-				$request->session()->regenerate();
-
-				// Create session for CKFinder Plugin
-				$request->session()->put('LaraCKFinder_UserRole', Auth::user()->roles[0]['name']);
-
-				if (session('link') !== null)
-				{
-					$getDestinationPage = session('link');
-				}
-				else
-				{
-					$getDestinationPage = url('dashboard');
-				}
-
-				if (site_config()->enable_ratelimit_login == 0)
-				{
-					RateLimiter::clear($this->throttleKey($request));
-				}
-
-				if ($request->wantsJson()) 
-				{
-					$response = response()->json(
-					[
-						'success'		=> true,
-						'status' 		=> 'success',
-						'message'		=> t('User login successfully'),
-						'redirect_url' 	=> url('dashboard')
-					]);
-
-					return response()->json(['success' => true, 'status' => 'success', 'message' => 'Success', 'redirect_url' => $getDestinationPage]);
-				} 
-				else 
-				{
-					return redirect($getDestinationPage);
-				}
+				RateLimiter::clear($this->throttleKey($request));
 			}
+
+			if (! $account->suspended() && $this->twoFactor->enabled($account))
+			{
+				$id = $this->twoFactorChallenge->begin($account, 'web');
+				$request->session()->regenerate(true);
+				$request->session()->put(self::PENDING_TWO_FACTOR, $id);
+				$destination = route('cms.core.auth.login.two-factor');
+				return $request->wantsJson()
+					? response()->json(['success' => false, 'status' => 'two_factor_required', 'redirect_url' => $destination])
+					: redirect($destination);
+			}
+			return $this->finishWebLogin($request, $account, $sessions);
 		}
 
 		if (site_config()->enable_ratelimit_login == 0)
@@ -175,6 +159,201 @@ class Auth_Controller extends Controller
 		}
 
 		return response()->json(['success' => false, 'status' => 'failed', 'message' => t('The email address or password you entered is incorrect, please try again')]);
+	}
+
+	public function showTwoFactor(Request $request)
+	{
+		if (! $this->twoFactorChallenge->inspect($request->session()->get(self::PENDING_TWO_FACTOR), 'web'))
+		{
+			$this->forgetTwoFactorLogin($request);
+			return redirect()->route('cms.core.auth.login');
+		}
+
+		return response()->view('auth.two-factor', ['recovery' => $request->boolean('recovery')])
+			->header('Cache-Control', 'private, no-store');
+	}
+
+	public function verifyTwoFactor(Request $request, AccountDeviceSessions $sessions)
+	{
+		$code = $request->input('code');
+		$recovery = $request->input('recovery_code');
+		$verified = $this->twoFactorChallenge->verify(
+			$request->session()->get(self::PENDING_TWO_FACTOR), 'web',
+			is_string($code) ? $code : null,
+			is_string($recovery) ? $recovery : null,
+		);
+
+		if ($verified === false)
+		{
+			$message = t('Enter a fresh authentication code or an unused recovery code. If you tried several times, wait five minutes.');
+			return $request->wantsJson()
+				? response()->json(['message' => $message], 422)
+				: redirect()->route('cms.core.auth.login.two-factor', $request->filled('recovery_code') ? ['recovery' => 1] : [])
+					->withErrors(['factor' => $message]);
+		}
+
+		$this->forgetTwoFactorLogin($request);
+		if ($verified === null)
+		{
+			$destination = route('cms.core.auth.login');
+			return $request->wantsJson()
+				? response()->json([
+					'status' => 'two_factor_expired',
+					'message' => t('Your verification session expired. Please sign in again.'),
+					'redirect_url' => $destination,
+				], 409)
+				: redirect($destination);
+		}
+
+		return $this->finishWebLogin($request, $verified['account'], $sessions, $verified);
+	}
+
+	private function finishWebLogin(Request $request, Account $account, AccountDeviceSessions $sessions, ?array $verified = null)
+	{
+		$result = $sessions->signInWeb(
+			$request, $account,
+			password: $verified === null ? $request->input('password') : null,
+			proof: $verified['proof'] ?? null,
+		);
+		if ($result instanceof LoginDeviceLimit)
+		{
+			return $this->beginDeviceLogin($request, $account, $verified);
+		}
+		if ($result === null)
+		{
+			return $request->wantsJson()
+				? response()->json(['success' => false, 'status' => 'failed', 'message' => t('Please sign in again.')])
+				: redirect()->route('cms.core.auth.login');
+		}
+
+		$this->storeRecentTwoFactor($request, $verified);
+		$this->setCkfinderRole($request);
+		$destination = session('link') ?? url('dashboard');
+
+		return $request->wantsJson()
+			? response()->json(['success' => true, 'status' => 'success', 'message' => 'Success', 'redirect_url' => $destination])
+			: redirect($destination);
+	}
+
+	public function selectLoginDevices(Request $request, AccountDeviceSessions $sessions)
+	{
+		$pending = $this->pendingDeviceLogin($request);
+		if ($pending === null)
+		{
+			return $this->expiredDeviceLogin($request);
+		}
+
+		$account = $pending['account'];
+		$current = $account->is(Auth::guard('web')->user()) ? $sessions->webCredential($request) : null;
+		$quota = $sessions->loginDeviceLimit($account, $current);
+
+		return response()->view('auth.device-limit', compact('quota'))
+			->header('Cache-Control', 'private, no-store');
+	}
+
+	public function confirmLoginDevices(Request $request, AccountDeviceSessions $sessions)
+	{
+		$pending = $this->pendingDeviceLogin($request);
+		if ($pending === null)
+		{
+			return $this->expiredDeviceLogin($request);
+		}
+
+		$validated = $request->validate(LoginDeviceLimit::SELECTION_RULES);
+		$result = $sessions->signInWeb($request, $pending['account'], $validated['device_ids'] ?? [], proof: $pending['proof']);
+		if ($result instanceof LoginDeviceLimit)
+		{
+			return redirect()->route('cms.core.auth.login.devices')->withErrors([
+				'device_ids' => t('The selection is no longer valid. Review the active sessions and try again.'),
+			]);
+		}
+		if ($result === null)
+		{
+			return $this->expiredDeviceLogin($request);
+		}
+
+		$this->forgetDeviceLogin($request);
+		$this->storeRecentTwoFactor($request, $pending);
+		$this->setCkfinderRole($request);
+
+		return redirect()->route('cms.core.dashboard')->with('device_login_success', $result > 0
+			? t('The selected devices were signed out. You are now signed in.')
+			: t('You are now signed in.'));
+	}
+
+	private function beginDeviceLogin(Request $request, Account $account, ?array $verified)
+	{
+		$key = 'device-login:'.Str::random(48);
+		$expires = $verified['expires'] ?? now()->addMinutes(5)->getTimestamp();
+		Cache::put($key, [
+			'account' => $account->getKey(),
+			'fingerprint' => $this->twoFactor->fingerprint($account),
+			'proof' => $verified['proof'] ?? null,
+			'expires' => $expires,
+		], max(1, $expires - now()->getTimestamp()));
+		$request->session()->regenerate(true);
+		$request->session()->put(self::PENDING_DEVICE_LOGIN, $key);
+		$destination = route('cms.core.auth.login.devices');
+
+		return $request->wantsJson()
+			? response()->json(['success' => false, 'status' => 'device_limit_reached', 'redirect_url' => $destination])
+			: redirect($destination);
+	}
+
+	private function pendingDeviceLogin(Request $request): ?array
+	{
+		$key = $request->session()->get(self::PENDING_DEVICE_LOGIN);
+		$pending = is_string($key) ? Cache::get($key) : null;
+		if ($pending === null || ($pending['expires'] ?? 0) <= now()->getTimestamp())
+		{
+			return null;
+		}
+
+		$account = Account::find($pending['account']);
+
+		return $account && ! $account->suspended() &&
+			hash_equals($pending['fingerprint'], $this->twoFactor->fingerprint($account)) &&
+			$this->twoFactor->permitsLogin($account, $pending['proof'])
+				? ['account' => $account] + $pending
+				: null;
+	}
+
+	private function forgetTwoFactorLogin(Request $request): void
+	{
+		$this->twoFactorChallenge->forget($request->session()->pull(self::PENDING_TWO_FACTOR));
+	}
+
+	private function storeRecentTwoFactor(Request $request, ?array $verified): void
+	{
+		$request->session()->forget(TwoFactorAuthentication::RECENT_PROOF);
+		if (isset($verified['proof']))
+		{
+			$request->session()->put(TwoFactorAuthentication::RECENT_PROOF, [
+				'fingerprint' => $verified['proof'],
+				'expires' => $verified['expires'],
+			]);
+		}
+	}
+
+	private function forgetDeviceLogin(Request $request): void
+	{
+		$key = $request->session()->pull(self::PENDING_DEVICE_LOGIN);
+		if (is_string($key))
+		{
+			Cache::forget($key);
+		}
+	}
+
+	private function expiredDeviceLogin(Request $request): RedirectResponse
+	{
+		$this->forgetDeviceLogin($request);
+
+		return redirect()->route('cms.core.auth.login');
+	}
+
+	private function setCkfinderRole(Request $request): void
+	{
+		$request->session()->put('LaraCKFinder_UserRole', Auth::guard('web')->user()->roles->first()?->name);
 	}
 
 	public function signup()

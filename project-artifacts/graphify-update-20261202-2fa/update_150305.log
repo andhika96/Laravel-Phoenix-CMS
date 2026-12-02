@@ -1,0 +1,12 @@
+Verified 12 backups. Extracting 20 code files and recording 1 stylesheets.
+[graphify] Replaced 183 node(s) from re-extracted source file(s).
+Traceback (most recent call last):
+  File "D:\Laragon\www\laravel-13-phoenix\project-artifacts\graphify-update-20261202-2fa\update-graph.py", line 219, in <module>
+    evidence = verified_edges(graph, nodes, references, scope['paired_references'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Laragon\www\laravel-13-phoenix\project-artifacts\graphify-update-20261202-2fa\update-graph.py", line 95, in verified_edges
+    add(*entry)
+  File "D:\Laragon\www\laravel-13-phoenix\project-artifacts\graphify-update-20261202-2fa\update-graph.py", line 84, in add
+    assert not any({a, b} == {entry['source_node'], entry['target_node']} for entry in evidence), item
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'source': 'public/assets/js/account/two-factor.js', 'line': 153, 'target': 'resources/views/account/account.blade.php', 'relation': 'reads_notice_template', 'literal': "panel.querySelector('[data-two-factor-request-error]')", 'source_node': 'public_assets_js_account_two_factor', 'target_node': 'resources_views_account_account_blade', 'target_line': 158, 'target_literal': 'data-two-factor-request-error'}

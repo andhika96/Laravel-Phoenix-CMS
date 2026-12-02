@@ -1,0 +1,4 @@
+locator.waitFor: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator('#account-two-factor-panel').getByRole('button', { name: 'Continue', exact: true }).locator('.spinner-border.spinner-border-sm') to be visible
+

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="DeviceLoginLimitTest" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" tests="6" assertions="125" errors="0" failures="0" skipped="0" time="1.840978">
+    <testcase name="test_site_default_can_be_changed_and_applies_to_accounts_without_an_override" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="119" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="23" time="0.929772"/>
+    <testcase name="test_an_admin_can_set_and_clear_the_limit_of_one_account" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="139" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="23" time="0.156330"/>
+    <testcase name="test_full_web_login_is_guest_until_confirmation_and_signs_out_only_the_selected_session" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="165" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="30" time="0.156302"/>
+    <testcase name="test_lowering_a_limit_requires_enough_selections_and_can_replace_a_legacy_app_session" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="194" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="17" time="0.106230"/>
+    <testcase name="test_expired_or_stale_challenges_cannot_remove_sessions" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="213" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="17" time="0.184865"/>
+    <testcase name="test_app_login_uses_the_same_web_and_app_quota_and_requires_valid_credentials" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\account-device-limit-20261202\qa\DeviceLoginLimitTest.php" line="232" class="DeviceLoginLimitTest" classname="DeviceLoginLimitTest" assertions="15" time="0.307479"/>
+  </testsuite>
+</testsuites>

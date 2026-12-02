@@ -50,6 +50,8 @@ class Account extends Authenticatable
 
 	protected $hidden = [
 		'password',
+		'session_version',
+		'device_login_limit',
 	];
 
 	public function isAdmin(): bool

@@ -1,0 +1,67 @@
+{
+  "mode": "scoped incremental local static Graphify",
+  "before_nodes": 22070,
+  "nodes": 22150,
+  "before_edges": 39775,
+  "edges": 40055,
+  "code_extracted": 20,
+  "stylesheet_metadata_updated": 1,
+  "features": {
+    "2FA": [
+      "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "app/Models/Awesome_Admin/AccountTwoFactor.php",
+      "app/Services/Account/AccountDeviceSessions.php",
+      "app/Services/Account/TwoFactorAuthentication.php",
+      "app/Services/Account/TwoFactorLoginChallenge.php",
+      "bootstrap/app.php",
+      "composer.json",
+      "database/migrations/2026_12_02_000004_create_account_two_factors_table.php",
+      "public/assets/css/cms/account-two-factor.css",
+      "public/assets/js/account/settings-tabs.js",
+      "public/assets/js/account/two-factor.js",
+      "public/assets/js/vue3/auth/vueV3-auth-2026.js",
+      "resources/views/account/account.blade.php",
+      "resources/views/account/two-factor.blade.php",
+      "resources/views/auth/two-factor.blade.php",
+      "routes/api/route_v1_auth.php",
+      "routes/web/route_account.php",
+      "routes/web/route_auth.php",
+      "tests/Feature/AccountTwoFactorAuthenticationTest.php"
+    ]
+  },
+  "unaffected_nodes_preserved": 21643,
+  "unaffected_edges_preserved": 39225,
+  "duplicate_nodes": 0,
+  "duplicate_edges": 0,
+  "dangling_edges": 0,
+  "source_hash_mismatches": 0,
+  "literal_references_verified": 56,
+  "symbols_verified": 34,
+  "confidence": {
+    "EXTRACTED": 38660,
+    "INFERRED": 1395
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261202-2fa\\backup_20261202_150306\\graphify-out",
+  "verified_backups": 12,
+  "outputs": [
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.html",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\GRAPH_REPORT.md",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\README.md",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\manifest.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\metadata-manifest.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_analysis.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_labels.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_labels.json.sig",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_ast.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_extract.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_detect.json"
+  ],
+  "graph_sha256": "262a8b3f8c021e8427225e5e5dd1a6b90d77a6b358b0a473f594f42da1f9442d",
+  "offline_scripts": [
+    "./vis-network.min.js"
+  ],
+  "git_and_source_preserved": true
+}

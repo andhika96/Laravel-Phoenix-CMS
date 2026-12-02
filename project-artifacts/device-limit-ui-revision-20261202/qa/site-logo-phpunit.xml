@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\SiteLogoSettingsTest" file="D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php" tests="7" assertions="82" errors="0" failures="0" skipped="0" time="0.787278">
+    <testcase name="test_real_site_config_page_contains_interactive_logo_settings_below_general_settings" file="D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php" line="16" class="Tests\Feature\SiteLogoSettingsTest" classname="Tests.Feature.SiteLogoSettingsTest" assertions="20" time="0.298540"/>
+    <testcase name="test_admin_can_upload_resize_and_remove_the_site_logo" file="D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php" line="49" class="Tests\Feature\SiteLogoSettingsTest" classname="Tests.Feature.SiteLogoSettingsTest" assertions="13" time="0.168250"/>
+    <testcase name="test_branding_saves_two_independent_assets_and_removal_preserves_the_other" file="D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php" line="100" class="Tests\Feature\SiteLogoSettingsTest" classname="Tests.Feature.SiteLogoSettingsTest" assertions="20" time="0.077476"/>
+    <testcase name="test_branding_validates_mode_layout_gap_and_logo_width" file="D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php" line="147" class="Tests\Feature\SiteLogoSettingsTest" classname="Tests.Feature.SiteLogoSettingsTest" assertions="6" time="0.051414"/>
+    <testcase name="test_branding_failed_save_preserves_existing_file_and_discards_new_upload" file="D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php" line="162" class="Tests\Feature\SiteLogoSettingsTest" classname="Tests.Feature.SiteLogoSettingsTest" assertions="4" time="0.081784"/>
+    <testcase name="test_logo_percent_width_cannot_exceed_one_hundred" file="D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php" line="189" class="Tests\Feature\SiteLogoSettingsTest" classname="Tests.Feature.SiteLogoSettingsTest" assertions="3" time="0.060039"/>
+    <testcase name="test_existing_arunika_sidebars_render_legacy_and_explicit_branding" file="D:\Laragon\www\laravel-13-phoenix\tests\Feature\SiteLogoSettingsTest.php" line="199" class="Tests\Feature\SiteLogoSettingsTest" classname="Tests.Feature.SiteLogoSettingsTest" assertions="16" time="0.049775"/>
+  </testsuite>
+</testsuites>

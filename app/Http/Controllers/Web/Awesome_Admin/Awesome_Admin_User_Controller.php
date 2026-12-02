@@ -22,6 +22,8 @@ use App\Models\Awesome_Admin\Roles;
 use App\Models\Awesome_Admin\Account;
 use App\Models\Awesome_Admin\Account_Status;
 use App\Models\Awesome_Admin\Account_Information;
+use App\Services\Account\AccountDeviceSessions;
+use App\Services\Account\LoginDeviceLimit;
 
 use Carbon\Carbon;
 
@@ -677,6 +679,35 @@ class Awesome_Admin_User_Controller extends Base_API_Rev_Controller
 		}
 
 		return false;
+	}
+
+	public function deviceLimit(Request $request, Account $account, AccountDeviceSessions $sessions)
+	{
+		abort_unless($request->user()->isAdmin(), 403);
+
+		$default = $sessions->defaultLoginLimit();
+		$limit = $account->device_login_limit === null ? null : (int) $account->device_login_limit;
+
+		return response()->json([
+			'account_name' => $account->fullname,
+			'site_default' => $default,
+			'account_limit' => $limit,
+			'effective_limit' => $limit ?? $default,
+		]);
+	}
+
+	public function updateDeviceLimit(Request $request, Account $account, AccountDeviceSessions $sessions)
+	{
+		abort_unless($request->user()->isAdmin(), 403);
+
+		$validated = $request->validate([
+			'device_login_limit' => ['present', 'nullable', 'integer', 'min:1', 'max:'.LoginDeviceLimit::MAXIMUM],
+		]);
+
+		$account->device_login_limit = $validated['device_login_limit'];
+		abort_unless($account->save(), 500);
+
+		return $this->deviceLimit($request, $account, $sessions);
 	}
 
 	public function getUserData(Request $request)

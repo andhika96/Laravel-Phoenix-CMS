@@ -1,0 +1,19 @@
+{
+  "total": 9,
+  "checks": [
+    "Lima sesi mencakup laptop, ponsel, tablet, komputer, dan klien aplikasi",
+    "Batal mempertahankan daftar dan keluar per perangkat mengakhiri satu sesi",
+    "Keluar dari perangkat ini meminta masuk kembali sambil mempertahankan perangkat lain",
+    "Keluar semua mengakhiri lima sesi dan modal menunggu aksi masuk kembali",
+    "Validasi kata sandi gagal mempertahankan sesi walaupun checkbox dicentang",
+    "Simpan tanpa checkbox mempertahankan lima sesi dan tidak membuka modal",
+    "Password dengan checkbox mengakhiri semua sesi, jeda 3105 ms, dan modal mengikuti tema serta fokus keyboard",
+    "Daftar responsif pada 320, 390, 736, dan 1.024 px",
+    "Kontrol sentuh 44 px dan modal mengikuti tema sistem gelap pada layar 320 px"
+  ],
+  "delay": 3105,
+  "lightModal": "rgb(255, 255, 255)",
+  "darkModal": "rgb(34, 31, 41)",
+  "errors": [],
+  "networkWrites": []
+}

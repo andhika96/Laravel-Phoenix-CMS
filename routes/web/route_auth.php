@@ -14,8 +14,12 @@ Route::redirect('/login', '/auth/login')->name('login');
 Route::controller(App\Http\Controllers\Web\Auth\Auth_Controller::class)->group(function()
 {
 	Route::get('/', 'login')->name('cms.core.auth');
-	Route::get('auth/login', 'login')->name('cms.core.auth.login');
-	Route::post('auth/login', 'authenticate')->name('cms.core.auth.login.authenticate');
+	Route::get('auth/login', 'login')->name('cms.core.auth.login')->block();
+	Route::post('auth/login', 'authenticate')->name('cms.core.auth.login.authenticate')->block();
+	Route::get('auth/login/2fa', 'showTwoFactor')->name('cms.core.auth.login.two-factor')->block();
+	Route::post('auth/login/2fa', 'verifyTwoFactor')->name('cms.core.auth.login.two-factor.verify')->middleware('throttle:30,5,two-factor-login')->block();
+	Route::get('auth/login/devices', 'selectLoginDevices')->name('cms.core.auth.login.devices')->block();
+	Route::post('auth/login/devices', 'confirmLoginDevices')->name('cms.core.auth.login.devices.confirm')->block();
 
 	Route::get('auth/signup', 'signup')->name('cms.core.auth.signup');
 	Route::post('auth/signup', 'signupProcess')->name('cms.core.auth.signup.process');

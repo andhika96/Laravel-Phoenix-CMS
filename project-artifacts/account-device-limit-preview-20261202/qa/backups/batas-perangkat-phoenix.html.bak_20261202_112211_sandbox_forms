@@ -1,0 +1,658 @@
+<div id="phoenix-device-limit-preview">
+    <nav class="dl-navigation" aria-label="Bagian preview">
+        <button type="button" class="dl-tab cursor-interaction" data-screen="config" aria-controls="dl-config-panel" aria-pressed="true">Privacy &amp; Security Settings</button>
+        <button type="button" class="dl-tab cursor-interaction" data-screen="account" aria-controls="dl-account-panel" aria-pressed="false">Batas per akun</button>
+        <button type="button" class="dl-tab cursor-interaction" data-screen="login" aria-controls="dl-login-panel" aria-pressed="false">Simulasi login</button>
+    </nav>
+
+    <div class="dl-window">
+        <section id="dl-config-panel" data-panel="config" aria-labelledby="dl-config-heading">
+            <header class="dl-window-header">
+                <span>Awesome Admin</span><i data-lucide="chevron-right" aria-hidden="true"></i><strong>Site Settings</strong>
+            </header>
+            <div class="dl-workspace">
+                <form class="dl-surface" id="dl-config-form" novalidate>
+                    <header class="dl-section-header">
+                        <i data-lucide="shield" aria-hidden="true"></i>
+                        <h2 id="dl-config-heading">Privacy &amp; Security Settings</h2>
+                    </header>
+                    <div class="dl-config-grid">
+                        <div class="dl-fields">
+                            <div class="dl-field">
+                                <label for="dl-menu-version">Management Menu Version</label>
+                                <div class="dl-input-group">
+                                    <select class="dl-control cursor-interaction" id="dl-menu-version">
+                                        <option value="">Select Version</option>
+                                        <option value="v1">Management Menu v1</option>
+                                        <option value="v2" selected>Management Menu v2</option>
+                                    </select>
+                                    <button class="dl-button dl-info cursor-interaction" type="button" id="dl-menu-info" aria-label="Management Menu Version information"><i data-lucide="info" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                            <div class="dl-field">
+                                <label for="dl-registration">Site Registration Settings</label>
+                                <select class="dl-control cursor-interaction" id="dl-registration">
+                                    <option value="">Select</option>
+                                    <option value="open" selected>Open - Accepting new members</option>
+                                    <option value="closed">Close - Not accepting new members</option>
+                                </select>
+                            </div>
+                            <div class="dl-field">
+                                <label for="dl-maintenance">Site Maintenance Settings</label>
+                                <select class="dl-control cursor-interaction" id="dl-maintenance">
+                                    <option value="">Select</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive" selected>Inactive</option>
+                                </select>
+                            </div>
+                            <div class="dl-field">
+                                <label for="dl-offline-reason">Offline Reason</label>
+                                <textarea class="dl-control" id="dl-offline-reason" rows="5" disabled>Sorry we are under maintenance, please come back later</textarea>
+                            </div>
+                        </div>
+                        <div class="dl-fields">
+                            <div class="dl-field">
+                                <label for="dl-rate-window">Time Rate Limit Global in Second</label>
+                                <input class="dl-control" type="number" id="dl-rate-window" inputmode="numeric" value="60" aria-describedby="dl-rate-window-help">
+                                <small id="dl-rate-window-help">You can set time in second for duration rate limit</small>
+                            </div>
+                            <div class="dl-field">
+                                <label for="dl-rate-login-count">Enable Rate Limit Login</label>
+                                <div class="dl-input-group dl-rate">
+                                    <label class="dl-enable cursor-interaction"><input type="checkbox" id="dl-rate-login" checked aria-label="Enable login rate limit"> Enable</label>
+                                    <input class="dl-control" type="number" id="dl-rate-login-count" inputmode="numeric" value="7" aria-describedby="dl-rate-login-help">
+                                </div>
+                                <small id="dl-rate-login-help">You can limit login requests per IP Address per minute if a user fails to login</small>
+                            </div>
+                            <div class="dl-field">
+                                <label for="dl-rate-signup-count">Enable Rate Limit Signup</label>
+                                <div class="dl-input-group dl-rate">
+                                    <label class="dl-enable cursor-interaction"><input type="checkbox" id="dl-rate-signup" checked aria-label="Enable signup rate limit"> Enable</label>
+                                    <input class="dl-control" type="number" id="dl-rate-signup-count" inputmode="numeric" value="7" aria-describedby="dl-rate-signup-help">
+                                </div>
+                                <small id="dl-rate-signup-help">You can limit signup requests per IP Address per minute if a user fails to login</small>
+                            </div>
+                            <div class="dl-limit-field">
+                                <div class="dl-field">
+                                    <label class="dl-icon-label" for="dl-default-limit"><i data-lucide="laptop" aria-hidden="true"></i> Maximum signed-in devices per account</label>
+                                    <div class="dl-input-group dl-quota">
+                                        <input class="dl-control" type="number" id="dl-default-limit" min="1" step="1" inputmode="numeric" value="3" required aria-describedby="dl-default-help dl-config-error">
+                                        <span>active sessions</span>
+                                    </div>
+                                    <small id="dl-default-help">Site default for accounts that use the shared limit. Browser and app sessions count together.</small>
+                                    <small class="dl-error" id="dl-config-error" role="alert" hidden>Enter a whole number greater than zero.</small>
+                                </div>
+                                <button class="dl-link cursor-interaction" type="button" data-go="account">Kelola batas khusus per akun <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="dl-form-footer">
+                        <span class="dl-message" id="dl-config-saved" role="status"></span>
+                        <button class="dl-button dl-primary cursor-interaction" type="submit">Submit</button>
+                    </footer>
+                </form>
+            </div>
+        </section>
+
+        <section id="dl-account-panel" data-panel="account" aria-labelledby="dl-account-heading" hidden>
+            <header class="dl-window-header">
+                <span>Awesome Admin</span><i data-lucide="chevron-right" aria-hidden="true"></i><strong>Kelola akun</strong>
+            </header>
+            <div class="dl-workspace">
+                <form class="dl-surface dl-narrow" id="dl-account-form" novalidate>
+                    <header class="dl-section-header">
+                        <i data-lucide="user-round-cog" aria-hidden="true"></i>
+                        <h2 id="dl-account-heading">Batas khusus per akun</h2>
+                    </header>
+                    <div class="dl-fields">
+                        <div class="dl-field">
+                            <label for="dl-override-account">Akun</label>
+                            <select class="dl-control cursor-interaction" id="dl-override-account">
+                                <option value="dina">Dina Pratama</option>
+                                <option value="raka">Raka Wijaya</option>
+                            </select>
+                        </div>
+                        <div class="dl-rule-summary" aria-live="polite">
+                            <div><small>Default situs</small><strong id="dl-override-site-value">3 sesi</strong></div>
+                            <div><small>Batas akun saat ini</small><strong id="dl-override-effective">3 sesi · Default situs</strong></div>
+                        </div>
+                        <fieldset class="dl-rule-options">
+                            <legend>Aturan akun</legend>
+                            <label class="dl-rule-option cursor-interaction">
+                                <input type="radio" name="dl-limit-rule" id="dl-rule-inherit" value="inherit" checked>
+                                <span><strong>Gunakan default situs</strong><small>Ikut berubah saat admin menyimpan default yang baru.</small></span>
+                            </label>
+                            <label class="dl-rule-option cursor-interaction">
+                                <input type="radio" name="dl-limit-rule" id="dl-rule-custom" value="custom">
+                                <span><strong>Atur batas khusus</strong><small>Angka ini hanya berlaku pada akun yang dipilih.</small></span>
+                            </label>
+                        </fieldset>
+                        <div class="dl-field" id="dl-custom-field" hidden>
+                            <label for="dl-custom-limit">Maksimal sesi aktif</label>
+                            <div class="dl-input-group dl-quota">
+                                <input class="dl-control" type="number" id="dl-custom-limit" min="1" step="1" inputmode="numeric" value="3" aria-describedby="dl-override-error">
+                                <span>sesi</span>
+                            </div>
+                            <small class="dl-error" id="dl-override-error" role="alert" hidden>Masukkan bilangan bulat lebih dari nol.</small>
+                        </div>
+                    </div>
+                    <footer class="dl-form-footer">
+                        <span id="dl-override-saved" class="dl-message" role="status"></span>
+                        <div class="dl-actions">
+                            <button class="dl-button cursor-interaction" type="button" id="dl-try-account">Uji login akun ini</button>
+                            <button class="dl-button dl-primary cursor-interaction" type="submit">Simpan batas akun</button>
+                        </div>
+                    </footer>
+                </form>
+            </div>
+        </section>
+
+        <section id="dl-login-panel" data-panel="login" aria-label="Simulasi login Phoenix" hidden>
+            <header class="dl-window-header">
+                <strong>LaraPhoenix CMS</strong><i data-lucide="chevron-right" aria-hidden="true"></i><span>Simulasi login</span>
+            </header>
+            <div class="dl-workspace">
+                <section id="dl-login-ready" class="dl-surface dl-narrow" aria-labelledby="dl-login-ready-title">
+                    <header class="dl-section-header">
+                        <i data-lucide="log-in" aria-hidden="true"></i>
+                        <h2 id="dl-login-ready-title">Masuk di perangkat baru</h2>
+                    </header>
+                    <div class="dl-fields">
+                        <div class="dl-field">
+                            <label for="dl-login-account">Akun demo</label>
+                            <select class="dl-control cursor-interaction" id="dl-login-account">
+                                <option value="dina">Dina Pratama</option>
+                                <option value="raka">Raka Wijaya</option>
+                            </select>
+                        </div>
+                        <div class="dl-ready-device">
+                            <span class="dl-device-icon"><i data-lucide="laptop" aria-hidden="true"></i></span>
+                            <div><small>Perangkat baru</small><strong>Chrome · macOS</strong></div>
+                            <div class="dl-ready-quota" aria-live="polite"><strong id="dl-ready-count">3 dari 3 sesi aktif</strong><small id="dl-ready-rule">Default situs</small></div>
+                        </div>
+                    </div>
+                    <footer class="dl-form-footer">
+                        <button class="dl-button dl-primary cursor-interaction" type="button" id="dl-start-login">Coba login</button>
+                    </footer>
+                </section>
+
+                <section id="dl-login-full" class="dl-surface dl-narrow" aria-labelledby="dl-full-heading" hidden>
+                    <header class="dl-auth-heading">
+                        <span class="dl-device-icon dl-icon-warm"><i data-lucide="shield-alert" aria-hidden="true"></i></span>
+                        <div>
+                            <h2 id="dl-full-heading">Batas perangkat tercapai</h2>
+                            <p id="dl-full-description"></p>
+                        </div>
+                    </header>
+                    <fieldset class="dl-device-list">
+                        <legend id="dl-device-list-title">Sesi aktif</legend>
+                        <div id="dl-device-options"></div>
+                    </fieldset>
+                    <footer class="dl-form-footer">
+                        <span id="dl-selection-status" class="dl-message dl-muted" role="status"></span>
+                        <div class="dl-actions">
+                            <button type="button" class="dl-button cursor-interaction" id="dl-cancel-login">Batal</button>
+                            <button type="button" class="dl-button dl-primary cursor-interaction" id="dl-review-logout" disabled>Tinjau pilihan</button>
+                            <button type="button" class="dl-button dl-primary cursor-interaction" id="dl-continue-login" hidden>Lanjut masuk</button>
+                        </div>
+                    </footer>
+                </section>
+
+                <section id="dl-login-success" class="dl-surface dl-narrow" aria-labelledby="dl-success-heading" hidden>
+                    <header class="dl-section-header">
+                        <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+                        <h2 id="dl-success-heading">Dashboard</h2>
+                    </header>
+                    <div class="dl-fields">
+                        <div class="dl-success-banner" role="status">
+                            <i data-lucide="circle-check" aria-hidden="true"></i>
+                            <span id="dl-success-message"></span>
+                        </div>
+                        <div class="dl-ready-device">
+                            <span class="dl-device-icon"><i data-lucide="laptop" aria-hidden="true"></i></span>
+                            <div><small id="dl-success-account"></small><strong>Chrome · macOS</strong></div>
+                            <div class="dl-ready-quota"><strong id="dl-success-count"></strong><small>Perangkat ini</small></div>
+                        </div>
+                    </div>
+                    <footer class="dl-form-footer">
+                        <button type="button" class="dl-button cursor-interaction" id="dl-return-login">Kembali ke simulasi login</button>
+                    </footer>
+                </section>
+            </div>
+        </section>
+    </div>
+
+    <template id="dl-device-template">
+        <label class="dl-session-option cursor-interaction">
+            <input name="dl-selected-session">
+            <span class="dl-device-icon"><i aria-hidden="true"></i></span>
+            <span class="dl-session-identity">
+                <strong data-name></strong>
+                <small data-details></small>
+            </span>
+            <small class="dl-last-active" data-last-active></small>
+        </label>
+    </template>
+
+    <dialog id="dl-menu-dialog" class="dl-dialog" aria-labelledby="dl-menu-dialog-title">
+        <h2 id="dl-menu-dialog-title">Management Menu Version</h2>
+        <dl>
+            <dt>Management Menu v1</dt>
+            <dd>Permissions for menus and users are assigned to roles through Spatie Laravel Permission.</dd>
+            <dt>Management Menu v2</dt>
+            <dd>Menu permissions can be configured directly when setting up a role.</dd>
+        </dl>
+        <div class="dl-actions"><button class="dl-button dl-primary cursor-interaction" type="button" id="dl-close-info">Close</button></div>
+    </dialog>
+
+    <dialog id="dl-confirm-dialog" class="dl-dialog" aria-labelledby="dl-confirm-title">
+        <span class="dl-device-icon dl-icon-warm"><i data-lucide="log-out" aria-hidden="true"></i></span>
+        <h2 id="dl-confirm-title">Keluarkan perangkat yang dipilih?</h2>
+        <p>Sesi yang dipilih akan berakhir, lalu login dilanjutkan di perangkat baru.</p>
+        <ul class="dl-confirm-list" id="dl-confirm-list"></ul>
+        <div class="dl-actions">
+            <button class="dl-button cursor-interaction" type="button" id="dl-cancel-confirm">Kembali</button>
+            <button class="dl-button dl-danger cursor-interaction" type="button" id="dl-confirm-logout">Keluar dan lanjut masuk</button>
+        </div>
+    </dialog>
+</div>
+
+<style>
+#phoenix-device-limit-preview {
+    --dl-bg: light-dark(#f7f8f7, #171b19);
+    --dl-surface: light-dark(#ffffff, #202522);
+    --dl-border: light-dark(#dfe5e1, #414b45);
+    --dl-divider: light-dark(#ebefec, #343d37);
+    --dl-ink: light-dark(#222b28, #f1f5f2);
+    --dl-muted: light-dark(#4f5b56, #b6c2bb);
+    --dl-accent: light-dark(#13654d, #a0e6ce);
+    --dl-primary: light-dark(#14634d, #93dfc4);
+    --dl-primary-ink: light-dark(#ffffff, #0d2920);
+    --dl-soft: light-dark(#e8f4ee, #283d33);
+    --dl-danger: light-dark(#aa2940, #f7a3af);
+    --dl-danger-ink: light-dark(#ffffff, #3c101a);
+    --dl-warm: light-dark(#79521a, #f5cb93);
+    --dl-warm-bg: light-dark(#fbf0dd, #453524);
+    --dl-shade: light-dark(#1a2a2480, #080b09bb);
+    color: var(--dl-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    width: 100%;
+}
+#phoenix-device-limit-preview *,
+#phoenix-device-limit-preview *::before,
+#phoenix-device-limit-preview *::after {box-sizing: border-box}
+#phoenix-device-limit-preview [hidden] {display:none!important}
+#phoenix-device-limit-preview :is(h2,p,dl,dd,fieldset) {margin:0}
+#phoenix-device-limit-preview h2 {font-size:1.15rem;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+#phoenix-device-limit-preview strong {font-weight:630}
+#phoenix-device-limit-preview small {font-size:.86rem;color:var(--dl-muted)}
+#phoenix-device-limit-preview :is(button,input,select,textarea) {font:inherit}
+#phoenix-device-limit-preview input:is([type=checkbox],[type=radio]) {accent-color:var(--dl-accent);width:1.05rem;height:1.05rem;margin:0;flex:none}
+#phoenix-device-limit-preview :is([data-lucide],svg) {width:1rem;height:1rem;flex:none}
+#phoenix-device-limit-preview .dl-navigation {display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.7rem;padding-right:clamp(0rem,7vw,5.6rem)}
+#phoenix-device-limit-preview .dl-tab {border:1px solid var(--dl-border);background:var(--dl-surface);color:var(--dl-muted);border-radius:.45rem;padding:.45rem .7rem;min-height:38px;text-align:left}
+#phoenix-device-limit-preview .dl-tab[aria-pressed=true] {background:var(--dl-soft);color:var(--dl-accent);border-color:var(--dl-soft);font-weight:630}
+#phoenix-device-limit-preview .dl-window {background:var(--dl-bg);border:1px solid var(--dl-border);border-radius:.9rem;overflow:hidden}
+#phoenix-device-limit-preview .dl-window-header {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;background:var(--dl-surface);border-bottom:1px solid var(--dl-border);padding:.8rem 1.1rem;color:var(--dl-muted)}
+#phoenix-device-limit-preview .dl-window-header strong {color:var(--dl-ink)}
+#phoenix-device-limit-preview .dl-window-header svg {width:.85rem;height:.85rem}
+#phoenix-device-limit-preview .dl-workspace {padding:clamp(.65rem,2.2vw,1.4rem)}
+#phoenix-device-limit-preview .dl-surface {background:var(--dl-surface);border:1px solid var(--dl-border);border-radius:.75rem;padding:clamp(.85rem,2.4vw,1.35rem)}
+#phoenix-device-limit-preview .dl-narrow {max-width:41rem;margin-inline:auto}
+#phoenix-device-limit-preview .dl-section-header {display:flex;align-items:center;gap:.55rem;padding-bottom:1rem;margin-bottom:1.05rem;border-bottom:1px solid var(--dl-border)}
+#phoenix-device-limit-preview .dl-section-header > :is(svg,[data-lucide]) {color:var(--dl-accent);width:1.2rem;height:1.2rem}
+#phoenix-device-limit-preview .dl-config-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.1rem,4vw,2.3rem);align-items:start}
+#phoenix-device-limit-preview .dl-fields {display:grid;gap:.95rem;min-width:0}
+#phoenix-device-limit-preview .dl-field {display:grid;gap:.32rem;min-width:0}
+#phoenix-device-limit-preview .dl-field > label {font-weight:520;overflow-wrap:anywhere}
+#phoenix-device-limit-preview .dl-icon-label {display:flex;align-items:center;gap:.45rem}
+#phoenix-device-limit-preview .dl-icon-label svg {color:var(--dl-accent)}
+#phoenix-device-limit-preview .dl-control {width:100%;min-width:0;min-height:40px;padding:.44rem .68rem;border:1px solid var(--dl-border);border-radius:.42rem;background:var(--dl-surface);color:var(--dl-ink)}
+#phoenix-device-limit-preview select.dl-control {padding-right:1.3rem}
+#phoenix-device-limit-preview textarea.dl-control {resize:vertical}
+#phoenix-device-limit-preview .dl-control:disabled {background:var(--dl-bg);color:var(--dl-muted)}
+#phoenix-device-limit-preview .dl-control[aria-invalid=true] {border-color:var(--dl-danger)}
+#phoenix-device-limit-preview .dl-input-group {display:flex;align-items:stretch;min-width:0}
+#phoenix-device-limit-preview .dl-input-group .dl-control {border-radius:.42rem 0 0 .42rem}
+#phoenix-device-limit-preview .dl-input-group .dl-info {border-left:0;border-radius:0 .42rem .42rem 0;min-width:44px;color:var(--dl-muted)}
+#phoenix-device-limit-preview .dl-enable,#phoenix-device-limit-preview .dl-quota > span {display:flex;align-items:center;gap:.4rem;padding:.42rem .65rem;border:1px solid var(--dl-border);background:var(--dl-bg);white-space:nowrap}
+#phoenix-device-limit-preview .dl-rate .dl-enable {border-right:0;border-radius:.42rem 0 0 .42rem}
+#phoenix-device-limit-preview .dl-rate .dl-control {border-radius:0 .42rem .42rem 0}
+#phoenix-device-limit-preview .dl-quota > span {border-left:0;border-radius:0 .42rem .42rem 0;color:var(--dl-muted);font-size:.86rem}
+#phoenix-device-limit-preview .dl-limit-field {display:grid;gap:.55rem;border-top:1px solid var(--dl-border);padding-top:.85rem}
+#phoenix-device-limit-preview .dl-link {display:inline-flex;gap:.35rem;align-items:center;justify-self:start;min-height:36px;border:0;background:transparent;color:var(--dl-accent);padding:.18rem .06rem;text-align:left;font-weight:610}
+#phoenix-device-limit-preview .dl-link:hover {text-decoration:underline}
+#phoenix-device-limit-preview .dl-button {display:inline-flex;justify-content:center;align-items:center;gap:.4rem;min-height:40px;padding:.47rem .78rem;border:1px solid var(--dl-border);background:var(--dl-surface);border-radius:.44rem;color:var(--dl-ink);font-weight:540}
+#phoenix-device-limit-preview .dl-button:not(:disabled):hover {border-color:var(--dl-accent)}
+#phoenix-device-limit-preview .dl-primary {background:var(--dl-primary);border-color:var(--dl-primary);color:var(--dl-primary-ink)}
+#phoenix-device-limit-preview .dl-danger {background:var(--dl-danger);border-color:var(--dl-danger);color:var(--dl-danger-ink)}
+#phoenix-device-limit-preview .dl-button:disabled {opacity:.48}
+#phoenix-device-limit-preview .dl-form-footer {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.6rem;margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--dl-divider)}
+#phoenix-device-limit-preview .dl-form-footer .dl-message {margin-right:auto;color:var(--dl-accent)}
+#phoenix-device-limit-preview .dl-form-footer .dl-muted {color:var(--dl-muted)}
+#phoenix-device-limit-preview .dl-form-footer .dl-message:empty {display:none}
+#phoenix-device-limit-preview .dl-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.45rem;margin-left:auto}
+#phoenix-device-limit-preview .dl-error {color:var(--dl-danger)}
+#phoenix-device-limit-preview .dl-rule-summary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;padding:.7rem .8rem;background:var(--dl-bg);border:1px solid var(--dl-divider);border-radius:.55rem}
+#phoenix-device-limit-preview :is(.dl-rule-summary,.dl-ready-device,.dl-rule-option,.dl-session-identity) :is(small,strong) {display:block;overflow-wrap:anywhere}
+#phoenix-device-limit-preview :is(.dl-rule-options,.dl-device-list) {padding:0;border:0;min-width:0}
+#phoenix-device-limit-preview legend {font-weight:600;margin-bottom:.45rem}
+#phoenix-device-limit-preview .dl-rule-option {display:flex;align-items:flex-start;gap:.6rem;padding:.62rem .7rem;border:1px solid var(--dl-border);border-radius:.45rem;margin-bottom:.4rem}
+#phoenix-device-limit-preview .dl-rule-option:last-child {margin-bottom:0}
+#phoenix-device-limit-preview .dl-rule-option input {margin-top:.18rem}
+#phoenix-device-limit-preview :is(.dl-rule-option,.dl-session-option):has(input:checked) {background:var(--dl-soft)}
+#phoenix-device-limit-preview .dl-ready-device {display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,auto);align-items:center;gap:.6rem;padding:.7rem .8rem;background:var(--dl-bg);border:1px solid var(--dl-divider);border-radius:.55rem}
+#phoenix-device-limit-preview .dl-ready-quota {text-align:right}
+#phoenix-device-limit-preview .dl-device-icon {display:grid;place-items:center;width:36px;height:36px;border-radius:.58rem;background:var(--dl-soft);color:var(--dl-accent)}
+#phoenix-device-limit-preview .dl-icon-warm {background:var(--dl-warm-bg);color:var(--dl-warm)}
+#phoenix-device-limit-preview .dl-auth-heading {display:flex;align-items:flex-start;gap:.7rem;margin-bottom:1.1rem}
+#phoenix-device-limit-preview .dl-auth-heading .dl-device-icon {flex:none}
+#phoenix-device-limit-preview .dl-auth-heading p {color:var(--dl-muted);margin-top:.25rem}
+#phoenix-device-limit-preview #dl-device-options {border:1px solid var(--dl-border);border-radius:.55rem;overflow:hidden}
+#phoenix-device-limit-preview .dl-session-option {display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:.55rem;min-height:60px;padding:.55rem .7rem}
+#phoenix-device-limit-preview .dl-session-option + .dl-session-option {border-top:1px solid var(--dl-divider)}
+#phoenix-device-limit-preview .dl-last-active {text-align:right}
+#phoenix-device-limit-preview .dl-success-banner {display:flex;gap:.5rem;align-items:flex-start;background:var(--dl-soft);color:var(--dl-accent);padding:.7rem .8rem;border-radius:.55rem;font-weight:550}
+#phoenix-device-limit-preview .dl-success-banner svg {margin-top:.15rem}
+#phoenix-device-limit-preview .dl-dialog {width:min(26.5rem,calc(100% - 1.15rem));border:1px solid var(--dl-border);border-radius:.8rem;background:var(--dl-surface);color:var(--dl-ink);padding:1.15rem;max-height:calc(100% - 1rem);overflow:auto}
+#phoenix-device-limit-preview .dl-dialog::backdrop {background:var(--dl-shade)}
+#phoenix-device-limit-preview .dl-dialog h2 {margin:.45rem 0 .25rem}
+#phoenix-device-limit-preview .dl-dialog p,#phoenix-device-limit-preview .dl-dialog dd {color:var(--dl-muted)}
+#phoenix-device-limit-preview .dl-dialog dl,#phoenix-device-limit-preview .dl-confirm-list {margin:.7rem 0 1rem}
+#phoenix-device-limit-preview .dl-dialog dt {font-weight:650;margin-top:.65rem}
+#phoenix-device-limit-preview .dl-confirm-list {padding-left:1.2rem;overflow-wrap:anywhere}
+@media(max-width:680px) {
+    #phoenix-device-limit-preview .dl-config-grid {grid-template-columns:minmax(0,1fr)}
+    #phoenix-device-limit-preview .dl-navigation {padding-right:0}
+}
+@media(max-width:440px) {
+    #phoenix-device-limit-preview .dl-ready-device {grid-template-columns:auto minmax(0,1fr)}
+    #phoenix-device-limit-preview .dl-ready-quota {grid-column:2;text-align:left}
+    #phoenix-device-limit-preview .dl-session-option {grid-template-columns:auto auto minmax(0,1fr)}
+    #phoenix-device-limit-preview .dl-last-active {grid-column:3;text-align:left}
+    #phoenix-device-limit-preview .dl-rule-summary {grid-template-columns:minmax(0,1fr);gap:.4rem}
+}
+@media(pointer:coarse) {
+    #phoenix-device-limit-preview :is(.dl-tab,.dl-button,.dl-control,.dl-link) {min-height:44px}
+    #phoenix-device-limit-preview .dl-control {font-size:16px}
+}
+</style>
+
+<script>
+(() => {
+    const root = document.getElementById('phoenix-device-limit-preview');
+    const find = (selector) => root.querySelector(selector);
+    const on = (selector, type, handler) => find(selector).addEventListener(type, handler);
+    const setText = (selector, text) => { find(selector).textContent = text; };
+    const setVisible = (selector, visible) => { find(selector).hidden = !visible; };
+    const accounts = {
+        dina: {
+            name: 'Dina Pratama',
+            sessions: [
+                { id: 'desktop', name: 'Komputer', icon: 'monitor', details: 'Chrome · Windows 11 · Jakarta, Indonesia (perkiraan)', active: '2 menit lalu' },
+                { id: 'phone', name: 'iPhone', icon: 'smartphone', details: 'Safari · iOS · Denpasar, Bali (perkiraan)', active: '15 menit lalu' },
+                { id: 'tablet', name: 'Tablet Android', icon: 'tablet', details: 'Aplikasi · Android · Lokasi tidak tersedia', active: 'Kemarin' },
+            ],
+        },
+        raka: {
+            name: 'Raka Wijaya',
+            sessions: [
+                { id: 'laptop', name: 'Komputer', icon: 'laptop', details: 'Firefox · Windows 11 · Surabaya, Indonesia (perkiraan)', active: '8 menit lalu' },
+            ],
+        },
+    };
+    const state = { view: 'config', defaultLimit: 3, overrides: {}, account: 'dina', login: 'dina' };
+    const screens = ['config', 'account', 'login'];
+    let attempt = null;
+    let interacted = false;
+    const validLimit = (value) => Number.isSafeInteger(value) && value > 0;
+    const hasAccount = (id) => Object.hasOwn(accounts, id);
+    const limitFor = (id) => state.overrides[id] ?? state.defaultLimit;
+    const ruleFor = (id) => state.overrides[id] === undefined ? 'Default situs' : 'Batas khusus';
+    const cfgLimit = find('#dl-default-limit');
+    const customLimit = find('#dl-custom-limit');
+    const options = find('#dl-device-options');
+    const confirmation = find('#dl-confirm-dialog');
+
+    function icons() {
+        if (globalThis.lucide) globalThis.lucide.createIcons();
+    }
+
+    function updateLimits() {
+        const effective = limitFor(state.account);
+        setText('#dl-override-site-value', state.defaultLimit + ' sesi');
+        setText('#dl-override-effective', effective + ' sesi · ' + ruleFor(state.account));
+        setText('#dl-ready-count', accounts[state.login].sessions.length + ' dari ' + limitFor(state.login) + ' sesi aktif');
+        setText('#dl-ready-rule', ruleFor(state.login));
+    }
+
+    function setError(input, selector, visible) {
+        setVisible(selector, visible);
+        if (visible) {
+            input.setAttribute('aria-invalid', 'true');
+            input.focus();
+        } else {
+            input.removeAttribute('aria-invalid');
+        }
+    }
+
+    function showCustomField() {
+        const custom = find('#dl-rule-custom').checked;
+        setVisible('#dl-custom-field', custom);
+        customLimit.disabled = !custom;
+        setError(customLimit, '#dl-override-error', false);
+    }
+
+    function setOverrideForm() {
+        find('#dl-override-account').value = state.account;
+        const custom = state.overrides[state.account] !== undefined;
+        find('#dl-rule-custom').checked = custom;
+        find('#dl-rule-inherit').checked = !custom;
+        customLimit.value = limitFor(state.account);
+        setText('#dl-override-saved', '');
+        showCustomField();
+    }
+
+    function showScreen(screen, save = true) {
+        state.view = screen;
+        root.querySelectorAll('[data-screen]').forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.screen === screen)));
+        root.querySelectorAll('[data-panel]').forEach((panel) => { panel.hidden = panel.dataset.panel !== screen; });
+        updateLimits();
+        if (screen === 'login') renderLogin();
+        if (save) persist();
+    }
+
+    function sessionsNeeded() {
+        return Math.max(0, attempt.sessions.length - limitFor(attempt.account) + 1);
+    }
+
+    function updateSelection() {
+        const needed = sessionsNeeded();
+        setText('#dl-selection-status', needed ? attempt.selected.size + ' dari ' + needed + ' sesi dipilih' : '');
+        find('#dl-review-logout').disabled = attempt.selected.size !== needed;
+    }
+
+    function renderLogin() {
+        const phase = attempt?.phase ?? 'ready';
+        setVisible('#dl-login-ready', phase === 'ready');
+        setVisible('#dl-login-full', phase === 'full');
+        setVisible('#dl-login-success', phase === 'success');
+        if (phase !== 'full') return;
+
+        const account = accounts[attempt.account];
+        const needed = sessionsNeeded();
+        const count = attempt.sessions.length + ' dari ' + limitFor(attempt.account) + ' sesi aktif.';
+        find('#dl-full-heading').textContent = needed ? 'Batas perangkat tercapai' : 'Slot tersedia';
+        setText('#dl-full-description', needed
+            ? count + ' Pilih ' + (needed === 1 ? 'satu perangkat' : needed + ' perangkat') + ' untuk dikeluarkan agar bisa masuk di Chrome · macOS.'
+            : count + ' Anda bisa melanjutkan login di Chrome · macOS.');
+        setText('#dl-device-list-title', 'Sesi aktif · ' + account.name);
+        setVisible('#dl-review-logout', needed > 0);
+        setVisible('#dl-continue-login', needed === 0);
+        if (attempt.selected.size > needed) attempt.selected.clear();
+
+        const template = find('#dl-device-template');
+        options.replaceChildren(...attempt.sessions.map((device) => {
+            const item = template.content.firstElementChild.cloneNode(true);
+            const input = item.querySelector('input');
+            input.type = needed > 1 ? 'checkbox' : 'radio';
+            input.value = device.id;
+            input.disabled = needed === 0;
+            input.checked = attempt.selected.has(device.id);
+            item.querySelector('i').dataset.lucide = device.icon;
+            item.querySelector('[data-name]').textContent = device.name;
+            item.querySelector('[data-details]').textContent = device.details;
+            item.querySelector('[data-last-active]').textContent = device.active;
+            return item;
+        }));
+        updateSelection();
+        icons();
+    }
+
+    function completeLogin(ended) {
+        attempt.phase = 'success';
+        attempt.sessions = attempt.sessions.filter((device) => !ended.has(device.id));
+        setText('#dl-success-account', accounts[attempt.account].name);
+        setText('#dl-success-count', (attempt.sessions.length + 1) + ' dari ' + limitFor(attempt.account) + ' sesi aktif');
+        setText('#dl-success-message', ended.size
+            ? 'Sesi terpilih sudah berakhir. Anda berhasil masuk.'
+            : 'Anda berhasil masuk di perangkat ini.');
+        renderLogin();
+        find('#dl-return-login').focus();
+    }
+
+    function persist() {
+        interacted = true;
+        window.openai?.setWidgetState?.({
+            modelContent: { version: 1, defaultLimit: state.defaultLimit, overrides: state.overrides },
+            privateContent: { screen: state.view, account: state.account, login: state.login },
+        })?.catch(() => {});
+    }
+
+    function restore(snapshot) {
+        if (snapshot?.modelContent?.version === 1) {
+            const config = snapshot.modelContent;
+            const ui = snapshot.privateContent;
+            if (validLimit(config.defaultLimit)) state.defaultLimit = config.defaultLimit;
+            state.overrides = Object.fromEntries(Object.keys(accounts)
+                .filter((id) => validLimit(config.overrides?.[id]))
+                .map((id) => [id, config.overrides[id]]));
+            if (hasAccount(ui?.account)) state.account = ui.account;
+            if (hasAccount(ui?.login)) state.login = ui.login;
+            if (screens.includes(ui?.screen)) state.view = ui.screen;
+        }
+        cfgLimit.value = state.defaultLimit;
+        find('#dl-login-account').value = state.login;
+        setOverrideForm();
+        showScreen(state.view, false);
+    }
+
+    root.querySelectorAll('[data-screen]').forEach((tab) => tab.addEventListener('click', () => showScreen(tab.dataset.screen)));
+    root.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => showScreen(button.dataset.go)));
+    on('#dl-menu-info', 'click', () => find('#dl-menu-dialog').showModal());
+    on('#dl-close-info', 'click', () => find('#dl-menu-dialog').close());
+    on('#dl-maintenance', 'change', (event) => { find('#dl-offline-reason').disabled = event.target.value !== 'active'; });
+
+    on('#dl-config-form', 'submit', (event) => {
+        event.preventDefault();
+        const limit = cfgLimit.valueAsNumber;
+        if (!validLimit(limit)) {
+            setText('#dl-config-saved', '');
+            setError(cfgLimit, '#dl-config-error', true);
+            return;
+        }
+        setError(cfgLimit, '#dl-config-error', false);
+        state.defaultLimit = limit;
+        updateLimits();
+        setText('#dl-config-saved', 'Site settings saved in this preview.');
+        persist();
+    });
+    on('#dl-default-limit', 'input', () => {
+        setError(cfgLimit, '#dl-config-error', false);
+        setText('#dl-config-saved', '');
+    });
+    on('#dl-override-account', 'change', (event) => {
+        state.account = event.target.value;
+        setOverrideForm();
+        updateLimits();
+        persist();
+    });
+    find('.dl-rule-options').addEventListener('change', showCustomField);
+    on('#dl-custom-limit', 'input', () => setError(customLimit, '#dl-override-error', false));
+    on('#dl-account-form', 'submit', (event) => {
+        event.preventDefault();
+        if (find('#dl-rule-custom').checked) {
+            const limit = customLimit.valueAsNumber;
+            if (!validLimit(limit)) {
+                setText('#dl-override-saved', '');
+                setError(customLimit, '#dl-override-error', true);
+                return;
+            }
+            state.overrides[state.account] = limit;
+        } else {
+            delete state.overrides[state.account];
+        }
+        updateLimits();
+        setText('#dl-override-saved', 'Batas akun tersimpan di preview.');
+        persist();
+    });
+    on('#dl-try-account', 'click', () => {
+        state.login = state.account;
+        find('#dl-login-account').value = state.login;
+        attempt = null;
+        showScreen('login');
+    });
+    on('#dl-login-account', 'change', (event) => {
+        state.login = event.target.value;
+        updateLimits();
+        persist();
+    });
+    on('#dl-start-login', 'click', () => {
+        attempt = { phase: 'full', account: state.login, sessions: accounts[state.login].sessions.slice(), selected: new Set() };
+        if (sessionsNeeded()) {
+            renderLogin();
+            options.querySelector('input')?.focus();
+        } else {
+            completeLogin(new Set());
+        }
+    });
+    function returnToLogin() {
+        attempt = null;
+        renderLogin();
+        find('#dl-start-login').focus();
+    }
+    on('#dl-cancel-login', 'click', returnToLogin);
+    on('#dl-return-login', 'click', returnToLogin);
+    options.addEventListener('change', () => {
+        attempt.selected = new Set(Array.from(options.querySelectorAll('input:checked'), (input) => input.value));
+        updateSelection();
+    });
+    on('#dl-review-logout', 'click', () => {
+        if (!attempt || attempt.selected.size !== sessionsNeeded()) return;
+        const names = attempt.sessions.filter((device) => attempt.selected.has(device.id)).map((device) => {
+            const item = document.createElement('li');
+            item.textContent = device.name + ' · ' + device.details;
+            return item;
+        });
+        find('#dl-confirm-list').replaceChildren(...names);
+        confirmation.showModal();
+    });
+    on('#dl-cancel-confirm', 'click', () => confirmation.close());
+    on('#dl-confirm-logout', 'click', () => {
+        confirmation.close();
+        if (!attempt || attempt.selected.size !== sessionsNeeded()) return;
+        completeLogin(attempt.selected);
+    });
+    on('#dl-continue-login', 'click', () => {
+        if (attempt && sessionsNeeded() === 0) completeLogin(new Set());
+    });
+
+    restore(window.openai?.widgetState);
+    icons();
+    window.addEventListener('openai:set_globals', (event) => {
+        if (!interacted && event.detail?.globals?.widgetState) restore(event.detail.globals.widgetState);
+    });
+})();
+</script>

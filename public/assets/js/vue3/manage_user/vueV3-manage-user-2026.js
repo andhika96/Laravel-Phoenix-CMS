@@ -32,6 +32,7 @@ const ListUserVue3 =  createApp(
 				username: ''
 			},
 			responseMessageAfterSubmit: '',
+			isArrayMessageAfterSubmit: 0,
 			responseStatus: '',
 			responseStatusDetailData: '',
 			responseStatusCheckData: 
@@ -1148,6 +1149,13 @@ const ListUserVue3 =  createApp(
 
 				window.addEventListener('resize', this._responsiveResizeHandler);
 			}
+		},
+		showDeviceLimitNotice: function(message)
+		{
+			this.responseStatusToast = 'ph-callout-success';
+			this.responseMessageAfterSubmit = message;
+			this.isArrayMessageAfterSubmit = 0;
+			this.$nextTick(() => bootstrap.Toast.getOrCreateInstance(this.$refs.noticeToast).show());
 		},
 		loadToastComplete: function()
 		{

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api\Auth;
 
+use App\Services\Account\LoginDeviceLimit;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Validation\ValidationException;
@@ -32,9 +33,9 @@ class LoginAccountRequest extends FormRequest
 	{
 		return 
 		[
-			'email' => 'required',
-			'password' => 'required',
-		];
+			'email' => 'required|string',
+			'password' => 'required|string',
+		] + LoginDeviceLimit::SELECTION_RULES;
 	}
 
 	/**

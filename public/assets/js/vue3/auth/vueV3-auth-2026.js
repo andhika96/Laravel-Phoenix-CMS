@@ -119,6 +119,12 @@ const AuthVue3 = createApp(
 			})
 			.then(response => 
 			{
+				if (['two_factor_required', 'device_limit_reached'].includes(response.data.status))
+				{
+					window.location.assign(response.data.redirect_url);
+					return;
+				}
+
 				// Get status response from JSON for Toast Notice
 				this.responseStatusToast = (response.data.status == 'success') ? 'ph-callout-success' : 'ph-callout-danger';
 

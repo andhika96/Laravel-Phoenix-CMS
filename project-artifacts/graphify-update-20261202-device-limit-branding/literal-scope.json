@@ -1,0 +1,388 @@
+{
+  "references": [
+    {
+      "source": "routes/web/route_auth.php",
+      "line": 14,
+      "target": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "relation": "references",
+      "literal": "App\\Http\\Controllers\\Web\\Auth\\Auth_Controller::class"
+    },
+    {
+      "source": "routes/api/route_v1_auth.php",
+      "line": 8,
+      "target": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "relation": "references",
+      "literal": "Auth\\Auth_Controller::class"
+    },
+    {
+      "source": "routes/web/route_awesome_admin.php",
+      "line": 238,
+      "target": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php",
+      "relation": "references",
+      "literal": "\\Awesome_Admin_User_Controller::class"
+    },
+    {
+      "source": "routes/web/route_awesome_admin.php",
+      "line": 35,
+      "target": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Config_Controller.php",
+      "relation": "references",
+      "literal": "\\Awesome_Admin_Config_Controller::class"
+    },
+    {
+      "source": "routes/web/route_account.php",
+      "line": 10,
+      "target": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "relation": "references",
+      "literal": "\\Account_Controller::class"
+    },
+    {
+      "source": "bootstrap/app.php",
+      "line": 33,
+      "target": "app/Http/Middleware/TrackWebAccountSession.php",
+      "relation": "references",
+      "literal": "->appendToGroup('web', TrackWebAccountSession::class)"
+    },
+    {
+      "source": "app/Http/Middleware/TrackWebAccountSession.php",
+      "line": 6,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "use App\\Services\\Account\\AccountDeviceSessions;"
+    },
+    {
+      "source": "app/Http/Middleware/ApiV1Json.php",
+      "line": 20,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "app(AccountDeviceSessions::class)->trackApi("
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "line": 113,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "$sessions->signInWeb("
+    },
+    {
+      "source": "app/Http/Controllers/Api/v1/Auth/Auth_Controller.php",
+      "line": 61,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "$sessions->issueApiToken("
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php",
+      "line": 688,
+      "target": "app/Services/Account/AccountDeviceSessions.php",
+      "relation": "references",
+      "literal": "$sessions->defaultLoginLimit("
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "line": 111,
+      "target": "app/Services/Account/LoginDeviceLimit.php",
+      "relation": "references",
+      "literal": "new LoginDeviceLimit("
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "line": 6,
+      "target": "app/Models/Awesome_Admin/AccountSession.php",
+      "relation": "references",
+      "literal": "use App\\Models\\Awesome_Admin\\AccountSession;"
+    },
+    {
+      "source": "routes/console.php",
+      "line": 28,
+      "target": "app/Models/Awesome_Admin/AccountSession.php",
+      "relation": "references",
+      "literal": "Schedule::call(fn () => AccountSession::query()"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "line": 172,
+      "target": "resources/views/auth/device-limit.blade.php",
+      "relation": "references",
+      "literal": "->view('auth.device-limit'"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Account/Account_Controller.php",
+      "line": 51,
+      "target": "resources/views/account/devices.blade.php",
+      "relation": "references",
+      "literal": "view('account.devices'"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_user.blade.php",
+      "line": 738,
+      "target": "resources/views/awesome_admin/partials/device-limit-modal.blade.php",
+      "relation": "includes",
+      "literal": "@include('awesome_admin.partials.device-limit-modal')"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_user.blade.php",
+      "line": 165,
+      "target": "resources/views/components/notice-toast.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.notice-toast'"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_user.blade.php",
+      "line": 747,
+      "target": "public/assets/js/account/admin-device-limit.js",
+      "relation": "references",
+      "literal": "asset('assets/js/account/admin-device-limit.js')"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_user.blade.php",
+      "line": 746,
+      "target": "public/assets/js/vue3/manage_user/vueV3-manage-user-2026.js",
+      "relation": "references",
+      "literal": "assets/js/vue3/manage_user/vueV3-manage-user-2026.js"
+    },
+    {
+      "source": "resources/views/auth/device-limit.blade.php",
+      "line": 1,
+      "target": "resources/views/auth/auth_layout.blade.php",
+      "relation": "extends_template",
+      "literal": "@extends('auth.auth_layout')"
+    },
+    {
+      "source": "resources/views/auth/device-limit.blade.php",
+      "line": 20,
+      "target": "public/assets/css/auth/device-limit.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/auth/device-limit.css')"
+    },
+    {
+      "source": "resources/views/auth/device-limit.blade.php",
+      "line": 19,
+      "target": "public/assets/css/cms/account-devices.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/account-devices.css')"
+    },
+    {
+      "source": "resources/views/auth/device-limit.blade.php",
+      "line": 142,
+      "target": "public/assets/js/account/login-device-limit.js",
+      "relation": "references",
+      "literal": "asset('assets/js/account/login-device-limit.js')"
+    },
+    {
+      "source": "resources/views/auth/device-limit.blade.php",
+      "line": 37,
+      "target": "resources/views/components/notice-toast.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.notice-toast'"
+    },
+    {
+      "source": "resources/views/auth/device-limit.blade.php",
+      "line": 33,
+      "target": "app/Support/SiteBranding.php",
+      "relation": "references",
+      "literal": "\\App\\Support\\SiteBranding::resolve("
+    },
+    {
+      "source": "resources/views/dashboard/dashboard.blade.php",
+      "line": 9,
+      "target": "resources/views/components/notice-toast.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.notice-toast'"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 145,
+      "target": "resources/views/account/devices.blade.php",
+      "relation": "includes",
+      "literal": "@include('account.devices')"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 157,
+      "target": "public/assets/js/account/device-sessions.js",
+      "relation": "references",
+      "literal": "asset('assets/js/account/device-sessions.js')"
+    },
+    {
+      "source": "resources/views/account/account.blade.php",
+      "line": 8,
+      "target": "public/assets/css/cms/account-devices.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/account-devices.css')"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Config_Controller.php",
+      "line": 173,
+      "target": "app/Support/SiteBranding.php",
+      "relation": "references",
+      "literal": "SiteBranding::resolve("
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_Config_Controller.php",
+      "line": 104,
+      "target": "app/Services/Account/LoginDeviceLimit.php",
+      "relation": "references",
+      "literal": "LoginDeviceLimit::MAXIMUM"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_config.blade.php",
+      "line": 721,
+      "target": "resources/views/awesome_admin/sidebar_branding_settings.blade.php",
+      "relation": "includes",
+      "literal": "@include('awesome_admin.sidebar_branding_settings')"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_config.blade.php",
+      "line": 8,
+      "target": "public/assets/css/cms/site-branding-settings.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/site-branding-settings.css')"
+    },
+    {
+      "source": "resources/views/awesome_admin/awesome_admin_config.blade.php",
+      "line": 949,
+      "target": "public/assets/js/vue3/manage_config/vueV3-manage-config-2026.js",
+      "relation": "references",
+      "literal": "assets/js/vue3/manage_config/vueV3-manage-config-2026.js"
+    },
+    {
+      "source": "resources/views/awesome_admin/sidebar_branding_settings.blade.php",
+      "line": 1,
+      "target": "app/Support/SiteBranding.php",
+      "relation": "references",
+      "literal": "\\App\\Support\\SiteBranding::resolve("
+    },
+    {
+      "source": "resources/views/components/cms/sidebar-branding.blade.php",
+      "line": 2,
+      "target": "app/Support/SiteBranding.php",
+      "relation": "references",
+      "literal": "\\App\\Support\\SiteBranding::resolve("
+    },
+    {
+      "source": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "line": 94,
+      "target": "resources/views/components/cms/sidebar-branding.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-branding')"
+    },
+    {
+      "source": "resources/views/themes/arunika_aurora/cms/cms_layout.blade.php",
+      "line": 40,
+      "target": "public/assets/css/cms/sidebar-branding.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/sidebar-branding.css')"
+    },
+    {
+      "source": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "line": 96,
+      "target": "resources/views/components/cms/sidebar-branding.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-branding')"
+    },
+    {
+      "source": "resources/views/themes/arunika_equinox/cms/cms_layout.blade.php",
+      "line": 40,
+      "target": "public/assets/css/cms/sidebar-branding.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/sidebar-branding.css')"
+    },
+    {
+      "source": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "line": 94,
+      "target": "resources/views/components/cms/sidebar-branding.blade.php",
+      "relation": "includes",
+      "literal": "@include('components.cms.sidebar-branding')"
+    },
+    {
+      "source": "resources/views/themes/arunika_prism/cms/cms_layout.blade.php",
+      "line": 40,
+      "target": "public/assets/css/cms/sidebar-branding.css",
+      "relation": "references_stylesheet",
+      "literal": "asset('assets/css/cms/sidebar-branding.css')"
+    }
+  ],
+  "symbols": [
+    {
+      "source": "app/Services/Account/LoginDeviceLimit.php",
+      "symbol": "LoginDeviceLimit",
+      "location": "L7"
+    },
+    {
+      "source": "app/Services/Account/LoginDeviceLimit.php",
+      "symbol": "needed()",
+      "location": "L20"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "symbol": "AccountDeviceSessions",
+      "location": "L29"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "symbol": "signInWeb()",
+      "location": "L114"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "symbol": "issueApiToken()",
+      "location": "L155"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "symbol": "releaseLoginSlots()",
+      "location": "L192"
+    },
+    {
+      "source": "app/Services/Account/AccountDeviceSessions.php",
+      "symbol": "loginDeviceLimit()",
+      "location": "L102"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "symbol": "selectLoginDevices()",
+      "location": "L161"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Auth/Auth_Controller.php",
+      "symbol": "confirmLoginDevices()",
+      "location": "L176"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php",
+      "symbol": "deviceLimit()",
+      "location": "L684"
+    },
+    {
+      "source": "app/Http/Controllers/Web/Awesome_Admin/Awesome_Admin_User_Controller.php",
+      "symbol": "updateDeviceLimit()",
+      "location": "L699"
+    },
+    {
+      "source": "app/Support/SiteBranding.php",
+      "symbol": "SiteBranding",
+      "location": "L7"
+    },
+    {
+      "source": "app/Support/SiteBranding.php",
+      "symbol": "resolve()",
+      "location": "L15"
+    },
+    {
+      "source": "public/assets/js/vue3/manage_config/vueV3-manage-config-2026.js",
+      "symbol": "initSiteLogoSettings()",
+      "location": "L605"
+    },
+    {
+      "source": "public/assets/js/vue3/manage_config/vueV3-manage-config-2026.js",
+      "symbol": "editSiteBranding()",
+      "location": "L691"
+    },
+    {
+      "source": "public/assets/js/vue3/manage_user/vueV3-manage-user-2026.js",
+      "symbol": "showDeviceLimitNotice()",
+      "location": "L1153"
+    }
+  ],
+  "vue_members": 0
+}
