@@ -6,9 +6,9 @@ use App\Models\Article\Article;
 use App\Models\Article\Article_Categories;
 use App\Support\Article\ArticleTemplateOptions;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Tests\TestCase;
+use Tests\CmsDatabaseTestCase;
 
-class ArticleMinimalReadingListRenderTest extends TestCase
+class ArticleMinimalReadingListRenderTest extends CmsDatabaseTestCase
 {
     public function test_sidebar_options_control_panels_without_removing_the_archive_pagination(): void
     {

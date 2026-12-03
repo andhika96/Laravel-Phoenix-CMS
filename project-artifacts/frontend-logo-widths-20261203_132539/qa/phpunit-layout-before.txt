@@ -1,0 +1,18 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.464, Memory: 72.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\FrontendBrandingSettingsTest::test_frontend_preview_groups_one_width_and_unit_control_with_the_device_switcher
+Failed asserting that null is not null.
+
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FrontendBrandingSettingsTest.php:29
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 5[0m[37;41m, Failures: 1[0m[37;41m.[0m

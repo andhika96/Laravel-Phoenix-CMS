@@ -1,0 +1,28 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[41;37mF[0m[41;37mF[0m[41;37mF[0m                                                                 3 / 3 (100%)
+
+Time: 00:00.584, Memory: 76.00 MB
+
+There were 3 failures:
+
+1) HeaderNavigationPreviewLogoTest::test_preview_uses_saved_site_branding@custom logo takes precedence over legacy icon with data ('preview-wordmark.png', 'preview-icon.png')
+Failed asserting that null is identical to 'https://laravel-13-phoenix.aruna/awesome_admin/config/logo/preview-wordmark.png'.
+
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\header-navigation-preview-site-logo-20261203_103203\qa\HeaderNavigationPreviewLogoTest.php:49
+
+2) HeaderNavigationPreviewLogoTest::test_preview_uses_saved_site_branding@legacy icon without a custom logo with data (null, 'preview-icon.png')
+Failed asserting that null is identical to 'https://laravel-13-phoenix.aruna/awesome_admin/config/logo/preview-icon.png'.
+
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\header-navigation-preview-site-logo-20261203_103203\qa\HeaderNavigationPreviewLogoTest.php:49
+
+3) HeaderNavigationPreviewLogoTest::test_preview_uses_saved_site_branding@default artwork without uploads with data (null, null)
+Failed asserting that null is identical to 'https://laravel-13-phoenix.aruna/assets/logos/laraphoenix_onlybird_colored_2.png'.
+
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\header-navigation-preview-site-logo-20261203_103203\qa\HeaderNavigationPreviewLogoTest.php:49
+
+[37;41mFAILURES![0m
+[37;41mTests: 3[0m[37;41m, Assertions: 15[0m[37;41m, Failures: 3[0m[37;41m.[0m

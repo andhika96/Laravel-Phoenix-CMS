@@ -1,0 +1,265 @@
+﻿source,line,stylesheet_or_expression,role
+resources/js/filemanager_v2/main.js,2,/css/bootstrap.min.css,dynamic-or-local
+resources/views/account/account.blade.php,8,assets/css/cms/account-devices.css,feature
+resources/views/account/account.blade.php,9,assets/css/cms/account-two-factor.css,feature
+resources/views/account/account_profile_picture.blade.php,64,https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.css,external
+resources/views/account/relogin.blade.php,6,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/account/relogin.blade.php,7,assets/css/themes/default/phoenix-cms-default.css,theme
+resources/views/account/relogin.blade.php,43,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/account/relogin.blade.php,44,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/account/relogin.blade.php,45,"<link rel=""stylesheet"" href=""{{ asset('storage/fonts/'.$typography['fontFamilyCode'].'/fonts.css') }}"">",dynamic-or-local
+resources/views/account/relogin.blade.php,46,assets/css/shared/phoenix-cms.css,shared
+resources/views/account/relogin.blade.php,47,"<link rel=""stylesheet"" href=""{{ asset($themeStyles) }}"">",dynamic-or-local
+resources/views/account/relogin.blade.php,48,assets/css/cms/cms-bootstrap-theme.css,feature
+resources/views/account/relogin.blade.php,49,assets/css/cms/account-devices.css,feature
+resources/views/article/archive.blade.php,33,"<link href=""{{ asset('storage/fonts/'.$articleTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/article/archive.blade.php,34,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/article/archive.blade.php,36,assets/css/article/article-frontend-2026.css,feature
+resources/views/article/detail.blade.php,16,"<link href=""{{ asset('storage/fonts/'.$articleTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/article/detail.blade.php,17,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/article/detail.blade.php,19,assets/css/article/article-frontend-2026.css,feature
+resources/views/article/detail.blade.php,20,assets/css/article/article-editor-content.css,feature
+resources/views/article/password-protected.blade.php,38,"<link href=""{{ asset('storage/fonts/'.$articleTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/article/password-protected.blade.php,39,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/article/password-protected.blade.php,41,assets/css/article/article-frontend-2026.css,feature
+resources/views/article/private.blade.php,24,"<link href=""{{ asset('storage/fonts/'.$articleTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/article/private.blade.php,25,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/article/private.blade.php,27,assets/css/article/article-frontend-2026.css,feature
+resources/views/auth/auth_layout.blade.php,23,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/auth/auth_layout.blade.php,26,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/auth/auth_layout.blade.php,32,"<link href=""{{ asset('storage/fonts/'.$siteTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/auth/auth_layout.blade.php,34,assets/css/auth/auth-base.css,feature
+resources/views/auth/auth_layout.blade.php,35,"<link href=""{{ asset('assets/css/auth/'.$authStyles[$authPage].'.css?v=').filemtime(public_path('assets/css/auth/'.$authStyles[$authPage].'.css')) }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/auth/device-limit.blade.php,19,assets/css/cms/account-devices.css,feature
+resources/views/auth/device-limit.blade.php,20,assets/css/auth/device-limit.css,feature
+resources/views/auth/modern/page.blade.php,14,assets/css/auth/auth-modern.css,feature
+resources/views/auth/two-factor.blade.php,19,assets/css/auth/device-limit.css,feature
+resources/views/awesome_admin/awesome_admin_appearance.blade.php,121,https://cdn.jsdelivr.net/gh/mdbassit/Coloris@latest/dist/coloris.min.css,external
+resources/views/awesome_admin/awesome_admin_appearance.blade.php,122,assets/css/cms/auth-appearance.css,feature
+resources/views/awesome_admin/awesome_admin_config.blade.php,8,assets/css/cms/site-branding-settings.css,feature
+resources/views/awesome_admin/awesome_admin_storage.blade.php,6,assets/css/cms/storage-settings.css,feature
+resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php,8,assets/vendor/coloris/coloris.min.css,dynamic-or-local
+resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php,9,assets/css/header-navigation/awesome-admin-header-navigation.css,feature
+resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php,10,assets/css/header-navigation/awesome-admin-header-navigation-fullscreen.css,feature
+resources/views/awesome_admin/header_navigation/awesome_admin_header_navigation.blade.php,11,assets/css/header-navigation/awesome-admin-header-navigation-menu.css,feature
+resources/views/awesome_admin/header_navigation/header_navigation_preview.blade.php,6,assets/css/header-navigation/awesome-admin-header-navigation-preview.css,feature
+resources/views/awesome_admin/menu/frontend/awesome_admin_parent_menu_fe.blade.php,829,assets/css/frontend/frontend-menu-dropdown.css,frontend-common
+resources/views/components/cms/sidebar-hover-assets.blade.php,1,assets/css/cms/sidebar-hover.css,feature
+resources/views/components/slider/desktop/phoenix-slider-horizontal-desktop.blade.php,2,https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css,external
+resources/views/components/slider/desktop/phoenix-slider-vertical-desktop.blade.php,2,https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css,external
+resources/views/components/slider/mobile/phoenix-slider-horizontal-mobile.blade.php,2,https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css,external
+resources/views/components/slider/mobile/phoenix-slider-vertical-mobile.blade.php,2,https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css,external
+resources/views/filemanager_v2/index.blade.php,12,assets/plugins/filemanager_v2/filemanager-v2.css,vendor
+resources/views/manage_article/manage_article.blade.php,8,assets/css/article/manage-article-2026.css,feature
+resources/views/manage_article/manage_article_add.blade.php,267,assets/css/article/article-editor-content.css,feature
+resources/views/manage_article/manage_article_edit.blade.php,267,assets/css/article/article-editor-content.css,feature
+resources/views/manage_article/templates/index.blade.php,205,assets/vendor/coloris/coloris.min.css,dynamic-or-local
+resources/views/manage_article/templates/index.blade.php,206,assets/css/article/article-template-manager-2026.css,feature
+resources/views/manage_article/templates/preview.blade.php,7,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/manage_article/templates/preview.blade.php,8,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/manage_article/templates/preview.blade.php,9,"<link href=""{{ asset('storage/fonts/'.$articleTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/manage_article/templates/preview.blade.php,10,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/manage_article/templates/preview.blade.php,12,assets/css/article/article-frontend-2026.css,feature
+resources/views/manage_article/templates/preview.blade.php,13,assets/css/article/article-editor-content.css,feature
+resources/views/manage_coverimage/manage_coverimage.blade.php,9,assets/plugins/vue/plugins/vue-datepicker/css/vue-datepicker-11.0.3.css,vendor
+resources/views/manage_coverimage/manage_coverimage_add.blade.php,9,assets/plugins/spectrum/dist/spectrum.min.css,vendor
+resources/views/manage_coverimage/manage_coverimage_add.blade.php,12,assets/plugins/vue/plugins/vue-datepicker/css/vue-datepicker-11.0.3.css,vendor
+resources/views/manage_coverimage/manage_coverimage_edit.blade.php,9,assets/plugins/spectrum/dist/spectrum.min.css,vendor
+resources/views/manage_coverimage/manage_coverimage_edit.blade.php,12,assets/plugins/vue/plugins/vue-datepicker/css/vue-datepicker-11.0.3.css,vendor
+resources/views/manage_event/manage_event.blade.php,8,assets/css/article/manage-article-2026.css,feature
+resources/views/manage_event/manage_event_add.blade.php,14,assets/plugins/vue/plugins/vue-datepicker/css/vue-datepicker-11.0.3.css,vendor
+resources/views/manage_event/manage_event_edit.blade.php,14,assets/plugins/vue/plugins/vue-datepicker/css/vue-datepicker-11.0.3.css,vendor
+resources/views/pagebuilder/pagebuilder.blade.php,10,https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css,external
+resources/views/pagebuilder/pagebuilder.blade.php,11,assets/plugins/fontawesome/6.5.1/css/all.min.css,vendor
+resources/views/pagebuilder/pagebuilder.blade.php,12,"<link href=""https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder/pagebuilder.blade.php,14,https://cdn.plyr.io/3.7.8/plyr.css,external
+resources/views/pagebuilder/pagebuilder.blade.php,15,https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css,external
+resources/views/pagebuilder/pagebuilder.blade.php,17,assets/css/pagebuilder/legacy/pagebuilder.css,feature
+resources/views/pagebuilder/pagebuilder_add.blade.php,10,https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css,external
+resources/views/pagebuilder/pagebuilder_add.blade.php,11,assets/plugins/fontawesome/6.5.1/css/all.min.css,vendor
+resources/views/pagebuilder/pagebuilder_add.blade.php,12,"<link href=""https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder/pagebuilder_add.blade.php,14,https://cdn.plyr.io/3.7.8/plyr.css,external
+resources/views/pagebuilder/pagebuilder_add.blade.php,15,https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css,external
+resources/views/pagebuilder/pagebuilder_edit.blade.php,10,https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css,external
+resources/views/pagebuilder/pagebuilder_edit.blade.php,11,assets/plugins/fontawesome/6.5.1/css/all.min.css,vendor
+resources/views/pagebuilder/pagebuilder_edit.blade.php,12,"<link href=""https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder/pagebuilder_edit.blade.php,14,https://cdn.plyr.io/3.7.8/plyr.css,external
+resources/views/pagebuilder/pagebuilder_edit.blade.php,15,https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css,external
+resources/views/pagebuilder_elementor/editor_shell.blade.php,40,https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css,external
+resources/views/pagebuilder_elementor/editor_shell.blade.php,41,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/pagebuilder_elementor/editor_shell.blade.php,42,"<link href=""https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor/editor_shell.blade.php,44,"<link href=""{{ $font['stylesheet'] }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor/editor_shell.blade.php,46,assets/vendor/pb-picker/picker.min.css,dynamic-or-local
+resources/views/pagebuilder_elementor/editor_shell.blade.php,47,assets/css/pagebuilder/elementor/frontend_elementor.css,feature
+resources/views/pagebuilder_elementor/editor_shell.blade.php,48,assets/css/pagebuilder/elementor/pagebuilder_elementor.css,feature
+resources/views/pagebuilder_elementor/frontend_renderer.blade.php,21,"<link href=""https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor/frontend_renderer.blade.php,23,"<link href=""{{ $fontStylesheet }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor/frontend_renderer.blade.php,25,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/pagebuilder_elementor/frontend_renderer.blade.php,27,assets/css/pagebuilder/elementor/frontend_elementor.css,feature
+resources/views/pagebuilder_elementor_v23/editor_shell.blade.php,40,https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css,external
+resources/views/pagebuilder_elementor_v23/editor_shell.blade.php,41,https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css,external
+resources/views/pagebuilder_elementor_v23/editor_shell.blade.php,42,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/pagebuilder_elementor_v23/editor_shell.blade.php,43,"<link href=""https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor_v23/editor_shell.blade.php,45,"<link href=""{{ $font['stylesheet'] }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor_v23/editor_shell.blade.php,47,assets/vendor/pb-picker/picker.min.css,dynamic-or-local
+resources/views/pagebuilder_elementor_v23/editor_shell.blade.php,48,assets/css/pagebuilder/elementor-v23/frontend_elementor_v23.css,feature
+resources/views/pagebuilder_elementor_v23/editor_shell.blade.php,49,assets/css/pagebuilder/elementor-v23/pagebuilder_elementor_v23.css,feature
+resources/views/pagebuilder_elementor_v23/frontend_renderer.blade.php,21,"<link href=""https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor_v23/frontend_renderer.blade.php,23,"<link href=""{{ $fontStylesheet }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor_v23/frontend_renderer.blade.php,25,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/pagebuilder_elementor_v23/frontend_renderer.blade.php,27,assets/css/pagebuilder/elementor-v23/frontend_elementor_v23.css,feature
+resources/views/pagebuilder_elementor_v24/editor_shell.blade.php,40,https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css,external
+resources/views/pagebuilder_elementor_v24/editor_shell.blade.php,41,https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css,external
+resources/views/pagebuilder_elementor_v24/editor_shell.blade.php,42,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/pagebuilder_elementor_v24/editor_shell.blade.php,43,"<link href=""https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor_v24/editor_shell.blade.php,45,"<link href=""{{ $font['stylesheet'] }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor_v24/editor_shell.blade.php,47,assets/vendor/pb-picker/picker.min.css,dynamic-or-local
+resources/views/pagebuilder_elementor_v24/editor_shell.blade.php,48,assets/css/pagebuilder/elementor-v24/frontend_elementor_v24.css,feature
+resources/views/pagebuilder_elementor_v24/editor_shell.blade.php,49,assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css,feature
+resources/views/pagebuilder_elementor_v24/frontend_renderer.blade.php,45,"<link href=""https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor_v24/frontend_renderer.blade.php,47,"<link href=""{{ $fontStylesheet }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/pagebuilder_elementor_v24/frontend_renderer.blade.php,49,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/pagebuilder_elementor_v24/frontend_renderer.blade.php,51,assets/css/pagebuilder/elementor-v24/frontend_elementor_v24.css,feature
+resources/views/profile/profile.blade.php,150,https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.css,external
+resources/views/setup/setup.blade.php,9,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/setup/setup.blade.php,12,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/setup/setup.blade.php,18,assets/css/shared/extending-css-bootstrap-5.css,shared
+resources/views/setup/setup.blade.php,19,assets/css/shared/phoenix-cms.css,shared
+resources/views/setup/setup.blade.php,20,assets/css/setup/aruna-v4.css,feature
+resources/views/themes/arunika_aurora/auth/auth_layout.blade.php,14,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_aurora/auth/auth_layout.blade.php,17,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/arunika_aurora/auth/auth_layout.blade.php,23,storage/fonts/nunito/fonts.css,fonts
+resources/views/themes/arunika_aurora/auth/auth_layout.blade.php,25,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/themes/arunika_aurora/auth/auth_layout.blade.php,26,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,19,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,22,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,25,"<link id=""arunikaActiveFontStylesheet"" data-font-base-url=""{{ asset('storage/fonts') }}"" href=""{{ asset('storage/fonts/'.$siteTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,28,assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css,vendor
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,31,assets/plugins/simplebar/6.3.1/css/simplebar.css,vendor
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,34,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,35,assets/css/themes/arunika_aurora/arunika_aurora.css,theme
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,36,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,37,assets/css/themes/arunika_aurora/mobile-v2.css,theme
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,39,assets/css/cms/cms-bootstrap-theme.css,feature
+resources/views/themes/arunika_aurora/cms/cms_layout.blade.php,40,assets/css/cms/sidebar-branding.css,feature
+resources/views/themes/arunika_aurora/frontend/frontend_layout.blade.php,13,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_aurora/frontend/frontend_layout.blade.php,16,storage/fonts/nunito/fonts.css,fonts
+resources/views/themes/arunika_aurora/frontend/frontend_layout.blade.php,18,assets/css/shared/extending-css-bootstrap-5.css,shared
+resources/views/themes/arunika_aurora/frontend/frontend_layout.blade.php,19,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/themes/arunika_aurora/frontend/frontend_layout.blade.php,20,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_aurora/frontend/frontend_layout.blade.php,21,assets/css/frontend/frontend-menu-dropdown.css,frontend-common
+resources/views/themes/arunika_equinox/auth/auth_layout.blade.php,14,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_equinox/auth/auth_layout.blade.php,17,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/arunika_equinox/auth/auth_layout.blade.php,23,storage/fonts/nunito/fonts.css,fonts
+resources/views/themes/arunika_equinox/auth/auth_layout.blade.php,25,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/themes/arunika_equinox/auth/auth_layout.blade.php,26,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,19,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,22,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,25,"<link id=""arunikaActiveFontStylesheet"" data-font-base-url=""{{ asset('storage/fonts') }}"" href=""{{ asset('storage/fonts/'.$siteTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,28,assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css,vendor
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,31,assets/plugins/simplebar/6.3.1/css/simplebar.css,vendor
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,34,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,35,assets/css/themes/arunika_equinox/arunika_equinox.css,theme
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,36,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,37,assets/css/themes/arunika_equinox/mobile-v2.css,theme
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,39,assets/css/cms/cms-bootstrap-theme.css,feature
+resources/views/themes/arunika_equinox/cms/cms_layout.blade.php,40,assets/css/cms/sidebar-branding.css,feature
+resources/views/themes/arunika_equinox/frontend/frontend_layout.blade.php,13,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_equinox/frontend/frontend_layout.blade.php,16,storage/fonts/nunito/fonts.css,fonts
+resources/views/themes/arunika_equinox/frontend/frontend_layout.blade.php,18,assets/css/shared/extending-css-bootstrap-5.css,shared
+resources/views/themes/arunika_equinox/frontend/frontend_layout.blade.php,19,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/themes/arunika_equinox/frontend/frontend_layout.blade.php,20,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_equinox/frontend/frontend_layout.blade.php,21,assets/css/frontend/frontend-menu-dropdown.css,frontend-common
+resources/views/themes/arunika_lucent/auth/auth_layout.blade.php,18,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_lucent/auth/auth_layout.blade.php,21,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/arunika_lucent/auth/auth_layout.blade.php,27,"<link href=""{{ asset('storage/fonts/'.$siteTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/themes/arunika_lucent/auth/auth_layout.blade.php,29,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_lucent/auth/auth_layout.blade.php,30,assets/css/themes/arunika_lucent/arunika_lucent.css,theme
+resources/views/themes/arunika_lucent/auth/auth_layout.blade.php,31,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,20,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,23,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,26,"<link id=""arunikaActiveFontStylesheet"" data-font-base-url=""{{ asset('storage/fonts') }}"" href=""{{ asset('storage/fonts/'.$siteTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,29,assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css,vendor
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,32,assets/plugins/simplebar/6.3.1/css/simplebar.css,vendor
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,35,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,36,assets/css/themes/arunika_lucent/arunika_lucent.css,theme
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,37,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,38,assets/css/themes/arunika_lucent/mobile-v2.css,theme
+resources/views/themes/arunika_lucent/cms/cms_layout.blade.php,40,assets/css/cms/cms-bootstrap-theme.css,feature
+resources/views/themes/arunika_lucent/frontend/frontend_layout.blade.php,17,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_lucent/frontend/frontend_layout.blade.php,20,"<link href=""{{ asset('storage/fonts/'.$siteTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/themes/arunika_lucent/frontend/frontend_layout.blade.php,22,assets/css/shared/extending-css-bootstrap-5.css,shared
+resources/views/themes/arunika_lucent/frontend/frontend_layout.blade.php,23,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_lucent/frontend/frontend_layout.blade.php,24,assets/css/themes/arunika_lucent/arunika_lucent.css,theme
+resources/views/themes/arunika_lucent/frontend/frontend_layout.blade.php,25,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/themes/arunika_lucent/frontend/frontend_layout.blade.php,26,assets/css/frontend/frontend-menu-dropdown.css,frontend-common
+resources/views/themes/arunika_prism/auth/auth_layout.blade.php,14,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_prism/auth/auth_layout.blade.php,17,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/arunika_prism/auth/auth_layout.blade.php,23,storage/fonts/nunito/fonts.css,fonts
+resources/views/themes/arunika_prism/auth/auth_layout.blade.php,25,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/themes/arunika_prism/auth/auth_layout.blade.php,26,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,19,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,22,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,25,"<link id=""arunikaActiveFontStylesheet"" data-font-base-url=""{{ asset('storage/fonts') }}"" href=""{{ asset('storage/fonts/'.$siteTypography['fontFamilyCode'].'/fonts.css?v=').time() }}"" rel=""stylesheet"">",dynamic-or-local
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,28,assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css,vendor
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,31,assets/plugins/simplebar/6.3.1/css/simplebar.css,vendor
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,34,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,35,assets/css/themes/arunika_prism/arunika_prism.css,theme
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,36,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,37,assets/css/themes/arunika_prism/mobile-v2.css,theme
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,39,assets/css/cms/cms-bootstrap-theme.css,feature
+resources/views/themes/arunika_prism/cms/cms_layout.blade.php,40,assets/css/cms/sidebar-branding.css,feature
+resources/views/themes/arunika_prism/frontend/frontend_layout.blade.php,13,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/arunika_prism/frontend/frontend_layout.blade.php,16,storage/fonts/nunito/fonts.css,fonts
+resources/views/themes/arunika_prism/frontend/frontend_layout.blade.php,18,assets/css/shared/extending-css-bootstrap-5.css,shared
+resources/views/themes/arunika_prism/frontend/frontend_layout.blade.php,19,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/themes/arunika_prism/frontend/frontend_layout.blade.php,20,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/arunika_prism/frontend/frontend_layout.blade.php,21,assets/css/frontend/frontend-menu-dropdown.css,frontend-common
+resources/views/themes/calm_green/auth/auth_layout.blade.php,14,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/calm_green/auth/auth_layout.blade.php,17,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/calm_green/auth/auth_layout.blade.php,23,storage/fonts/nunito/fonts.css,fonts
+resources/views/themes/calm_green/auth/auth_layout.blade.php,25,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/themes/calm_green/auth/auth_layout.blade.php,26,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/calm_green/cms/cms_layout.blade.php,16,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/calm_green/cms/cms_layout.blade.php,19,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/calm_green/cms/cms_layout.blade.php,25,assets/plugins/simplebar/6.3.1/css/simplebar.css,vendor
+resources/views/themes/calm_green/cms/cms_layout.blade.php,28,assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css,vendor
+resources/views/themes/calm_green/cms/cms_layout.blade.php,31,https://cdn.jsdelivr.net/npm/jsvectormap/dist/css/jsvectormap.min.css,external
+resources/views/themes/calm_green/cms/cms_layout.blade.php,34,https://unpkg.com/leaflet@1.9.4/dist/leaflet.css,external
+resources/views/themes/calm_green/cms/cms_layout.blade.php,35,https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css,external
+resources/views/themes/calm_green/cms/cms_layout.blade.php,38,storage/fonts/nunito/fonts.css,fonts
+resources/views/themes/calm_green/cms/cms_layout.blade.php,40,assets/css/shared/extending-css-bootstrap-5.css,shared
+resources/views/themes/calm_green/cms/cms_layout.blade.php,41,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/themes/calm_green/cms/cms_layout.blade.php,42,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/calm_green/cms/cms_layout.blade.php,43,assets/css/themes/calm_green/aruna-admin-v7-calm-green.css,theme
+resources/views/themes/calm_green/cms/cms_layout.blade.php,44,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/themes/calm_green/cms/cms_layout.blade.php,46,assets/css/cms/cms-bootstrap-theme.css,feature
+resources/views/themes/calm_green/frontend/frontend_layout.blade.php,13,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/calm_green/frontend/frontend_layout.blade.php,16,storage/fonts/nunito/fonts.css,fonts
+resources/views/themes/calm_green/frontend/frontend_layout.blade.php,18,assets/css/shared/extending-css-bootstrap-5.css,shared
+resources/views/themes/calm_green/frontend/frontend_layout.blade.php,19,assets/css/themes/calm_green/phoenix-cms-calm-green.css,theme
+resources/views/themes/calm_green/frontend/frontend_layout.blade.php,20,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/calm_green/frontend/frontend_layout.blade.php,21,assets/css/frontend/frontend-menu-dropdown.css,frontend-common
+resources/views/themes/default/auth/auth_layout.blade.php,14,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/default/auth/auth_layout.blade.php,17,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/default/auth/auth_layout.blade.php,23,assets/css/themes/default/phoenix-cms-default.css,theme
+resources/views/themes/default/auth/auth_layout.blade.php,24,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/default/cms/cms_layout.blade.php,16,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/default/cms/cms_layout.blade.php,19,assets/plugins/fontawesome/5.15.3/css/all.min.css,vendor
+resources/views/themes/default/cms/cms_layout.blade.php,25,assets/plugins/simplebar/6.3.1/css/simplebar.css,vendor
+resources/views/themes/default/cms/cms_layout.blade.php,28,assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css,vendor
+resources/views/themes/default/cms/cms_layout.blade.php,31,https://cdn.jsdelivr.net/npm/jsvectormap/dist/css/jsvectormap.min.css,external
+resources/views/themes/default/cms/cms_layout.blade.php,34,https://unpkg.com/leaflet@1.9.4/dist/leaflet.css,external
+resources/views/themes/default/cms/cms_layout.blade.php,35,https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css,external
+resources/views/themes/default/cms/cms_layout.blade.php,38,assets/css/shared/extending-css-bootstrap-5.css,shared
+resources/views/themes/default/cms/cms_layout.blade.php,39,assets/css/themes/default/phoenix-cms-default.css,theme
+resources/views/themes/default/cms/cms_layout.blade.php,40,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/default/cms/cms_layout.blade.php,41,assets/css/themes/default/aruna-admin-v7-default.css,theme
+resources/views/themes/default/cms/cms_layout.blade.php,42,assets/css/shared/theme-responsive-typography.css,shared
+resources/views/themes/default/cms/cms_layout.blade.php,44,assets/css/cms/cms-bootstrap-theme.css,feature
+resources/views/themes/default/frontend/frontend_layout.blade.php,12,assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css,vendor
+resources/views/themes/default/frontend/frontend_layout.blade.php,18,assets/css/themes/default/phoenix-cms-default.css,theme
+resources/views/themes/default/frontend/frontend_layout.blade.php,19,assets/css/shared/phoenix-cms.css,shared
+resources/views/themes/default/frontend/frontend_layout.blade.php,20,assets/css/frontend/frontend-menu-dropdown.css,frontend-common
+resources/views/workflow/editor.blade.php,189,assets/css/workflow/workflow-editor.css,feature
+resources/views/workflow/index.blade.php,116,assets/css/workflow/workflow-editor.css,feature

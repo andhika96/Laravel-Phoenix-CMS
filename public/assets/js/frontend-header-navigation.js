@@ -52,8 +52,17 @@
 		}
 	}
 
+	function sizeHeaderLogo(logo)
+	{
+		if (!logo?.naturalWidth || !logo.naturalHeight) return;
+
+		logo.style.setProperty('--ph-fe-logo-natural-width', logo.naturalWidth + 'px');
+		logo.style.setProperty('--ph-fe-logo-aspect', logo.naturalWidth / logo.naturalHeight);
+	}
+
 	function refreshHeaderNavigation()
 	{
+		sizeHeaderLogo(document.querySelector('.ph-fe-brand-logo'));
 		headerSizeObserver?.disconnect();
 		configuredHeader = document.querySelector('.ph-fe-header-configured');
 		const fixedSpacer = document.querySelector('.ph-fe-header-spacer');
@@ -274,6 +283,10 @@
 	window.addEventListener('resize', updateFirstSection, { passive: true });
 	window.addEventListener('scroll', updateHeaderNavigationScrollState, { passive: true });
 	window.addEventListener('scroll', updateOpenDropdowns, { passive: true });
+	document.addEventListener('load', function(event)
+	{
+		if (event.target.matches?.('.ph-fe-brand-logo')) sizeHeaderLogo(event.target);
+	}, true);
 	document.addEventListener('frontend-header-navigation:refresh', refreshHeaderNavigation);
 	document.addEventListener('DOMContentLoaded', updateFirstSection, { once: true });
 	refreshHeaderNavigation();

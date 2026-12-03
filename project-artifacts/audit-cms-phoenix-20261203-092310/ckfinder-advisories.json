@@ -1,0 +1,266 @@
+[
+  {
+    "packageName": "aws/aws-sdk-php",
+    "advisoryId": "PKSA-4t1p-xpk2-nsss",
+    "severity": "high",
+    "cve": null,
+    "title": "AWS SDK for PHP has CloudFront Policy Document Injection via Special Characters",
+    "link": "https://github.com/advisories/GHSA-27qh-8cxx-2cr5"
+  },
+  {
+    "packageName": "aws/aws-sdk-php",
+    "advisoryId": "PKSA-dxyf-6n16-t87m",
+    "severity": "medium",
+    "cve": "CVE-2025-14761",
+    "title": "Key Commitment Issues in S3 Encryption Clients",
+    "link": "https://aws.amazon.com/security/security-bulletins/AWS-2025-032/"
+  },
+  {
+    "packageName": "guzzlehttp/guzzle",
+    "advisoryId": "PKSA-gcrk-3vtt-1r14",
+    "severity": "high",
+    "cve": "CVE-2026-69246",
+    "title": "Guzzle: Noncanonical host can bypass host-based checks",
+    "link": "https://github.com/advisories/GHSA-v5mv-p594-2x33"
+  },
+  {
+    "packageName": "guzzlehttp/guzzle",
+    "advisoryId": "PKSA-cnw1-2ytm-cgr8",
+    "severity": "medium",
+    "cve": "CVE-2026-69245",
+    "title": "Guzzle: Noncanonical cookie domain keeps subdomain scope",
+    "link": "https://github.com/advisories/GHSA-f7vp-7xgx-4w4r"
+  },
+  {
+    "packageName": "guzzlehttp/guzzle",
+    "advisoryId": "PKSA-fy2t-3c5f-827y",
+    "severity": "medium",
+    "cve": "CVE-2026-67354",
+    "title": "Guzzle: URI fragments disclosed in redirect Referer headers",
+    "link": "https://github.com/advisories/GHSA-h95v-h523-3mw8"
+  },
+  {
+    "packageName": "guzzlehttp/guzzle",
+    "advisoryId": "PKSA-qxvb-2bpp-dnk6",
+    "severity": "medium",
+    "cve": "CVE-2026-67355",
+    "title": "Guzzle: Host-only cookie scope is not preserved",
+    "link": "https://github.com/advisories/GHSA-wm3w-8rrp-j577"
+  },
+  {
+    "packageName": "guzzlehttp/guzzle",
+    "advisoryId": "PKSA-bbs6-q5q9-f3t4",
+    "severity": "medium",
+    "cve": "CVE-2026-67353",
+    "title": "Guzzle: Unbounded response cookies risk denial of service",
+    "link": "https://github.com/advisories/GHSA-f283-ghqc-fg79"
+  },
+  {
+    "packageName": "guzzlehttp/guzzle",
+    "advisoryId": "PKSA-bcdd-5xc7-gwfb",
+    "severity": "medium",
+    "cve": "CVE-2026-59883",
+    "title": "Guzzle: Cookie Disclosure and Injection via IP-Address Domains",
+    "link": "https://github.com/advisories/GHSA-g446-98w2-8p5w"
+  },
+  {
+    "packageName": "guzzlehttp/guzzle",
+    "advisoryId": "PKSA-pwsk-hy21-4gby",
+    "severity": "medium",
+    "cve": "CVE-2026-67339",
+    "title": "Guzzle: Proxy-Authorization headers can be sent to origin servers",
+    "link": "https://github.com/advisories/GHSA-94pj-82f3-465w"
+  },
+  {
+    "packageName": "guzzlehttp/guzzle",
+    "advisoryId": "PKSA-93qv-9n9h-6k6p",
+    "severity": "medium",
+    "cve": "CVE-2026-55767",
+    "title": "Dot-only cookie domains match all hosts",
+    "link": "https://github.com/guzzle/guzzle/security/advisories/GHSA-cwxw-98qj-8qjx"
+  },
+  {
+    "packageName": "guzzlehttp/guzzle",
+    "advisoryId": "PKSA-k22t-f949-t9g6",
+    "severity": "medium",
+    "cve": "CVE-2026-55568",
+    "title": "Silent HTTPS proxy downgrade to cleartext",
+    "link": "https://github.com/guzzle/guzzle/security/advisories/GHSA-wpwq-4j6v-78m3"
+  },
+  {
+    "packageName": "guzzlehttp/psr7",
+    "advisoryId": "PKSA-vznr-tgp9-fd7d",
+    "severity": "medium",
+    "cve": "CVE-2026-59882",
+    "title": "guzzlehttp/psr7: Host Confusion via Weak URI Host Validation",
+    "link": "https://github.com/advisories/GHSA-c2w2-prh8-qm98"
+  },
+  {
+    "packageName": "guzzlehttp/psr7",
+    "advisoryId": "PKSA-7qs6-zvnz-h66r",
+    "severity": "medium",
+    "cve": "CVE-2026-55766",
+    "title": "CRLF injection in HTTP start-line serialization",
+    "link": "https://github.com/guzzle/psr7/security/advisories/GHSA-vm85-hxw5-5432"
+  },
+  {
+    "packageName": "guzzlehttp/psr7",
+    "advisoryId": "PKSA-gm5x-j3mz-71n9",
+    "severity": "medium",
+    "cve": "CVE-2026-49214",
+    "title": "CRLF injection via URI host component",
+    "link": "https://github.com/guzzle/psr7/security/advisories/GHSA-hq7v-mx3g-29hw"
+  },
+  {
+    "packageName": "guzzlehttp/psr7",
+    "advisoryId": "PKSA-jj5t-2zs1-dcfm",
+    "severity": "medium",
+    "cve": "CVE-2026-48998",
+    "title": "Host confusion via authority reinterpretation",
+    "link": "https://github.com/guzzle/psr7/security/advisories/GHSA-34xg-wgjx-8xph"
+  },
+  {
+    "packageName": "league/flysystem",
+    "advisoryId": "PKSA-w9tt-7782-78jx",
+    "severity": "low",
+    "cve": "CVE-2026-102601",
+    "title": "Flysystem: WhitespacePathNormalizer's control-character (CorruptedPathDetected) check is bypassed by malformed UTF-8 in the path, affecting every adapter",
+    "link": "https://github.com/advisories/GHSA-cxf4-7mrp-vvpr"
+  },
+  {
+    "packageName": "symfony/filesystem",
+    "advisoryId": "PKSA-455j-x2ky-s2n8",
+    "severity": null,
+    "cve": "CVE-2026-135803",
+    "title": "CVE-2026-135803: Filesystem Path Treats Any Prefix Before \"://\" as a Root, Letting Paths Escape Their Base Directory",
+    "link": "https://symfony.com/cve-2026-135803"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-7b9s-mkdg-qfhs",
+    "severity": null,
+    "cve": "CVE-2026-133748",
+    "title": "CVE-2026-133748: NoPrivateNetworkHttpClient With Custom Subnets Lets IPv4-Mapped Addresses Through",
+    "link": "https://symfony.com/cve-2026-133748"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-qgp8-6q73-5w6n",
+    "severity": null,
+    "cve": "CVE-2026-135802",
+    "title": "CVE-2026-135802: Generated URLs Can Point to a Host Chosen by the Client",
+    "link": "https://symfony.com/cve-2026-135802"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-24ph-xkrh-y79j",
+    "severity": null,
+    "cve": "CVE-2026-118514",
+    "title": "CVE-2026-118514: HEAD Requests Bypass the methods Option of security.access_control Rules and Firewalls: Incomplete Fix for CVE-2026-45075",
+    "link": "https://symfony.com/cve-2026-118514"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-xmwy-rmx5-m7h4",
+    "severity": "high",
+    "cve": "CVE-2026-108082",
+    "title": "CVE-2026-108082: ReDoS in HeaderUtils::split() Reachable Through the Cache-Control Request Header",
+    "link": "https://symfony.com/cve-2026-108082"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-y6py-qpv1-h52p",
+    "severity": "medium",
+    "cve": "CVE-2026-48736",
+    "title": "CVE-2026-48736: IpUtils::PRIVATE_SUBNETS Omits IPv6 Transition Forms (6to4, NAT64, Teredo, IPv4-compatible): SSRF Bypass in NoPrivateNetworkHttpClient",
+    "link": "https://symfony.com/cve-2026-48736"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-365x-2zjk-pt47",
+    "severity": "high",
+    "cve": "CVE-2025-64500",
+    "title": "CVE-2025-64500: Incorrect parsing of PATH_INFO can lead to limited authorization bypass",
+    "link": "https://symfony.com/blog/cve-2025-64500-incorrect-parsing-of-path-info-can-lead-to-limited-authorization-bypass"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-b35n-565h-rs4q",
+    "severity": "low",
+    "cve": "CVE-2024-50345",
+    "title": "CVE-2024-50345: Open redirect via browser-sanitized URLs",
+    "link": "https://symfony.com/cve-2024-50345"
+  },
+  {
+    "packageName": "symfony/http-kernel",
+    "advisoryId": "PKSA-k1tg-4k6j-w4xf",
+    "severity": null,
+    "cve": "CVE-2026-133743",
+    "title": "CVE-2026-133743: Inline Fragments Let Untrusted Forwarded Headers Change the URLs of asset() and absolute_url(): Incomplete Fix for CVE-2026-123339",
+    "link": "https://symfony.com/cve-2026-133743"
+  },
+  {
+    "packageName": "symfony/http-kernel",
+    "advisoryId": "PKSA-3gxv-7xhq-mgmz",
+    "severity": "low",
+    "cve": "CVE-2026-123339",
+    "title": "Inline Fragments Let Untrusted Forwarded Headers Set the Host, Scheme and Port of the URLs Generated for the Main Request",
+    "link": "https://github.com/symfony/symfony/security/advisories/GHSA-wg5q-m2ww-f3c9"
+  },
+  {
+    "packageName": "symfony/mime",
+    "advisoryId": "PKSA-wtxr-p26d-nn42",
+    "severity": "medium",
+    "cve": "CVE-2026-45070",
+    "title": "CVE-2026-45070: Email Header Injection via Non-Token Characters in Mime Parameter Names",
+    "link": "https://symfony.com/cve-2026-45070"
+  },
+  {
+    "packageName": "symfony/mime",
+    "advisoryId": "PKSA-2n2k-66v2-bwg3",
+    "severity": "high",
+    "cve": "CVE-2026-45067",
+    "title": "CVE-2026-45067: Email Header / SMTP Command Injection via CRLF in Symfony\\Component\\Mime\\Address",
+    "link": "https://symfony.com/cve-2026-45067"
+  },
+  {
+    "packageName": "symfony/polyfill-intl-idn",
+    "advisoryId": "PKSA-dwsq-ppd2-mb1x",
+    "severity": "low",
+    "cve": "CVE-2026-46644",
+    "title": "CVE-2026-46644: symfony/polyfill-intl-idn accepts xn-- labels whose Punycode payload decodes to ASCII-only: insecure equivalence",
+    "link": "https://symfony.com/cve-2026-46644"
+  },
+  {
+    "packageName": "symfony/process",
+    "advisoryId": "PKSA-wws7-mr54-jsny",
+    "severity": "high",
+    "cve": "CVE-2024-51736",
+    "title": "CVE-2024-51736: Command execution hijack on Windows with Process class",
+    "link": "https://symfony.com/cve-2024-51736"
+  },
+  {
+    "packageName": "phpunit/phpunit",
+    "advisoryId": "PKSA-z3gr-8qht-p93v",
+    "severity": "high",
+    "cve": "CVE-2026-24765",
+    "title": "Unsafe Deserialization in PHPT Code Coverage Handling",
+    "link": "https://github.com/sebastianbergmann/phpunit/security/advisories/GHSA-vvj3-c3rp-c85p"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-nxjs-s6hn-vb6m",
+    "severity": null,
+    "cve": "CVE-2026-121619",
+    "title": "The \"private_ranges\" Trusted Proxies Shortcut Trusts Clients Presenting an IPv4-Mapped, 6to4, Teredo or NAT64 Address as Reverse Proxies",
+    "link": "https://github.com/symfony/symfony/security/advisories/GHSA-xg2q-4rrq-657q"
+  },
+  {
+    "packageName": "symfony/process",
+    "advisoryId": "PKSA-rkkf-636k-qjb3",
+    "severity": "medium",
+    "cve": "CVE-2026-24739",
+    "title": "Symfony's incorrect argument escaping under MSYS2/Git Bash can lead to destructive file operations on Windows",
+    "link": "https://github.com/advisories/GHSA-r39x-jcww-82v6"
+  }
+]

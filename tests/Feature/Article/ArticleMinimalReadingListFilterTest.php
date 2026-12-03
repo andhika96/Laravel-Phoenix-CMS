@@ -6,9 +6,9 @@ use App\Models\Article\Article;
 use App\Models\Article\Article_Categories;
 use App\Support\Article\ArticleTemplateOptions;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Tests\TestCase;
+use Tests\CmsDatabaseTestCase;
 
-class ArticleMinimalReadingListFilterTest extends TestCase
+class ArticleMinimalReadingListFilterTest extends CmsDatabaseTestCase
 {
     public function test_category_mode_select_and_button_list_are_mutually_exclusive(): void
     {

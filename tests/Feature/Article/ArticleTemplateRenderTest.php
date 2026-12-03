@@ -6,9 +6,9 @@ use App\Models\Article\Article;
 use App\Support\Article\ArticleTemplateCatalog;
 use App\Support\Article\ArticleTemplateOptions;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Tests\TestCase;
+use Tests\CmsDatabaseTestCase;
 
-class ArticleTemplateRenderTest extends TestCase
+class ArticleTemplateRenderTest extends CmsDatabaseTestCase
 {
     public function test_every_registered_article_template_has_a_blade_view(): void
     {

@@ -1,0 +1,21 @@
+{
+    "database": "laravel_12_phoenix",
+    "driver": "mysql",
+    "host": "127.0.0.1",
+    "applicationUrl": "https://laravel-13-phoenix.aruna",
+    "originalRows": 1,
+    "originalFieldsSha256": "d618ae2bc78de71ca0d75e28b00154813056bacefaec27a4020f3a83e6a20c3e",
+    "schema": "CREATE TABLE `lr_site_config` (\n  `id` int NOT NULL AUTO_INCREMENT,\n  `site_url` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT 'http://127.0.0.1:8000',\n  `site_name` varchar(32) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT 'LaraPhoenix',\n  `site_slogan` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT 'The Most Powerful CMS for Laravel',\n  `site_keyword` varchar(155) DEFAULT NULL,\n  `site_description` varchar(155) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT NULL,\n  `site_thumbnail` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT NULL,\n  `site_logo` varchar(255) DEFAULT NULL,\n  `site_logo_width_value` decimal(8,2) NOT NULL DEFAULT '100.00',\n  `site_logo_width_unit` varchar(4) NOT NULL DEFAULT '%',\n  `font_family` varchar(32) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT 'Nunito',\n  `font_size` decimal(8,3) NOT NULL DEFAULT '14.000',\n  `font_size_unit` varchar(4) NOT NULL DEFAULT 'px',\n  `footer_message1` text CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci,\n  `footer_message2` text CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci,\n  `signup_closed` tinyint NOT NULL DEFAULT '1' COMMENT '0 is enable and 1 is disable by default',\n  `offline_mode` tinyint NOT NULL DEFAULT '1' COMMENT '0 is enable and 1 is disable by default',\n  `offline_reason` text CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci,\n  `login_multiple_device` tinyint NOT NULL DEFAULT '0',\n  `management_menu` varchar(155) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT 'v1',\n  `gmaps_api_key` varchar(155) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT NULL,\n  `recaptcha_site_key` varchar(155) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT NULL,\n  `recaptcha_secret_key` varchar(155) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci DEFAULT NULL,\n  `enable_recaptcha_signin` tinyint NOT NULL DEFAULT '1' COMMENT '0 is enable and 1 is disable by default',\n  `enable_recaptcha_signup` tinyint NOT NULL DEFAULT '1' COMMENT '0 is enable and 1 is disable by default',\n  `enable_autogen_username_signup` tinyint NOT NULL DEFAULT '1' COMMENT ' 0 is enable and 1 is disable by default ',\n  `enable_ratelimit_login` tinyint NOT NULL DEFAULT '1',\n  `amount_ratelimit_login` int NOT NULL DEFAULT '0',\n  `enable_ratelimit_signup` tinyint NOT NULL DEFAULT '1',\n  `amount_ratelimit_signup` int NOT NULL DEFAULT '0',\n  `time_ratelimit_global` int NOT NULL DEFAULT '60' COMMENT 'Time rate limit per minute',\n  `is_sso_activated` tinyint NOT NULL DEFAULT '1' COMMENT '0 is enable and 1 is disable by default',\n  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `site_branding_type` varchar(16) DEFAULT NULL,\n  `site_branding_icon_layout` varchar(16) NOT NULL DEFAULT 'with-name',\n  `site_branding_gap` tinyint unsigned NOT NULL DEFAULT '10',\n  `site_brand_logo` varchar(255) DEFAULT NULL,\n  `site_brand_logo_width_value` decimal(8,2) NOT NULL DEFAULT '140.00',\n  `site_brand_logo_width_unit` varchar(4) NOT NULL DEFAULT 'px',\n  `device_login_limit` int unsigned NOT NULL DEFAULT '3',\n  `frontend_branding_type` varchar(16) NOT NULL DEFAULT 'name',\n  `frontend_logo` varchar(255) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `management_menu` (`management_menu`)\n) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3",
+    "frontendColumns": [],
+    "configs": [
+        {
+            "id": 1,
+            "sidebarMode": "name",
+            "hasSidebarIcon": false,
+            "hasSidebarLogo": false,
+            "frontendMode": "name",
+            "hasFrontendLogo": false
+        }
+    ],
+    "migrationRecorded": false
+}

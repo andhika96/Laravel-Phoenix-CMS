@@ -71,7 +71,20 @@
                     </repeater-list>
                     <select-control v-if="s.skin !== 'coverflow'" label="Effect" v-model="s.effect" :options="mediaCarouselEffects" />
                     <template v-if="s.skin !== 'slideshow'">
-                        <responsive-number label="Slides Per View" base="slidesToShow" :node="node" :editor="editor" :min="1" :max="10" />
+                        <template v-if="mediaSingleSlideEffect">
+                            <p class="pb-form-note" role="status">This effect displays one slide at a time. Switch back to Slide to restore your previous settings.</p>
+                            <fieldset class="pb-form-group pb-media-carousel-locked-layout" disabled>
+                                <text-control label="Slides Per View" model-value="1" />
+                                <text-control label="Side Slides" model-value="Inactive" />
+                            </fieldset>
+                        </template>
+                        <template v-else>
+                            <responsive-number label="Slides Per View" base="slidesToShow" :node="node" :editor="editor" :min="1" :max="10" />
+                            <template v-if="mediaSideSlidesAvailable">
+                                <select-control label="Side Slides" :model-value="s.sideSlidesMode || 'default'" :options="mediaSideSlidesOptions" @update:model-value="s.sideSlidesMode = $event" />
+                                <size-control v-if="s.sideSlidesMode === 'crop'" label="Side Crop" base="sideSlidesCrop" fallback="42%" :node="node" :editor="editor" :max="100" :allowed-units="['%']" />
+                            </template>
+                        </template>
                         <responsive-number label="Slides to Scroll" base="slidesToScroll" :node="node" :editor="editor" :min="1" :max="10" />
                     </template>
                     <size-control label="Height" base="height" fallback="300px" :node="node" :editor="editor" :max="1000" :allowed-units="['px', 'em', 'rem', 'vh']" />
@@ -1934,6 +1947,19 @@ export default {
         mediaCarouselTypeOptions() {
             return [option("image", "Image"), option("video", "Video")];
         },
+        mediaSingleSlideEffect() {
+            return this.s.skin !== "coverflow" && ["fade", "cube"].includes(this.s.effect);
+        },
+        mediaSideSlidesAvailable() {
+            const { slidesToShow, slidesToShowTablet, slidesToShowMobile } = this.s;
+            const counts = [slidesToShow];
+            if (["mobile", "tablet"].includes(this.editor.responsiveDevice)) counts.unshift(slidesToShowTablet);
+            if (this.editor.responsiveDevice === "mobile") counts.unshift(slidesToShowMobile);
+            return Number(counts.find((value) => value !== "" && value != null) ?? 3) === 3;
+        },
+        mediaSideSlidesOptions() {
+            return [option("default", "Default"), option("crop", "Crop Side Slides")];
+        },
         mediaCarouselLinkOptions() {
             return [option("none", "None"), option("media", "Media File"), option("custom", "Custom URL")];
         },
@@ -2347,6 +2373,11 @@ export default {
 </script>
 
 <style>
+.pb-panel.left .pb-widget-settings .pb-media-carousel-locked-layout .pb-input:disabled {
+    background: var(--pb-bg);
+    cursor: not-allowed;
+}
+
 .pb-form-row-grid-editor {
     display: grid;
     gap: 10px;

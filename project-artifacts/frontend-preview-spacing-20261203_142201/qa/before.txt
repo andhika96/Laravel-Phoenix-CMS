@@ -1,0 +1,51 @@
+{
+  "chrome": "158.0.8127.91",
+  "desktop": {
+    "width": 670.640625,
+    "padding": 13,
+    "titleGap": 7,
+    "hintGap": 9,
+    "groupGap": 10,
+    "sameLine": true,
+    "inputGap": -1,
+    "devicesOnOneLine": true,
+    "minButtonHeight": 30.296875,
+    "buttonGap": 2,
+    "overflow": false
+  },
+  "compact": {
+    "width": 421.71875,
+    "padding": 13,
+    "titleGap": 7,
+    "hintGap": 9,
+    "groupGap": 6,
+    "sameLine": false,
+    "inputGap": -1,
+    "devicesOnOneLine": true,
+    "minButtonHeight": 30.296875,
+    "buttonGap": 2,
+    "overflow": false
+  },
+  "mobile": {
+    "width": 248,
+    "padding": 13,
+    "titleGap": 7,
+    "hintGap": 9,
+    "groupGap": 6,
+    "sameLine": false,
+    "inputGap": -1,
+    "devicesOnOneLine": false,
+    "minButtonHeight": 44,
+    "buttonGap": 2,
+    "overflow": false
+  }
+}
+AssertionError [ERR_ASSERTION]: desktop panel padding
+    at D:\Laragon\www\laravel-13-phoenix\project-artifacts\frontend-preview-spacing-20261203_142201\qa\verify-spacing.cjs:87:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

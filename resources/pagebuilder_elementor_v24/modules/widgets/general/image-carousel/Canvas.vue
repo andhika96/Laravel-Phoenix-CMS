@@ -69,12 +69,37 @@ export default{
 		goTo(index,interactive=false){let nextIndex=Number(index)||0;if(this.settings.infiniteLoop&&this.maxIndex>0){if(nextIndex>this.maxIndex)nextIndex=0;if(nextIndex<0)nextIndex=this.maxIndex;}else nextIndex=Math.max(0,Math.min(nextIndex,this.maxIndex));this.activeIndex=nextIndex;if(interactive&&this.settings.pauseOnInteraction){this.interactionPaused=true;this.stopAutoplay();}else this.startAutoplay();},
 		next(interactive=false){this.goTo(this.activeIndex+this.slidesToScroll,interactive);},previous(interactive=false){this.goTo(this.activeIndex-this.slidesToScroll,interactive);},
 		releaseDragPointer(event,state=this.dragState){const target=event?.currentTarget;if(state&&target?.releasePointerCapture&&state.pointerId!==undefined){try{if(!target.hasPointerCapture||target.hasPointerCapture(state.pointerId))target.releasePointerCapture(state.pointerId);}catch(_){/* pointer capture may already be gone */}}},
-		startDrag(event){if(!event||((event.button!==undefined)&&event.button!==0)||this.maxIndex<=0)return;const target=event.currentTarget;const startX=Number(event.clientX);const startY=Number(event.clientY);this.dragState={pointerId:event.pointerId,startX:Number.isFinite(startX)?startX:0,startY:Number.isFinite(startY)?startY:0,moved:false,viewportWidth:Math.max(1,Number(target?.clientWidth)||1)};this.dragOffset=0;this.suppressClickUntil=0;if(target?.setPointerCapture&&event.pointerId!==undefined){try{target.setPointerCapture(event.pointerId);}catch(_){/* pointer capture is optional */}}},
-		moveDrag(event){const state=this.dragState;if(!state||!event||((state.pointerId!==undefined)&&(event.pointerId!==undefined)&&(event.pointerId!==state.pointerId)))return;const x=Number(event.clientX);const y=Number(event.clientY);const dx=(Number.isFinite(x)?x:state.startX)-state.startX;const dy=(Number.isFinite(y)?y:state.startY)-state.startY;if(!state.moved&&Math.abs(dx)<DRAG_THRESHOLD&&Math.abs(dy)<DRAG_THRESHOLD)return;if(Math.abs(dy)>Math.abs(dx)){this.cancelDrag(event);return;}state.moved=true;const limit=Math.max(1,state.viewportWidth)*0.95;this.dragOffset=Math.max(-limit,Math.min(limit,dx));if(event.preventDefault)event.preventDefault();},
+		startDrag(event) {
+			if (!event || (event.button !== undefined && event.button !== 0) || this.maxIndex <= 0) return;
+			const target = event.currentTarget;
+			const viewportWidth = Math.max(1, Number(target?.clientWidth) || 1);
+			const displayedWidth = target?.getBoundingClientRect?.().width || viewportWidth;
+			this.dragState = {
+				pointerId: event.pointerId, startX: Number(event.clientX) || 0, startY: Number(event.clientY) || 0,
+				moved: false, viewportWidth, scale: displayedWidth / viewportWidth,
+			};
+			this.dragOffset = 0;
+			this.suppressClickUntil = 0;
+			if (target?.setPointerCapture && event.pointerId !== undefined) {
+				try { target.setPointerCapture(event.pointerId); } catch (_) { /* pointer capture is optional */ }
+			}
+		},
+		moveDrag(event) {
+			const state = this.dragState;
+			if (!state || !event || (state.pointerId !== undefined && event.pointerId !== undefined && event.pointerId !== state.pointerId)) return;
+			const dx = (Number(event.clientX ?? state.startX) - state.startX) || 0;
+			const dy = (Number(event.clientY ?? state.startY) - state.startY) || 0;
+			if (!state.moved && Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
+			if (Math.abs(dy) > Math.abs(dx)) { this.cancelDrag(event); return; }
+			state.moved = true;
+			const limit = state.viewportWidth * 0.95;
+			this.dragOffset = Math.max(-limit, Math.min(limit, dx / state.scale));
+			event.preventDefault?.();
+		},
 		endDrag(event){const state=this.dragState;if(!state||!event||((state.pointerId!==undefined)&&(event.pointerId!==undefined)&&(event.pointerId!==state.pointerId)))return;const x=Number(event.clientX);const dx=(Number.isFinite(x)?x:state.startX)-state.startX;const moved=state.moved&&Math.abs(dx)>=DRAG_THRESHOLD;this.releaseDragPointer(event,state);this.dragState=null;this.dragOffset=0;if(!moved)return;this.suppressClickUntil=Date.now()+400;const direction=dx<0?1:-1;this.goTo(this.activeIndex+(direction*this.slidesToScroll),true);},
 		cancelDrag(event){const state=this.dragState;if(!state)return;this.releaseDragPointer(event,state);this.dragState=null;this.dragOffset=0;},
 		stopAutoplay(){if(this.timer){window.clearInterval(this.timer);this.timer=null;}},
-		startAutoplay(){this.stopAutoplay();if(!this.settings.autoplay||this.maxIndex<=0||this.interactionPaused||(this.settings.pauseOnHover&&this.hovered)||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;this.timer=window.setInterval(()=>{this.settings.direction==='right'?this.previous(false):this.next(false);},Math.max(100,Number(this.settings.autoplaySpeed)||5000));},
+		startAutoplay(){this.stopAutoplay();if(!this.settings.autoplay||this.maxIndex<=0||this.interactionPaused||(this.settings.pauseOnHover&&this.hovered)||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;this.timer=window.setInterval(()=>{if(!this.isDragging)this.settings.direction==='right'?this.previous(false):this.next(false);},Math.max(100,Number(this.settings.autoplaySpeed)||5000));},
 		async resolveImageRenditions(){const request=++this.renditionRequest;const source=Array.isArray(this.settings.images)?this.settings.images:[];const originals=source.map((image,index)=>({...image,id:image.id||`image-${index}`,url:this.safeUrl(image.url)})).filter(image=>image.url);this.resolvedImages=originals;this.clampIndex();this.startAutoplay();if(!originals.length||!this.customResolutionIsValid)return;const endpoint=String(window.PAGE_BUILDER_ELEMENTOR_V24_CONTEXT?.imageRenditionUrl||'');const size=String(this.settings.imageResolution||'thumbnail');const resolved=await Promise.all(originals.map(async(base)=>{if(!endpoint||!window.axios||size==='full')return base;try{const params={url:base.url,size};if(size==='custom'){params.width=this.settings.customImageWidth;params.height=this.settings.customImageHeight;}const response=await window.axios.get(endpoint,{params});return{...base,url:this.safeUrl(response.data?.url)||base.url};}catch(_){return base;}}));if(request===this.renditionRequest){this.resolvedImages=resolved.filter(image=>image.url);this.clampIndex();this.startAutoplay();}},
 	},
 };

@@ -111,6 +111,31 @@ class PageBuilderElementorV24MediaCarouselWidgetTest extends TestCase
         }
     }
 
+    public function test_frontend_renderer_supplies_responsive_side_slide_crop_settings(): void
+    {
+        $module = $this->pageBuilderV24Module('media_carousel');
+        $this->assertFileExists($module['assets']['styles'] ?? 'missing');
+
+        $html = $this->pageBuilderV24ModuleView($module, [
+            'node' => [
+                'id' => 'media-carousel-side-crop-test',
+                'type' => 'media_carousel',
+                'settings' => [
+                    'sideSlidesMode' => 'crop',
+                    'sideSlidesCrop' => '42%',
+                    'sideSlidesCropTablet' => '0%',
+                    'sideSlidesCropMobile' => '100%',
+                ],
+            ],
+        ])->render();
+
+        $this->assertSame(1, preg_match('/\bdata-pro-config="([^"]+)"/', $html, $match));
+        $config = json_decode(html_entity_decode($match[1], ENT_QUOTES), true, flags: JSON_THROW_ON_ERROR);
+
+        $this->assertSame('crop', $config['sideSlidesMode']);
+        $this->assertSame(['desktop' => '42%', 'tablet' => '0%', 'mobile' => '100%'], $config['sideSlidesCrop']);
+    }
+
     public function test_frontend_renderer_preserves_legacy_arrow_size_for_old_saved_nodes(): void
     {
         $module = $this->pageBuilderV24Module('media_carousel');

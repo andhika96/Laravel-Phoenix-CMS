@@ -1,4 +1,4 @@
-#logoSettingsSection {
+#logoSettingsSection, #frontendBrandingSettings {
     --ph-surface: light-dark(#fff, #202027);
     --ph-field: light-dark(#fbfafc, #27262f);
     --ph-text: light-dark(#231e31, #f6f3fc);
@@ -30,7 +30,7 @@
 
     .ph-columns {
       display: grid;
-      grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr);
+      grid-template-columns: var(--ph-branding-columns, minmax(0, 1.09fr) minmax(0, 1fr));
       align-items: start;
       gap: clamp(1rem, 2vw, 1.5rem);
     }
@@ -392,4 +392,125 @@
     }
   }
 
-[data-bs-theme=dark] #logoSettingsSection { color-scheme: dark; }
+[data-bs-theme=dark] :is(#logoSettingsSection, #frontendBrandingSettings) { color-scheme: dark; }
+
+#frontendBrandingSettings {
+    --ph-branding-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+
+    .ph-mode-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ph-mode-face {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 40px;
+      padding: 7px 10px;
+    }
+    .ph-mode-dot { flex: none; }
+    .ph-upload { grid-template-columns: auto minmax(0, 1fr); border-style: solid; }
+    .ph-file-error:empty { display: none; }
+    .ph-live-header {
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+    .ph-frontend-preview-heading, .ph-frontend-preview-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+    }
+    .ph-frontend-preview-heading { justify-content: space-between; }
+    .ph-live-switch {
+      display: inline-grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 4px;
+      max-width: 100%;
+      padding: 4px;
+    }
+    .ph-live-switch > button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding-inline: 9px;
+    }
+    .ph-stage { min-height: 206px; border-block-end: 0; border-radius: 0 0 14px 14px; }
+    .ph-frontend-width-control {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      min-inline-size: 0;
+    }
+    .ph-frontend-width-control > label { font-weight: 700; }
+    .ph-frontend-width-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 72px) 56px;
+      gap: 8px;
+      max-width: 100%;
+    }
+    .ph-frontend-width-inputs :is(.ph-input, .ph-select) { min-height: 34px; padding: 4px 7px; }
+    @container (max-width: 260px) {
+      .ph-live-switch {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+      }
+      .ph-live-switch > button { padding-inline: 4px; }
+      .ph-live-switch > button i { display: none; }
+    }
+
+    @media (pointer: coarse) {
+      .ph-mode-face, .ph-live-switch > button, .ph-frontend-width-inputs :is(.ph-input, .ph-select) { min-height: 44px; }
+    }
+
+    .ph-frontend-website {
+      container-type: inline-size;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--ph-rail-line);
+      border-radius: 9px;
+      background: #fff;
+      color: #172333;
+      box-shadow: 0 5px 16px var(--ph-shadow);
+    }
+    .ph-frontend-website[data-device="tablet"] { width: 85%; }
+    .ph-frontend-website[data-device="mobile"] { width: min(100%, 252px); }
+    .ph-frontend-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 9px;
+      min-height: 49px;
+      padding: 6px 11px;
+    }
+    .ph-frontend-identity { min-width: 0; font-weight: 750; overflow-wrap: anywhere; }
+    .ph-frontend-identity img {
+      display: block;
+      width: var(--ph-frontend-logo-width, auto);
+      height: auto;
+      max-width: min(100%, 500px, calc(64px * var(--ph-frontend-logo-aspect, 8)));
+      max-height: 64px;
+      font-size: 18px;
+    }
+    .ph-frontend-menu { display: flex; flex: none; gap: 4px 9px; font-size: 11px; font-weight: 650; }
+    .ph-frontend-menu-icon { display: none; flex: none; }
+    .ph-frontend-website:not([data-device="desktop"]) .ph-frontend-menu { display: none; }
+    .ph-frontend-website:not([data-device="desktop"]) .ph-frontend-menu-icon { display: inline-block; }
+    .ph-frontend-hero {
+      display: flex;
+      align-items: end;
+      min-height: 137px;
+      padding: 13px;
+      color: #fff;
+      background: linear-gradient(90deg, #06170fc2, #06170f43), #17312a url('../../images/trees-on-forest-at-daytime-1083515.jpg') center 56% / cover no-repeat;
+      font-size: 1.18rem;
+      font-weight: 750;
+    }
+    @container (max-width: 285px) {
+      .ph-frontend-menu { display: none; }
+      .ph-frontend-menu-icon { display: inline-block; }
+    }
+}

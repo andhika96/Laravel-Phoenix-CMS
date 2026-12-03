@@ -81,6 +81,8 @@ class Testing_Controller extends Controller
 
 	public function benchmark()
 	{
+		abort_unless(app()->environment(['local', 'development']), 404);
+
 		// Mengambil 50 data dengan id acak agar cache database tidak curang
 		// Pastikan kolom 'id' ter-index (biasanya default sudah index)
 		$result = Oil_Palm_Tree_v3::select('id', 'name')->where('id', '>', rand(1, 2000000))->limit(50)->get();

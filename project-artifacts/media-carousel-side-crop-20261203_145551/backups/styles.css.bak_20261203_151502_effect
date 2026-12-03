@@ -1,0 +1,15 @@
+.pb-pro-media-carousel.is-side-cropped .pb-pro-carousel__track {
+    --media-side-gap: clamp(0px, var(--carousel-gap, 20px), 49%);
+    --media-side-width: calc((100% - 2 * var(--media-side-gap)) / (3 - 2 * var(--media-side-crop)));
+}
+
+.pb-pro-media-carousel.is-side-cropped .pb-pro-media-carousel__slide {
+    position: relative;
+    inset-inline-start: calc((100% - var(--media-side-width)) / 2 + var(--media-side-offset) * (var(--media-side-width) + var(--media-side-gap)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pb-pro-media-carousel.is-side-cropped .pb-pro-media-carousel__slide.is-side-moving {
+        transition: inset-inline-start var(--media-side-duration, 400ms) ease;
+    }
+}

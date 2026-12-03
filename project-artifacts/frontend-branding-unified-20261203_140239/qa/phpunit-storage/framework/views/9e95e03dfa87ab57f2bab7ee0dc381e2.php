@@ -1,0 +1,3 @@
+<link rel="stylesheet" href="<?php echo e(asset('assets/css/cms/sidebar-hover.css')); ?>?v=<?php echo e(filemtime(public_path('assets/css/cms/sidebar-hover.css'))); ?>">
+<script src="<?php echo e(asset('assets/js/themes/sidebar-hover.js')); ?>?v=<?php echo e(filemtime(public_path('assets/js/themes/sidebar-hover.js'))); ?>" defer></script>
+<?php /**PATH D:\Laragon\www\laravel-13-phoenix\resources\views/components/cms/sidebar-hover-assets.blade.php ENDPATH**/ ?>

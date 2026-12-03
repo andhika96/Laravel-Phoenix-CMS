@@ -1,0 +1,10 @@
+locator.getAttribute: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('details').filter({ has: locator('[data-control=logoPosition]') })
+
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\header-navigation-preview-site-logo-20261203_103203\qa\verify-fixture.cjs:63:26) {
+  log: [
+    "  - waiting for locator('details').filter({ has: locator('[data-control=logoPosition]') })"
+  ],
+  name: 'TimeoutError'
+}

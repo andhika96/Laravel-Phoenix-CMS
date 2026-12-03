@@ -1,0 +1,604 @@
+{
+  "catalog": {
+    "manifests": 53,
+    "toolbox": 51,
+    "slideWidgets": 7
+  },
+  "cases": [
+    {
+      "id": "image_carousel",
+      "device": "Desktop",
+      "label": "Image Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1124,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": -140,
+        "changesSlide": true,
+        "followsPointer": true,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    },
+    {
+      "id": "image_carousel",
+      "device": "Mobile",
+      "label": "Image Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -96,
+        "viewportWidth": 301,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": -86.57,
+        "changesSlide": true,
+        "followsPointer": true,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    },
+    {
+      "id": "carousel",
+      "device": "Desktop",
+      "label": "Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1032,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "carousel",
+      "device": "Mobile",
+      "label": "Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -70,
+        "viewportWidth": 218,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "hero_slider",
+      "device": "Desktop",
+      "label": "Hero Slider",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1124,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "hero_slider",
+      "device": "Mobile",
+      "label": "Hero Slider",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -96,
+        "viewportWidth": 301,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "media_carousel",
+      "device": "Desktop",
+      "label": "Media Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1032,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": 0,
+        "changesSlide": true,
+        "followsPointer": false,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    },
+    {
+      "id": "media_carousel",
+      "device": "Mobile",
+      "label": "Media Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -70,
+        "viewportWidth": 218,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": 0,
+        "changesSlide": true,
+        "followsPointer": false,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    },
+    {
+      "id": "reviews",
+      "device": "Desktop",
+      "label": "Reviews",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1032,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "reviews",
+      "device": "Mobile",
+      "label": "Reviews",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -70,
+        "viewportWidth": 218,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "slides",
+      "device": "Desktop",
+      "label": "Slides",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1124,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "slides",
+      "device": "Mobile",
+      "label": "Slides",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -96,
+        "viewportWidth": 301,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "testimonial_carousel",
+      "device": "Desktop",
+      "label": "Testimonial Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1032,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "testimonial_carousel",
+      "device": "Mobile",
+      "label": "Testimonial Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -70,
+        "viewportWidth": 218,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "hero_slider:vertical",
+      "device": "Desktop",
+      "label": "Hero Slider",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -126,
+        "viewportWidth": 1124,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "hero_slider:vertical",
+      "device": "Mobile",
+      "label": "Hero Slider",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -76,
+        "viewportWidth": 301,
+        "before": 1,
+        "held": 1,
+        "after": 1,
+        "shift": 0,
+        "changesSlide": false,
+        "followsPointer": false,
+        "widgetDrags": 1,
+        "runtime": null
+      }
+    },
+    {
+      "id": "media_carousel:crop",
+      "device": "Desktop",
+      "label": "Media Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1032,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": 0.68,
+        "changesSlide": true,
+        "followsPointer": false,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    },
+    {
+      "id": "media_carousel:crop",
+      "device": "Mobile",
+      "label": "Media Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -70,
+        "viewportWidth": 218,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": 0,
+        "changesSlide": true,
+        "followsPointer": false,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    },
+    {
+      "id": "media_carousel:coverflow",
+      "device": "Desktop",
+      "label": "Media Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1032,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": 0,
+        "changesSlide": true,
+        "followsPointer": false,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    },
+    {
+      "id": "media_carousel:coverflow",
+      "device": "Mobile",
+      "label": "Media Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -70,
+        "viewportWidth": 218,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": 0,
+        "changesSlide": true,
+        "followsPointer": false,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    },
+    {
+      "id": "media_carousel:slideshow",
+      "device": "Desktop",
+      "label": "Media Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -140,
+        "viewportWidth": 1032,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": 0,
+        "changesSlide": true,
+        "followsPointer": false,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    },
+    {
+      "id": "media_carousel:slideshow",
+      "device": "Mobile",
+      "label": "Media Carousel",
+      "arrow": {
+        "before": 1,
+        "after": 2,
+        "works": true
+      },
+      "dot": {
+        "before": 2,
+        "after": 1,
+        "works": true
+      },
+      "gesture": {
+        "pointerDistance": -70,
+        "viewportWidth": 218,
+        "before": 1,
+        "held": 1,
+        "after": 2,
+        "shift": 0,
+        "changesSlide": true,
+        "followsPointer": false,
+        "widgetDrags": 0,
+        "runtime": null
+      }
+    }
+  ],
+  "errors": []
+}

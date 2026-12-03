@@ -1,0 +1,99 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+.........................................................         57 / 57 (100%)
+
+Time: 00:04.568, Memory: 84.00 MB
+
+File Manager V2Action Modal (Tests\Feature\FileManagerV2\FileManagerV2ActionModal)
+ ✔ File actions use one feedback modal instead of browser dialogs
+
+File Manager V2Asset Card (Tests\Feature\FileManagerV2\FileManagerV2AssetCard)
+ ✔ Starred assets have a persistent card indicator
+ ✔ Checklist is an interactive selection button without a leaked toolbar binding
+
+File Manager V2Bootstrap Startup (Tests\Feature\FileManagerV2\FileManagerV2BootstrapStartup)
+ ✔ Bootstrap returns lightweight profiles and defers live profile details
+ ✔ Initial workspace shows loading and refreshes profile details after assets are ready
+
+File Manager V2Browser History (Tests\Feature\FileManagerV2\FileManagerV2BrowserHistory)
+ ✔ Folder navigation persists and restores browser history state
+
+File Manager V2Connection Settings (Tests\Feature\FileManagerV2\FileManagerV2ConnectionSettings)
+ ✔ Only administrators can save storage settings with data set #0
+ ✔ Only administrators can save storage settings with data set #1
+ ✔ Only administrators can save storage settings with data set #2
+ ✔ Only administrators can save storage settings with data set #3
+ ✔ Only administrators can save storage settings with data set #4
+ ✔ Only administrators can save storage settings with data set #5
+ ✔ Settings persist a local quota and keep its root inside v2 storage
+ ✔ Non local connection can be removed from persisted settings
+ ✔ Default connection cannot be removed
+ ✔ Cloud credentials are encrypted and never returned by settings
+ ✔ Settings api hides secrets but allows local connection testing
+ ✔ Disabled cloud connection can be saved and tested before activation
+ ✔ Settings ui hides shared and only exposes operational controls
+
+File Manager V2Delete Batch (Tests\Feature\FileManagerV2\FileManagerV2DeleteBatch)
+ ✔ Delete preview counts folder contents without counting selected descendants twice
+ ✔ Batch delete removes only normalized targets and clears nested starred paths
+ ✔ Delete preview and batch delete are available through the v2 api
+ ✔ Batch delete modal uses server preview and not parallel single delete requests
+
+File Manager V2Folder Batch Upload (Tests\Feature\FileManagerV2\FileManagerV2FolderBatchUpload)
+ ✔ Folder upload batch creates unique nested paths and reserves quota once
+ ✔ Folder batch claims direct upload bytes without rechecking quota per file
+ ✔ Folder batch claims chunked upload bytes
+ ✔ Folder batch api preflights and completes the batch
+
+File Manager V2Folder Presentation (Tests\Feature\FileManagerV2\FileManagerV2FolderPresentation)
+ ✔ Nested folders are kept in the content grid and sidebar tree
+ ✔ Folder tree can collapse and expand descendants with motion
+ ✔ Folder tree animates each descendant group as one subtree
+ ✔ Action modal footer is targeted through its form
+
+File Manager V2Folder Upload Presentation (Tests\Feature\FileManagerV2\FileManagerV2FolderUploadPresentation)
+ ✔ Folder batch defers asset grid updates until the batch finishes
+ ✔ Upload client turns non json gateway responses into upload errors
+ ✔ Upload panel uses a static svg placeholder for completed batch items
+ ✔ Svg assets use the static placeholder while raster previews are lazy loaded
+
+File Manager V2Storage (Tests\Feature\FileManagerV2\FileManagerV2Storage)
+ ✔ It creates isolated local storage and hides internal directories
+ ✔ It reassembles chunked upload in the visible files root
+ ✔ It prunes expired chunk upload runtime directories
+ ✔ It lists sidebar folders independently from the open folder
+ ✔ Folder tree cache is refreshed after a managed change
+ ✔ All assets lists only immediate root files and folders
+ ✔ It calculates recursive totals only when folder details are requested
+ ✔ It renames a file and updates its starred path
+ ✔ It renames a folder and updates nested starred paths
+ ✔ It exposes folder details and rename through the v2 api
+ ✔ It moves files and persists the starred collection
+ ✔ The v2 storage guard is registered before the legacy storage fallback
+ ✔ The new laravel page references the compiled v2 assets
+
+File Manager V2Storage Usage And Breadcrumb (Tests\Feature\FileManagerV2\FileManagerV2StorageUsageAndBreadcrumb)
+ ✔ Storage profile reports recursive usage for the visible root
+ ✔ Breadcrumb uses a non wrapping scroller with directional fades
+
+File Manager V2Typography (Tests\Feature\FileManagerV2\FileManagerV2Typography)
+ ✔ Light mode uses a true medium font weight and readable operational text
+
+File Manager V2Upload Center Presentation (Tests\Feature\FileManagerV2\FileManagerV2UploadCenterPresentation)
+ ✔ Upload center can reopen history after the panel is closed
+ ✔ Upload panel exposes retry all only after the queue settles
+
+File Manager V2Upload Recovery (Tests\Feature\FileManagerV2\FileManagerV2UploadRecovery)
+ ✔ Direct retry with the same key returns the original asset without a duplicate name
+ ✔ Chunked retry with the same key returns the completed asset instead of another session
+
+File Manager V2Upload Retry Presentation (Tests\Feature\FileManagerV2\FileManagerV2UploadRetryPresentation)
+ ✔ Upload retry uses five total attempts and reports retry state
+
+File Manager V2Workspace Cache (Tests\Feature\FileManagerV2\FileManagerV2WorkspaceCache)
+ ✔ Storage switch restores cached workspace and exposes loading states
+
+OK (57 tests, 310 assertions)

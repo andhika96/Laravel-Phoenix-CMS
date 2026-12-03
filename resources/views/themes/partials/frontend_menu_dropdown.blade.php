@@ -35,6 +35,8 @@
 		? (int) floor(count($frontendMenuItems) / 2)
 		: -1;
 	$headerNavigationPreview = $headerNavigationPreview ?? false;
+	$frontendBranding = \App\Support\SiteBranding::resolveFrontend(site_config());
+	$frontendLogo = $frontendBranding['mode'] === 'logo' ? $frontendBranding['logo']['src'] : null;
 	$currentUrl = rtrim(url()->current(), '/');
 	$isCurrentUrl = static fn (string $url) => ! $headerNavigationPreview && rtrim(substr($url, 0, strcspn($url, '?#')), '/') === $currentUrl;
 @endphp
@@ -74,14 +76,14 @@
 	@if ($headerNavigationActive) data-header-navigation="active" @endif
 	@if ($headerNavigationActive && $headerNavigationConfig['sizing']['container_margin_after_scroll'] !== null) data-custom-scroll-margin @endif>
 	<div class="{{ $headerNavigationContainerClass }} ph-fe-header-container">
-		@if ($headerNavigationPreview)
-			<a class="navbar-brand ph-fe-brand" href="{{ url('/') }}">
-				<span class="ph-fe-preview-logo-mark" aria-hidden="true">PH</span>
-				<span>Phoenix CMS</span>
-			</a>
-		@else
-			<a class="navbar-brand ph-fe-brand" href="{{ url('/') }}">{{ site_config()->site_name }}</a>
-		@endif
+		<a class="navbar-brand ph-fe-brand" href="{{ url('/') }}">
+			@if ($frontendLogo !== null)
+				<img class="ph-fe-brand-logo" src="{{ $frontendLogo }}" alt="{{ $frontendBranding['siteName'] }}"
+					@style(\App\Support\SiteBranding::frontendLogoStyle($frontendBranding['widths']))>
+			@else
+				{{ $frontendBranding['siteName'] }}
+			@endif
+		</a>
 		
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#frontendHeaderMenu" aria-controls="frontendHeaderMenu" aria-expanded="false" aria-label="Toggle navigation">
 			<span class="navbar-toggler-icon"></span>

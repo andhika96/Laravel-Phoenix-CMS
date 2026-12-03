@@ -6,11 +6,18 @@ use App\Models\Awesome_Admin\Account;
 use App\Models\Awesome_Admin\Site_Config;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
-use Tests\TestCase;
+use Tests\CmsDatabaseTestCase;
 
-class SiteTypographyPreviewSettingsTest extends TestCase
+class SiteTypographyPreviewSettingsTest extends CmsDatabaseTestCase
 {
+	protected function setUp(): void
+	{
+		parent::setUp();
+		Storage::fake()->put('public/fonts/fira_sans/fonts.css', '/* test font */');
+	}
+
 	public function test_site_config_uses_existing_vue_select_with_live_typography_preview(): void
 	{
 		$this->actingAsAdministrator();

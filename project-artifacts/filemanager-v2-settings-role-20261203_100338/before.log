@@ -1,0 +1,54 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+F.....                                                              6 / 6 (100%)
+
+Time: 00:00.627, Memory: 76.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest::test_only_administrators_can_save_storage_settings#0 with data ('web', 'Editor', false)
+Expected response status code [403] but received 422.
+Failed asserting that 422 is identical to 403.
+
+The following errors occurred during the last request:
+
+{
+    "message": "validation.required (and 7 more errors)",
+    "errors": {
+        "defaultStorage": [
+            "validation.required"
+        ],
+        "connections": [
+            "validation.required"
+        ],
+        "upload": [
+            "validation.required"
+        ],
+        "upload.maxFileSize": [
+            "validation.required"
+        ],
+        "upload.chunkSize": [
+            "validation.required"
+        ],
+        "upload.chunkThreshold": [
+            "validation.required"
+        ],
+        "upload.maxParallel": [
+            "validation.required"
+        ],
+        "upload.retryAttempts": [
+            "validation.required"
+        ]
+    }
+}
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:141
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest.php:59
+
+FAILURES!
+Tests: 6, Assertions: 11, Failures: 1.

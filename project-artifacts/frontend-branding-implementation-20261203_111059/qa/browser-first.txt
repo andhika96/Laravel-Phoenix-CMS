@@ -1,0 +1,34 @@
+{
+  "browser": "Chrome 158.0.8127.38",
+  "checks": [
+    "Default Nama situs dan penyimpanan terpisah dari Branding Sidebar",
+    "Penolakan file invalid, pemilih file, draf gambar, simpan dan muat ulang",
+    "Batal dan panel Site Config pada desktop, tablet, serta mobile",
+    "Halaman depan anonim memuat file logo yang sama di ketiga viewport",
+    "Draft perubahan posisi mempertahankan logo frontend",
+    "Penghapusan mengembalikan Site Name dan mempertahankan aset CMS"
+  ],
+  "widths": {
+    "desktop": {
+      "src": "http://127.0.0.1:18743/storage/site-frontend-logo/6uGvCUbn7NKzR3ThaO60aVYwj25hm0CEPcD5MV6W.png",
+      "alt": "LaraPhoenix CMS",
+      "viewport": 1440,
+      "width": 116.90625,
+      "height": 35.984375
+    },
+    "tablet": {
+      "src": "http://127.0.0.1:18743/storage/site-frontend-logo/6uGvCUbn7NKzR3ThaO60aVYwj25hm0CEPcD5MV6W.png",
+      "alt": "LaraPhoenix CMS",
+      "viewport": 820,
+      "width": 116.90625,
+      "height": 35.984375
+    },
+    "mobile": {
+      "src": "http://127.0.0.1:18743/storage/site-frontend-logo/6uGvCUbn7NKzR3ThaO60aVYwj25hm0CEPcD5MV6W.png",
+      "alt": "LaraPhoenix CMS",
+      "viewport": 430,
+      "width": 116.90625,
+      "height": 35.984375
+    }
+  }
+}

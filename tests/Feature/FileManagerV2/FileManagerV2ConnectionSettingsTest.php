@@ -2,9 +2,12 @@
 
 namespace Tests\Feature\FileManagerV2;
 
+use App\Models\Awesome_Admin\Account;
 use App\Services\FileManagerV2\FileManagerV2Storage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
+use PHPUnit\Framework\Attributes\TestWith;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class FileManagerV2ConnectionSettingsTest extends TestCase
@@ -34,6 +37,40 @@ class FileManagerV2ConnectionSettingsTest extends TestCase
         File::deleteDirectory($this->root);
 
         parent::tearDown();
+    }
+
+    #[TestWith(['web', 'Editor', false])]
+    #[TestWith(['api', 'Editor', false])]
+    #[TestWith(['web', 'Administrator', true])]
+    #[TestWith(['api', 'Administrator', true])]
+    #[TestWith(['web', 'Super Admin', true])]
+    #[TestWith(['api', 'Super Admin', true])]
+    public function test_only_administrators_can_save_storage_settings(string $guard, string $role, bool $allowed): void
+    {
+        // Exercise authorization on both route groups without requiring Passport signing keys.
+        config(['auth.guards.api.driver' => 'session']);
+        $account = new Account();
+        $account->forceFill(['id' => 17]);
+        $account->setRelation('roles', collect([new Role(['name' => $role])]));
+        $this->actingAs($account, $guard);
+        $url = route($guard === 'web' ? 'filemanager_v2.settings.save' : 'api.v1.file_manager.settings.save');
+
+        $storage = app(FileManagerV2Storage::class);
+        $response = $this->putJson($url, [
+            'defaultStorage' => 'local',
+            'connections' => [[
+                'id' => 'local', 'type' => 'local', 'name' => 'Role test', 'enabled' => true, 'quotaBytes' => 512,
+            ]],
+            'upload' => $storage->settings()['upload'],
+        ]);
+        if (! $allowed) {
+            $response->assertForbidden();
+            $this->assertFileDoesNotExist($this->root . '/settings/connections.json');
+            return;
+        }
+
+        $response->assertOk();
+        $this->assertSame('Role test', collect($storage->settings()['connections'])->firstWhere('id', 'local')['name']);
     }
 
     public function test_settings_persist_a_local_quota_and_keep_its_root_inside_v2_storage(): void

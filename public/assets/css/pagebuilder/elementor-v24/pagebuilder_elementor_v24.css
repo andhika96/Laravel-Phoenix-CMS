@@ -967,6 +967,21 @@ body {
 	-webkit-user-drag: none;
 }
 
+.pb-preview .pb-canvas-slide-viewport.can-drag-slides {
+	pointer-events: auto;
+	touch-action: pan-y pinch-zoom;
+	user-select: none;
+	cursor: grab;
+}
+
+.pb-preview .pb-canvas-slide-viewport.can-drag-slides[data-slide-axis="vertical"] {
+	touch-action: pan-x pinch-zoom;
+}
+
+.pb-preview .pb-canvas-slide-viewport.is-dragging {
+	cursor: grabbing;
+}
+
 /* Sortable toggles draggable=true only for the active nested Canvas node. */
 .pb-preview .pb-dropzone > .pb-node[draggable="true"] {
 	-webkit-user-drag: element;
@@ -5508,6 +5523,7 @@ body {
 .top-action.primary:hover { border-color: var(--brand-dark); background: var(--brand-dark); }
 
 .workspace {
+	--pb-canvas-toolbar-height: 48px;
 	position: relative;
 	display: grid;
 	grid-template-columns: 300px minmax(440px, 1fr);
@@ -5726,7 +5742,7 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	height: 48px;
+	height: var(--pb-canvas-toolbar-height);
 	padding: 0 14px;
 	background: rgba(239, 242, 246, .92);
 	border-bottom: 1px solid rgba(215, 220, 228, .9);

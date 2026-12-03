@@ -226,9 +226,118 @@ function init(scope) {
 		rootScope.querySelectorAll('[data-pb-motion]').forEach(bindAdvancedWidget);
 	}
 
+function bindSlideDrag(viewport, { enabled, navigate, duration, vertical = () => false, prepare }) {
+		if (!viewport) return;
+		const controller = new AbortController();
+		const options = { signal: controller.signal };
+		const inEditor = Boolean(viewport.closest('.pb-preview'));
+		const translate = (amount, vertical) => vertical ? `0px ${amount}px` : `${amount}px 0px`;
+		let pointer = null;
+		let snap = null;
+		let suppressClick = false;
+
+		function finish(direction = 0) {
+			const drag = pointer;
+			pointer = null;
+			if (!drag?.track) return;
+			viewport.classList.remove('is-dragging');
+			drag.preview?.cleanup();
+			drag.track.style.removeProperty('translate');
+			drag.baseMotion?.play();
+			const handled = navigate(direction, drag.offset, drag.preview);
+			const speed = Number(duration());
+			if (!handled && drag.offset && Number.isFinite(speed) && speed > 0 && !prefersReducedMotion()) {
+				snap = drag.track.animate([
+					{ translate: translate(drag.offset, drag.vertical) },
+					{ translate: '0px 0px' },
+				], { duration: speed, easing: 'ease', fill: 'backwards' });
+			}
+		}
+
+		viewport.addEventListener('pointerdown', event => {
+			if (!event.isPrimary || event.button !== 0) return;
+			suppressClick = false;
+			if (!enabled()) return;
+			if (inEditor) event.stopPropagation();
+			pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, vertical: vertical() };
+		}, options);
+		viewport.addEventListener('pointermove', event => {
+			if (!pointer || pointer.id !== event.pointerId) return;
+			const x = event.clientX - pointer.x;
+			const y = event.clientY - pointer.y;
+			const [along, across] = pointer.vertical ? [y, x] : [x, y];
+			if (!pointer.track) {
+				if (Math.abs(across) >= 8 && Math.abs(across) >= Math.abs(along)) {
+					pointer = null;
+					return;
+				}
+				if (Math.abs(along) < 8 || !viewport.firstElementChild) return;
+				const track = viewport.firstElementChild;
+				const rect = viewport.getBoundingClientRect();
+				const size = pointer.vertical ? viewport.clientHeight : viewport.clientWidth;
+				const displayedSize = pointer.vertical ? rect.height : rect.width;
+				const renderedOffset = snap?.playState === 'running'
+					? Number.parseFloat(getComputedStyle(track).translate.split(' ')[pointer.vertical ? 1 : 0]) || 0
+					: 0;
+				snap?.cancel();
+				const preview = prepare?.(track);
+				const baseMotion = track.getAnimations().find(animation => animation.transitionProperty === 'transform' && animation.playState === 'running');
+				baseMotion?.pause();
+				Object.assign(pointer, {
+					track, preview, baseMotion, scale: size && displayedSize ? displayedSize / size : 1,
+					baseOffset: preview?.offset ?? renderedOffset, limit: preview?.limit ?? size,
+				});
+				viewport.classList.add('is-dragging');
+				viewport.setPointerCapture?.(event.pointerId);
+			}
+			const distance = Math.max(-pointer.limit, Math.min(pointer.limit, along / pointer.scale));
+			pointer.offset = pointer.baseOffset + distance;
+			pointer.track.style.translate = translate(pointer.offset, pointer.vertical);
+		}, options);
+		viewport.addEventListener('pointerup', event => {
+			if (!pointer || pointer.id !== event.pointerId) return;
+			const x = event.clientX - pointer.x;
+			const y = event.clientY - pointer.y;
+			const [along, across] = pointer.vertical ? [y, x] : [x, y];
+			const advanced = pointer.track && Math.abs(along) >= 35 && Math.abs(along) > Math.abs(across) && enabled();
+			const inlineDirection = !pointer.vertical && getComputedStyle(viewport).direction === 'rtl' ? -1 : 1;
+			suppressClick = Boolean(pointer.track);
+			finish(advanced ? (along < 0 ? 1 : -1) * inlineDirection : 0);
+		}, options);
+		viewport.addEventListener('pointercancel', event => {
+			if (pointer?.id === event.pointerId) finish();
+		}, options);
+		viewport.addEventListener('lostpointercapture', event => {
+			if (event.target === viewport && pointer?.id === event.pointerId) finish();
+		}, options);
+		viewport.addEventListener('pointerleave', event => {
+			if (pointer?.id === event.pointerId && !pointer.track) pointer = null;
+		}, options);
+		viewport.addEventListener('dragstart', event => {
+			if (enabled()) event.preventDefault();
+		}, options);
+		viewport.addEventListener('click', event => {
+			if (!suppressClick || event.detail === 0) return;
+			suppressClick = false;
+			event.preventDefault();
+			event.stopImmediatePropagation();
+		}, { ...options, capture: true });
+
+		return () => {
+			controller.abort();
+			snap?.cancel();
+			pointer?.preview?.cleanup();
+			pointer?.track?.style.removeProperty('translate');
+			pointer?.baseMotion?.play();
+			pointer = null;
+			viewport.classList.remove('is-dragging');
+		};
+	}
+
 	window.PageBuilderElementorV24Runtime = Object.freeze({
 		init,
 		bindAdvancedWidget,
+		bindSlideDrag,
 		openMediaLightbox,
 		prefersReducedMotion,
 	});

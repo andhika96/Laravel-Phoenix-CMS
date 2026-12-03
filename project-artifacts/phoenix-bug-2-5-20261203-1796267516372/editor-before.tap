@@ -1,0 +1,32 @@
+✔ Product Lead Form runtime exposes deep-link selection without replacing Form runtime (1.9978ms)
+✔ actual Pro Carousel runtime uses the rendered slide offset, including gap (2.4472ms)
+✔ actual Pro Media Carousel runtime applies the configured lightbox UI hover color (1.7173ms)
+✔ actual Pro Hotspot runtime opens a linked tooltip before navigation (0.6269ms)
+✔ actual Pro Flip Box runtime ignores nested interactive controls (0.5074ms)
+✔ Tabs runtime keeps the parsed frontend synchronized with Canvas selection (0.9933ms)
+✔ actual Code Highlight runtime copies the exact source and reports status (1.6883ms)
+✔ actual Share Buttons runtime supports copy and print actions (0.5195ms)
+✔ actual Pro Form runtime separates custom and browser validation (0.6592ms)
+✔ actual Pro Form runtime waits for the server before success and redirect (32.3761ms)
+✔ actual Pro Form runtime keeps the form usable after a server error (0.9081ms)
+✔ actual Pro Form runtime renders and dismisses a structured custom message (1.0482ms)
+✔ Animated Headline initializer is part of the public runtime contract (0.177ms)
+✔ v2.4 public runtime retains Slides and Countdown initializers (0.1852ms)
+✔ Product Color Selector runtime switches active panels and checklist indicator on direct click (2.51ms)
+✔ Product Color Selector runtime preserves unselected rings only when opt-in is enabled (0.828ms)
+✔ Hero Slider changes to vertical direction and responds to vertical keyboard controls (3.5239ms)
+✔ Hero Slider honors perMove and rewind for manual navigation (0.9813ms)
+✔ Hero Slider applies direction-specific pagination positions and responsive overrides (0.6129ms)
+✔ Hero Slider maps basic pagination alignment to the direction edge (0.4694ms)
+✔ Hero Slider lets a Natural Image slide use its intrinsic ratio below the configured minimum height (0.622ms)
+✔ Hero Slider pauses inactive native video and resumes the preserved currentTime (1.5694ms)
+✔ Hero Slider reloads a responsive video at the mobile breakpoint and preserves play intent (6.9989ms)
+✔ Hero Slider keeps waiting for the selected video to end after resizing (3.5641ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1968.3336

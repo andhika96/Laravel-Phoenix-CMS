@@ -1,0 +1,155 @@
+@php($frontendBranding = \App\Support\SiteBranding::resolveFrontend($data))
+<section id="frontendBrandingSettings" ref="frontendBrandingSettings" class="ph-content rounded p-4 mb-4"
+	aria-labelledby="frontend-branding-title" data-branding="{{ json_encode($frontendBranding, JSON_INVALID_UTF8_SUBSTITUTE) }}"
+	data-update-url="{{ route('cms.admin.awesome_admin.config.frontend_branding.update', [], false) }}">
+	<header class="border-bottom pb-3 mb-4">
+		<h5 id="frontend-branding-title"><i class="fas fa-globe fa-fw me-1" aria-hidden="true"></i> {{ t('Branding Frontend') }}</h5>
+		<p class="ph-hint">{{ t('Atur identitas pada header website publik.') }}</p>
+	</header>
+
+	<div class="ph-columns" v-cloak>
+		<fieldset class="ph-form" :disabled="frontendBranding.submitting">
+			<input id="frontendLogoFile" ref="frontendLogoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden
+				v-on:change="handleFrontendLogoInput">
+
+			<fieldset>
+				<legend>{{ t('Tipe branding') }}</legend>
+				<div class="ph-mode-options">
+					<label class="ph-mode-choice">
+						<input class="visually-hidden" type="radio" name="frontend_branding_type" value="name" v-model="frontendBranding.mode">
+						<span class="ph-mode-face">
+							<span class="ph-mode-top" aria-hidden="true">
+								<span class="ph-mode-art"><i class="fas fa-font"></i></span>
+								<span class="ph-mode-dot"></span>
+							</span>
+							<span>{{ t('Nama situs') }}</span>
+							<small class="ph-hint">{{ t('Teks dari Site Name') }}</small>
+						</span>
+					</label>
+					<label class="ph-mode-choice">
+						<input class="visually-hidden" type="radio" name="frontend_branding_type" value="logo" v-model="frontendBranding.mode">
+						<span class="ph-mode-face">
+							<span class="ph-mode-top" aria-hidden="true">
+								<span class="ph-mode-art"><i class="far fa-image"></i></span>
+								<span class="ph-mode-dot"></span>
+							</span>
+							<span>{{ t('Logo') }}</span>
+							<small class="ph-hint">{{ t('Gambar pada header') }}</small>
+						</span>
+					</label>
+				</div>
+			</fieldset>
+
+			<div v-if="frontendBranding.mode === 'name'" class="ph-frontend-site-name">
+				<span class="ph-hint">{{ t('Site Name') }}</span>
+				<strong>@{{ frontendBranding.saved.siteName }}</strong>
+			</div>
+
+			<div v-else>
+				<p class="ph-field-label">{{ t('File logo') }}</p>
+				<div class="ph-upload">
+					<span class="ph-thumb" data-type="logo" aria-hidden="true">
+						<img v-if="frontendBranding.artwork.src" :src="frontendBranding.artwork.src" alt="">
+						<i v-else class="far fa-image"></i>
+					</span>
+					<span class="ph-file-meta" id="frontendLogoFileInfo">
+						<strong>@{{ frontendBranding.artwork.name || 'Belum ada logo' }}</strong>
+						<small v-if="frontendBranding.artwork.src">@{{ frontendBranding.artwork.details }}</small>
+						<small v-else>{{ t('Header menampilkan nama situs.') }}</small>
+					</span>
+				</div>
+				<div class="ph-file-actions">
+					<button ref="chooseFrontendLogo" id="chooseFrontendLogo" class="ph-file-button" type="button"
+						aria-describedby="frontendLogoFileHint" v-on:click="$refs.frontendLogoInput.click()">
+						<i class="fas fa-upload" aria-hidden="true"></i>
+						<span v-if="frontendBranding.artwork.name">{{ t('Ganti logo') }}</span>
+						<span v-else>{{ t('Pilih logo') }}</span>
+					</button>
+					<button v-if="frontendBranding.artwork.name" id="removeFrontendLogo" class="ph-remove-button" type="button"
+						v-on:click="removeFrontendLogo">{{ t('Hapus logo') }}</button>
+				</div>
+				<p id="frontendLogoFileHint" class="ph-hint ph-file-help">{{ t('PNG, JPG, atau WebP · Maks. 5 MB.') }}</p>
+				<p class="ph-file-error" role="alert">@{{ frontendBranding.artwork.error }}</p>
+			</div>
+
+			<fieldset v-if="frontendBranding.mode === 'logo'" class="ph-frontend-widths" aria-describedby="frontendLogoWidthsHint">
+				<legend>{{ t('Lebar logo') }}</legend>
+				<div class="ph-frontend-width-options">
+					@foreach (\App\Support\SiteBranding::FRONTEND_DEVICES as $device)
+						<div class="ph-width-row">
+							<label class="ph-field-label" for="frontendLogoWidth-{{ $device }}">{{ t(ucfirst($device)) }}</label>
+							<input id="frontendLogoWidth-{{ $device }}" class="ph-input ph-width-input" type="number" inputmode="decimal"
+								min="1" :max="logoWidthMaxForUnit(frontendBranding.widths.{{ $device }}.unit)" step="0.01"
+								placeholder="{{ t('Otomatis') }}" v-model.number="frontendBranding.widths.{{ $device }}.value"
+								v-on:input="frontendBranding.device = '{{ $device }}'" v-on:change="normalizeFrontendLogoWidth('{{ $device }}')">
+							<select id="frontendLogoWidthUnit-{{ $device }}" class="ph-select" v-model="frontendBranding.widths.{{ $device }}.unit"
+								aria-label="{{ t('Satuan lebar logo').' '.t(ucfirst($device)) }}"
+								v-on:change="frontendBranding.device = '{{ $device }}'; normalizeFrontendLogoWidth('{{ $device }}')">
+								@foreach (\App\Support\SiteBranding::WIDTH_UNITS as $unit)
+									<option value="{{ $unit }}">{{ $unit }}</option>
+								@endforeach
+							</select>
+						</div>
+					@endforeach
+				</div>
+				<p class="ph-hint" id="frontendLogoWidthsHint">{{ t('Nilai kosong memakai ukuran otomatis. Persen dihitung dari lebar layar dan ukuran logo menyesuaikan ruang header.') }}</p>
+			</fieldset>
+		</fieldset>
+
+		<section class="ph-live-panel" aria-labelledby="frontend-branding-preview-title">
+			<header class="ph-live-header">
+				<h6 id="frontend-branding-preview-title">{{ t('Frontend Preview') }}</h6>
+				<div class="ph-live-switch" role="group" aria-label="{{ t('Perangkat preview') }}">
+					@foreach (['desktop' => ['Desktop', 'desktop'], 'tablet' => ['Tablet', 'tablet-alt'], 'mobile' => ['Mobile', 'mobile-alt']] as $device => [$label, $icon])
+						<button type="button" data-frontend-branding-device="{{ $device }}" :aria-pressed="frontendBranding.device === '{{ $device }}'"
+							v-on:click="frontendBranding.device = '{{ $device }}'">
+							<i class="fas fa-{{ $icon }}" aria-hidden="true"></i> {{ t($label) }}
+						</button>
+					@endforeach
+				</div>
+			</header>
+			<div class="ph-stage">
+				<div id="frontendBrandingWebsite" class="ph-frontend-website" :data-device="frontendBranding.device">
+					<div class="ph-frontend-navbar">
+						<div class="ph-frontend-identity">
+							<img v-if="frontendBrandingPreviewLogo" :src="frontendBrandingPreviewLogo"
+								:alt="frontendBranding.saved.siteName" :style="frontendBrandingPreviewWidthStyle">
+							<span v-else>@{{ frontendBranding.saved.siteName }}</span>
+						</div>
+						<div class="ph-frontend-menu" aria-hidden="true">
+							<span>{{ t('Beranda') }}</span><span>{{ t('Artikel') }}</span><span>{{ t('Tentang') }}</span>
+						</div>
+						<i class="fas fa-bars ph-frontend-menu-icon" aria-hidden="true"></i>
+					</div>
+					<div class="ph-frontend-hero">{{ t('Room for bigger ideas.') }}</div>
+				</div>
+			</div>
+			<div class="ph-live-result">
+				<span>@{{ frontendBrandingDeviceLabel }}</span>
+				<output aria-live="polite">
+					<span v-if="frontendBrandingPreviewLogo">{{ t('Logo frontend') }}</span>
+					<span v-else>{{ t('Nama situs') }}</span>
+				</output>
+			</div>
+		</section>
+	</div>
+
+	<footer class="ph-frontend-actions border-top pt-3 mt-3" v-cloak>
+		<div>
+			<p class="ph-hint" role="status">
+				<span v-if="frontendBranding.submitting">{{ t('Menyimpan…') }}</span>
+				<span v-else-if="frontendBrandingDirty">{{ t('Draf belum disimpan') }}</span>
+				<span v-else>@{{ frontendBranding.status }}</span>
+			</p>
+			<p class="ph-file-error" role="alert">@{{ frontendBranding.error }}</p>
+		</div>
+		<div class="ph-frontend-buttons">
+			<button id="cancelFrontendBranding" type="button" class="btn btn-outline-secondary font-size-inherit"
+				:disabled="frontendBranding.submitting || (!frontendBrandingDirty && !frontendBranding.artwork.loading)"
+				v-on:click="cancelFrontendBranding">{{ t('Batal') }}</button>
+			<button id="saveFrontendBranding" type="button" class="btn ph-btn-theme font-size-inherit"
+				:disabled="siteLogo.submitting || frontendBranding.submitting || frontendBranding.artwork.loading || !frontendBrandingDirty"
+				v-on:click="saveFrontendBranding">{{ t('Simpan perubahan') }}</button>
+		</div>
+	</footer>
+</section>

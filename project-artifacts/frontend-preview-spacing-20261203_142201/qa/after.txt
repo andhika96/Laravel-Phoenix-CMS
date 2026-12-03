@@ -1,0 +1,43 @@
+{
+  "chrome": "158.0.8127.91",
+  "desktop": {
+    "width": 670.640625,
+    "padding": 16,
+    "titleGap": 12,
+    "hintGap": 14,
+    "groupGap": 20,
+    "sameLine": true,
+    "inputGap": 8,
+    "devicesOnOneLine": true,
+    "minButtonHeight": 34,
+    "buttonGap": 4,
+    "overflow": false
+  },
+  "compact": {
+    "width": 421.71875,
+    "padding": 16,
+    "titleGap": 12,
+    "hintGap": 14,
+    "groupGap": 12,
+    "sameLine": false,
+    "inputGap": 8,
+    "devicesOnOneLine": true,
+    "minButtonHeight": 34,
+    "buttonGap": 4,
+    "overflow": false
+  },
+  "mobile": {
+    "width": 248,
+    "padding": 16,
+    "titleGap": 12,
+    "hintGap": 14,
+    "groupGap": 12,
+    "sameLine": false,
+    "inputGap": 8,
+    "devicesOnOneLine": true,
+    "minButtonHeight": 44,
+    "buttonGap": 4,
+    "overflow": false
+  }
+}
+PASS Toolbar spacing, responsive layout, per-device width controls, and read-only QA

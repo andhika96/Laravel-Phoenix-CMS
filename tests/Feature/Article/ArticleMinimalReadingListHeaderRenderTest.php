@@ -5,9 +5,9 @@ namespace Tests\Feature\Article;
 use App\Models\Article\Article;
 use App\Support\Article\ArticleTemplateOptions;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Tests\TestCase;
+use Tests\CmsDatabaseTestCase;
 
-class ArticleMinimalReadingListHeaderRenderTest extends TestCase
+class ArticleMinimalReadingListHeaderRenderTest extends CmsDatabaseTestCase
 {
     public function test_enabled_header_content_renders_above_the_search_toolbar(): void
     {

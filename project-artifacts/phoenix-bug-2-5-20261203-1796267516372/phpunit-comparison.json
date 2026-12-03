@@ -1,0 +1,59 @@
+{
+  "suite_before": {
+    "tests": 896,
+    "assertions": 21932,
+    "errors": 28,
+    "failures": 5,
+    "skipped": 0,
+    "passed": 863
+  },
+  "suite_after": {
+    "tests": 904,
+    "assertions": 22398,
+    "errors": 0,
+    "failures": 4,
+    "skipped": 0,
+    "passed": 900
+  },
+  "regression_cases_before": {
+    "tests": 8,
+    "assertions": 40,
+    "errors": 0,
+    "failures": 4,
+    "skipped": 0,
+    "passed": 4
+  },
+  "focused_after": {
+    "tests": 72,
+    "assertions": 855,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 72
+  },
+  "resolved_missing_table_errors": {
+    "language": 12,
+    "roles": 15,
+    "theme_settings": 1
+  },
+  "omitted_original_tests": [],
+  "new_failures": [],
+  "existing_failures": [
+    {
+      "test": "Tests.Feature.PageBuilderElementorV23ShellTest::test_v23_create_shell_loads_only_the_v23_editor_context_and_runtime",
+      "assertion": "Expected response status code [200] but received 302."
+    },
+    {
+      "test": "Tests.Feature.PageBuilderElementorV24CustomJavaScriptTest::test_store_and_update_persist_custom_javascript_and_mode",
+      "assertion": "Failed asserting that null is identical to 'document.documentElement.dataset.ready = '1';'."
+    },
+    {
+      "test": "Tests.Feature.PageBuilderElementorV24CustomJavaScriptTest::test_published_custom_javascript_is_emitted_only_for_a_published_public_page",
+      "assertion": "Failed asserting that '<!DOCTYPE html>\\n"
+    },
+    {
+      "test": "Tests.Feature.PageBuilderElementorV24CustomJavaScriptTest::test_custom_javascript_update_keeps_the_existing_owner_boundary",
+      "assertion": "Failed asserting that null is identical to ''."
+    }
+  ]
+}

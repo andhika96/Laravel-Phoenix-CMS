@@ -3,9 +3,9 @@
 namespace Tests\Feature;
 
 // use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Tests\CmsDatabaseTestCase;
 
-class ExampleTest extends TestCase
+class ExampleTest extends CmsDatabaseTestCase
 {
     /**
      * A basic test example.

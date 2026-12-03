@@ -1,0 +1,21 @@
+{
+  "node_count": 22197,
+  "edge_count": 40214,
+  "source_sha256_verified": 19,
+  "published_extracted_relationships_verified": 41,
+  "symbol_line_matches": 14,
+  "source_manifest_hashes_match": true,
+  "metadata_manifest_hashes_match": true,
+  "confidence_counts": {
+    "EXTRACTED": 38822,
+    "INFERRED": 1392
+  },
+  "missing_endpoints": 0,
+  "duplicate_nodes": 0,
+  "duplicate_edges": 0,
+  "verified_backup_files": 12,
+  "working_tree_and_git_index_preserved": true,
+  "offline_scripts": [
+    "./vis-network.min.js"
+  ]
+}

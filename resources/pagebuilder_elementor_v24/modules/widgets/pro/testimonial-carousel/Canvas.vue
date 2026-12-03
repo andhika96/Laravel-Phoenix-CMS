@@ -47,7 +47,7 @@
             @mouseenter="onSliderHover(true)"
             @mouseleave="onSliderHover(false)"
         >
-            <div class="pb-pro-carousel__viewport">
+            <div ref="slideViewport" class="pb-pro-carousel__viewport pb-canvas-slide-viewport" :class="{ 'can-drag-slides': maxIndex > 0 }">
                 <div class="pb-pro-carousel__track" :style="carouselTrackStyle">
                     <article
                         v-for="entry in s.items"
@@ -2166,9 +2166,15 @@ export default {
                 },
                 Math.max(400, Number(this.s.delay) || 2500),
             );
+        this.cleanupSlideDrag = window.PageBuilderElementorV24Runtime?.bindSlideDrag?.(this.$refs.slideViewport, {
+            enabled: () => this.maxIndex > 0,
+            duration: () => this.s.transitionSpeed,
+            navigate: direction => { if (direction) this[direction > 0 ? "next" : "previous"](); },
+        });
         this.startSliderAutoplay();
     },
     beforeUnmount() {
+        this.cleanupSlideDrag?.();
         window.clearInterval(this.timer);
         window.clearInterval(this.wordTimer);
         window.clearInterval(this.sliderTimer);
@@ -2494,13 +2500,15 @@ export default {
             )
                 return;
             this.sliderTimer = window.setInterval(
-                () =>
+                () => {
+                    if (this.$refs.slideViewport?.classList.contains("is-dragging")) return;
                     this.goTo(
                         this.activeIndex +
                             (["carousel", "reviews", "media_carousel", "testimonial_carousel"].includes(this.type)
                                 ? this.carouselStep
                                 : 1),
-                    ),
+                    );
+                },
                 Math.max(100, Number(this.s.autoplaySpeed) || 5000),
             );
         },

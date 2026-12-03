@@ -1,0 +1,67 @@
+{
+  "browser": "Chrome 158.0.8127.38",
+  "checked": [
+    "width and unit controls",
+    "live Site Config sizing",
+    "save and reload",
+    "cancel",
+    "320px panel",
+    "public and Header Navigation parity",
+    "draft redraw",
+    "adjacent breakpoints",
+    "per-device auto reset",
+    "Sidebar separation"
+  ],
+  "widths": {
+    "desktop": {
+      "width": 240,
+      "height": 73.890625,
+      "ratio": 3.2474747474747474,
+      "viewport": 1440,
+      "rootSize": 16,
+      "src": "http://127.0.0.1:18744/storage/site-frontend-logo/tk0BucZ6dMgqYtgtbmvPJ3wP1ivS6NycvpMZAAzc.png"
+    },
+    "tablet": {
+      "width": 152,
+      "height": 46.796875,
+      "ratio": 3.2474747474747474,
+      "viewport": 820,
+      "rootSize": 16,
+      "src": "http://127.0.0.1:18744/storage/site-frontend-logo/tk0BucZ6dMgqYtgtbmvPJ3wP1ivS6NycvpMZAAzc.png"
+    },
+    "mobile": {
+      "width": 120.390625,
+      "height": 37.0625,
+      "ratio": 3.2474747474747474,
+      "viewport": 430,
+      "rootSize": 16,
+      "src": "http://127.0.0.1:18744/storage/site-frontend-logo/tk0BucZ6dMgqYtgtbmvPJ3wP1ivS6NycvpMZAAzc.png"
+    }
+  },
+  "breakpoints": {
+    "575": {
+      "device": "mobile",
+      "width": 161
+    },
+    "576": {
+      "device": "tablet",
+      "width": 152
+    },
+    "991": {
+      "device": "tablet",
+      "width": 152
+    },
+    "992": {
+      "device": "desktop",
+      "width": 240
+    }
+  },
+  "autoMobile": {
+    "width": 116.90625,
+    "height": 35.984375,
+    "ratio": 3.2474747474747474,
+    "viewport": 430,
+    "rootSize": 16,
+    "src": "http://127.0.0.1:18744/storage/site-frontend-logo/tk0BucZ6dMgqYtgtbmvPJ3wP1ivS6NycvpMZAAzc.png"
+  }
+}

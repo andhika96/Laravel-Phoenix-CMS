@@ -33,9 +33,10 @@
             class="pb-pro-carousel pb-pro-media-carousel"
             :class="[
                 'pb-pro-media-carousel--' + (s.skin || 'carousel'),
-                'effect-' + (s.effect || 'slide'),
+                'effect-' + mediaCarouselEffect,
                 'pagination-' + (s.paginationPosition || 'outside'),
                 'arrow-position-' + mediaArrowPosition,
+                mediaSideCropActive && 'is-side-cropped',
             ]"
             :style="mediaCarouselRootStyle"
             :aria-label="s.slidesName || 'Media Carousel'"
@@ -44,14 +45,22 @@
             @mouseenter="onSliderHover(true)"
             @mouseleave="onSliderHover(false)"
         >
-            <div class="pb-pro-carousel__viewport pb-pro-media-carousel__viewport">
-                <div class="pb-pro-carousel__track" :style="carouselTrackStyle">
+            <div
+                ref="mediaCarouselViewport"
+                class="pb-pro-carousel__viewport pb-pro-media-carousel__viewport"
+                :class="{ 'can-drag-slides': maxIndex > 0 }"
+            >
+                <div :key="mediaCarouselEffect" ref="mediaCarouselTrack" class="pb-pro-carousel__track" :style="carouselTrackStyle">
                     <article
                         v-for="(entry, index) in s.items"
                         :key="entry.id"
                         class="pb-pro-carousel__slide pb-pro-media-carousel__slide"
                         :class="{ 'is-active': index === activeIndex }"
-                        :style="mediaCarouselSlideStyle"
+                        :style="[mediaCarouselSlideStyle, {
+                            '--media-side-offset': mediaSideSlides[index]?.offset,
+                            '--media-slide-index': mediaSingleSlideEffect ? index : null,
+                        }]"
+                        :inert="mediaSingleSlideEffect ? index !== activeIndex : mediaSideSlides[index]?.hidden || null"
                     >
                         <a
                             v-if="entry.type !== 'video' && entry.linkType === 'custom' && safeLinkUrl(entry.linkUrl)"
@@ -72,7 +81,7 @@
                             :data-media-src="mediaLightboxUrl(entry)"
                             :data-media-alt="entry.title || ''"
                             :aria-label="entry.type === 'video' ? 'Play video' : 'Open image'"
-                            @click.stop="openMediaLightbox(entry)"
+                            @click.stop="openMediaLightbox(entry, $event.currentTarget)"
                         >
                             <img :src="reviewImageUrl(entry)" :alt="entry.title || ''" :loading="s.lazyLoad ? 'lazy' : 'eager'" />
                         </button>
@@ -91,8 +100,8 @@
                     </article>
                 </div>
             </div>
-            <button v-if="hasArrows" type="button" class="pb-pro-arrow pb-pro-arrow--prev" aria-label="Previous slide" data-pb-interactive="true" @click.stop="previous"><span v-if="mediaArrowIconSvg('previous')" class="pb-pro-arrow__svg" v-html="mediaArrowIconSvg('previous')"></span><i v-else :class="mediaArrowIconClass('previous')"></i></button>
-            <button v-if="hasArrows" type="button" class="pb-pro-arrow pb-pro-arrow--next" aria-label="Next slide" data-pb-interactive="true" @click.stop="next"><span v-if="mediaArrowIconSvg('next')" class="pb-pro-arrow__svg" v-html="mediaArrowIconSvg('next')"></span><i v-else :class="mediaArrowIconClass('next')"></i></button>
+            <button v-if="hasArrows" type="button" class="pb-pro-arrow pb-pro-arrow--prev" aria-label="Previous slide" data-pb-interactive="true" :disabled="mediaSideCropActive && !s.infiniteLoop && activeIndex === 0" @click.stop="previous"><span v-if="mediaArrowIconSvg('previous')" class="pb-pro-arrow__svg" v-html="mediaArrowIconSvg('previous')"></span><i v-else :class="mediaArrowIconClass('previous')"></i></button>
+            <button v-if="hasArrows" type="button" class="pb-pro-arrow pb-pro-arrow--next" aria-label="Next slide" data-pb-interactive="true" :disabled="mediaSideCropActive && !s.infiniteLoop && activeIndex === maxIndex" @click.stop="next"><span v-if="mediaArrowIconSvg('next')" class="pb-pro-arrow__svg" v-html="mediaArrowIconSvg('next')"></span><i v-else :class="mediaArrowIconClass('next')"></i></button>
             <div v-if="s.skin === 'slideshow'" class="pb-pro-media-carousel__thumbnails" :class="{ 'is-centered': s.centeredSlides }" :style="mediaCarouselThumbnailsStyle" role="tablist">
                 <div class="pb-pro-media-carousel__thumbnail-track" :style="mediaCarouselThumbnailTrackStyle">
                     <button
@@ -113,11 +122,20 @@
             </div>
             <div v-if="s.skin !== 'slideshow' && hasDots && s.pagination === 'fraction'" class="pb-pro-carousel__fraction" aria-live="polite">{{ carouselDotIndex + 1 }} / {{ carouselPageCount }}</div>
             <div v-if="s.skin !== 'slideshow' && hasDots && s.pagination === 'progress'" class="pb-pro-carousel__progress" aria-hidden="true"><span :style="{ width: ((carouselDotIndex + 1) / carouselPageCount * 100) + '%' }"></span></div>
-            <div v-if="mediaLightbox" class="pb-pro-media-lightbox" role="dialog" aria-modal="true" @click.self="closeMediaLightbox">
-                <button type="button" class="pb-pro-media-lightbox__close" aria-label="Close lightbox" data-pb-interactive="true" @click.stop="closeMediaLightbox"><i class="fas fa-times"></i></button>
-                <iframe v-if="mediaLightbox.type === 'video'" :src="mediaLightbox.url" title="Media video" allow="autoplay; fullscreen" allowfullscreen></iframe>
-                <img v-else :src="mediaLightbox.url" :alt="mediaLightbox.alt" />
-            </div>
+            <Teleport v-if="mediaLightbox" to=".workspace">
+                <div
+                    class="pb-pro-media-lightbox"
+                    :style="mediaLightboxStyle"
+                    role="dialog"
+                    aria-label="Media preview"
+                    @click.self="closeMediaLightbox"
+                    @keydown.esc.stop.prevent="closeMediaLightbox"
+                >
+                    <button ref="mediaLightboxClose" type="button" class="pb-pro-media-lightbox__close" aria-label="Close lightbox" data-pb-interactive="true" @click.stop="closeMediaLightbox"><i class="fas fa-times" aria-hidden="true"></i></button>
+                    <iframe v-if="mediaLightbox.type === 'video'" :src="mediaLightbox.url" title="Media video" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                    <img v-else :src="mediaLightbox.url" :alt="mediaLightbox.alt" />
+                </div>
+            </Teleport>
         </div>
 
         
@@ -799,14 +817,39 @@ export default {
                 ? (this.s.slides || []).length
                 : (this.s.items || []).length;
         },
-        carouselVisible() {
+        mediaCarouselEffect() {
+            return this.s.skin === "coverflow" ? "slide" : this.s.effect || "slide";
+        },
+        mediaSingleSlideEffect() {
+            return ["fade", "cube"].includes(this.mediaCarouselEffect);
+        },
+        requestedCarouselSlides() {
             if (
                 this.type === "media_carousel" &&
-                (this.s.skin === "slideshow" || ["fade", "cube"].includes(this.s.effect))
+                (this.s.skin === "slideshow" || this.mediaSingleSlideEffect)
             ) return 1;
             const fallback = ["reviews", "testimonial_carousel"].includes(this.type) ? 1 : 3;
-            const n = Number(this.responsiveValue("slidesToShow", fallback)) || 1;
-            return Math.max(1, Math.min(n, this.itemCount || 1));
+            return Number(this.responsiveValue("slidesToShow", fallback)) || 1;
+        },
+        carouselVisible() {
+            return Math.max(1, Math.min(this.requestedCarouselSlides, this.itemCount || 1));
+        },
+        mediaSideCrop() {
+            const runtime = globalThis.window?.PageBuilderElementorV24ModuleRuntimes?.media_carousel;
+            const suffix = { tablet: "Tablet", mobile: "Mobile" }[this.responsiveDevice] || "";
+            const override = this.s["sideSlidesCrop" + suffix];
+            const percent = override === "" || override == null ? this.s.sideSlidesCrop : override;
+            return runtime?.sideCropFraction?.(this.s.sideSlidesMode, this.requestedCarouselSlides, this.itemCount, percent) ?? null;
+        },
+        mediaSideCropActive() {
+            return this.mediaSideCrop !== null;
+        },
+        mediaSideSlides() {
+            if (!this.mediaSideCropActive) return [];
+            const { sideSlideLayout } = window.PageBuilderElementorV24ModuleRuntimes.media_carousel;
+            return this.s.items.map((_, index) => sideSlideLayout(
+                index, this.activeIndex, this.itemCount, this.s.infiniteLoop, this.mediaSideCrop,
+            ));
         },
         carouselStep() {
             return Math.max(
@@ -818,7 +861,7 @@ export default {
             );
         },
         carouselMaxIndex() {
-            return Math.max(0, this.itemCount - this.carouselVisible);
+            return Math.max(0, this.itemCount - (this.mediaSideCropActive ? 1 : this.carouselVisible));
         },
         carouselPageCount() {
             return Math.max(
@@ -1655,6 +1698,14 @@ export default {
                 this.responsiveValue("gap", "20px"),
                 "20px",
             );
+            const duration = Math.max(0, Number(this.s.transitionSpeed) || 0) + "ms";
+            const alignItems = this.s.equalHeight ? "stretch" : "flex-start";
+            if (this.type === "media_carousel" && this.mediaSingleSlideEffect) {
+                return { "--media-carousel-duration": duration, alignItems };
+            }
+            if (this.mediaSideCropActive) {
+                return { gap: "var(--media-side-gap)", "--carousel-gap": gap, alignItems };
+            }
             const match = gap.match(/^(-?\d+(?:\.\d+)?)([a-z%]*)$/i);
             const gapPitch = match
                 ? `${Number(
@@ -1667,9 +1718,8 @@ export default {
             return {
                 transform: `translate3d(calc(-${this.activeIndex * (100 / this.carouselVisible)}% - ${gapPitch}),0,0)`,
                 gap,
-                transitionDuration:
-                    Math.max(0, Number(this.s.transitionSpeed) || 0) + "ms",
-                alignItems: this.s.equalHeight ? "stretch" : "flex-start",
+                transitionDuration: duration,
+                alignItems,
             };
         },
         carouselSlideStyle() {
@@ -1758,6 +1808,12 @@ export default {
                 "--media-play-color": this.s.playIconColor || "#fff",
                 "--media-play-size": this.safeLength(this.responsiveValue("playIconSize", "80px"), "80px"),
                 "--media-play-shadow": this.s.playIconShadow || "0 1px 6px rgba(0,0,0,.35)",
+                "--media-side-crop": this.mediaSideCrop,
+                ...this.mediaLightboxStyle,
+            };
+        },
+        mediaLightboxStyle() {
+            return {
                 "--media-lightbox-background": this.s.lightboxBackground || "rgba(0,0,0,.92)",
                 "--media-lightbox-ui": this.s.lightboxUiColor || "#fff",
                 "--media-lightbox-ui-hover": this.s.lightboxUiHoverColor || "#6979f8",
@@ -1766,7 +1822,7 @@ export default {
         },
         mediaCarouselSlideStyle() {
             return {
-                flex: `0 0 calc(${100 / this.carouselVisible}% - ${this.carouselGapOffset})`,
+                flex: this.mediaSideCropActive ? "0 0 var(--media-side-width)" : `0 0 calc(${100 / this.carouselVisible}% - ${this.carouselGapOffset})`,
                 background: this.s.slideBackground || "#fff",
                 padding: this.responsiveBoxValue("slidePadding", "0px"),
                 borderStyle: "solid",
@@ -2190,8 +2246,20 @@ export default {
                 this.resolveReviewImages();
             },
         },
+        mediaSideCropActive: {
+            immediate: true,
+            handler(cropped, wasCropped) {
+                if (cropped === Boolean(wasCropped)) return;
+                const next = Math.max(0, Math.min(this.maxIndex, this.activeIndex + (cropped ? 1 : -1)));
+                this.goTo(next, false);
+                if (wasCropped !== undefined) this.startSliderAutoplay();
+            },
+        },
+        maxIndex(maxIndex) {
+            if (this.type === "media_carousel" && this.activeIndex > maxIndex) this.goTo(maxIndex, false);
+        },
         responsiveDevice() {
-            this.goTo(this.activeIndex);
+            this.goTo(this.activeIndex, false);
             this.startSliderAutoplay();
         },
     },
@@ -2199,6 +2267,25 @@ export default {
             this.timer = window.setInterval(() => {
                 this.now = Date.now();
             }, 1000);
+        if (this.type === "media_carousel") {
+            const runtime = window.PageBuilderElementorV24ModuleRuntimes?.media_carousel;
+            this.cleanupMediaCarouselDrag = window.PageBuilderElementorV24Runtime?.bindSlideDrag?.(this.$refs.mediaCarouselViewport, {
+                enabled: () => this.maxIndex > 0,
+                duration: () => this.s.transitionSpeed,
+                prepare: track => this.mediaSideCropActive
+                    ? runtime?.prepareSideDrag?.(track, this.activeIndex, this.s.infiniteLoop, this.carouselStep)
+                    : null,
+                navigate: (direction, offset, preview) => {
+                    if (preview && this.mediaSideCropActive) {
+                        this.goTo(this.activeIndex + direction * this.carouselStep, true, offset * preview.sign / preview.pitch);
+                        if (direction) this.afterSliderInteraction();
+                        return true;
+                    }
+                    if (direction) this[direction > 0 ? "next" : "previous"]();
+                    return false;
+                },
+            });
+        }
             if (this.type === "progress_tracker") {
                 this.progressScrollHandler = () => this.updateProgressTracker();
                 this.progressResizeHandler = () => this.updateProgressTracker();
@@ -2233,6 +2320,7 @@ export default {
         this.startSliderAutoplay();
     },
     beforeUnmount() {
+        this.cleanupMediaCarouselDrag?.();
         window.clearInterval(this.timer);
         window.clearInterval(this.wordTimer);
         window.clearInterval(this.sliderTimer);
@@ -2438,11 +2526,12 @@ export default {
             const height = Math.max(1, rect.height || target.scrollHeight || 1);
             this.progressValue = Math.max(0, Math.min(100, ((scrollTop - top + viewport) / (height + viewport)) * 100));
         },
-        openMediaLightbox(entry) {
+        openMediaLightbox(entry, trigger) {
             const isVideo = entry?.type === "video";
             const url = this.mediaLightboxUrl(entry);
             if (!url) return;
-            this.mediaLightbox = { type: isVideo ? "video" : "image", url, alt: String(entry?.title || "") };
+            this.mediaLightbox = { type: isVideo ? "video" : "image", url, alt: String(entry?.title || ""), trigger };
+            this.$nextTick(() => this.$refs.mediaLightboxClose?.focus({ preventScroll: true }));
         },
         mediaLightboxUrl(entry) {
             return entry?.type === "video"
@@ -2450,7 +2539,9 @@ export default {
                 : this.reviewImageUrl(entry);
         },
         closeMediaLightbox() {
+            const trigger = this.mediaLightbox?.trigger;
             this.mediaLightbox = null;
+            trigger?.focus({ preventScroll: true });
         },
         async resolveHotspotImage() {
             const requestId = ++this.hotspotRenditionRequest;
@@ -2501,13 +2592,26 @@ export default {
                 (decimal ? decimalMark + decimal : "")
             );
         },
-        goTo(index) {
+        goTo(index, animate = true, releaseOffset = 0) {
+            const previous = this.activeIndex;
             let next = Number(index) || 0;
+            const direction = Math.sign(next - previous);
             if (this.s.infiniteLoop && this.maxIndex > 0) {
                 if (next > this.maxIndex) next = 0;
                 if (next < 0) next = this.maxIndex;
             } else next = Math.max(0, Math.min(this.maxIndex, next));
             this.activeIndex = next;
+            if (this.type !== "media_carousel") return;
+            const runtime = window.PageBuilderElementorV24ModuleRuntimes?.media_carousel;
+            const track = this.$refs.mediaCarouselTrack;
+            if (!animate) runtime?.clearSideMotion?.(track);
+            else if (next !== previous || releaseOffset) {
+                if (this.mediaSideCropActive) {
+                    runtime?.animateSideSlides?.(track, previous, next, direction, this.s.infiniteLoop, this.s.transitionSpeed, releaseOffset);
+                } else if (this.mediaCarouselEffect === "cube") {
+                    runtime?.rotateMediaCube?.(track, previous, next, direction, this.s.transitionSpeed);
+                }
+            }
         },
         previous() {
             this.goTo(
@@ -2558,13 +2662,15 @@ export default {
             )
                 return;
             this.sliderTimer = window.setInterval(
-                () =>
+                () => {
+                    if (this.$refs.mediaCarouselViewport?.classList.contains("is-dragging")) return;
                     this.goTo(
                         this.activeIndex +
                             (["carousel", "reviews", "media_carousel", "testimonial_carousel"].includes(this.type)
                                 ? this.carouselStep
                                 : 1),
-                    ),
+                    );
+                },
                 Math.max(100, Number(this.s.autoplaySpeed) || 5000),
             );
         },
@@ -5011,21 +5117,39 @@ export default {
 }
 .pb-pro-media-carousel__thumbnail.active { border-color: var(--pagination-active-color, #6979f8); opacity: 1; }
 .pb-pro-media-carousel__thumbnail img { width: 100%; height: 100%; object-fit: cover; }
-.pb-pro-media-carousel--coverflow .pb-pro-media-carousel__slide { transform: scale(.86) rotateY(10deg); opacity: .65; transition: transform .35s ease, opacity .35s ease; }
-.pb-pro-media-carousel--coverflow .pb-pro-media-carousel__slide.is-active { transform: scale(1) rotateY(0); opacity: 1; }
+.pb-pro-media-carousel--coverflow:not(.is-side-cropped) .pb-pro-media-carousel__slide { transform: scale(.86) rotateY(10deg); opacity: .65; transition: transform .35s ease, opacity .35s ease; }
+.pb-pro-media-carousel--coverflow:not(.is-side-cropped) .pb-pro-media-carousel__slide.is-active { transform: scale(1) rotateY(0); opacity: 1; }
 .pb-pro-media-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
+    position: absolute;
+    grid-column: 2 / 3;
+    inset: var(--pb-canvas-toolbar-height, 48px) 0 0;
+    z-index: 13;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    container-type: size;
+    padding: 56px clamp(16px, 4%, 48px);
     background: var(--media-lightbox-background, rgba(0,0,0,.92));
 }
-.pb-pro-media-lightbox img { max-width: 92vw; max-height: 88vh; object-fit: contain; }
-.pb-pro-media-lightbox iframe { width: var(--media-lightbox-video-width, 75%); max-width: 1100px; aspect-ratio: 16/9; border: 0; }
-.pb-pro-media-lightbox__close { position: absolute; top: 18px; right: 22px; border: 0; background: transparent; color: var(--media-lightbox-ui, #fff); font-size: 28px; }
+.pb-pro-media-lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pb-pro-media-lightbox iframe {
+    width: min(var(--media-lightbox-video-width, 75%), 100%, calc(100cqh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+.pb-pro-media-lightbox__close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--media-lightbox-ui, #fff);
+    font-size: 28px;
+}
 .pb-pro-media-lightbox__close:hover,
 .pb-pro-media-lightbox__close:focus-visible { color: var(--media-lightbox-ui-hover, #6979f8); }
 .pb-pro-reviews {

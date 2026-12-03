@@ -37,20 +37,6 @@ main {
     font-size: 13px;
 }
 
-.ph-fe-preview-logo-mark {
-    display: inline-flex;
-    flex: 0 0 36px;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #e01d24, #121826);
-    box-shadow: 0 8px 18px rgba(224, 29, 36, .24);
-    color: #fff;
-    font-size: 14px;
-}
-
 .ph-fe-header .ph-fe-parent-icon {
     display: none;
 }

@@ -23,7 +23,17 @@ function siteBrandingArtwork(saved = {})
 		error: '',
 		version: 0,
 		loading: false,
+		naturalWidth: 0,
+		naturalHeight: 0,
 	};
+}
+
+function frontendLogoWidths(saved = {})
+{
+	return Object.fromEntries(['desktop', 'tablet', 'mobile'].map(device => {
+		const profile = saved[device];
+		return [device, profile?.value == null ? { value: 100, unit: '%' } : { ...profile }];
+	}));
 }
 
 const SiteConfigVue3 = createApp(
@@ -36,6 +46,8 @@ const SiteConfigVue3 = createApp(
 			responseMessage: '',
 			responseMessageFont: '',
 			responseMessageAfterSubmit: '',
+			siteConfigDirty: false,
+			siteConfigSaved: false,
 			responseStatus: '',
 			responseStatusFont: '',
 			isArrayMessageAfterSubmit: 0,
@@ -57,6 +69,14 @@ const SiteConfigVue3 = createApp(
 				submitting: false,
 				previewWidth: null,
 				siteName: 'LaraPhoenix CMS',
+			},
+			frontendBranding:
+			{
+				mode: 'name',
+				saved: { mode: 'name', siteName: 'LaraPhoenix CMS', logo: {}, widths: frontendLogoWidths() },
+				artwork: siteBrandingArtwork(),
+				widths: frontendLogoWidths(),
+				device: 'desktop',
 			},
 			siteTypography:
 			{
@@ -82,6 +102,45 @@ const SiteConfigVue3 = createApp(
 	},
 	computed:
 	{
+		siteConfigArtworkLoading()
+		{
+			return this.frontendBranding.artwork.loading ||
+				Object.values(this.siteLogo.assets).some(artwork => artwork.loading);
+		},
+		frontendBrandingChangedWidths()
+		{
+			const { saved, widths } = this.frontendBranding;
+			return Object.entries(widths).filter(([device, profile]) =>
+				profile.value !== saved.widths[device].value || profile.unit !== saved.widths[device].unit);
+		},
+		frontendBrandingDirty()
+		{
+			const { mode, saved, artwork } = this.frontendBranding;
+			return mode !== saved.mode || Boolean(artwork.file) || artwork.remove || this.frontendBrandingChangedWidths.length > 0;
+		},
+		frontendBrandingPreviewLogo()
+		{
+			return this.frontendBranding.mode === 'logo' ? this.frontendBranding.artwork.src : '';
+		},
+		frontendBrandingPreviewWidthStyle()
+		{
+			const { artwork, device, widths } = this.frontendBranding;
+			const profile = widths[device];
+			const width = this.siteLogoWidthValue({ width: profile.value, unit: profile.unit });
+			let cssWidth = width + profile.unit;
+			if (profile.unit === '%' || profile.value === '')
+			{
+				cssWidth = width === 100 || !artwork.naturalWidth ? 'auto' : (artwork.naturalWidth * (width / 100)) + 'px';
+			}
+			return {
+				'--ph-frontend-logo-width': cssWidth,
+				'--ph-frontend-logo-aspect': artwork.naturalWidth / artwork.naturalHeight || null,
+			};
+		},
+		frontendBrandingDeviceLabel()
+		{
+			return { desktop: '1440 px', tablet: '820 px', mobile: '430 px' }[this.frontendBranding.device];
+		},
 		siteBrandingAsset()
 		{
 			return this.siteLogo.assets[this.siteLogo.mode];
@@ -122,171 +181,69 @@ const SiteConfigVue3 = createApp(
 	},
 	methods:
 	{
-		submitData: function(event) 
+		submitData: async function()
 		{
-			event.preventDefault();
-			if (this.siteLogo.submitting || Object.values(this.siteLogo.assets).some(artwork => artwork.loading))
-			{
-				return;
-			}
+			if (!this.responseData || this.siteLogo.submitting || this.siteConfigArtworkLoading) return;
 
-			// Get id form submit
-			let getIdFormSubmit = document.getElementById("ph-form-config-data");
-
-			// Get value of attribute in HTML.
-			let formActionURL = getIdFormSubmit.getElementsByTagName("form")[0].getAttribute("action");
-			let formMethod = getIdFormSubmit.getElementsByTagName("form")[0].getAttribute("method");
-
-			// FormData objects are used to capture HTML form and submit it using fetch or another network method.
-			let formData = new FormData(this.$refs.formHTML);
+			const form = this.$refs.formHTML;
+			const formData = new FormData(form);
 			this.appendSiteBrandingFormData(formData);
+			this.appendFrontendBrandingFormData(formData);
 			this.siteLogo.submitting = true;
+			this.siteConfigSaved = false;
 
-			// Disabled for experimental
-			// for (const item of this.$refs.formHTML)
-			// {
-			// 	console.log(item);
-			// }
-
-			// Get class button name to change the button to button loading state .
-			document.getElementsByClassName("btn-submit-data")[0].insertAdjacentHTML("beforebegin", "<a class=\"btn btn-secondary btn-submit-loading font-size-inherit\">Submitting <div class=\"spinner-border spinner-border-sm text-light ml-1\" role=\"status\"><span class=\"sr-only\">Loading...</span></div></a>");
-			document.getElementsByClassName("btn-submit-data")[0].remove();
-
-			axios(
+			try
 			{
-				url: formActionURL,
-				method: formMethod,
-				data: formData,
-				headers: { "Content-Type": "multipart/form-data", 'X-Requested-With': 'XMLHttpRequest' }
-			})
-			.then(response => 
-			{
-				// Get status response from JSON for Toast Notice
-				this.responseStatus = (response.data.status == 'success') ? 'ph-callout-success' : 'ph-callout-danger';
+				const { data } = await axios({
+					url: form.action,
+					method: form.method,
+					data: formData,
+					headers: {
+						Accept: 'application/json',
+						'X-Requested-With': 'XMLHttpRequest',
+						'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+					},
+				});
 
-				if (response.data.status == 'success') 
+				const saved = data.status === 'success';
+				if (saved)
 				{
-					if (response.data.message instanceof Object == true ||
-						response.data.message instanceof Array == true) 
-					{
-						this.isArrayMessageAfterSubmit = 1;
-					}
-					else 
-					{
-						this.isArrayMessageAfterSubmit = 0;
-					}
-
-					this.responseMessageAfterSubmit = response.data.message;
 					this.applySiteTypographySettings();
 					this.commitSiteThumbnailPreview();
-					if (response.data.branding) this.loadSiteBranding(response.data.branding);
-
-					if ( ! response.data.redirect_url)
-					{
-						// We use setTimeout to give responseStatus time set status in Toast and then show the Toast
-						// base on responStatus
-						window.setTimeout(function() 
-						{
-							// We use toast from Bootstrap 5
-							let toastBox = getIdFormSubmit.getElementsByClassName("ph-notice-toast")[0];
-
-							let toast = new bootstrap.Toast(toastBox);
-
-							toast.show();
-
-						}, 1);
-
-						getIdFormSubmit.getElementsByClassName("btn-submit-loading")[0].insertAdjacentHTML("beforebegin", "<input type=\"submit\" class=\"btn ph-btn-theme btn-submit-data font-size-inherit\" value=\"Submit\">");
-						getIdFormSubmit.getElementsByClassName("btn-submit-loading")[0].remove();
-					}
-					else
-					{
-						window.setTimeout(function() 
-						{
-							window.location.href = response.data.redirect_url;
-
-						}, 500);
-
-						// We use toast from Bootstrap 5
-						let toastBox = getIdFormSubmit.getElementsByClassName("ph-notice-toast")[0];
-
-						let toast = new bootstrap.Toast(toastBox);
-
-						toast.hide();
-
-						getIdFormSubmit.getElementsByClassName("btn-submit-loading")[0].insertAdjacentHTML("beforebegin", "<a class=\"btn btn-success btn-logged font-size-inherit\">Success <i class=\"far fa-check-circle fa-fw mr-1\"></i></div></a>");
-						getIdFormSubmit.getElementsByClassName("btn-submit-loading")[0].remove();
-					}
-
-					// console.log(response.data);
+					if (data.branding) this.loadSiteBranding(data.branding);
+					if (data.frontendBranding) this.loadFrontendBranding(data.frontendBranding);
+					this.siteConfigDirty = false;
+					this.siteConfigSaved = true;
 				}
-				else if (response.data.status == 'failed') 
+
+				this.showSiteConfigNotice(saved, data.message);
+				if (saved && data.redirect_url)
 				{
-					if (response.data.message instanceof Object == true ||
-						response.data.message instanceof Array == true) 
-					{
-						this.isArrayMessageAfterSubmit = 1;
-					}
-					else 
-					{
-						this.isArrayMessageAfterSubmit = 0;
-					}
-
-					this.responseMessageAfterSubmit = response.data.message;
-
-					// We use setTimeout to give responseStatus time set status in Toast and then show the Toast
-					// base on responStatus
-					window.setTimeout(function() 
-					{
-						// We use toast from Bootstrap 5
-						let toastBox = getIdFormSubmit.getElementsByClassName("ph-notice-toast")[0];
-
-						let toast = new bootstrap.Toast(toastBox);
-
-						toast.show();
-
-					}, 1);
-
-					getIdFormSubmit.getElementsByClassName("btn-submit-loading")[0].insertAdjacentHTML("beforebegin", "<input type=\"submit\" class=\"btn ph-btn-theme btn-submit-data font-size-inherit\" value=\"Submit\">");
-					getIdFormSubmit.getElementsByClassName("btn-submit-loading")[0].remove();
-
-					// console.log(response.data.message instanceof Object);
+					window.setTimeout(() => window.location.assign(data.redirect_url), 500);
 				}
-			})
-			.catch(error => 
+			}
+			catch (error)
 			{
-				// We set default responStatus to text-bg-danger because absolutely output JSON is error or failed
-				this.responseStatus = 'ph-callout-danger';
-
-				const message = error.response?.data?.message ?? error.message;
-				if (message instanceof Object)
-				{
-					this.isArrayMessageAfterSubmit = 1;
-				}
-				else 
-				{
-					this.isArrayMessageAfterSubmit = 0;
-				}
-
-				this.responseMessageAfterSubmit = message;
-
-				// We use setTimeout to give responseStatus time set status in Toast and then show the Toast
-				// base on responStatus
-				window.setTimeout(function() 
-				{
-					// We use toast from Bootstrap 5
-					let toastBox = document.getElementsByClassName("ph-notice-toast")[0];
-
-					let toast = new bootstrap.Toast(toastBox);
-
-					toast.show();
-
-				}, 1);
-
-				document.getElementsByClassName("btn-submit-loading")[0].insertAdjacentHTML("beforebegin", "<input type=\"submit\" class=\"btn ph-btn-theme btn-submit-data\" value=\"Submit\">");
-				document.getElementsByClassName("btn-submit-loading")[0].remove();
-			})
-			.finally(() => { this.siteLogo.submitting = false; });
+				const response = error.response?.data;
+				this.showSiteConfigNotice(false, response?.errors ?? response?.message ?? error.message);
+			}
+			finally
+			{
+				this.siteLogo.submitting = false;
+			}
+		},
+		showSiteConfigNotice: function(saved, message)
+		{
+			this.responseStatus = saved ? 'ph-callout-success' : 'ph-callout-danger';
+			this.responseMessageAfterSubmit = message;
+			this.isArrayMessageAfterSubmit = message && typeof message === 'object' ? 1 : 0;
+			this.$nextTick(() => {
+				bootstrap.Toast.getOrCreateInstance(this.$refs.formHTML.querySelector('.ph-notice-toast')).show();
+			});
+		},
+		cancelSiteConfig: function()
+		{
+			window.location.reload();
 		},
 		listData: async function()
 		{
@@ -713,13 +670,16 @@ const SiteConfigVue3 = createApp(
 		},
 		applySiteLogoFile: async function(file, mode)
 		{
-			const artwork = this.siteLogo.assets[mode];
+			if (await this.prepareSiteBrandingFile(file, this.siteLogo.assets[mode])) this.editSiteBranding();
+		},
+		prepareSiteBrandingFile: async function(file, artwork)
+		{
 			const version = ++artwork.version;
 			artwork.loading = false;
 			if (!ALLOWED_LOGO_TYPES.includes(file.type) || file.size > MAX_LOGO_FILE_SIZE)
 			{
 				artwork.error = file.size > MAX_LOGO_FILE_SIZE ? 'Ukuran file melebihi 5 MB.' : 'Gunakan gambar PNG, JPG, atau WebP.';
-				return;
+				return false;
 			}
 
 			artwork.error = '';
@@ -739,12 +699,12 @@ const SiteConfigVue3 = createApp(
 					artwork.loading = false;
 					artwork.error = 'Gambar tidak bisa dibuka. Coba pilih file lain.';
 				}
-				return;
+				return false;
 			}
 			if (artwork.version !== version)
 			{
 				URL.revokeObjectURL(source);
-				return;
+				return false;
 			}
 
 			this.releaseSiteLogo(artwork);
@@ -753,9 +713,11 @@ const SiteConfigVue3 = createApp(
 			artwork.remove = false;
 			artwork.name = file.name;
 			artwork.src = source;
+			artwork.naturalWidth = image.naturalWidth;
+			artwork.naturalHeight = image.naturalHeight;
 			artwork.details = Math.max(1, Math.round(file.size / 1024)) + ' KB · ' +
 				image.naturalWidth + ' × ' + image.naturalHeight + ' px · Siap diunggah';
-			this.editSiteBranding();
+			return true;
 		},
 		removeSiteLogo: function()
 		{
@@ -776,6 +738,77 @@ const SiteConfigVue3 = createApp(
 		{
 			this.siteLogo.siteName = event.target.value.trim() || 'LaraPhoenix CMS';
 			this.renderLiveSiteLogo();
+		},
+		loadFrontendBranding: function(saved)
+		{
+			const branding = this.frontendBranding;
+			const artwork = siteBrandingArtwork(saved.logo);
+			if (artwork.src && artwork.src === branding.artwork.src)
+			{
+				artwork.naturalWidth = branding.artwork.naturalWidth;
+				artwork.naturalHeight = branding.artwork.naturalHeight;
+			}
+			branding.artwork.version++;
+			this.releaseSiteLogo(branding.artwork);
+			branding.saved = { ...saved, widths: frontendLogoWidths(saved.widths) };
+			branding.mode = saved.mode;
+			branding.artwork = artwork;
+			branding.widths = frontendLogoWidths(saved.widths);
+		},
+		normalizeFrontendLogoWidth: function(device)
+		{
+			const profile = this.frontendBranding.widths[device];
+			if (profile.value === '' || profile.value === null)
+			{
+				profile.value = 100;
+				profile.unit = '%';
+				return;
+			}
+
+			const width = this.siteLogoWidthValue({ width: profile.value, unit: profile.unit });
+			profile.value = Math.round(width * 100) / 100;
+		},
+		handleFrontendLogoInput: function(event)
+		{
+			const file = event.target.files[0];
+			event.target.value = '';
+			if (file) this.prepareSiteBrandingFile(file, this.frontendBranding.artwork);
+		},
+		measureFrontendLogo: function(event)
+		{
+			const image = event.target;
+			const artwork = this.frontendBranding.artwork;
+			if (image.getAttribute('src') !== artwork.src) return;
+
+			artwork.naturalWidth = image.naturalWidth;
+			artwork.naturalHeight = image.naturalHeight;
+		},
+		removeFrontendLogo: function()
+		{
+			const branding = this.frontendBranding;
+			branding.artwork.version++;
+			this.releaseSiteLogo(branding.artwork);
+			branding.artwork = siteBrandingArtwork();
+			branding.artwork.remove = Boolean(branding.saved.logo.name);
+			this.$refs.chooseFrontendLogo.focus();
+		},
+		appendFrontendBrandingFormData: function(formData)
+		{
+			const branding = this.frontendBranding;
+			formData.delete('frontend_branding_type');
+			if (branding.mode !== branding.saved.mode) formData.set('frontend_branding_type', branding.mode);
+
+			for (const device of Object.keys(branding.widths))
+			{
+				this.normalizeFrontendLogoWidth(device);
+			}
+			for (const [device, profile] of this.frontendBrandingChangedWidths)
+			{
+				formData.set('frontend_logo_widths[' + device + '][value]', profile.value);
+				formData.set('frontend_logo_widths[' + device + '][unit]', profile.unit);
+			}
+			if (branding.artwork.file) formData.set('frontend_logo', branding.artwork.file);
+			if (branding.artwork.remove) formData.set('remove_frontend_logo', '1');
 		},
 		measureSiteBrandingWidth: function()
 		{
@@ -821,6 +854,9 @@ const SiteConfigVue3 = createApp(
 
 		this.initSiteLogoSettings();
 
+		const frontendSettings = this.$refs.frontendBrandingSettings;
+		if (frontendSettings) this.loadFrontendBranding(JSON.parse(frontendSettings.dataset.branding));
+
 		this.initSiteThumbnailSettings();
 
 		window.setTimeout(function() 
@@ -837,6 +873,10 @@ const SiteConfigVue3 = createApp(
 	beforeUnmount()
 	{
 		this.revokeSiteThumbnailObjectUrl();
-		this.revokeSiteLogoObjectUrl();
+		for (const artwork of [...Object.values(this.siteLogo.assets), this.frontendBranding.artwork])
+		{
+			artwork.version++;
+			this.releaseSiteLogo(artwork);
+		}
 	}
 }).mount('#ph-app-site-config');

@@ -1,0 +1,17 @@
+Node: bindSlideDrag()
+  ID:        public_js_pagebuilder_elementor_v24_frontend_runtime_bindslidedrag
+  Source:    public/js/pagebuilder_elementor_v24/frontend-runtime.js L229
+  Type:      code
+  Community: public/js/pagebuilder_elementor_v24
+  Degree:    9
+
+Connections (9):
+  <-- media-carousel/Canvas.vue [calls] [EXTRACTED] resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue:L2272
+  <-- carousel/Canvas.vue [calls] [EXTRACTED] resources/pagebuilder_elementor_v24/modules/widgets/pro/carousel/Canvas.vue:L2194
+  <-- reviews/Canvas.vue [calls] [EXTRACTED] resources/pagebuilder_elementor_v24/modules/widgets/pro/reviews/Canvas.vue:L2252
+  <-- slides/Canvas.vue [calls] [EXTRACTED] resources/pagebuilder_elementor_v24/modules/widgets/pro/slides/Canvas.vue:L2199
+  <-- testimonial-carousel/Canvas.vue [calls] [EXTRACTED] resources/pagebuilder_elementor_v24/modules/widgets/pro/testimonial-carousel/Canvas.vue:L2169
+  <-- modules/widgets/pro/hero-slider/Canvas.vue [calls] [EXTRACTED] resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/Canvas.vue:L75
+  <-- bindProSlider() [calls] [EXTRACTED] resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js:L289
+  <-- pagebuilder_elementor_v24/frontend-runtime.js [indirect_call] [INFERRED] public/js/pagebuilder_elementor_v24/frontend-runtime.js:L340
+  --> finish() [contains] [EXTRACTED] public/js/pagebuilder_elementor_v24/frontend-runtime.js:L239

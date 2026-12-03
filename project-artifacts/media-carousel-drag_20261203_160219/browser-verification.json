@@ -1,0 +1,184 @@
+{
+  "canvas": [
+    {
+      "scenario": "Crop 75% advances with mouse drag",
+      "active": 2,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Crop 75% wraps forward",
+      "active": 0,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Crop 75% wraps backward",
+      "active": 2,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Crop 75% returns to the center item",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Short movement keeps the active slide",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Vertical movement keeps the active slide",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Normal click opens and closes video lightbox"
+    },
+    {
+      "scenario": "Short drag over a video keeps it closed",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Dragging a video thumbnail advances without opening it",
+      "active": 2,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Reverse drag restores the video tile",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Normal click opens and closes video lightbox"
+    },
+    {
+      "scenario": "Default slide mode advances",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Default slide mode reverses",
+      "active": 0,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "fade advances with drag",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "fade reverses with drag",
+      "active": 0,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "cube advances with drag",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "cube reverses with drag",
+      "active": 0,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    }
+  ],
+  "parser": [
+    {
+      "scenario": "Crop 75% advances with mouse drag",
+      "active": 2,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Crop 75% reverses with mouse drag",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Normal click opens and closes video lightbox"
+    },
+    {
+      "scenario": "Dragging the video thumbnail does not open it",
+      "active": 2,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "slide respects finite start",
+      "active": 0,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "slide advances without crop",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "fade respects finite start",
+      "active": 0,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "fade advances without crop",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "cube respects finite start",
+      "active": 0,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "cube advances without crop",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Cancelled touch gesture keeps current slide",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Horizontal touch swipe advances at mobile width",
+      "active": 2,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Horizontal touch swipe reverses",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    },
+    {
+      "scenario": "Vertical touch still scrolls the page",
+      "active": 1,
+      "nativeDrags": 0,
+      "widgetDrags": 0
+    }
+  ],
+  "pageErrors": []
+}

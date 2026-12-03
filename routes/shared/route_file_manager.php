@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\Api\V2\FileManagerV2Controller;
 use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Middleware\RoleMiddleware;
 
 Route::get('/bootstrap', [FileManagerV2Controller::class, 'bootstrap'])->name('bootstrap');
 Route::get('/profiles', [FileManagerV2Controller::class, 'profiles'])->name('profiles.index');
 Route::get('/settings', [FileManagerV2Controller::class, 'settings'])->name('settings.show')->middleware($fileManagerSettingsMiddleware ?? []);
-Route::put('/settings', [FileManagerV2Controller::class, 'saveSettings'])->name('settings.save')->middleware($fileManagerSettingsMiddleware ?? []);
+Route::put('/settings', [FileManagerV2Controller::class, 'saveSettings'])->name('settings.save')
+    ->middleware($fileManagerSettingsMiddleware ?? RoleMiddleware::using(['Super Admin', 'Administrator'], 'web'));
 Route::post('/settings/test', [FileManagerV2Controller::class, 'testSettingsConnection'])->name('settings.test')->middleware($fileManagerSettingsMiddleware ?? []);
 Route::get('/assets', [FileManagerV2Controller::class, 'browse'])->name('assets.browse');
 Route::get('/folders', [FileManagerV2Controller::class, 'folders'])->name('folders.index');

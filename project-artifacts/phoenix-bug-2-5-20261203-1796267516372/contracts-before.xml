@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="8" assertions="40" errors="0" failures="4" skipped="0" time="1.745623">
+    <testsuite name="Tests\Feature\RecoveryMailDeliveryTest" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\RecoveryMailDeliveryTest.php" tests="4" assertions="32" errors="0" failures="2" skipped="0" time="1.367238">
+      <testsuite name="Tests\Feature\RecoveryMailDeliveryTest::test_delivery_response" tests="4" assertions="32" errors="0" failures="2" skipped="0" time="1.367238">
+        <testcase name="test_delivery_response with data set #0" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\RecoveryMailDeliveryTest.php" line="21" class="Tests\Feature\RecoveryMailDeliveryTest" classname="Tests.Feature.RecoveryMailDeliveryTest" assertions="8" time="0.946474"/>
+        <testcase name="test_delivery_response with data set #1" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\RecoveryMailDeliveryTest.php" line="21" class="Tests\Feature\RecoveryMailDeliveryTest" classname="Tests.Feature.RecoveryMailDeliveryTest" assertions="9" time="0.105699"/>
+        <testcase name="test_delivery_response with data set #2" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\RecoveryMailDeliveryTest.php" line="21" class="Tests\Feature\RecoveryMailDeliveryTest" classname="Tests.Feature.RecoveryMailDeliveryTest" assertions="8" time="0.162222">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\RecoveryMailDeliveryTest::test_delivery_response with data set #2&#13;
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+ '{\n
+-    "message": "Failed to send",\n
+-    "status": "failed",\n
+-    "success": false\n
++    "message": "Server Error"\n
+ }'
+&#13;
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\AssertableJsonString.php:102
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:937
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\RecoveryMailDeliveryTest.php:44</failure>
+        </testcase>
+        <testcase name="test_delivery_response with data set #3" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\RecoveryMailDeliveryTest.php" line="21" class="Tests\Feature\RecoveryMailDeliveryTest" classname="Tests.Feature.RecoveryMailDeliveryTest" assertions="7" time="0.152842">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\RecoveryMailDeliveryTest::test_delivery_response with data set #3&#13;
+Expected response status code [201, 301, 302, 303, 307, 308] but received 500.
+Failed asserting that false is true.&#13;
+&#13;
+The following exception occurred during the last request:
+
+ErrorException: Undefined variable $response in D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Controllers\Web\Auth\Auth_Controller.php:666
+Stack trace:
+#0 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(265): Illuminate\Foundation\Bootstrap\HandleExceptions-&gt;handleError(2, 'Undefined varia...', 'D:\\Laragon\\www\\...', 666)
+#1 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Controllers\Web\Auth\Auth_Controller.php(666): Illuminate\Foundation\Bootstrap\HandleExceptions-&gt;{closure:Illuminate\Foundation\Bootstrap\HandleExceptions::forwardsTo():264}(2, 'Undefined varia...', 'D:\\Laragon\\www\\...', 666)
+#2 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Web\Auth\Auth_Controller-&gt;forgotpasswordProcess(Object(Illuminate\Http\Request))
+#3 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(276): Illuminate\Routing\ControllerDispatcher-&gt;dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Web\Auth\Auth_Controller), 'forgotpasswordP...')
+#4 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(216): Illuminate\Routing\Route-&gt;runController()
+#5 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(834): Illuminate\Routing\Route-&gt;run()
+#6 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;{closure:Illuminate\Routing\Router::runRouteWithinStack():833}(Object(Illuminate\Http\Request))
+#7 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#8 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#9 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Middleware\TrackWebAccountSession.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#10 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\TrackWebAccountSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#11 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#12 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#13 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#14 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#15 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#16 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#17 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#18 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#19 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#20 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#21 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#23 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(833): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#24 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(812): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#25 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(776): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#26 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(765): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#27 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#28 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#29 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#30 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#33 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#35 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#36 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#37 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#38 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#40 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#42 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#44 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#46 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#48 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#49 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#50 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#51 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(397): Illuminate\Foundation\Testing\TestCase-&gt;call('POST', '/auth/forgotpas...', Array, Array, Array, Array)
+#52 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\RecoveryMailDeliveryTest.php(46): Illuminate\Foundation\Testing\TestCase-&gt;post('/auth/forgotpas...', Array)
+#53 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\RecoveryMailDeliveryTest-&gt;test_delivery_response(false, false)
+#54 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase-&gt;invokeTestMethod('test_delivery_r...', Array)
+#55 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase-&gt;runTest()
+#56 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase-&gt;runBare()
+#57 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\RecoveryMailDeliveryTest))
+#58 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestCase-&gt;run()
+#59 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#60 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#61 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#62 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\NullResultCache), Object(PHPUnit\Framework\TestSuite))
+#63 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application-&gt;run(Array)
+#64 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\vendor\bin\phpunit(122): include('D:\\Laragon\\www\\...')
+#65 {main}
+
+----------------------------------------------------------------------------------
+
+Undefined variable $response
+&#13;
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:208
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\RecoveryMailDeliveryTest.php:47</failure>
+        </testcase>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Tests\Feature\DevelopmentBenchmarkTest" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php" tests="4" assertions="8" errors="0" failures="2" skipped="0" time="0.378385">
+      <testsuite name="Tests\Feature\DevelopmentBenchmarkTest::test_benchmark_access_and_result" tests="4" assertions="8" errors="0" failures="2" skipped="0" time="0.378385">
+        <testcase name="test_benchmark_access_and_result with data set #0" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php" line="15" class="Tests\Feature\DevelopmentBenchmarkTest" classname="Tests.Feature.DevelopmentBenchmarkTest" assertions="3" time="0.078818"/>
+        <testcase name="test_benchmark_access_and_result with data set #1" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php" line="15" class="Tests\Feature\DevelopmentBenchmarkTest" classname="Tests.Feature.DevelopmentBenchmarkTest" assertions="3" time="0.101558"/>
+        <testcase name="test_benchmark_access_and_result with data set #2" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php" line="15" class="Tests\Feature\DevelopmentBenchmarkTest" classname="Tests.Feature.DevelopmentBenchmarkTest" assertions="1" time="0.094319">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\DevelopmentBenchmarkTest::test_benchmark_access_and_result with data set #2&#13;
+Expected response status code [404] but received 500.
+Failed asserting that 500 is identical to 404.&#13;
+&#13;
+The following exception occurred during the last request:
+
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: oil_palm_tree_v3 in D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+Stack trace:
+#0 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(435): PDO-&gt;prepare('select "id", "n...')
+#1 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(846): Illuminate\Database\Connection-&gt;{closure:Illuminate\Database\Connection::select():426}('select "id", "n...', Array)
+#2 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(813): Illuminate\Database\Connection-&gt;runQueryCallback('select "id", "n...', Array, Object(Closure))
+#3 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(426): Illuminate\Database\Connection-&gt;run('select "id", "n...', Array, Object(Closure))
+#4 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3640): Illuminate\Database\Connection-&gt;select('select "id", "n...', Array, true, Array)
+#5 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3624): Illuminate\Database\Query\Builder-&gt;runSelect()
+#6 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(943): Illuminate\Database\Query\Builder-&gt;get(Array)
+#7 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(925): Illuminate\Database\Eloquent\Builder-&gt;getModels(Array)
+#8 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Controllers\Web\Testing\Testing_Controller.php(86): Illuminate\Database\Eloquent\Builder-&gt;get()
+#9 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Web\Testing\Testing_Controller-&gt;benchmark()
+#10 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(276): Illuminate\Routing\ControllerDispatcher-&gt;dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Web\Testing\Testing_Controller), 'benchmark')
+#11 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(216): Illuminate\Routing\Route-&gt;runController()
+#12 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(834): Illuminate\Routing\Route-&gt;run()
+#13 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;{closure:Illuminate\Routing\Router::runRouteWithinStack():833}(Object(Illuminate\Http\Request))
+#14 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#15 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#16 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Middleware\TrackWebAccountSession.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#17 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\TrackWebAccountSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#18 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#19 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#20 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#21 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#23 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#24 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#26 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#28 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#30 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(833): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#31 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(812): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#32 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(776): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#33 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(765): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#34 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#35 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#36 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#37 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#40 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#43 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#45 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#47 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#49 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#51 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#52 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#53 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#54 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#55 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#56 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#57 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#58 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(604): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/testing/benchm...', Array, Array, Array, Array, '[]')
+#59 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(381): Illuminate\Foundation\Testing\TestCase-&gt;json('GET', '/testing/benchm...', Array, Array, 0)
+#60 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php(19): Illuminate\Foundation\Testing\TestCase-&gt;getJson('/testing/benchm...')
+#61 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\DevelopmentBenchmarkTest-&gt;test_benchmark_access_and_result('production', false)
+#62 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase-&gt;invokeTestMethod('test_benchmark_...', Array)
+#63 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase-&gt;runTest()
+#64 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase-&gt;runBare()
+#65 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\DevelopmentBenchmarkTest))
+#66 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestCase-&gt;run()
+#67 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#68 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#69 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#70 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\NullResultCache), Object(PHPUnit\Framework\TestSuite))
+#71 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application-&gt;run(Array)
+#72 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\vendor\bin\phpunit(122): include('D:\\Laragon\\www\\...')
+#73 {main}
+
+Next Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: oil_palm_tree_v3 (Connection: sqlite, Database: :memory:, SQL: select "id", "name" from "oil_palm_tree_v3" where "id" &gt; 1668086 limit 50) in D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+Stack trace:
+#0 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(813): Illuminate\Database\Connection-&gt;runQueryCallback('select "id", "n...', Array, Object(Closure))
+#1 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(426): Illuminate\Database\Connection-&gt;run('select "id", "n...', Array, Object(Closure))
+#2 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3640): Illuminate\Database\Connection-&gt;select('select "id", "n...', Array, true, Array)
+#3 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3624): Illuminate\Database\Query\Builder-&gt;runSelect()
+#4 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(943): Illuminate\Database\Query\Builder-&gt;get(Array)
+#5 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(925): Illuminate\Database\Eloquent\Builder-&gt;getModels(Array)
+#6 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Controllers\Web\Testing\Testing_Controller.php(86): Illuminate\Database\Eloquent\Builder-&gt;get()
+#7 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Web\Testing\Testing_Controller-&gt;benchmark()
+#8 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(276): Illuminate\Routing\ControllerDispatcher-&gt;dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Web\Testing\Testing_Controller), 'benchmark')
+#9 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(216): Illuminate\Routing\Route-&gt;runController()
+#10 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(834): Illuminate\Routing\Route-&gt;run()
+#11 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;{closure:Illuminate\Routing\Router::runRouteWithinStack():833}(Object(Illuminate\Http\Request))
+#12 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#13 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#14 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Middleware\TrackWebAccountSession.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#15 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\TrackWebAccountSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#16 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#17 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#18 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#19 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#20 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#21 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#22 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#24 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#26 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#28 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(833): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#29 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(812): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#30 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(776): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#31 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(765): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#32 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#33 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#34 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#35 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#37 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#38 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#40 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#41 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#43 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#45 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#47 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#49 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#51 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#52 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#53 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#54 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#55 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#56 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(604): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/testing/benchm...', Array, Array, Array, Array, '[]')
+#57 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(381): Illuminate\Foundation\Testing\TestCase-&gt;json('GET', '/testing/benchm...', Array, Array, 0)
+#58 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php(19): Illuminate\Foundation\Testing\TestCase-&gt;getJson('/testing/benchm...')
+#59 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\DevelopmentBenchmarkTest-&gt;test_benchmark_access_and_result('production', false)
+#60 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase-&gt;invokeTestMethod('test_benchmark_...', Array)
+#61 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase-&gt;runTest()
+#62 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase-&gt;runBare()
+#63 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\DevelopmentBenchmarkTest))
+#64 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestCase-&gt;run()
+#65 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#66 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#67 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#68 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\NullResultCache), Object(PHPUnit\Framework\TestSuite))
+#69 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application-&gt;run(Array)
+#70 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\vendor\bin\phpunit(122): include('D:\\Laragon\\www\\...')
+#71 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[HY000]: General error: 1 no such table: oil_palm_tree_v3 (Connection: sqlite, Database: :memory:, SQL: select "id", "name" from "oil_palm_tree_v3" where "id" &gt; 1668086 limit 50)
+&#13;
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:151
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php:19</failure>
+        </testcase>
+        <testcase name="test_benchmark_access_and_result with data set #3" file="D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php" line="15" class="Tests\Feature\DevelopmentBenchmarkTest" classname="Tests.Feature.DevelopmentBenchmarkTest" assertions="1" time="0.103690">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\DevelopmentBenchmarkTest::test_benchmark_access_and_result with data set #3&#13;
+Expected response status code [404] but received 500.
+Failed asserting that 500 is identical to 404.&#13;
+&#13;
+The following exception occurred during the last request:
+
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: oil_palm_tree_v3 in D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:435
+Stack trace:
+#0 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(435): PDO-&gt;prepare('select "id", "n...')
+#1 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(846): Illuminate\Database\Connection-&gt;{closure:Illuminate\Database\Connection::select():426}('select "id", "n...', Array)
+#2 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(813): Illuminate\Database\Connection-&gt;runQueryCallback('select "id", "n...', Array, Object(Closure))
+#3 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(426): Illuminate\Database\Connection-&gt;run('select "id", "n...', Array, Object(Closure))
+#4 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3640): Illuminate\Database\Connection-&gt;select('select "id", "n...', Array, true, Array)
+#5 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3624): Illuminate\Database\Query\Builder-&gt;runSelect()
+#6 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(943): Illuminate\Database\Query\Builder-&gt;get(Array)
+#7 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(925): Illuminate\Database\Eloquent\Builder-&gt;getModels(Array)
+#8 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Controllers\Web\Testing\Testing_Controller.php(86): Illuminate\Database\Eloquent\Builder-&gt;get()
+#9 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Web\Testing\Testing_Controller-&gt;benchmark()
+#10 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(276): Illuminate\Routing\ControllerDispatcher-&gt;dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Web\Testing\Testing_Controller), 'benchmark')
+#11 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(216): Illuminate\Routing\Route-&gt;runController()
+#12 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(834): Illuminate\Routing\Route-&gt;run()
+#13 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;{closure:Illuminate\Routing\Router::runRouteWithinStack():833}(Object(Illuminate\Http\Request))
+#14 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#15 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#16 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Middleware\TrackWebAccountSession.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#17 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\TrackWebAccountSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#18 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#19 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#20 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#21 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#23 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#24 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#26 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#28 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#30 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(833): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#31 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(812): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#32 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(776): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#33 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(765): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#34 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#35 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#36 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#37 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#40 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#43 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#45 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#47 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#49 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#51 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#52 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#53 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#54 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#55 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#56 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#57 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#58 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(604): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/testing/benchm...', Array, Array, Array, Array, '[]')
+#59 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(381): Illuminate\Foundation\Testing\TestCase-&gt;json('GET', '/testing/benchm...', Array, Array, 0)
+#60 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php(19): Illuminate\Foundation\Testing\TestCase-&gt;getJson('/testing/benchm...')
+#61 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\DevelopmentBenchmarkTest-&gt;test_benchmark_access_and_result('staging', false)
+#62 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase-&gt;invokeTestMethod('test_benchmark_...', Array)
+#63 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase-&gt;runTest()
+#64 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase-&gt;runBare()
+#65 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\DevelopmentBenchmarkTest))
+#66 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestCase-&gt;run()
+#67 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#68 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#69 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#70 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\NullResultCache), Object(PHPUnit\Framework\TestSuite))
+#71 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application-&gt;run(Array)
+#72 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\vendor\bin\phpunit(122): include('D:\\Laragon\\www\\...')
+#73 {main}
+
+Next Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: oil_palm_tree_v3 (Connection: sqlite, Database: :memory:, SQL: select "id", "name" from "oil_palm_tree_v3" where "id" &gt; 1744801 limit 50) in D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php:857
+Stack trace:
+#0 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(813): Illuminate\Database\Connection-&gt;runQueryCallback('select "id", "n...', Array, Object(Closure))
+#1 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Connection.php(426): Illuminate\Database\Connection-&gt;run('select "id", "n...', Array, Object(Closure))
+#2 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3640): Illuminate\Database\Connection-&gt;select('select "id", "n...', Array, true, Array)
+#3 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(3624): Illuminate\Database\Query\Builder-&gt;runSelect()
+#4 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(943): Illuminate\Database\Query\Builder-&gt;get(Array)
+#5 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(925): Illuminate\Database\Eloquent\Builder-&gt;getModels(Array)
+#6 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Controllers\Web\Testing\Testing_Controller.php(86): Illuminate\Database\Eloquent\Builder-&gt;get()
+#7 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Web\Testing\Testing_Controller-&gt;benchmark()
+#8 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(276): Illuminate\Routing\ControllerDispatcher-&gt;dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Web\Testing\Testing_Controller), 'benchmark')
+#9 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Route.php(216): Illuminate\Routing\Route-&gt;runController()
+#10 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(834): Illuminate\Routing\Route-&gt;run()
+#11 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;{closure:Illuminate\Routing\Router::runRouteWithinStack():833}(Object(Illuminate\Http\Request))
+#12 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#13 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#14 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\app\Http\Middleware\TrackWebAccountSession.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#15 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\TrackWebAccountSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#16 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#17 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#18 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#19 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#20 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#21 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#22 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#24 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#26 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#28 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(833): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#29 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(812): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#30 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(776): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#31 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Routing\Router.php(765): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#32 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#33 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#34 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#35 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#37 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#38 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#40 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#41 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#43 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#45 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#47 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#49 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#51 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#52 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#53 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#54 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#55 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#56 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(604): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/testing/benchm...', Array, Array, Array, Array, '[]')
+#57 D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(381): Illuminate\Foundation\Testing\TestCase-&gt;json('GET', '/testing/benchm...', Array, Array, 0)
+#58 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php(19): Illuminate\Foundation\Testing\TestCase-&gt;getJson('/testing/benchm...')
+#59 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\DevelopmentBenchmarkTest-&gt;test_benchmark_access_and_result('staging', false)
+#60 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase-&gt;invokeTestMethod('test_benchmark_...', Array)
+#61 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase-&gt;runTest()
+#62 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase-&gt;runBare()
+#63 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\DevelopmentBenchmarkTest))
+#64 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestCase-&gt;run()
+#65 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#66 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\Framework\TestSuite.php(382): PHPUnit\Framework\TestSuite-&gt;run()
+#67 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#68 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\NullResultCache), Object(PHPUnit\Framework\TestSuite))
+#69 D:\Laragon\www\laravel-13-phoenix\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application-&gt;run(Array)
+#70 D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\vendor\bin\phpunit(122): include('D:\\Laragon\\www\\...')
+#71 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[HY000]: General error: 1 no such table: oil_palm_tree_v3 (Connection: sqlite, Database: :memory:, SQL: select "id", "name" from "oil_palm_tree_v3" where "id" &gt; 1744801 limit 50)
+&#13;
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:151
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\DevelopmentBenchmarkTest.php:19</failure>
+        </testcase>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

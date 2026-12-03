@@ -1,0 +1,9 @@
+GET|HEAD awesome_admin/config cms.admin.awesome_admin.config
+POST awesome_admin/config cms.admin.awesome_admin.config.update
+GET|HEAD awesome_admin/config/logo/{fileName} cms.admin.awesome_admin.config.logo
+GET|HEAD awesome_admin/config/listdata cms.admin.awesome_admin.config.listdata
+GET|HEAD awesome_admin/config/listdata/fonts cms.admin.awesome_admin.config.listdata.fonts
+GET|HEAD awesome_admin/config/listdata/filefonts cms.admin.awesome_admin.config.listdata.filefonts
+GET|HEAD awesome_admin/config/listdata/filefonts/{idOrSlug} cms.admin.awesome_admin.config.listdata.filefontsbyslug
+GET|HEAD awesome_admin/config/listdata/filefontpreview/{idOrSlug} cms.admin.awesome_admin.config.listdata.filefontpreview
+GET|HEAD awesome_admin/config/testurl cms.admin.awesome_admin.config.testurl

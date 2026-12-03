@@ -106,6 +106,8 @@ test('Media Carousel registers as a Pro widget with all three Elementor skins', 
   assert.equal(definition.label, 'Media Carousel');
   assert.equal(defaults.items.length, 5);
   assert.equal(defaults.skin, 'carousel');
+  assert.equal(defaults.sideSlidesMode, 'default');
+  assert.equal(defaults.sideSlidesCrop, '42%');
   assert.equal(defaults.pagination, 'dots');
   assert.equal(defaults.autoplay, true);
   assert.equal(defaults.arrowPosition, 'inside');
@@ -167,6 +169,38 @@ test('Media Carousel canvas renders slideshow thumbnails, media overlay and inte
 
   const canvasSource = await source('resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue');
   assert.match(canvasSource, /\.pb-pro-media-lightbox__close:(?:hover|focus-visible)[^{]*\{[^}]*var\(--media-lightbox-ui-hover/);
+});
+
+test('Media Carousel enables side-slide controls only with three slides in view', async () => {
+  const component = await loadSfc('resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Settings.vue');
+  const settingsHtml = (settings, responsiveDevice = 'desktop') => renderToString(Vue.createSSRApp(component, {
+    node: { type: 'media_carousel', settings: { ...baseSettings, slidesToShow: 3, ...settings } },
+    editor: { ...editorFor('content'), responsiveDevice },
+  }));
+
+  const defaults = await settingsHtml({});
+  assert.match(defaults, /Side Slides/);
+  assert.match(defaults, /Crop Side Slides/);
+  assert.doesNotMatch(defaults, /Side Crop/);
+
+  const enabled = { sideSlidesMode: 'crop', sideSlidesCrop: '42%' };
+  assert.match(await settingsHtml(enabled), /Side Crop/);
+  assert.doesNotMatch(await settingsHtml({ ...enabled, slidesToShow: 4 }), /Side Slides/);
+  for (const effect of ['fade', 'cube']) {
+    const singleSlide = await settingsHtml({ ...enabled, effect, slidesToShowTablet: 2 }, 'tablet');
+    const lockedControls = singleSlide.match(/<fieldset\b[^>]*\bdisabled\b[^>]*>([\s\S]*?)<\/fieldset>/)?.[1];
+    assert.ok(lockedControls, `${effect} locks the slide layout controls`);
+    assert.match(lockedControls, /Slides Per View<\/label><input\b[^>]*\bvalue="1"/);
+    assert.match(lockedControls, /Side Slides<\/label><input\b[^>]*\bvalue="Inactive"/);
+    assert.doesNotMatch(singleSlide, /Side Crop/);
+    assert.match(singleSlide, /Switch back to Slide to restore your previous settings/);
+  }
+  const coverflow = await settingsHtml({ ...enabled, effect: 'cube', skin: 'coverflow' });
+  assert.match(coverflow, /Side Crop/);
+  assert.doesNotMatch(coverflow, /Switch back to Slide/);
+  assert.doesNotMatch(await settingsHtml({ ...enabled, skin: 'slideshow' }), /Side Slides/);
+  assert.doesNotMatch(await settingsHtml({ ...enabled, slidesToShowMobile: 1 }, 'mobile'), /Side Slides/);
+  assert.match(await settingsHtml({ ...enabled, slidesToShowMobile: 3 }, 'mobile'), /Side Crop/);
 });
 
 test('Media Carousel canvas applies complete responsive arrow button styling and custom icons', async () => {

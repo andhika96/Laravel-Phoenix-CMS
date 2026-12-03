@@ -1,0 +1,1765 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.597, Memory: 74.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\FrontendBrandingSettingsTest::test_frontend_settings_exposes_a_width_and_a_unit_for_each_device
+Failed asserting that '<!DOCTYPE html>\n
+<html lang="en" style="--ph-font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --ph-font-size: 14px;">\n
+	<head>\n
+		<meta charset="UTF-8">\n
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+		<meta name="csrf-token" content="frontend-branding-test-token">\n
+\n
+		\n
+		<!-- Bootstrap -->\n
+		<link href="https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css" rel="stylesheet">\n
+\n
+		<!-- Fontawesome -->\n
+		<link href="https://laravel-13-phoenix.aruna/assets/plugins/fontawesome/5.15.3/css/all.min.css" rel="stylesheet">\n
+\n
+		<!-- Font -->\n
+		<link id="arunikaActiveFontStylesheet" data-font-base-url="https://laravel-13-phoenix.aruna/storage/fonts" href="https://laravel-13-phoenix.aruna/storage/fonts/nunito/fonts.css?v=1796279158" rel="stylesheet">\n
+\n
+		<!-- Vue Select CSS --->\n
+		<link rel="stylesheet" href="https://laravel-13-phoenix.aruna/assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css">\n
+\n
+		<!-- Simplebar -->\n
+		<link href="https://laravel-13-phoenix.aruna/assets/plugins/simplebar/6.3.1/css/simplebar.css" rel="stylesheet">\n
+\n
+		<!-- Custom CSS -->\n
+		<link href="https://laravel-13-phoenix.aruna/assets/css/shared/phoenix-cms.css?v=1796279158" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/assets/css/themes/arunika_prism/arunika_prism.css?v=1796279158" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/assets/css/shared/theme-responsive-typography.css?v=1796279158" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/assets/css/themes/arunika_prism/mobile-v2.css?v=1796279158" rel="stylesheet">\n
+\n
+		<link href="https://laravel-13-phoenix.aruna/assets/css/cms/cms-bootstrap-theme.css?v=1794554649" rel="stylesheet">\n
+		<link href="https://laravel-13-phoenix.aruna/assets/css/cms/sidebar-branding.css?v=1796116287" rel="stylesheet">\n
+			<link href="https://laravel-13-phoenix.aruna/assets/css/cms/site-branding-settings.css?v=1796271382" rel="stylesheet">\n
+	\n
+	<style>\n
+	.vs__dropdown-toggle\n
+	{\n
+		padding: 0 0 2px;\n
+	}\n
+\n
+	.vs__selected,\n
+	.vs__search,\n
+	.vs__actions\n
+	{\n
+		margin: 0;\n
+	}\n
+\n
+	.site-information-grid\n
+	{\n
+		display: grid;\n
+		grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr);\n
+		gap: 42px;\n
+		align-items: start;\n
+	}\n
+\n
+	.site-information-grid > section\n
+	{\n
+		min-width: 0;\n
+	}\n
+\n
+	.site-settings-subheading\n
+	{\n
+		display: flex;\n
+		align-items: center;\n
+		justify-content: space-between;\n
+		gap: 16px;\n
+		margin-bottom: 17px;\n
+	}\n
+\n
+	.site-settings-subheading strong\n
+	{\n
+		display: block;\n
+		font-size: 13px;\n
+		font-weight: 800;\n
+	}\n
+\n
+	.site-settings-subheading span\n
+	{\n
+		display: block;\n
+		margin-top: 3px;\n
+		color: var(--bs-secondary-color);\n
+		font-size: 11px;\n
+		line-height: 1.45;\n
+	}\n
+\n
+	.site-information-fields\n
+	{\n
+		display: grid;\n
+		gap: 16px;\n
+	}\n
+\n
+	.site-thumbnail-card\n
+	{\n
+		padding: 15px;\n
+		border: 1px solid #ded9e2;\n
+		border-radius: 11px;\n
+		background: #faf9fc;\n
+	}\n
+\n
+	.site-thumbnail-dropzone\n
+	{\n
+		position: relative;\n
+		display: block;\n
+		overflow: hidden;\n
+		aspect-ratio: 16 / 9;\n
+		border: 1px solid #d8d3dc;\n
+		border-radius: 9px;\n
+		background: #0fa1dd;\n
+		cursor: pointer;\n
+	}\n
+\n
+	.site-thumbnail-dropzone.is-dragging,\n
+	.site-thumbnail-dropzone:focus-visible\n
+	{\n
+		box-shadow: 0 0 0 4px rgba(101, 66, 215, .18);\n
+		outline: none;\n
+	}\n
+\n
+	.site-thumbnail-dropzone img\n
+	{\n
+		display: block;\n
+		width: 100%;\n
+		height: 100%;\n
+		object-fit: cover;\n
+	}\n
+\n
+	.site-thumbnail-overlay\n
+	{\n
+		position: absolute;\n
+		inset: auto 12px 12px;\n
+		display: flex;\n
+		align-items: center;\n
+		justify-content: space-between;\n
+		gap: 12px;\n
+		padding: 9px 11px;\n
+		border: 1px solid rgba(255, 255, 255, .45);\n
+		border-radius: 8px;\n
+		color: #fff;\n
+		background: rgba(27, 21, 32, .78);\n
+		backdrop-filter: blur(7px);\n
+		font-size: 11px;\n
+	}\n
+\n
+	.site-thumbnail-overlay strong\n
+	{\n
+		display: block;\n
+		font-size: 12px;\n
+	}\n
+\n
+	.site-thumbnail-actions\n
+	{\n
+		display: flex;\n
+		align-items: center;\n
+		justify-content: space-between;\n
+		gap: 12px;\n
+		margin-top: 13px;\n
+	}\n
+\n
+	.site-thumbnail-file-name\n
+	{\n
+		min-width: 0;\n
+		overflow: hidden;\n
+		color: var(--bs-secondary-color);\n
+		font-size: 11px;\n
+		text-overflow: ellipsis;\n
+		white-space: nowrap;\n
+	}\n
+\n
+	.site-thumbnail-buttons\n
+	{\n
+		display: flex;\n
+		flex: 0 0 auto;\n
+		gap: 7px;\n
+	}\n
+\n
+	.site-typography-settings-layout\n
+	{\n
+		grid-column: 1 / -1;\n
+		padding-top: 25px;\n
+		border-top: 1px solid #ddd9e0;\n
+	}\n
+\n
+	.site-typography-heading-copy\n
+	{\n
+		display: flex;\n
+		align-items: center;\n
+		gap: 10px;\n
+	}\n
+\n
+	.site-typography-heading-icon\n
+	{\n
+		display: inline-grid;\n
+		place-items: center;\n
+		width: 34px;\n
+		height: 34px;\n
+		flex: 0 0 auto;\n
+		border: 1px solid #e0d9e9;\n
+		border-radius: 9px;\n
+		color: var(--ph-theme-primary);\n
+		background: rgba(101, 66, 215, .08);\n
+	}\n
+\n
+	.site-settings-subheading .site-typography-heading-icon\n
+	{\n
+		display: inline-grid;\n
+		margin-top: 0;\n
+		font-size: inherit;\n
+		line-height: normal;\n
+	}\n
+\n
+	.site-typography-heading-icon i\n
+	{\n
+		display: block;\n
+		width: 1em;\n
+		font-size: 16px;\n
+		line-height: 1;\n
+		text-align: center;\n
+	}\n
+\n
+	.site-typography-controls\n
+	{\n
+		display: grid;\n
+		grid-template-columns: minmax(280px, 1fr) minmax(240px, 330px);\n
+		gap: 16px;\n
+		margin-bottom: 17px;\n
+	}\n
+\n
+	.site-typography-size-unit\n
+	{\n
+		max-width: 92px;\n
+	}\n
+\n
+	.site-typography-field-help\n
+	{\n
+		margin: 6px 0 0;\n
+		color: var(--bs-secondary-color);\n
+		font-size: 11px;\n
+	}\n
+\n
+	.site-typography-preview\n
+	{\n
+		overflow: hidden;\n
+		border: 1px solid #ded9e2;\n
+		border-radius: 12px;\n
+		background: #fff;\n
+		box-shadow: 0 14px 36px rgba(42, 33, 54, .045);\n
+	}\n
+\n
+	.site-typography-preview-header\n
+	{\n
+		display: flex;\n
+		align-items: center;\n
+		justify-content: space-between;\n
+		gap: 18px;\n
+		padding: 15px 17px;\n
+		border-bottom: 1px solid #ebe7ed;\n
+		background: #fcfbfd;\n
+	}\n
+\n
+	.site-typography-preview-title\n
+	{\n
+		display: flex;\n
+		align-items: center;\n
+		gap: 10px;\n
+		min-width: 0;\n
+	}\n
+\n
+	.site-typography-preview-icon\n
+	{\n
+		display: inline-grid;\n
+		place-items: center;\n
+		width: 34px;\n
+		height: 34px;\n
+		flex: 0 0 auto;\n
+		border: 1px solid #e0d9e9;\n
+		border-radius: 9px;\n
+		color: var(--ph-theme-primary);\n
+		background: rgba(101, 66, 215, .08);\n
+	}\n
+\n
+	.site-typography-preview-icon i\n
+	{\n
+		display: block;\n
+		width: 1em;\n
+		font-size: 15px;\n
+		line-height: 1;\n
+		text-align: center;\n
+	}\n
+\n
+	.site-typography-preview-title strong\n
+	{\n
+		display: block;\n
+		font-size: 13px;\n
+		font-weight: 800;\n
+	}\n
+\n
+	.site-typography-preview-title > div > span\n
+	{\n
+		display: block;\n
+		margin-top: 2px;\n
+		color: var(--bs-secondary-color);\n
+		font-size: 11px;\n
+	}\n
+\n
+	.site-typography-preview-actions\n
+	{\n
+		display: flex;\n
+		align-items: center;\n
+		gap: 9px;\n
+	}\n
+\n
+	.site-typography-preview-meta\n
+	{\n
+		display: inline-flex;\n
+		align-items: center;\n
+		min-height: 30px;\n
+		padding: 5px 10px;\n
+		border: 1px solid #ded8e5;\n
+		border-radius: 999px;\n
+		color: #504757;\n
+		background: #fff;\n
+		font-size: 11px;\n
+		font-weight: 800;\n
+		white-space: nowrap;\n
+	}\n
+\n
+	.site-typography-preview-reset\n
+	{\n
+		display: inline-grid;\n
+		place-items: center;\n
+		width: 32px;\n
+		height: 32px;\n
+		padding: 0;\n
+		border: 1px solid #dcd6e1;\n
+		border-radius: 8px;\n
+		color: #5e5664;\n
+		background: #fff;\n
+		transition: border-color .15s ease, color .15s ease, background .15s ease;\n
+	}\n
+\n
+	.site-typography-preview-reset:hover\n
+	{\n
+		border-color: #bfb4ca;\n
+		color: var(--ph-theme-primary);\n
+		background: rgba(101, 66, 215, .04);\n
+	}\n
+\n
+	.site-typography-preview-canvas\n
+	{\n
+		display: grid;\n
+		grid-template-columns: minmax(0, 1fr) 148px;\n
+		gap: 22px;\n
+		align-items: stretch;\n
+		padding: 22px;\n
+		background: linear-gradient(135deg, rgba(101, 66, 215, .035), transparent 55%), #fff;\n
+		font-family: var(--site-typography-font-family);\n
+		font-size: var(--site-typography-font-size);\n
+	}\n
+\n
+	.site-typography-preview-copy\n
+	{\n
+		min-width: 0;\n
+		padding: 3px 0;\n
+	}\n
+\n
+	.site-typography-preview-eyebrow\n
+	{\n
+		margin: 0 0 .7em;\n
+		color: var(--ph-theme-primary);\n
+		font-size: .72em;\n
+		font-weight: 900;\n
+		letter-spacing: .09em;\n
+		text-transform: uppercase;\n
+	}\n
+\n
+	.site-typography-preview-copy h6\n
+	{\n
+		margin: 0;\n
+		color: #1e1a22;\n
+		font-family: inherit;\n
+		font-size: 1.72em;\n
+		font-weight: 800;\n
+		letter-spacing: -.025em;\n
+		line-height: 1.22;\n
+	}\n
+\n
+	.site-typography-preview-copy > p:not(.site-typography-preview-eyebrow)\n
+	{\n
+		margin: .85em 0 0;\n
+		color: #645d69;\n
+		font-family: inherit;\n
+		font-size: 1em;\n
+		line-height: 1.65;\n
+	}\n
+\n
+	.site-typography-preview-navigation\n
+	{\n
+		display: flex;\n
+		flex-wrap: wrap;\n
+		align-items: center;\n
+		gap: .55em;\n
+		margin-top: 1.2em;\n
+	}\n
+\n
+	.site-typography-preview-navigation span,\n
+	.site-typography-preview-navigation button\n
+	{\n
+		min-height: 2.45em;\n
+		padding: .55em .85em;\n
+		border: 1px solid #e1dce5;\n
+		border-radius: .62em;\n
+		color: #38313e;\n
+		background: #fff;\n
+		font-family: inherit;\n
+		font-size: .86em;\n
+		font-weight: 700;\n
+	}\n
+\n
+	.site-typography-preview-navigation span:first-child\n
+	{\n
+		border-color: #d7cff1;\n
+		color: var(--ph-theme-primary);\n
+		background: rgba(101, 66, 215, .08);\n
+	}\n
+\n
+	.site-typography-preview-navigation button\n
+	{\n
+		border-color: var(--ph-theme-primary);\n
+		color: #fff;\n
+		background: var(--ph-theme-primary);\n
+	}\n
+\n
+	.site-typography-preview-glyph\n
+	{\n
+		display: grid;\n
+		place-items: center;\n
+		min-height: 160px;\n
+		padding: 16px;\n
+		border: 1px solid #e3dee7;\n
+		border-radius: 11px;\n
+		color: #29232e;\n
+		background: #faf9fc;\n
+		text-align: center;\n
+	}\n
+\n
+	.site-typography-preview-glyph strong\n
+	{\n
+		display: block;\n
+		font-family: inherit;\n
+		font-size: 4em;\n
+		font-weight: 800;\n
+		letter-spacing: -.08em;\n
+		line-height: .95;\n
+	}\n
+\n
+	.site-typography-preview-glyph span\n
+	{\n
+		display: block;\n
+		margin-top: 12px;\n
+		color: var(--bs-secondary-color);\n
+		font-family: inherit;\n
+		font-size: .75em;\n
+		font-weight: 700;\n
+		letter-spacing: .04em;\n
+	}\n
+\n
+	@media (max-width: 991.98px)\n
+	{\n
+		.site-information-grid\n
+		{\n
+			grid-template-columns: 1fr;\n
+		}\n
+\n
+		.site-typography-settings-layout\n
+		{\n
+			grid-column: auto;\n
+		}\n
+\n
+	}\n
+\n
+	@media (max-width: 767.98px)\n
+	{\n
+		.site-typography-controls\n
+		{\n
+			grid-template-columns: 1fr;\n
+		}\n
+	}\n
+\n
+	@media (max-width: 575.98px)\n
+	{\n
+		.site-settings-subheading,\n
+		.site-thumbnail-actions\n
+		{\n
+			align-items: flex-start;\n
+			flex-direction: column;\n
+		}\n
+\n
+		.site-thumbnail-buttons\n
+		{\n
+			width: 100%;\n
+		}\n
+\n
+		.site-thumbnail-buttons .btn\n
+		{\n
+			flex: 1;\n
+		}\n
+\n
+		.site-typography-preview-header\n
+		{\n
+			align-items: flex-start;\n
+			flex-direction: column;\n
+		}\n
+\n
+		.site-typography-preview-actions\n
+		{\n
+			width: 100%;\n
+			justify-content: space-between;\n
+		}\n
+\n
+		.site-typography-preview-canvas\n
+		{\n
+			grid-template-columns: 1fr;\n
+			padding: 18px;\n
+		}\n
+\n
+	}\n
+	</style>\n
+\n
+		<title>	Manage Site Config\n
+ - Fixture CMS</title>\n
+\n
+		<script>\n
+		(function() \n
+		{\n
+			// 1. Ambil Tema\n
+			const savedTheme = localStorage.getItem('theme') || 'light';\n
+			// Kita pasang di documentElement (tag <html>) karena body belum ready\n
+			document.documentElement.setAttribute('data-bs-theme', savedTheme);\n
+\n
+			// 2. Ambil Warna\n
+			const savedColor = localStorage.getItem('theme-color');\n
+			\n
+			if (savedColor) \n
+			{\n
+				const isCoolGray = savedColor.toUpperCase() === '#C7CCD8';\n
+				const colorRoot = document.documentElement;\n
+\n
+				colorRoot.style.setProperty('--ph-theme-primary', isCoolGray ? '#667085' : savedColor);\n
+				colorRoot.style.setProperty('--ph-theme-surface-tint', savedColor);\n
+\n
+				if (isCoolGray)\n
+				{\n
+					colorRoot.dataset.phThemeColor = 'cool-gray';\n
+				}\n
+				else\n
+				{\n
+					delete colorRoot.dataset.phThemeColor;\n
+				}\n
+			}\n
+		})();\n
+		</script>\n
+	</head>\n
+\n
+	<body class="ph-theme-arunika-prism" data-ph-mobile-theme="arunika_prism">\n
+		<div class="ph-app-shell d-flex w-100 h-100">\n
+			<div class="ph-sidebar ph-no-transition" id="sidebar">\n
+\n
+				<script>\n
+				(function()\n
+				{\n
+					const savedSidebarState = localStorage.getItem('sidebar-state');\n
+					const shouldExpand = window.innerWidth > 768 && savedSidebarState !== 'collapsed';\n
+\n
+					if (shouldExpand)\n
+					{\n
+						document.getElementById('sidebar').classList.add('ph-expanded');\n
+					}\n
+				})();\n
+				</script>\n
+				\n
+				<div class="ph-sidebar-logo-container"\n
+	data-site-branding="" data-site-branding-layout="with-name"\n
+	aria-label="Fixture CMS"\n
+	style="--ph-site-logo-width: 34px; --ph-site-branding-gap: 10px">\n
+	<div class="ph-app-logo-icon">\n
+		<img  alt="Fixture CMS">\n
+	</div>\n
+	<span class="ph-app-logo-initial" aria-hidden="true">F</span>\n
+	<span class="ph-app-logo-text">Fixture CMS</span>\n
+	<button class="ph-mobile-sidebar-close" type="button" onclick="toggleSidebar()" aria-label="Close navigation">\n
+		<svg class="ph-sidebar-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">\n
+			<rect x="2.75" y="2.75" width="18.5" height="18.5" rx="4"></rect>\n
+			<path d="M8.25 3.25V20.75"></path>\n
+			<path class="ph-sidebar-toggle-chevron" d="M16 8.75L12.75 12L16 15.25"></path>\n
+		</svg>\n
+	</button>\n
+</div>\n
+\n
+				<div id="sidebar-scroll-content">\n
+					\n
+					<div class="list-group list-group-flush w-100">\n
+						<div class="ph-list-group-wrapper">\n
+							<a href="https://laravel-13-phoenix.aruna" class="list-group-item list-group-item-action" target="_blank">\n
+								<div class="ph-nav-icon"><i class="fal fa-link fa-fw"></i></div>\n
+								<span class="ph-nav-text">Visit Site</span>\n
+\n
+								<div class="ph-custom-tooltip"><span>Visit Site</span></div>\n
+							</a>\n
+\n
+							<a href="https://laravel-13-phoenix.aruna/dashboard" class="list-group-item list-group-item-action">\n
+								<div class="ph-nav-icon"><i class="fal fa-home fa-fw"></i></i></div>\n
+								<span class="ph-nav-text">Dashboard</span>\n
+\n
+								<div class="ph-custom-tooltip"><span>Dashboard</span></div>\n
+							</a>\n
+\n
+						</div>\n
+\n
+						\n
+					</div>\n
+\n
+				</div>\n
+\n
+				<div class="ph-sidebar-footer">\n
+					<div class="ph-sidebar-user-panel">\n
+						<div class="dropdown ph-sidebar-profile">\n
+							<button class="ph-sidebar-user-card" type="button" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="outside" aria-expanded="false" aria-label="Open profile menu">\n
+								<span class="ph-sidebar-user-avatar"><img src="https://placehold.co/38/E01D24/FFF?text=F" alt="Default avatar image" class="rounded-circle"></span>\n
+								<span class="ph-sidebar-user-meta">\n
+									<strong>Fixture Admin</strong>\n
+									<span>Super Admin</span>\n
+								</span>\n
+								<i class="fal fa-chevron-right ph-sidebar-user-chevron"></i>\n
+							</button>\n
+\n
+							<div class="dropdown-menu ph-header-profile-menu ph-sidebar-profile-menu">\n
+								<div class="ph-profile-menu-user">\n
+									<span class="ph-profile-menu-avatar"><img src="https://placehold.co/36/E01D24/FFF?text=F" alt="Default avatar image" class="rounded-circle"></span>\n
+									<span class="ph-profile-menu-identity">\n
+										<strong>Fixture Admin</strong>\n
+										<span>Super Admin</span>\n
+									</span>\n
+								</div>\n
+\n
+								<div class="ph-profile-menu-section">\n
+									<a class="dropdown-item" href="https://laravel-13-phoenix.aruna/profile">\n
+										<i class="fal fa-user-circle fa-fw"></i>\n
+										<span>Profile</span>\n
+									</a>\n
+\n
+									<a class="dropdown-item" href="https://laravel-13-phoenix.aruna/account">\n
+										<i class="fal fa-cog fa-fw"></i>\n
+										<span>Settings</span>\n
+									</a>\n
+\n
+									<button class="dropdown-item ph-profile-theme-toggle ph-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Dark Mode" aria-pressed="false">\n
+										<i class="fas fa-sun fa-fw ph-theme-icon"></i>\n
+										<span>Dark Mode</span>\n
+										<span class="ph-profile-switch" aria-hidden="true"><span></span></span>\n
+									</button>\n
+\n
+									<button class="dropdown-item ph-profile-color-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ph-profile-theme-colors" aria-expanded="false" aria-controls="ph-profile-theme-colors">\n
+										<i class="fal fa-palette fa-fw"></i>\n
+										<span>Theme Color</span>\n
+										<i class="fal fa-chevron-right ph-profile-color-chevron" aria-hidden="true"></i>\n
+									</button>\n
+\n
+									<div class="collapse ph-profile-color-collapse" id="ph-profile-theme-colors">\n
+										<div class="ph-profile-color-section">\n
+											<span class="ph-profile-color-label">Choose Theme Color</span>\n
+											<div class="row g-2" id="color-picker-container" data-ph-theme-color-picker></div>\n
+										</div>\n
+									</div>\n
+								</div>\n
+\n
+								<div class="ph-profile-menu-section ph-profile-menu-footer">\n
+									<a class="dropdown-item text-danger" href="https://laravel-13-phoenix.aruna/auth/logout">\n
+										<i class="fal fa-sign-out-alt fa-fw"></i>\n
+										<span>Logout</span>\n
+									</a>\n
+								</div>\n
+							</div>\n
+						</div>\n
+					</div>\n
+\n
+											<a href="https://laravel-13-phoenix.aruna/awesome_admin" class="ph-prism-sidebar-admin" aria-label="Open Awesome Admin">\n
+							<i class="fal fa-user-secret fa-fw" aria-hidden="true"></i>\n
+							<span>Awesome Admin</span>\n
+						</a>\n
+									</div>\n
+\n
+			</div>\n
+\n
+			<div class="ph-layout-right" id="ph-layout-right">\n
+				<div class="ph-top-bar" id="ph-top-bar">\n
+					<button class="ph-mobile-sidebar-trigger" type="button" onclick="toggleSidebar()" aria-label="Open navigation" aria-expanded="false">\n
+						<svg class="ph-sidebar-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">\n
+							<rect x="2.75" y="2.75" width="18.5" height="18.5" rx="4"></rect>\n
+							<path d="M8.25 3.25V20.75"></path>\n
+							<path class="ph-sidebar-toggle-chevron" d="M16 8.75L12.75 12L16 15.25"></path>\n
+						</svg>\n
+					</button>\n
+\n
+					<div class="ph-header-nav-control">\n
+						<button class="ph-sidebar-toggle" id="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Toggle sidebar" aria-expanded="true">\n
+							<svg class="ph-sidebar-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">\n
+								<rect x="2.75" y="2.75" width="18.5" height="18.5" rx="4"></rect>\n
+								<path d="M8.25 3.25V20.75"></path>\n
+								<path class="ph-sidebar-toggle-chevron" d="M16 8.75L12.75 12L16 15.25"></path>\n
+							</svg>\n
+						</button>\n
+						<span class="ph-header-divider" aria-hidden="true"></span>\n
+					</div>\n
+\n
+					<div class="ph-header-welcome">\n
+						<span>Welcome,</span>\n
+						<strong>Fixture Admin</strong>\n
+					</div>\n
+\n
+					<label class="ph-search-container" for="ph-global-search">\n
+						<i class="fal fa-search"></i>\n
+						<input type="search" class="ph-search-input" id="ph-global-search" placeholder="Find something" autocomplete="off">\n
+						<span class="ph-search-shortcut"><i class="fal fa-command"></i> K</span>\n
+					</label>\n
+\n
+					<div class="ph-header-actions">\n
+						<div class="ph-header-notification is-hidden" aria-hidden="true">\n
+							<div class="dropdown position-relative me-1" id="cms-notif-wrapper">\n
+	<button\n
+		class="ph-btn-action-icon position-relative"\n
+		type="button"\n
+		id="cmsNotifBell"\n
+		data-bs-toggle="dropdown"\n
+		data-bs-auto-close="outside"\n
+		aria-expanded="false"\n
+		title="Notifikasi"\n
+	>\n
+		<i class="fas fa-bell"></i>\n
+		<span\n
+			class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cms-notif-badge d-none"\n
+			id="cmsNotifCount"\n
+			style="font-size: 0.6rem; min-width: 18px; padding: 3px 5px;"\n
+		>0</span>\n
+	</button>\n
+\n
+	<div class="dropdown-menu dropdown-menu-end p-0 shadow cms-notif-dropdown" id="cmsNotifDropdown" style="min-width: 340px; max-width: 380px;">\n
+		<div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">\n
+			<span class="fw-semibold" style="font-size: 0.9rem;">Notifikasi</span>\n
+			<button class="btn btn-link btn-sm p-0 text-muted text-decoration-none" id="cmsNotifClearAll" style="font-size: 0.75rem;">Hapus semua</button>\n
+		</div>\n
+\n
+		<div id="cmsNotifList" style="max-height: 360px; overflow-y: auto;">\n
+			<div class="text-center text-muted py-4" id="cmsNotifEmpty" style="font-size: 0.82rem;">\n
+				<i class="fas fa-bell-slash mb-2 d-block" style="font-size: 1.4rem; opacity: 0.4;"></i>\n
+				Tidak ada notifikasi\n
+			</div>\n
+		</div>\n
+	</div>\n
+</div>\n
+\n
+\n
+<div\n
+	id="cmsToastContainer"\n
+	class="position-fixed"\n
+	style="top: 70px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none;"\n
+	aria-live="polite"\n
+></div>\n
+\n
+\n
+<style>\n
+.cms-notif-dropdown {\n
+	border-radius: 10px;\n
+	overflow: hidden;\n
+}\n
+\n
+.cms-notif-item {\n
+	display: flex;\n
+	align-items: flex-start;\n
+	gap: 10px;\n
+	padding: 10px 14px;\n
+	border-bottom: 1px solid var(--bs-border-color, rgba(0,0,0,.08));\n
+	cursor: default;\n
+	transition: background 0.15s;\n
+}\n
+.cms-notif-item:last-child { border-bottom: none; }\n
+.cms-notif-item:hover { background: var(--ph-hover-bg, rgba(0,0,0,.04)); }\n
+\n
+.cms-notif-icon {\n
+	width: 36px;\n
+	height: 36px;\n
+	border-radius: 50%;\n
+	display: flex;\n
+	align-items: center;\n
+	justify-content: center;\n
+	flex-shrink: 0;\n
+	font-size: 0.85rem;\n
+}\n
+.cms-notif-icon.user-registered  { background: rgba(16,185,129,.15);  color: #10b981; }\n
+.cms-notif-icon.user-updated     { background: rgba(59,130,246,.15);  color: #3b82f6; }\n
+.cms-notif-icon.article-created  { background: rgba(168,85,247,.15);  color: #a855f7; }\n
+.cms-notif-icon.article-updated  { background: rgba(245,158,11,.15);  color: #f59e0b; }\n
+\n
+.cms-notif-body { flex: 1; min-width: 0; }\n
+.cms-notif-title {\n
+	font-size: 0.8rem;\n
+	font-weight: 600;\n
+	margin-bottom: 2px;\n
+	white-space: nowrap;\n
+	overflow: hidden;\n
+	text-overflow: ellipsis;\n
+}\n
+.cms-notif-msg {\n
+	font-size: 0.76rem;\n
+	color: var(--bs-secondary-color, #6c757d);\n
+	white-space: nowrap;\n
+	overflow: hidden;\n
+	text-overflow: ellipsis;\n
+}\n
+.cms-notif-time {\n
+	font-size: 0.68rem;\n
+	color: var(--bs-secondary-color, #6c757d);\n
+	margin-top: 3px;\n
+}\n
+\n
+/* Toast */\n
+.cms-toast {\n
+	pointer-events: all;\n
+	min-width: 300px;\n
+	max-width: 360px;\n
+	background: var(--bs-body-bg, #fff);\n
+	border: 1px solid var(--bs-border-color, rgba(0,0,0,.12));\n
+	border-radius: 10px;\n
+	box-shadow: 0 8px 24px rgba(0,0,0,.15);\n
+	padding: 12px 14px;\n
+	display: flex;\n
+	align-items: flex-start;\n
+	gap: 10px;\n
+	animation: cmsToastIn 0.3s ease;\n
+	transition: opacity 0.4s ease, transform 0.4s ease;\n
+}\n
+.cms-toast.hiding {\n
+	opacity: 0;\n
+	transform: translateX(20px);\n
+}\n
+@keyframes cmsToastIn {\n
+	from { opacity: 0; transform: translateX(20px); }\n
+	to   { opacity: 1; transform: translateX(0); }\n
+}\n
+.cms-toast-body { flex: 1; min-width: 0; }\n
+.cms-toast-title {\n
+	font-size: 0.8rem;\n
+	font-weight: 600;\n
+	margin-bottom: 2px;\n
+}\n
+.cms-toast-msg {\n
+	font-size: 0.76rem;\n
+	color: var(--bs-secondary-color, #6c757d);\n
+}\n
+.cms-toast-close {\n
+	background: none;\n
+	border: none;\n
+	cursor: pointer;\n
+	font-size: 0.9rem;\n
+	color: var(--bs-secondary-color, #6c757d);\n
+	padding: 0;\n
+	line-height: 1;\n
+	flex-shrink: 0;\n
+}\n
+</style>\n
+\n
+\n
+						</div>\n
+\n
+						<div class="dropdown ph-header-profile ph-prism-mobile-profile">\n
+							<button class="ph-header-profile-toggle" type="button" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="outside" aria-expanded="false" aria-haspopup="true" aria-label="Open profile menu">\n
+								<span class="ph-header-profile-avatar"><img src="https://placehold.co/32/E01D24/FFF?text=F" alt="Default avatar image" class="rounded-circle"></span>\n
+								<span class="ph-header-profile-meta">\n
+									<strong>Fixture Admin</strong>\n
+									<span>Super Admin</span>\n
+								</span>\n
+								<i class="fal fa-chevron-down ph-header-profile-chevron" aria-hidden="true"></i>\n
+							</button>\n
+\n
+							<div class="dropdown-menu ph-header-profile-menu ph-prism-mobile-profile-menu">\n
+								<div class="ph-profile-menu-user">\n
+									<span class="ph-profile-menu-avatar"><img src="https://placehold.co/36/E01D24/FFF?text=F" alt="Default avatar image" class="rounded-circle"></span>\n
+									<span class="ph-profile-menu-identity">\n
+										<strong>Fixture Admin</strong>\n
+										<span>Super Admin</span>\n
+									</span>\n
+								</div>\n
+\n
+								<div class="ph-profile-menu-section">\n
+									<a class="dropdown-item" href="https://laravel-13-phoenix.aruna/profile">\n
+										<i class="fal fa-user-circle fa-fw"></i>\n
+										<span>Profile</span>\n
+									</a>\n
+\n
+									<a class="dropdown-item" href="https://laravel-13-phoenix.aruna/account">\n
+										<i class="fal fa-cog fa-fw"></i>\n
+										<span>Settings</span>\n
+									</a>\n
+\n
+									<button class="dropdown-item ph-profile-theme-toggle ph-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Dark Mode" aria-pressed="false">\n
+										<i class="fas fa-sun fa-fw ph-theme-icon"></i>\n
+										<span>Dark Mode</span>\n
+										<span class="ph-profile-switch" aria-hidden="true"><span></span></span>\n
+									</button>\n
+\n
+									<button class="dropdown-item ph-profile-color-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ph-prism-mobile-theme-colors" aria-expanded="false" aria-controls="ph-prism-mobile-theme-colors">\n
+										<i class="fal fa-palette fa-fw"></i>\n
+										<span>Theme Color</span>\n
+										<i class="fal fa-chevron-right ph-profile-color-chevron" aria-hidden="true"></i>\n
+									</button>\n
+\n
+									<div class="collapse ph-profile-color-collapse" id="ph-prism-mobile-theme-colors">\n
+										<div class="ph-profile-color-section">\n
+											<span class="ph-profile-color-label">Choose Theme Color</span>\n
+											<div class="row g-2" data-ph-theme-color-picker></div>\n
+										</div>\n
+									</div>\n
+								</div>\n
+\n
+								<div class="ph-profile-menu-section ph-profile-menu-footer">\n
+									<a class="dropdown-item text-danger" href="https://laravel-13-phoenix.aruna/auth/logout">\n
+										<i class="fal fa-sign-out-alt fa-fw"></i>\n
+										<span>Logout</span>\n
+									</a>\n
+								</div>\n
+							</div>\n
+						</div>\n
+\n
+													<a href="https://laravel-13-phoenix.aruna/awesome_admin" class="ph-btn-action-icon ph-header-awesome-admin" title="Awesome Admin" aria-label="Open Awesome Admin">\n
+								<i class="fal fa-user-secret"></i>\n
+							</a>\n
+											</div>\n
+				</div>\n
+\n
+				<div class="ph-main-panel">\n
+					<div class="ph-scrollable-content">\n
+							<div>\n
+		<div class="mb-3">\n
+			<!-- 	<style>\n
+	.breadcrumb-item a \n
+	{\n
+		text-decoration: none;\n
+	}\n
+\n
+	.breadcrumb-item + .breadcrumb-item::before \n
+	{\n
+		font-family: 'Font Awesome 5 Pro';\n
+		font-display: block;\n
+		font-weight: 400;\n
+		content: '\f054';\n
+	}\n
+	</style> -->\n
+\n
+	<nav aria-label="breadcrumb">\n
+		<ol class="breadcrumb">\n
+			\n
+									<li class="breadcrumb-item"><a href="https://laravel-13-phoenix.aruna/awesome_admin">Awesome Admin</a></li>\n
+				\n
+			\n
+									<li class="breadcrumb-item active" aria-current="page">Site Settings</li>\n
+				\n
+					</ol>\n
+	</nav>\n
+\n
+		</div>\n
+\n
+		<div class="ph-content rounded p-3 mb-3">\n
+			<div class="row g-3">\n
+				<div class="col-md-6 d-flex align-items-center">\n
+					<h4 class="mb-0">Site Settings</h4>\n
+				</div>\n
+			</div>\n
+		</div>\n
+\n
+		<div id="ph-app-site-config">\n
+			<div class="ph-fetch-listdata" id="ph-form-config-data" data-url="https://laravel-13-phoenix.aruna/awesome_admin/config/listdata">\n
+				<form action="https://laravel-13-phoenix.aruna/awesome_admin/config" method="post" ref="formHTML" @submit.prevent="submitData">\n
+					\n
+					<div class="ph-notice" v-cloak>\n
+						<div aria-live="polite" aria-atomic="true" class="position-relative">\n
+							<div class="toast-container position-fixed top-0 end-0 p-3">\n
+								<div :class="'toast ph-notice-toast ph-callout-no-border '+responseStatus" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">\n
+									<div :class="'toast-header '+responseStatus+' pe-3 pt-3 pb-1 border-0'">\n
+										<strong class="toast-header-title toast-header-icon me-auto">Notice</strong>\n
+										<small>just now</small>\n
+										<button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close" style="margin-right: calc(-.1 * var(--bs-toast-padding-x));"></button>\n
+									</div>\n
+								\n
+									<div class="toast-body p-3 text-start">\n
+										<div v-if="isArrayMessageAfterSubmit == 1">\n
+											<ul class="ps-3 m-0">\n
+												<li v-for="(item, index) in responseMessageAfterSubmit">\n
+													{{ item[0] }}\n
+												</li>\n
+											</ul>\n
+										</div>\n
+\n
+										<div v-else>\n
+											{{ responseMessageAfterSubmit }}\n
+										</div>\n
+									</div>\n
+								</div>\n
+							</div>\n
+						</div>\n
+					</div>\n
+\n
+					\n
+					<div id="generalSettingsSection" class="ph-content rounded p-4 mb-4">\n
+						<div class="border-bottom pb-3 mb-4">\n
+							<h5><i class="fas fa-cog fa-fw me-1"></i> General Settings</h5>\n
+						</div>\n
+\n
+						<div id="siteInformationLayout" class="site-information-grid">\n
+							<section aria-labelledby="siteInformationTitle">\n
+								<div class="site-settings-subheading">\n
+									<div>\n
+										<strong id="siteInformationTitle">Site Information</strong>\n
+										<span>Identity and metadata shown across the website.</span>\n
+									</div>\n
+								</div>\n
+\n
+								<div class="site-information-fields">\n
+									<div>\n
+											<label class="form-label">Site Name</label>\n
+											<input type="text" name="site_name" ref="siteName" class="form-control font-size-inherit" value="Fixture CMS" v-on:input="updateSiteLogoName($event)">\n
+									</div>\n
+\n
+									<div>\n
+											<label class="form-label">Site Slogan</label>\n
+											<input type="text" name="site_slogan" class="form-control font-size-inherit" value="">\n
+									</div>\n
+\n
+									<div>\n
+											<label class="form-label">Site Keyword</label>\n
+											<input type="text" name="site_keyword" class="form-control font-size-inherit" value="">\n
+									</div>\n
+\n
+									<div>\n
+											<label class="form-label">Site Description</label>\n
+											<textarea name="site_description" class="form-control font-size-inherit" rows="3"></textarea>\n
+									</div>\n
+								</div>\n
+							</section>\n
+\n
+							<section id="siteThumbnailCard" ref="siteThumbnailSettings" data-thumbnail-url="https://laravel-13-phoenix.aruna/assets/images/aruna_card_1200.jpg" data-thumbnail-name="aruna_card_1200.jpg" aria-labelledby="siteThumbnailTitle">\n
+								<div class="site-settings-subheading">\n
+									<div>\n
+										<strong id="siteThumbnailTitle">Site Thumbnail</strong>\n
+										<span>Used for social sharing and content previews.</span>\n
+									</div>\n
+								</div>\n
+\n
+								<div class="site-thumbnail-card">\n
+									<input id="siteThumbnailInput" ref="siteThumbnailInput" type="file" name="file" accept="image/png,image/jpeg,image/webp" hidden v-on:change="handleSiteThumbnailInput($event)">\n
+									<div id="siteThumbnailDropzone" class="site-thumbnail-dropzone" :class="{'is-dragging': siteThumbnail.isDragging}" role="button" tabindex="0" aria-controls="siteThumbnailInput" v-on:click="chooseSiteThumbnail" v-on:keydown.enter.prevent="chooseSiteThumbnail" v-on:keydown.space.prevent="chooseSiteThumbnail" v-on:dragenter.prevent="siteThumbnail.isDragging = true" v-on:dragover.prevent="siteThumbnail.isDragging = true" v-on:dragleave.prevent="siteThumbnail.isDragging = false" v-on:drop.prevent.stop="handleSiteThumbnailDrop($event)">\n
+										<img id="siteThumbnailPreview" :src="siteThumbnail.src || 'https://laravel-13-phoenix.aruna/assets/images/aruna_card_1200.jpg'" alt="Site thumbnail preview">\n
+										<span class="site-thumbnail-overlay">\n
+											<span><strong>Change thumbnail</strong>Click or drop an image here</span>\n
+											<i class="far fa-image fa-lg" aria-hidden="true"></i>\n
+										</span>\n
+									</div>\n
+\n
+									<div class="site-thumbnail-actions">\n
+										<span id="siteThumbnailFileName" class="site-thumbnail-file-name">{{ siteThumbnail.name }} · {{ siteThumbnail.isNew ? 'Ready to upload' : 'Current image' }}</span>\n
+										<div class="site-thumbnail-buttons">\n
+											<button id="chooseSiteThumbnail" type="button" class="btn btn-outline-secondary btn-sm font-size-inherit" v-on:click="chooseSiteThumbnail"><i class="far fa-folder-open me-1"></i> Browse</button>\n
+											<button id="resetSiteThumbnail" type="button" class="btn btn-outline-secondary btn-sm font-size-inherit" v-on:click="resetSiteThumbnailPreview"><i class="far fa-undo me-1"></i> Reset</button>\n
+										</div>\n
+									</div>\n
+								</div>\n
+							</section>\n
+\n
+							<section id="typographySettingsLayout" class="site-typography-settings-layout" aria-labelledby="typographySettingsTitle">\n
+								<div class="site-settings-subheading">\n
+									<div class="site-typography-heading-copy">\n
+										<span class="site-typography-heading-icon"><i class="fas fa-font-case" aria-hidden="true"></i></span>\n
+										<div>\n
+											<strong id="typographySettingsTitle">Typography Settings</strong>\n
+											<span>Choose the default font family and base size for Arunika Aurora.</span>\n
+										</div>\n
+									</div>\n
+									<span class="badge rounded-pill text-bg-light border"><i class="far fa-eye me-1"></i> Live preview</span>\n
+								</div>\n
+\n
+								<div class="site-typography-controls">\n
+									<div class="ph-fetch-listdata-font" data-url="https://laravel-13-phoenix.aruna/awesome_admin/config/listdata/fonts">\n
+											<label class="form-label">Font Family</label>\n
+\n
+											<v-select label="name" :reduce="name => name.code" v-model="responseData.font_family" :options="responseDataFont" :components="{Deselect}">\n
+												<template #open-indicator="{ attributes }">\n
+													<span v-bind="attributes"><i class="fal fa-angle-down fa-lg mx-1" style="font-size: 1.5rem;vertical-align: top;"></i></span>\n
+												</template>\n
+\n
+												<template #selected-option="{ name, data }">\n
+													<span :style="'font-family: '+name+''">{{ name }}</span>\n
+												</template>\n
+\n
+												<template #option="{ data, name }">\n
+													<span :style="'font-family: '+name+''">{{ name }}</span>\n
+												</template>\n
+\n
+												<template #no-options="{ search, searching, loading }">\n
+													<div class="px-3 py-2 text-center">Data not found.</div>\n
+												</template>\n
+											</v-select>\n
+\n
+											<input type="hidden" name="font_family" class="form-control font-size-inherit" :value="responseData.font_family">\n
+										<p class="site-typography-field-help">Select a font family to preview it below.</p>\n
+									</div>\n
+\n
+									<div>\n
+											<label class="form-label">Font Size</label>\n
+											<div class="input-group">\n
+												<input type="number" name="font_size" class="form-control font-size-inherit" aria-label="Font size value" v-model.number="responseData.font_size" :min="siteTypographyFontSizeLimits(responseData.font_size_unit).min" :max="siteTypographyFontSizeLimits(responseData.font_size_unit).max" :step="siteTypographyFontSizeLimits(responseData.font_size_unit).step">\n
+												<select name="font_size_unit" class="form-select font-size-inherit site-typography-size-unit" aria-label="Font size unit" v-model="responseData.font_size_unit" v-on:change="handleSiteTypographyUnitChange">\n
+													<option value="px">px</option>\n
+													<option value="em">em</option>\n
+													<option value="rem">rem</option>\n
+												</select>\n
+											</div>\n
+											<p class="site-typography-field-help">Default 14px. Unit changes preserve the same visual size.</p>\n
+									</div>\n
+								</div>\n
+\n
+								<article id="siteTypographyPreview" class="site-typography-preview" aria-labelledby="siteTypographyPreviewTitle" :style="siteTypographyPreviewStyle()">\n
+												<header class="site-typography-preview-header">\n
+													<div class="site-typography-preview-title">\n
+														<div>\n
+															<strong id="siteTypographyPreviewTitle">Typography Preview</strong>\n
+															<span>Font family and size update automatically.</span>\n
+														</div>\n
+													</div>\n
+\n
+													<div class="site-typography-preview-actions">\n
+														<span class="site-typography-preview-meta" aria-live="polite">{{ siteTypographyMeta() }}</span>\n
+														<button type="button" class="site-typography-preview-reset" title="Reset preview" aria-label="Reset typography preview" v-on:click="resetSiteTypographyPreview">\n
+															<i class="fas fa-undo-alt" aria-hidden="true"></i>\n
+														</button>\n
+													</div>\n
+												</header>\n
+\n
+												<div class="site-typography-preview-canvas">\n
+													<div class="site-typography-preview-copy">\n
+														<p class="site-typography-preview-eyebrow">Arunika Aurora typography</p>\n
+														<h6>Simple, beautiful, and comfortable to read.</h6>\n
+														<p>Preview how headings, body text, navigation labels, and interface actions feel together before saving the global site typography.</p>\n
+\n
+														<nav class="site-typography-preview-navigation" aria-label="Typography preview navigation">\n
+															<span>Dashboard</span>\n
+															<span>Articles</span>\n
+															<span>Messages</span>\n
+															<button type="button">Read more</button>\n
+														</nav>\n
+													</div>\n
+\n
+													<div class="site-typography-preview-glyph" aria-hidden="true">\n
+														<div>\n
+															<strong>Aa</strong>\n
+															<span>0123456789</span>\n
+														</div>\n
+													</div>\n
+												</div>\n
+											</article>\n
+							</section>\n
+						</div>\n
+					</div>\n
+\n
+					<section id="logoSettingsSection" class="ph-content rounded p-4 mb-4" aria-labelledby="site-branding-title">\n
+	<header class="border-bottom pb-3 mb-4">\n
+		<h5 id="site-branding-title"><i class="far fa-window-maximize fa-fw me-1" aria-hidden="true"></i> Branding Sidebar</h5>\n
+	</header>\n
+\n
+	<div id="siteLogoSettings" ref="siteLogoSettings" data-branding="{&quot;mode&quot;:null,&quot;iconLayout&quot;:&quot;with-name&quot;,&quot;gap&quot;:10,&quot;siteName&quot;:&quot;Fixture CMS&quot;,&quot;defaultSrc&quot;:&quot;https:\/\/laravel-13-phoenix.aruna\/assets\/logos\/laraphoenix_onlybird_colored_2.png&quot;,&quot;assets&quot;:{&quot;icon&quot;:{&quot;name&quot;:null,&quot;src&quot;:null,&quot;width&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;cssWidth&quot;:&quot;34px&quot;},&quot;logo&quot;:{&quot;name&quot;:null,&quot;src&quot;:null,&quot;width&quot;:140,&quot;unit&quot;:&quot;px&quot;,&quot;cssWidth&quot;:&quot;140px&quot;}}}" class="ph-columns" v-cloak>\n
+		<fieldset class="ph-form" :disabled="siteLogo.submitting">\n
+			<input type="file" ref="siteIconInput" name="site_logo" accept="image/png,image/jpeg,image/webp" hidden v-on:change="handleSiteLogoInput($event, 'icon')">\n
+			<input type="file" ref="siteBrandLogoInput" name="site_brand_logo" accept="image/png,image/jpeg,image/webp" hidden v-on:change="handleSiteLogoInput($event, 'logo')">\n
+\n
+			<fieldset aria-describedby="site-branding-mode-hint">\n
+				<legend>Tipe branding</legend>\n
+				<div class="ph-mode-options">\n
+					<label class="ph-mode-choice">\n
+						<input class="visually-hidden" type="radio" name="site_branding_type" value="name" v-model="siteLogo.mode" v-on:change="editSiteBranding">\n
+						<span class="ph-mode-face">\n
+							<span class="ph-mode-top" aria-hidden="true">\n
+								<span class="ph-mode-art">\n
+									<svg viewBox="0 0 24 24" focusable="false">\n
+										<path d="M3.5 17.5 8 6.5l4.5 11m-7.5-3.7h6"/>\n
+										<circle cx="17.2" cy="14.5" r="3"/>\n
+										<path d="M20.2 11.5v6"/>\n
+									</svg>\n
+								</span>\n
+								<span class="ph-mode-dot"></span>\n
+							</span>\n
+							Nama situs\n
+						</span>\n
+					</label>\n
+					<label class="ph-mode-choice">\n
+						<input class="visually-hidden" type="radio" name="site_branding_type" value="logo" v-model="siteLogo.mode" v-on:change="editSiteBranding">\n
+						<span class="ph-mode-face">\n
+							<span class="ph-mode-top" aria-hidden="true">\n
+								<span class="ph-mode-art">\n
+									<svg viewBox="0 0 24 24" focusable="false">\n
+										<rect x="2.5" y="6.5" width="19" height="11" rx="2.5"/>\n
+										<path d="m7.8 9.7 2.3 2.3-2.3 2.3L5.5 12l2.3-2.3ZM13 10.5h5m-5 3h3.7"/>\n
+									</svg>\n
+								</span>\n
+								<span class="ph-mode-dot"></span>\n
+							</span>\n
+							Logo\n
+						</span>\n
+					</label>\n
+					<label class="ph-mode-choice">\n
+						<input class="visually-hidden" type="radio" name="site_branding_type" value="icon" v-model="siteLogo.mode" v-on:change="editSiteBranding">\n
+						<span class="ph-mode-face">\n
+							<span class="ph-mode-top" aria-hidden="true">\n
+								<span class="ph-mode-art">\n
+									<svg viewBox="0 0 24 24" focusable="false">\n
+										<rect x="4.5" y="4.5" width="15" height="15" rx="3"/>\n
+										<path d="m12 8.7 3.3 3.3-3.3 3.3L8.7 12 12 8.7Z"/>\n
+									</svg>\n
+								</span>\n
+								<span class="ph-mode-dot"></span>\n
+							</span>\n
+							Ikon\n
+						</span>\n
+					</label>\n
+				</div>\n
+				<p class="ph-hint ph-mode-hint" id="site-branding-mode-hint">\n
+					<span v-if="siteLogo.mode === 'name'">Nama lengkap tampil saat terbuka. Inisial kapital tampil saat diciutkan.</span>\n
+					<span v-else-if="siteLogo.mode === 'logo'">Gambar logo menggantikan Site Name. Saat diciutkan, sidebar menampilkan inisial kapital.</span>\n
+					<span v-else>Ikon tetap tampil saat sidebar diciutkan. Ukurannya menyesuaikan otomatis.</span>\n
+				</p>\n
+			</fieldset>\n
+\n
+			<fieldset v-if="siteLogo.mode === 'icon'">\n
+				<legend>Tampilan ikon</legend>\n
+				<div class="ph-sub-options">\n
+					<label class="ph-sub-option"><input type="radio" name="site_branding_icon_layout" value="only" v-model="siteLogo.iconLayout" v-on:change="editSiteBranding"> Ikon saja</label>\n
+					<label class="ph-sub-option"><input type="radio" name="site_branding_icon_layout" value="with-name" v-model="siteLogo.iconLayout" v-on:change="editSiteBranding"> Ikon + nama situs</label>\n
+				</div>\n
+				<div class="ph-icon-gap-row" v-if="siteLogo.iconLayout === 'with-name'">\n
+					<label for="siteBrandingGap">Jarak ikon dan teks</label>\n
+					<input class="ph-input ph-width-input" type="number" id="siteBrandingGap" name="site_branding_gap" inputmode="numeric" min="0" max="32" step="1"\n
+						v-model.number="siteLogo.gap" v-on:input="editSiteBranding" v-on:change="normalizeSiteBrandingGap" aria-describedby="site-branding-gap-unit site-branding-gap-hint">\n
+					<span class="ph-hint" id="site-branding-gap-unit">px</span>\n
+					<p class="ph-hint" id="site-branding-gap-hint">Berlaku saat sidebar Expanded.</p>\n
+				</div>\n
+			</fieldset>\n
+\n
+			<div v-if="siteBrandingAsset">\n
+				<p class="ph-field-label">{{ siteLogo.mode === 'logo' ? 'File logo' : 'File ikon' }} <span class="ph-hint">(opsional)</span></p>\n
+				<button id="siteLogoDropZone" class="ph-upload" type="button" :class="{'is-dragging': siteLogo.isDragging}"\n
+					aria-describedby="site-branding-upload-hint" v-on:click="chooseSiteLogo" v-on:dragover.prevent="siteLogo.isDragging = true"\n
+					v-on:dragleave.prevent="siteLogo.isDragging = false" v-on:drop.prevent.stop="handleSiteLogoDrop">\n
+					<span class="ph-thumb" :data-type="siteLogo.mode" aria-hidden="true">\n
+						<img :src="siteBrandingAsset.src || siteLogo.defaultSrc" alt="">\n
+					</span>\n
+					<span class="ph-file-meta">\n
+						<strong>{{ siteBrandingAsset.name || 'Logo bawaan Phoenix' }}</strong>\n
+						<small>{{ siteBrandingAsset.details }}</small>\n
+					</span>\n
+					<span class="ph-file-status">{{ siteBrandingAsset.name ? 'Kustom' : 'Bawaan' }}</span>\n
+				</button>\n
+				<div class="ph-file-actions">\n
+					<button class="ph-file-button" type="button" id="chooseSiteLogo" v-on:click="chooseSiteLogo">\n
+						<i class="far fa-upload" aria-hidden="true"></i>\n
+						{{ (siteBrandingAsset.name ? 'Ganti ' : 'Pilih ') + (siteLogo.mode === 'logo' ? 'logo' : 'ikon') }}\n
+					</button>\n
+					<button class="ph-remove-button" type="button" id="removeSiteLogo" :disabled="!siteBrandingAsset.name" v-on:click="removeSiteLogo">\n
+						<i class="far fa-trash-alt" aria-hidden="true"></i> {{ siteLogo.mode === 'logo' ? 'Hapus logo' : 'Hapus ikon' }}\n
+					</button>\n
+				</div>\n
+				<p class="ph-hint ph-file-help" id="site-branding-upload-hint">\n
+					Tarik gambar ke area unggah atau klik untuk memilih. PNG, JPG, atau WebP · Maks. 5 MB.\n
+					<span v-if="siteLogo.mode === 'logo'">Disarankan logo persegi atau horizontal dengan latar transparan.</span>\n
+					<span v-else>Disarankan ikon persegi dengan latar transparan.</span>\n
+				</p>\n
+				<p class="ph-file-error" role="alert">{{ siteBrandingAsset.error }}</p>\n
+			</div>\n
+\n
+			<div class="ph-width-row" v-if="siteBrandingAsset">\n
+				<label class="ph-field-label" for="siteLogoWidthValue">{{ siteLogo.mode === 'logo' ? 'Lebar logo' : 'Lebar ikon' }}</label>\n
+				<input id="siteLogoWidthValue" class="ph-input ph-width-input" type="number" inputmode="decimal" min="1"\n
+					:max="logoWidthMaxForUnit(siteBrandingAsset.unit)"\n
+					:step="['em', 'rem'].includes(siteBrandingAsset.unit) ? '0.1' : 'any'"\n
+					v-model.number="siteBrandingAsset.width" v-on:input="editSiteBranding" v-on:change="normalizeSiteLogoWidth"\n
+					aria-describedby="site-branding-width-hint">\n
+				<select id="siteLogoWidthUnit" class="ph-select" v-model="siteBrandingAsset.unit" v-on:change="normalizeSiteLogoWidth" aria-label="Satuan lebar">\n
+											<option value="%">%</option>\n
+											<option value="px">px</option>\n
+											<option value="em">em</option>\n
+											<option value="rem">rem</option>\n
+											<option value="pt">pt</option>\n
+									</select>\n
+				<output id="siteLogoWidthReadout" class="ph-width-readout" for="siteLogoWidthValue siteLogoWidthUnit" aria-live="off">{{ siteBrandingWidthReadout }}</output>\n
+				<p class="ph-hint ph-width-hint" id="site-branding-width-hint">\n
+					100% setara 34 px dan merupakan batas persentase.\n
+					<span v-if="siteLogo.mode === 'icon'">Ikon menyesuaikan otomatis saat Collapsed.</span>\n
+					<span v-else>Lebar mengikuti ruang yang tersedia di sidebar.</span>\n
+				</p>\n
+			</div>\n
+		</fieldset>\n
+\n
+		<section class="ph-live-panel" aria-labelledby="site-branding-preview-title">\n
+			<header class="ph-live-header">\n
+				<div>\n
+					<h6 id="site-branding-preview-title">Sidebar Preview</h6>\n
+					<p>Arunika Aurora</p>\n
+				</div>\n
+				<div class="site-logo-preview-controls ph-live-switch" role="group" aria-label="Kondisi sidebar">\n
+					<button id="expandedSiteLogoPreview" type="button" :aria-pressed="!siteLogo.isCollapsed" v-on:click="siteLogo.isCollapsed = false">Expanded</button>\n
+					<button id="collapsedSiteLogoPreview" type="button" :aria-pressed="siteLogo.isCollapsed" v-on:click="siteLogo.isCollapsed = true">Collapsed</button>\n
+				</div>\n
+			</header>\n
+			<div class="site-logo-preview-stage ph-stage">\n
+				<div class="ph-preview-sidebar" id="siteLogoSidebarPreview" :data-collapsed="String(siteLogo.isCollapsed)">\n
+					<div class="ph-brand" :data-show="siteBrandingDisplay"\n
+						:style="{'--ph-logo-size': siteLogoCssWidth(), '--ph-icon-text-gap': siteBrandingGap() + 'px'}">\n
+						<img ref="siteBrandingPreviewImage" class="ph-brand-image" v-show="siteBrandingDisplay !== 'name' && siteBrandingDisplay !== 'initial'"\n
+							:src="siteBrandingAsset ? (siteBrandingAsset.src || siteLogo.defaultSrc) : null" :alt="siteBrandingDisplay === 'icon-name' ? '' : siteLogo.siteName"\n
+							v-on:load="measureSiteBrandingWidth">\n
+						<span class="ph-brand-name" v-show="siteBrandingDisplay === 'name' || siteBrandingDisplay === 'icon-name'">{{ siteLogo.siteName }}</span>\n
+						<span class="ph-brand-initial" v-show="siteBrandingDisplay === 'initial'">{{ siteBrandingInitial }}</span>\n
+					</div>\n
+					<ul class="ph-menu" aria-hidden="true">\n
+						<li class="ph-menu-row"><i class="fas fa-link"></i><span>Visit Site</span></li>\n
+						<li class="ph-menu-row active"><i class="fas fa-home"></i><span>Dashboard</span></li>\n
+						<li class="ph-menu-row"><i class="far fa-comments"></i><span>Messages</span></li>\n
+						<li class="ph-menu-group"><span>All Menus</span></li>\n
+						<li class="ph-menu-row"><i class="far fa-newspaper"></i><span>Manage Articles</span></li>\n
+						<li class="ph-menu-row"><i class="fas fa-puzzle-piece"></i><span>Manage Cover Image</span></li>\n
+						<li class="ph-menu-row"><i class="far fa-file-alt"></i><span>File Manager</span></li>\n
+						<li class="ph-menu-group"><span>Advanced Menus</span></li>\n
+						<li class="ph-menu-row"><i class="far fa-star"></i><span>Log</span></li>\n
+					</ul>\n
+				</div>\n
+			</div>\n
+			<div class="ph-live-result">\n
+				<div class="ph-live-result-line">\n
+					<i class="far fa-eye" aria-hidden="true"></i>\n
+					<span>Tampil</span>\n
+					<output aria-live="polite" aria-atomic="true">{{ siteBrandingDisplayLabel }}</output>\n
+				</div>\n
+				<p class="ph-active-asset" v-if="siteBrandingAsset">Aset aktif · {{ siteBrandingAsset.name || 'Logo bawaan Phoenix' }}</p>\n
+			</div>\n
+		</section>\n
+	</div>\n
+</section>\n
+					<section id="frontendBrandingSettings" ref="frontendBrandingSettings" class="ph-content rounded p-4 mb-4"\n
+	aria-labelledby="frontend-branding-title" data-branding="{&quot;mode&quot;:&quot;name&quot;,&quot;siteName&quot;:&quot;Fixture CMS&quot;,&quot;logo&quot;:{&quot;name&quot;:null,&quot;src&quot;:null}}"\n
+	data-update-url="/awesome_admin/config/frontend-branding">\n
+	<header class="border-bottom pb-3 mb-4">\n
+		<h5 id="frontend-branding-title"><i class="fas fa-globe fa-fw me-1" aria-hidden="true"></i> Branding Frontend</h5>\n
+		<p class="ph-hint">Atur identitas pada header website publik.</p>\n
+	</header>\n
+\n
+	<div class="ph-columns" v-cloak>\n
+		<fieldset class="ph-form" :disabled="frontendBranding.submitting">\n
+			<input id="frontendLogoFile" ref="frontendLogoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden\n
+				v-on:change="handleFrontendLogoInput">\n
+\n
+			<fieldset>\n
+				<legend>Tipe branding</legend>\n
+				<div class="ph-mode-options">\n
+					<label class="ph-mode-choice">\n
+						<input class="visually-hidden" type="radio" name="frontend_branding_type" value="name" v-model="frontendBranding.mode">\n
+						<span class="ph-mode-face">\n
+							<span class="ph-mode-top" aria-hidden="true">\n
+								<span class="ph-mode-art"><i class="fas fa-font"></i></span>\n
+								<span class="ph-mode-dot"></span>\n
+							</span>\n
+							<span>Nama situs</span>\n
+							<small class="ph-hint">Teks dari Site Name</small>\n
+						</span>\n
+					</label>\n
+					<label class="ph-mode-choice">\n
+						<input class="visually-hidden" type="radio" name="frontend_branding_type" value="logo" v-model="frontendBranding.mode">\n
+						<span class="ph-mode-face">\n
+							<span class="ph-mode-top" aria-hidden="true">\n
+								<span class="ph-mode-art"><i class="far fa-image"></i></span>\n
+								<span class="ph-mode-dot"></span>\n
+							</span>\n
+							<span>Logo</span>\n
+							<small class="ph-hint">Gambar pada header</small>\n
+						</span>\n
+					</label>\n
+				</div>\n
+			</fieldset>\n
+\n
+			<div v-if="frontendBranding.mode === 'name'" class="ph-frontend-site-name">\n
+				<span class="ph-hint">Site Name</span>\n
+				<strong>{{ frontendBranding.saved.siteName }}</strong>\n
+			</div>\n
+\n
+			<div v-else>\n
+				<p class="ph-field-label">File logo</p>\n
+				<div class="ph-upload">\n
+					<span class="ph-thumb" data-type="logo" aria-hidden="true">\n
+						<img v-if="frontendBranding.artwork.src" :src="frontendBranding.artwork.src" alt="">\n
+						<i v-else class="far fa-image"></i>\n
+					</span>\n
+					<span class="ph-file-meta" id="frontendLogoFileInfo">\n
+						<strong>{{ frontendBranding.artwork.name || 'Belum ada logo' }}</strong>\n
+						<small v-if="frontendBranding.artwork.src">{{ frontendBranding.artwork.details }}</small>\n
+						<small v-else>Header menampilkan nama situs.</small>\n
+					</span>\n
+				</div>\n
+				<div class="ph-file-actions">\n
+					<button ref="chooseFrontendLogo" id="chooseFrontendLogo" class="ph-file-button" type="button"\n
+						aria-describedby="frontendLogoFileHint" v-on:click="$refs.frontendLogoInput.click()">\n
+						<i class="fas fa-upload" aria-hidden="true"></i>\n
+						<span v-if="frontendBranding.artwork.name">Ganti logo</span>\n
+						<span v-else>Pilih logo</span>\n
+					</button>\n
+					<button v-if="frontendBranding.artwork.name" id="removeFrontendLogo" class="ph-remove-button" type="button"\n
+						v-on:click="removeFrontendLogo">Hapus logo</button>\n
+				</div>\n
+				<p id="frontendLogoFileHint" class="ph-hint ph-file-help">PNG, JPG, atau WebP · Maks. 5 MB.</p>\n
+				<p class="ph-file-error" role="alert">{{ frontendBranding.artwork.error }}</p>\n
+			</div>\n
+		</fieldset>\n
+\n
+		<section class="ph-live-panel" aria-labelledby="frontend-branding-preview-title">\n
+			<header class="ph-live-header">\n
+				<h6 id="frontend-branding-preview-title">Frontend Preview</h6>\n
+				<div class="ph-live-switch" role="group" aria-label="Perangkat preview">\n
+											<button type="button" data-frontend-branding-device="desktop" :aria-pressed="frontendBranding.device === 'desktop'"\n
+							v-on:click="frontendBranding.device = 'desktop'">\n
+							<i class="fas fa-desktop" aria-hidden="true"></i> Desktop\n
+						</button>\n
+											<button type="button" data-frontend-branding-device="tablet" :aria-pressed="frontendBranding.device === 'tablet'"\n
+							v-on:click="frontendBranding.device = 'tablet'">\n
+							<i class="fas fa-tablet-alt" aria-hidden="true"></i> Tablet\n
+						</button>\n
+											<button type="button" data-frontend-branding-device="mobile" :aria-pressed="frontendBranding.device === 'mobile'"\n
+							v-on:click="frontendBranding.device = 'mobile'">\n
+							<i class="fas fa-mobile-alt" aria-hidden="true"></i> Mobile\n
+						</button>\n
+									</div>\n
+			</header>\n
+			<div class="ph-stage">\n
+				<div id="frontendBrandingWebsite" class="ph-frontend-website" :data-device="frontendBranding.device">\n
+					<div class="ph-frontend-navbar">\n
+						<div class="ph-frontend-identity">\n
+							<img v-if="frontendBrandingPreviewLogo" :src="frontendBrandingPreviewLogo" :alt="frontendBranding.saved.siteName">\n
+							<span v-else>{{ frontendBranding.saved.siteName }}</span>\n
+						</div>\n
+						<div class="ph-frontend-menu" aria-hidden="true">\n
+							<span>Beranda</span><span>Artikel</span><span>Tentang</span>\n
+						</div>\n
+						<i class="fas fa-bars ph-frontend-menu-icon" aria-hidden="true"></i>\n
+					</div>\n
+					<div class="ph-frontend-hero">Room for bigger ideas.</div>\n
+				</div>\n
+			</div>\n
+			<div class="ph-live-result">\n
+				<span>{{ frontendBrandingDeviceLabel }}</span>\n
+				<output aria-live="polite">\n
+					<span v-if="frontendBrandingPreviewLogo">Logo frontend</span>\n
+					<span v-else>Nama situs</span>\n
+				</output>\n
+			</div>\n
+		</section>\n
+	</div>\n
+\n
+	<footer class="ph-frontend-actions border-top pt-3 mt-3" v-cloak>\n
+		<div>\n
+			<p class="ph-hint" role="status">\n
+				<span v-if="frontendBranding.submitting">Menyimpan…</span>\n
+				<span v-else-if="frontendBrandingDirty">Draf belum disimpan</span>\n
+				<span v-else>{{ frontendBranding.status }}</span>\n
+			</p>\n
+			<p class="ph-file-error" role="alert">{{ frontendBranding.error }}</p>\n
+		</div>\n
+		<div class="ph-frontend-buttons">\n
+			<button id="cancelFrontendBranding" type="button" class="btn btn-outline-secondary font-size-inherit"\n
+				:disabled="frontendBranding.submitting || (!frontendBrandingDirty && !frontendBranding.artwork.loading)"\n
+				v-on:click="cancelFrontendBranding">Batal</button>\n
+			<button id="saveFrontendBranding" type="button" class="btn ph-btn-theme font-size-inherit"\n
+				:disabled="siteLogo.submitting || frontendBranding.submitting || frontendBranding.artwork.loading || !frontendBrandingDirty"\n
+				v-on:click="saveFrontendBranding">Simpan perubahan</button>\n
+		</div>\n
+	</footer>\n
+</section>\n
+\n
+					<div class="ph-content rounded p-4 mb-4">\n
+						<div class="border-bottom pb-3 mb-4">\n
+							<h5><i class="fas fa-shield fa-fw me-1"></i> Privacy &amp; Security Settings</h5>\n
+						</div>\n
+\n
+						<div>\n
+							<div class="row g-5">\n
+								<div class="col-lg-6">\n
+									<div class="row g-3">\n
+										<div class="col-12">\n
+											<label class="form-label">Management Menu Version</label>\n
+\n
+											<div class="input-group">\n
+												<select name="management_menu" class="form-select font-size-inherit" aria-label="Default select example">\n
+													<option selected>Select Version</option>\n
+													<option value="v1" >Management Menu v1</option>\n
+													<option value="v2"  selected >Management Menu v2</option>\n
+												</select>\n
+\n
+												<button class="btn btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#informationManagementMenuModal"><i class="fas fa-info-circle fa-fw fa-lg"></i></button>\n
+											</div>\n
+\n
+											<!-- Management Menu Modal -->\n
+											<div class="modal fade" id="informationManagementMenuModal" tabindex="-1" aria-labelledby="informationManagementMenuModalLabel" aria-hidden="true">\n
+												<div class="modal-dialog ph-modal-dialog modal-dialog-centered modal-dialog-scrollable">\n
+													<div class="modal-content">\n
+														<div class="modal-header">\n
+															<h1 class="modal-title fs-5" id="informationManagementMenuModalLabel"><i class="fas fa-info-circle fa-fw fa-lg me-1"></i> Information</h1>\n
+															<a href="javascript:void(0)" class="text-secondary ms-auto" data-bs-dismiss="modal" aria-label="Close"><i class="fal fa-times-circle fs-4"></i></a>\n
+														</div>\n
+\n
+														<div class="modal-body">\n
+															<div class="bg-body-secondary p-3 rounded">\n
+																<div class="mb-4">\n
+																	<h6>Management Menu v1</h6>\n
+																	<p>Management Menu v1 uses the built-in feature of Spatie Laravel Permission, where permissions must be assigned to Roles first for Menus and Users.</p>\n
+																</div>\n
+\n
+																<div>\n
+																	<h6>Management Menu v2</h6>\n
+																	<p>Management Menu v2 is a custom feature that allows permissions to be directly assigned to the menu when creating a Role.</p>\n
+																</div>\n
+															</div>\n
+														</div>\n
+													</div>\n
+												</div>\n
+											</div>\n
+\n
+										</div>\n
+\n
+										<div class="col-12">\n
+											<label class="form-label">Site Registration Settings</label>\n
+\n
+											<select name="signup_closed" class="form-select font-size-inherit" aria-label="Default select example">\n
+												<option selected>Select</option>\n
+												<option value="0"  selected >Open - Accepting new members</option>\n
+												<option value="1" >Close - Not accepting new members</option>\n
+											</select>\n
+										</div>\n
+\n
+										<div class="col-12">\n
+											<label class="form-label">Site Maintenance Settings</label>\n
+\n
+											<select name="offline_mode" class="form-select font-size-inherit" aria-label="Default select example" v-on:change="offlineReasonForm($event)">\n
+												<option selected>Select</option>\n
+												<option value="0"  selected >Active</option>\n
+												<option value="1" >Inactive</option>\n
+											</select>\n
+\n
+											<div class="ph-box-offline-reason">\n
+												<div class="mt-3">\n
+													<label class="form-label">Offline Reason</label>\n
+													<textarea name="offline_reason" rows="5" placeholder="Offline Reason" class="form-control font-size-inherit" :disabled="showForm.offlineReasonForm == true ? false : true"></textarea>\n
+												</div>\n
+											</div>\n
+										</div>\n
+\n
+										\n
+									</div>\n
+								</div>\n
+\n
+								<div class="col-lg-6">\n
+									<div class="row g-3">\n
+										<div class="col-12">\n
+											<label class="form-label">Time Rate Limit Global in Second</label>\n
+\n
+											<input type="text" name="time_ratelimit_global" class="form-control" placeholder="Please input time in second" v-on:keypress="inputOnlyNumber" value="" aria-label="Text input for time rate limit global in second">\n
+\n
+											<div id="rateLimitLoginHelpBlock" class="form-text">\n
+												You can set time in second for duration rate limit\n
+											</div>\n
+										</div>\n
+\n
+										<div class="col-12">\n
+											<label class="form-label">Enable Rate Limit Login</label>\n
+\n
+											<div class="input-group">\n
+												<div class="input-group-text">\n
+													<input name="enable_ratelimit_login" class="form-check-input mt-0" type="checkbox" id="checkEnableRateLimitLogin"  checked  aria-label="Checkbox for enable rate limit login">\n
+												\n
+													<label class="form-check-label font-size-normal ms-2" for="checkEnableRateLimitLogin">\n
+														Enable\n
+													</label>\n
+												</div>\n
+	\n
+												<input type="text" name="amount_ratelimit_login" class="form-control" placeholder="Please input integer 10-999 or until 3 digits" v-on:keypress="inputOnlyNumber" value="" aria-label="Text input with checkbox and type integer, etc. 10-99">\n
+											</div>\n
+\n
+											<div id="rateLimitLoginHelpBlock" class="form-text">\n
+												You can limit login requests per IP Address per minute if a user fails to login\n
+											</div>\n
+										</div>\n
+\n
+										<div class="col-12">\n
+											<label class="form-label">Enable Rate Limit Signup</label>\n
+\n
+											<div class="input-group">\n
+												<div class="input-group-text">\n
+													<input name="enable_ratelimit_signup" class="form-check-input mt-0" type="checkbox" value="" id="checkEnableRateLimitSignup"  checked  aria-label="Checkbox for enable rate limit signup">\n
+												\n
+													<label class="form-check-label font-size-normal ms-2" for="checkEnableRateLimitSignup">\n
+														Enable\n
+													</label>\n
+												</div>\n
+	\n
+												<input type="text" name="amount_ratelimit_signup" class="form-control" placeholder="Please input integer 10-999 or until 3 digits" v-on:keypress="inputOnlyNumber" value="" aria-label="Text input with checkbox and type integer, etc. 10-99">\n
+											</div>\n
+\n
+											<div id="rateLimitSignupHelpBlock" class="form-text">\n
+												You can limit signup requests per IP Address per minute if a user fails to login\n
+											</div>\n
+										</div>\n
+\n
+										<div class="col-12">\n
+											<div class="border-top pt-3">\n
+												<label for="site-device-login-limit" class="form-label">\n
+													<i class="fas fa-laptop me-1" aria-hidden="true"></i>Maximum signed-in devices per account\n
+												</label>\n
+												<div class="input-group">\n
+													<input id="site-device-login-limit" class="form-control font-size-inherit" name="device_login_limit"\n
+														type="number" min="1" max="2147483647" step="1" inputmode="numeric" required\n
+														aria-describedby="site-device-login-limit-help" value="3">\n
+													<span class="input-group-text">active sessions</span>\n
+												</div>\n
+												<div id="site-device-login-limit-help" class="form-text">\n
+													Site default for accounts using the shared limit. Browser and app sessions count together.\n
+												</div>\n
+												<a class="d-inline-block mt-2" href="https://laravel-13-phoenix.aruna/awesome_admin/user">\n
+													Manage per-account limits <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>\n
+												</a>\n
+											</div>\n
+										</div>\n
+									</div>\n
+								</div>\n
+							</div>\n
+						</div>\n
+					</div>\n
+\n
+					<div class="ph-content rounded p-4">\n
+						<div class="border-bottom pb-3 mb-4">\n
+							<h5><i class="fas fa-user-lock fa-fw me-1"></i> reCAPTCHA Settings</h5>\n
+						</div>\n
+\n
+						<div>\n
+							<div class="row g-5">\n
+								<div class="col-lg-6">\n
+									<div class="row g-3">\n
+										<div class="col-12">\n
+											<label class="form-label">reCAPTCHA Site Key</label>\n
+											<input type="text" name="recaptcha_site_key" class="form-control font-size-inherit" placeholder="Please input reCAPTCHA Site Key" value="">\n
+										</div>\n
+\n
+										<div class="col-12">\n
+											<label class="form-label">reCAPTCHA Secret Key</label>\n
+											<input type="text" name="recaptcha_secret_key" class="form-control font-size-inherit" placeholder="Please input reCAPTCHA Secret Key" value="">\n
+										</div>\n
+										\n
+									</div>\n
+								</div>\n
+\n
+								<div class="col-lg-6">\n
+									<div class="row g-3">\n
+\n
+										<div class="col-12">\n
+											<label class="form-label">Enable reCAPTCHA Login</label>\n
+\n
+											<select name="enable_recaptcha_signin" class="form-select font-size-inherit" aria-label="Select enable reCAPTCHA signin">\n
+												<option selected>Select</option>\n
+												<option value="0"  selected >Active</option>\n
+												<option value="1" >Inactive</option>\n
+											</select>\n
+\n
+											<div id="enableRECAPTCHASigninHelpBlock" class="form-text">\n
+												You must setup reCAPTCHA key first before activate this option\n
+											</div>\n
+										</div>\n
+\n
+										<div class="col-12">\n
+											<label class="form-label">Enable reCAPTCHA Signup</label>\n
+\n
+											<select name="enable_recaptcha_signup" class="form-select font-size-inherit" aria-label="Select enable reCAPTCHA signup">\n
+												<option selected>Select</option>\n
+												<option value="0"  selected >Active</option>\n
+												<option value="1" >Inactive</option>\n
+											</select>\n
+\n
+											<div id="enableRECAPTCHASignupHelpBlock" class="form-text">\n
+												You must setup reCAPTCHA key first before activate this option\n
+											</div>\n
+										</div>\n
+									</div>\n
+								</div>\n
+\n
+								<div class="col-12 mt-3 text-end">\n
+									<input type="submit" class="btn ph-btn-theme btn-submit-data font-size-inherit" value="Submit">\n
+								</div>\n
+							</div>\n
+						</div>\n
+					</div>\n
+				</form>\n
+			</div>\n
+		</div>\n
+	</div>\n
+					</div>\n
+				</div>\n
+			</div>\n
+		</div>\n
+\n
+		<div id="ph-mobile-nav-controller" hidden aria-hidden="true"></div>\n
+\n
+		<script type="text/javascript">const site_url = 'https://laravel-13-phoenix.aruna';</script>\n
+\n
+		\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6/js/bootstrap.bundle.min.js"></script>\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/simplebar/6.3.1/js/simplebar.min.js"></script>\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/axios/v1/1.7.7.js"></script>\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/lodash/lodash.4.17.21.min.js"></script>\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/sortable/sortable.1.10.2.min.js"></script>\n
+\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/vue/core/v3/vue.3.5.21.global.prod.js"></script>\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/vue/plugins/vuejs-paginate-next/js/vuejs-paginate-next.1.0.2.umd.js"></script>\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/vue/plugins/vue-debounce/js/vue-debounce.5.0.0.min.js"></script>\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/vue/plugins/vue-draggable/js/vuedraggable.4.0.1.umd.min.js"></script>\n
+		<script src="https://laravel-13-phoenix.aruna/assets/plugins/vue/plugins/vue-select/js/vue-select.4.0.0.beta6.umd.js"></script>\n
+\n
+		<script type="text/javascript">\n
+			const { createApp, ref, reactive, defineModel, h } = Vue;\n
+		</script>\n
+\n
+			<script src="https://laravel-13-phoenix.aruna/assets/js/vue3/manage_config/vueV3-manage-config-2026.js?v=1796279158"></script>\n
+\n
+		<script src="https://laravel-13-phoenix.aruna/assets/js/themes/arunika_prism/arunika_prism.js?v=1796279158"></script>\n
+		<script src="https://laravel-13-phoenix.aruna/assets/js/themes/arunika-mobile-navigation-v2.js?v=1796279158"></script>\n
+		<link rel="stylesheet" href="https://laravel-13-phoenix.aruna/assets/css/cms/sidebar-hover.css?v=1796202493">\n
+<script src="https://laravel-13-phoenix.aruna/assets/js/themes/sidebar-hover.js?v=1796202708" defer></script>\n
+	</body>\n
+</html>\n
+' [UTF-8](length: 66498) contains "id="frontendLogoWidth-desktop"" [ASCII](length: 30).
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:720
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FrontendBrandingSettingsTest.php:27
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 4[0m[37;41m, Failures: 1[0m[37;41m.[0m

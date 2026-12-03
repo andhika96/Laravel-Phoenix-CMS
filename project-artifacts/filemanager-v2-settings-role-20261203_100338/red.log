@@ -1,0 +1,121 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+FE.E.E                                                              6 / 6 (100%)
+
+Time: 00:00.640, Memory: 74.00 MB
+
+There were 3 errors:
+
+1) Tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest::test_only_administrators_can_save_storage_settings#1 with data ('api', 'Editor', false)
+LogicException: Invalid key supplied
+
+D:\Laragon\www\laravel-13-phoenix\vendor\league\oauth2-server\src\CryptKey.php:77
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:293
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:278
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:1140
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:318
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:302
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:304
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php:117
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php:94
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php:74
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication.php:49
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication.php:18
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest.php:53
+
+2) Tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest::test_only_administrators_can_save_storage_settings#3 with data ('api', 'Administrator', true)
+LogicException: Invalid key supplied
+
+D:\Laragon\www\laravel-13-phoenix\vendor\league\oauth2-server\src\CryptKey.php:77
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:293
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:278
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:1140
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:318
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:302
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:304
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php:117
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php:94
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php:74
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication.php:49
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication.php:18
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest.php:53
+
+3) Tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest::test_only_administrators_can_save_storage_settings#5 with data ('api', 'Super Admin', true)
+LogicException: Invalid key supplied
+
+D:\Laragon\www\laravel-13-phoenix\vendor\league\oauth2-server\src\CryptKey.php:77
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:293
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:278
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:1140
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:318
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:302
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\passport\src\PassportServiceProvider.php:304
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php:117
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php:94
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Auth\AuthManager.php:74
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication.php:49
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication.php:18
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest.php:53
+
+--
+
+There was 1 failure:
+
+1) Tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest::test_only_administrators_can_save_storage_settings#0 with data ('web', 'Editor', false)
+Expected response status code [403] but received 422.
+Failed asserting that 422 is identical to 403.
+
+The following errors occurred during the last request:
+
+{
+    "message": "validation.required (and 7 more errors)",
+    "errors": {
+        "defaultStorage": [
+            "validation.required"
+        ],
+        "connections": [
+            "validation.required"
+        ],
+        "upload": [
+            "validation.required"
+        ],
+        "upload.maxFileSize": [
+            "validation.required"
+        ],
+        "upload.chunkSize": [
+            "validation.required"
+        ],
+        "upload.chunkThreshold": [
+            "validation.required"
+        ],
+        "upload.maxParallel": [
+            "validation.required"
+        ],
+        "upload.retryAttempts": [
+            "validation.required"
+        ]
+    }
+}
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:141
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FileManagerV2\FileManagerV2ConnectionSettingsTest.php:57
+
+ERRORS!
+Tests: 6, Assertions: 5, Errors: 3, Failures: 1.

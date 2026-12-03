@@ -1,0 +1,28 @@
+{
+    "guards": {
+        "filemanager_v2.settings.save": [
+            "web",
+            "auth",
+            "checkSuspended",
+            "Spatie\\Permission\\Middleware\\RoleMiddleware:Super Admin|Administrator,web"
+        ],
+        "api.v1.file_manager.settings.save": [
+            "api",
+            "App\\Http\\Middleware\\ApiV1Json:api",
+            "checkSuspended",
+            "Spatie\\Permission\\Middleware\\RoleMiddleware:Super Admin|Administrator,api"
+        ]
+    },
+    "comparison": {
+        "api": {
+            "count": 24,
+            "changed": []
+        },
+        "web": {
+            "count": 24,
+            "changed": [
+                "settings.save"
+            ]
+        }
+    }
+}

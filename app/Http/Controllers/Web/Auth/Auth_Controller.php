@@ -603,31 +603,32 @@ class Auth_Controller extends Controller
 
 			if ($getDetailUser->save())
 			{
-				$mailer = Mail::build(
-				[
-					'transport' 	=> 'smtp',
-					'host' 			=> smtp_service()->smtp_host,
-					'port' 			=> smtp_service()->smtp_port,
-					'encryption' 	=> smtp_service()->smtp_encryption,
-					'username' 		=> smtp_service()->smtp_username,
-					'password' 		=> smtp_service()->smtp_password,
-					'timeout' 		=> 5
-				]);
-
 				try
 				{
+					$smtp = smtp_service();
+					$mailer = Mail::build(
+					[
+						'transport' 	=> 'smtp',
+						'host' 			=> $smtp->smtp_host,
+						'port' 			=> $smtp->smtp_port,
+						'encryption' 	=> $smtp->smtp_encryption,
+						'username' 		=> $smtp->smtp_username,
+						'password' 		=> $smtp->smtp_password,
+						'timeout' 		=> 5
+					]);
+
 					$mailData = 
 					[
 						'subject'		=> t('Recovery Account'),
 						'link_button'	=> url('auth/recoveryaccount?code='.$randomCode)
 					];
 
-		 			$mailer->alwaysFrom(smtp_service()->smtp_sender_address, smtp_service()->smtp_sender_name);
+					$mailer->alwaysFrom($smtp->smtp_sender_address, $smtp->smtp_sender_name);
 					$mailer->to($request->input('email'))->send(new ForgotPasswordMail($mailData));
 
 					if ($request->wantsJson()) 
 					{
-						$response = response()->json(
+						return response()->json(
 						[
 							'success'		=> true,
 							'status' 		=> 'success',
@@ -636,49 +637,32 @@ class Auth_Controller extends Controller
 					} 
 					else 
 					{
-						$response = redirect()
+						return redirect()
 							->back()
 							->with('success', t('The password reset link has been sent to your email, please check your inbox or email spam folder'));
 					}
 				}
-				catch (Exception $e) 
+				catch (\Exception $e)
 				{
+					report($e);
 					if ($request->wantsJson()) 
 					{
-						$response = response()->json(
+						return response()->json(
 						[
 							'success' 	=> false,
 							'status'	=> 'failed',
-							'message' 	=> $th->getMessage()
+							'message' 	=> t('Failed to send')
 
 						], 500);
 					} 
 					else 
 					{
-						$response = redirect()
+						return redirect()
 							->back()
 							->withInput()
-							->with('error', $th->getMessage());
+							->with('error', t('Failed to send'));
 					}
 				}
-				finally 
-				{
-					return $response;
-				}
-
-				/*
-				if ($response->success())
-				{
-					// return response()->json(['success' => true, 'status' => 'success', 'message' => $response->getData()]);
-					return response()->json(['success' => true, 'status' => 'success', 'message' => t('The password reset link has been sent to your email, please check your inbox or email spam folder')]);
-				} 
-				else 
-				{
-					return response()->json(['success' => false, 'status' => 'failed', 'message' => t('Failed to send')]);
-				}
-				*/
-
-				// return response()->json(['success' => true, 'status' => 'success', 'message' => t('The password reset link has been sent to your email, please check your inbox or email spam folder')]);
 			}
 		}
 

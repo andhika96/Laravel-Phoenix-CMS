@@ -1,0 +1,318 @@
+{
+  "canvas": [
+    {
+      "phase": "original",
+      "device": "Mobile",
+      "count": 3,
+      "locked": false,
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        70,
+        100,
+        70
+      ]
+    },
+    {
+      "phase": "original",
+      "device": "Desktop",
+      "count": 3,
+      "locked": false,
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        25,
+        100,
+        25
+      ]
+    },
+    {
+      "phase": "locked",
+      "device": "Desktop",
+      "count": 1,
+      "locked": true,
+      "effect": "fade",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "phase": "locked",
+      "device": "Tablet",
+      "count": 1,
+      "locked": true,
+      "effect": "fade",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "phase": "locked",
+      "device": "Mobile",
+      "count": 1,
+      "locked": true,
+      "effect": "fade",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "phase": "restored",
+      "device": "Desktop",
+      "count": 3,
+      "locked": false,
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        25,
+        100,
+        25
+      ]
+    },
+    {
+      "phase": "restored",
+      "device": "Tablet",
+      "count": 2,
+      "locked": false,
+      "effect": "slide",
+      "cropped": false,
+      "visible": [
+        100,
+        100
+      ]
+    },
+    {
+      "phase": "restored",
+      "device": "Mobile",
+      "count": 3,
+      "locked": false,
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        70,
+        100,
+        70
+      ]
+    },
+    {
+      "phase": "locked",
+      "device": "Desktop",
+      "count": 1,
+      "locked": true,
+      "effect": "cube",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "phase": "locked",
+      "device": "Tablet",
+      "count": 1,
+      "locked": true,
+      "effect": "cube",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "phase": "locked",
+      "device": "Mobile",
+      "count": 1,
+      "locked": true,
+      "effect": "cube",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "phase": "restored",
+      "device": "Desktop",
+      "count": 3,
+      "locked": false,
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        25,
+        100,
+        25
+      ]
+    },
+    {
+      "phase": "restored",
+      "device": "Tablet",
+      "count": 2,
+      "locked": false,
+      "effect": "slide",
+      "cropped": false,
+      "visible": [
+        100,
+        100
+      ]
+    },
+    {
+      "phase": "restored",
+      "device": "Mobile",
+      "count": 3,
+      "locked": false,
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        70,
+        100,
+        70
+      ]
+    },
+    {
+      "phase": "reopened",
+      "device": "Desktop",
+      "count": 1,
+      "locked": true,
+      "effect": "cube",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "phase": "reopened and restored",
+      "device": "Desktop",
+      "count": 3,
+      "locked": false,
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        25,
+        100,
+        25
+      ]
+    },
+    {
+      "phase": "reopened and restored",
+      "device": "Mobile",
+      "count": 3,
+      "locked": false,
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        70,
+        100,
+        70
+      ]
+    }
+  ],
+  "parser": [
+    {
+      "device": "Desktop",
+      "effect": "fade",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "device": "Tablet",
+      "effect": "fade",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "device": "Mobile",
+      "effect": "fade",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "device": "Desktop",
+      "effect": "cube",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "device": "Tablet",
+      "effect": "cube",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "device": "Mobile",
+      "effect": "cube",
+      "cropped": false,
+      "visible": [
+        100
+      ]
+    },
+    {
+      "device": "Desktop",
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        25,
+        100,
+        25
+      ]
+    },
+    {
+      "device": "Tablet",
+      "effect": "slide",
+      "cropped": false,
+      "visible": [
+        100,
+        100
+      ]
+    },
+    {
+      "device": "Mobile",
+      "effect": "slide",
+      "cropped": true,
+      "visible": [
+        70,
+        100,
+        70
+      ]
+    }
+  ],
+  "saved": [
+    {
+      "effect": "fade",
+      "slidesToShow": 3,
+      "slidesToShowTablet": 2,
+      "slidesToShowMobile": 3,
+      "sideSlidesMode": "crop",
+      "sideSlidesCrop": "75%",
+      "sideSlidesCropMobile": "30%"
+    },
+    {
+      "effect": "cube",
+      "slidesToShow": 3,
+      "slidesToShowTablet": 2,
+      "slidesToShowMobile": 3,
+      "sideSlidesMode": "crop",
+      "sideSlidesCrop": "75%",
+      "sideSlidesCropMobile": "30%"
+    },
+    {
+      "effect": "slide",
+      "slidesToShow": 3,
+      "slidesToShowTablet": 2,
+      "slidesToShowMobile": 3,
+      "sideSlidesMode": "crop",
+      "sideSlidesCrop": "75%",
+      "sideSlidesCropMobile": "30%"
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,8 @@
+locator.getAttribute: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('#siteLogoSettings')
+
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\header-navigation-preview-site-logo-20261203_103203\qa\verify-fixture.cjs:12:77) {
+  log: [ "  - waiting for locator('#siteLogoSettings')" ],
+  name: 'TimeoutError'
+}

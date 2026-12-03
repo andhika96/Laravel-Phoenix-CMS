@@ -1,0 +1,84 @@
+.pb-pro-media-carousel__viewport.can-drag-slides {
+    pointer-events: auto;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: grab;
+}
+
+.pb-pro-media-carousel__viewport.is-dragging,
+.pb-pro-media-carousel__viewport.is-dragging .pb-pro-media-carousel__media {
+    cursor: grabbing;
+}
+
+.pb-pro-media-carousel .pb-pro-carousel__track {
+    display: flex;
+    gap: var(--carousel-gap, 20px);
+    transition: transform .4s ease;
+}
+
+.pb-pro-media-carousel .pb-pro-media-carousel__slide {
+    position: relative;
+}
+
+.pb-pro-media-carousel.is-side-cropped .pb-pro-carousel__track {
+    position: relative;
+    transition: none;
+    --media-side-gap: clamp(0px, var(--carousel-gap, 20px), 49%);
+    --media-side-width: calc((100% - 2 * var(--media-side-gap)) / (3 - 2 * var(--media-side-crop)));
+    --media-side-pitch: calc(var(--media-side-width) + var(--media-side-gap));
+}
+
+.pb-pro-media-carousel.is-side-cropped .pb-pro-media-carousel__slide {
+    inset-inline-start: calc((100% - var(--media-side-width)) / 2 + var(--media-side-offset) * var(--media-side-pitch));
+}
+
+.pb-pro-media-carousel.is-side-cropped .pb-pro-media-carousel__slide[data-media-crop-copy] {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: var(--media-side-width);
+}
+
+.pb-pro-media-carousel:is(.effect-fade, .effect-cube) .pb-pro-carousel__track {
+    gap: 0;
+}
+
+.pb-pro-media-carousel:is(.effect-fade, .effect-cube) .pb-pro-media-carousel__slide {
+    flex: 0 0 100%;
+    inset-inline-start: calc(-100% * var(--media-slide-index));
+}
+
+.pb-pro-media-carousel:is(.effect-fade, .effect-cube) .pb-pro-media-carousel__slide:not(.is-active) {
+    pointer-events: none;
+}
+
+.pb-pro-media-carousel.effect-fade .pb-pro-media-carousel__slide:not(.is-active) {
+    opacity: 0;
+}
+
+.pb-pro-media-carousel.effect-cube .pb-pro-media-carousel__viewport {
+    perspective: 1200px;
+}
+
+.pb-pro-media-carousel.effect-cube .pb-pro-carousel__track {
+    transform-style: preserve-3d;
+}
+
+.pb-pro-media-carousel.effect-cube .pb-pro-media-carousel__slide {
+    backface-visibility: hidden;
+}
+
+.pb-pro-media-carousel.effect-cube .pb-pro-media-carousel__slide:not(.is-active) {
+    visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pb-pro-media-carousel.effect-fade .pb-pro-media-carousel__slide {
+        transition: opacity var(--media-carousel-duration, 500ms) ease;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pb-pro-media-carousel .pb-pro-carousel__track {
+        transition-property: none;
+    }
+}

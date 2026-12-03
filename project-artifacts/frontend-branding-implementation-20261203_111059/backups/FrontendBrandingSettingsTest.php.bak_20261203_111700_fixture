@@ -1,0 +1,196 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Awesome_Admin\Account;
+use App\Models\Awesome_Admin\Site_Config;
+use App\Support\FrontendHeaderNavigationConfigNormalizer;
+use Dom\HTMLDocument;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
+use Tests\CmsDatabaseTestCase;
+
+class FrontendBrandingSettingsTest extends CmsDatabaseTestCase
+{
+    public function test_preview_reads_the_site_name_when_only_sidebar_branding_is_configured(): void
+    {
+        Site_Config::findOrFail(1)->update([
+            'site_name' => 'Phoenix Demo',
+            'site_branding_type' => 'logo',
+            'site_brand_logo' => 'sidebar-logo.png',
+        ]);
+        $this->signIn();
+        $preview = $this->get(route('cms.admin.awesome_admin.header_navigation.preview_page'));
+        $this->assertBrand($preview, 'Phoenix Demo');
+    }
+
+    public function test_frontend_logo_is_saved_separately_and_rendered_in_home_and_both_preview_routes(): void
+    {
+        $this->migrateFrontendBranding();
+        $this->fakePublicDisk();
+        $site = Site_Config::findOrFail(1);
+        $site->update(['site_name' => 'Phoenix Demo', 'site_branding_type' => 'name', 'site_brand_logo' => 'sidebar.png']);
+        $this->signIn();
+        $this->get(route('cms.admin.awesome_admin.config'))
+            ->assertOk()->assertSee('id="frontendBrandingSettings"', false);
+
+        $response = $this->post($this->endpoint(), [
+            'frontend_branding_type' => 'logo',
+            'frontend_logo' => UploadedFile::fake()->image('website.png', 180, 60),
+            'site_name' => 'Unrelated update',
+            'site_branding_type' => 'icon',
+            'remove_site_brand_logo' => '1',
+        ], ['Accept' => 'application/json'])->assertOk();
+        $site->refresh();
+        $logoUrl = asset('storage/site-frontend-logo/'.$site->frontend_logo);
+        $response->assertJsonPath('frontendBranding.logo.src', $logoUrl);
+        $this->assertSame('name', $site->site_branding_type);
+        $this->assertSame('sidebar.png', $site->site_brand_logo);
+        $this->assertSame('Phoenix Demo', $site->site_name);
+        Storage::disk('public')->assertExists('site-frontend-logo/'.$site->frontend_logo);
+
+        $this->assertBrand($this->get(route('cms.admin.awesome_admin.header_navigation.preview_page')), 'Phoenix Demo', $logoUrl);
+        $draft = $this->postJson(route('cms.admin.awesome_admin.header_navigation.preview_header'), [
+            'is_active' => true,
+            'config_json' => FrontendHeaderNavigationConfigNormalizer::defaultConfig(),
+        ]);
+        $this->assertBrand($draft, 'Phoenix Demo', $logoUrl);
+
+        Schema::create('page_builder', static function (Blueprint $table): void {
+            $table->id();
+            $table->string('uri');
+            $table->string('status');
+            $table->string('editor_version');
+            $table->text('vars');
+        });
+        DB::table('page_builder')->insert(['uri' => 'home', 'status' => 'publish', 'editor_version' => '2.4', 'vars' => '[]']);
+        Auth::forgetGuards();
+        $this->assertGuest();
+        $this->assertBrand($this->get(route('cms.core.homepage')), 'Phoenix Demo', $logoUrl);
+        $this->get($logoUrl)->assertOk()->assertHeader('Content-Type', 'image/png');
+    }
+
+    public function test_mode_toggle_and_invalid_upload_preserve_assets_and_removal_falls_back_to_site_name(): void
+    {
+        $this->migrateFrontendBranding();
+        $this->fakePublicDisk();
+        $site = Site_Config::findOrFail(1);
+        $site->update([
+            'site_name' => 'Phoenix Demo',
+            'site_logo' => 'cms-icon.png',
+            'site_brand_logo' => 'cms-logo.png',
+            'frontend_branding_type' => 'logo',
+            'frontend_logo' => 'previous.png',
+        ]);
+        foreach (['site-logo/cms-icon.png', 'site-logo/cms-logo.png', 'site-frontend-logo/previous.png'] as $path) {
+            Storage::disk('public')->put($path, 'fixture');
+        }
+        $this->signIn();
+
+        $this->postJson($this->endpoint(), ['frontend_branding_type' => 'icon'])->assertUnprocessable();
+        $this->post($this->endpoint(), [
+            'frontend_branding_type' => 'logo',
+            'frontend_logo' => UploadedFile::fake()->create('logo.txt', 5, 'text/plain'),
+        ], ['Accept' => 'application/json'])->assertUnprocessable();
+        $this->postJson($this->endpoint(), ['frontend_branding_type' => 'name'])->assertOk();
+        $this->assertSame('previous.png', $site->fresh()->frontend_logo);
+        $this->assertBrand($this->get(route('cms.admin.awesome_admin.header_navigation.preview_page')), 'Phoenix Demo');
+
+        $this->post($this->endpoint(), [
+            'frontend_branding_type' => 'logo',
+            'frontend_logo' => UploadedFile::fake()->image('replacement.png'),
+        ], ['Accept' => 'application/json'])->assertOk();
+        $newLogo = $site->fresh()->frontend_logo;
+        Storage::disk('public')->assertMissing('site-frontend-logo/previous.png');
+        $this->postJson($this->endpoint(), ['frontend_branding_type' => 'logo', 'remove_frontend_logo' => true])
+            ->assertOk()->assertJsonPath('frontendBranding.logo.src', null);
+        $this->assertNull($site->fresh()->frontend_logo);
+        Storage::disk('public')->assertMissing('site-frontend-logo/'.$newLogo);
+        Storage::disk('public')->assertExists(['site-logo/cms-icon.png', 'site-logo/cms-logo.png']);
+        $this->assertBrand($this->get(route('cms.admin.awesome_admin.header_navigation.preview_page')), 'Phoenix Demo');
+    }
+
+    public function test_failed_frontend_save_discards_only_the_new_upload(): void
+    {
+        $this->migrateFrontendBranding();
+        $this->fakePublicDisk();
+        $site = Site_Config::findOrFail(1);
+        $site->update(['frontend_branding_type' => 'logo', 'frontend_logo' => 'saved.png']);
+        Storage::disk('public')->put('site-frontend-logo/saved.png', 'fixture');
+        Site_Config::saving(static fn (Site_Config $config) => $config->frontend_logo === 'saved.png');
+        $this->signIn();
+
+        $this->post($this->endpoint(), [
+            'frontend_branding_type' => 'logo',
+            'frontend_logo' => UploadedFile::fake()->image('new.png'),
+        ], ['Accept' => 'application/json'])->assertInternalServerError();
+
+        $this->assertSame('saved.png', $site->fresh()->frontend_logo);
+        $this->assertSame(['site-frontend-logo/saved.png'], Storage::disk('public')->allFiles('site-frontend-logo'));
+    }
+
+    public function test_general_site_config_save_does_not_change_frontend_branding(): void
+    {
+        $this->migrateFrontendBranding();
+        $site = Site_Config::findOrFail(1);
+        $site->update(['frontend_branding_type' => 'logo', 'frontend_logo' => 'website.png']);
+        $this->signIn();
+
+        $this->postJson(route('cms.admin.awesome_admin.config.update'), [
+            'site_branding_type' => 'name',
+            'frontend_branding_type' => 'name',
+            'frontend_logo' => 'other.png',
+            'remove_frontend_logo' => true,
+        ])->assertOk();
+
+        $site->refresh();
+        $this->assertSame('name', $site->site_branding_type);
+        $this->assertSame('logo', $site->frontend_branding_type);
+        $this->assertSame('website.png', $site->frontend_logo);
+    }
+
+    private function assertBrand(TestResponse $response, string $name, ?string $url = null): void
+    {
+        $response->assertOk();
+        $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+        $brand = $document->querySelector('header .ph-fe-brand');
+        $this->assertNotNull($brand);
+        $image = $brand->querySelector('img');
+
+        if ($url === null) {
+            $this->assertNull($image);
+            $this->assertSame($name, trim($brand->textContent));
+        } else {
+            $this->assertSame($url, $image?->getAttribute('src'));
+            $this->assertSame($name, $image->getAttribute('alt'));
+        }
+    }
+
+    private function migrateFrontendBranding(): void
+    {
+        (require database_path('migrations/2026_12_03_000001_add_frontend_branding_to_site_config_table.php'))->up();
+    }
+
+    private function fakePublicDisk(): void
+    {
+        $disk = Storage::fake('public');
+        config(['filesystems.disks.public.root' => $disk->path('')]);
+    }
+
+    private function signIn(): void
+    {
+        $this->actingAs(Account::findOrFail(1));
+        $this->withSession(['_token' => 'frontend-branding-test-token']);
+        $this->withHeader('X-CSRF-TOKEN', 'frontend-branding-test-token');
+    }
+
+    private function endpoint(): string
+    {
+        return route('cms.admin.awesome_admin.config.frontend_branding.update');
+    }
+}

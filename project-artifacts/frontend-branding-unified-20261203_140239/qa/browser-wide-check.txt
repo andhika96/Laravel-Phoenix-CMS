@@ -1,0 +1,18 @@
+PASS Single POST via Enter persisted Site Name and the original-width frontend logo.
+100% original width {"desktop":[176,44],"tablet":[176,44],"mobile":[176,44]}
+PASS Reload and global Cancel restore saved name and branding.
+Custom profiles {"desktop":[160,40],"tablet":[112,28],"mobile":[88,22]}
+PASS Breakpoint edges and a Header Navigation draft redraw retain the logo scale.
+Oversize logo fit {"desktop":[128,64],"tablet":[128,64],"mobile":[128,64]}
+AssertionError [ERR_ASSERTION]: A wide logo and mobile menu stay on one line at 320 px
+
+false !== true
+
+    at run (D:\Laragon\www\laravel-13-phoenix\project-artifacts\frontend-branding-unified-20261203_140239\qa\verify-browser.cjs:225:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

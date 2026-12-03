@@ -1,0 +1,38 @@
+[
+  {
+    "path": "/",
+    "expected": 200,
+    "status": "200",
+    "exit": 0
+  },
+  {
+    "path": "/auth/login",
+    "expected": 200,
+    "status": "200",
+    "exit": 0
+  },
+  {
+    "path": "/auth/forgotpassword",
+    "expected": 200,
+    "status": "200",
+    "exit": 0
+  },
+  {
+    "path": "/up",
+    "expected": 200,
+    "status": "200",
+    "exit": 0
+  },
+  {
+    "path": "/js/pagebuilder_elementor_v24/frontend-runtime.js",
+    "expected": 200,
+    "status": "200",
+    "exit": 0
+  },
+  {
+    "path": "/js/pagebuilder_elementor_v24/app.js.bak_20260826_1600_full_bleed_spacing",
+    "expected": 404,
+    "status": "404",
+    "exit": 0
+  }
+]

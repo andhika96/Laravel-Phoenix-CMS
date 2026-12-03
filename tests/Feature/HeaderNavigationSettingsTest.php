@@ -11,9 +11,9 @@ use App\Support\FrontendMenuBuilder;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 
-use Tests\TestCase;
+use Tests\CmsDatabaseTestCase;
 
-class HeaderNavigationSettingsTest extends TestCase
+class HeaderNavigationSettingsTest extends CmsDatabaseTestCase
 {
 	use DatabaseTransactions;
 

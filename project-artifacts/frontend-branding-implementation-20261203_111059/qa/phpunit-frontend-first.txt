@@ -1,0 +1,33 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\phpunit.xml
+
+..[41;37mF[0m[41;37mF[0m[41;37mF[0m                                                               5 / 5 (100%)
+
+Time: 00:00.928, Memory: 80.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\FrontendBrandingSettingsTest::test_mode_toggle_and_invalid_upload_preserve_assets_and_removal_falls_back_to_site_name
+Failed asserting that null is identical to 'previous.png'.
+
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FrontendBrandingSettingsTest.php:101
+
+2) Tests\Feature\FrontendBrandingSettingsTest::test_failed_frontend_save_discards_only_the_new_upload
+Failed asserting that null is identical to 'saved.png'.
+
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FrontendBrandingSettingsTest.php:133
+
+3) Tests\Feature\FrontendBrandingSettingsTest::test_general_site_config_save_does_not_change_frontend_branding
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'logo'
++'name'
+
+D:\Laragon\www\laravel-13-phoenix\tests\Feature\FrontendBrandingSettingsTest.php:153
+
+[37;41mFAILURES![0m
+[37;41mTests: 5[0m[37;41m, Assertions: 47[0m[37;41m, Failures: 3[0m[37;41m.[0m

@@ -29,6 +29,8 @@
         slidesToShow: 3,
         slidesToShowTablet: 2,
         slidesToShowMobile: 1,
+        sideSlidesMode: "default",
+        sideSlidesCrop: "42%",
         slidesToScroll: 1,
         slidesToScrollTablet: 1,
         slidesToScrollMobile: 1,
@@ -139,6 +141,7 @@
             s.skins = [...base.skins];
             s.skin = enumValue(s.skin, s.skins, "carousel");
             s.effect = enumValue(s.effect, ["slide", "fade", "cube"], "slide");
+            s.sideSlidesMode = enumValue(s.sideSlidesMode, ["default", "crop"], "default");
             s.pagination = enumValue(s.pagination, ["none", "dots", "fraction", "progress"], "dots");
             s.overlay = enumValue(s.overlay, ["none", "text", "icon"], "none");
             s.captionSource = enumValue(s.captionSource, ["title", "caption", "description"], "title");

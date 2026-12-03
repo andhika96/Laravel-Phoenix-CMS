@@ -1,0 +1,67 @@
+{
+  "mode": "scoped incremental local static Graphify",
+  "semantic_extraction_tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "before_nodes": 22161,
+  "nodes": 22197,
+  "before_edges": 40105,
+  "edges": 40214,
+  "code_extracted": 15,
+  "stylesheet_metadata_updated": 2,
+  "features": {
+    "Page Builder v2.4": [
+      "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/carousel/Canvas.vue",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/Canvas.vue",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Settings.vue",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/definition.js",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/styles.css",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/reviews/Canvas.vue",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/slides/Canvas.vue",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/testimonial-carousel/Canvas.vue",
+      "tests/Feature/PageBuilderElementorV24MediaCarouselWidgetTest.php",
+      "tests/pagebuilder-v24-media-carousel-widget-parity.test.mjs"
+    ]
+  },
+  "unaffected_nodes_preserved": 20348,
+  "unaffected_edges_preserved": 36973,
+  "duplicate_nodes": 0,
+  "duplicate_edges": 0,
+  "dangling_edges": 0,
+  "source_hash_mismatches": 0,
+  "literal_references_verified": 41,
+  "symbols_verified": 14,
+  "confidence": {
+    "EXTRACTED": 38822,
+    "INFERRED": 1392
+  },
+  "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261203_170143-pagebuilder-v24-slide\\backup_20261203_170306\\graphify-out",
+  "verified_backups": 12,
+  "outputs": [
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\graph.html",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\GRAPH_REPORT.md",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\README.md",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\manifest.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\metadata-manifest.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_analysis.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_labels.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_labels.json.sig",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_ast.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_extract.json",
+    "D:\\Laragon\\www\\laravel-13-phoenix\\graphify-out\\.graphify_detect.json"
+  ],
+  "graph_sha256": "42ff95800e87b533110e75708ceb9656b8e21f297264fd23bc7aac26fd7fdd98",
+  "offline_scripts": [
+    "./vis-network.min.js"
+  ],
+  "git_and_source_preserved": true
+}

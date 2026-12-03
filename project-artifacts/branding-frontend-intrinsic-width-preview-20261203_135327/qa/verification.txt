@@ -1,0 +1,5 @@
+PASS Default logo width is 100% in Desktop, Tablet, and Mobile. One save action.
+PASS Uploaded natural dimensions, percentage resizing, and per-device overrides.
+PASS Clearing the width restores 100%. Save and Cancel preserve device settings.
+PASS Oversized wide and tall logos fit the header with their aspect ratio intact.
+PASS 320 px mobile mockup has no horizontal overflow or uncaught JavaScript errors.

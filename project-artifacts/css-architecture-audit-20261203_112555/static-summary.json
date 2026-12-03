@@ -1,0 +1,29 @@
+{
+  "first_party_files": 75,
+  "source_references": 264,
+  "theme_layouts": 18,
+  "roles": {
+    "feature": 32,
+    "frontend-common": 1,
+    "pagebuilder-module-conditional": 28,
+    "shared-canonical-source": 1,
+    "theme": 12,
+    "vite-source": 1
+  },
+  "shared_in_layouts": {
+    "frontend": {
+      "extending-css-bootstrap-5.css": 5,
+      "phoenix-cms.css": 6,
+      "theme-responsive-typography.css": 1
+    },
+    "cms": {
+      "phoenix-cms.css": 6,
+      "theme-responsive-typography.css": 6,
+      "extending-css-bootstrap-5.css": 2
+    },
+    "auth": {
+      "phoenix-cms.css": 6,
+      "theme-responsive-typography.css": 1
+    }
+  }
+}

@@ -18,37 +18,45 @@
             @mouseenter="onSliderHover(true)"
             @mouseleave="onSliderHover(false)"
         >
-            <article
-                v-for="(slide, index) in s.slides"
-                v-show="index === activeIndex"
-                :key="slide.id"
-                class="pb-pro-slides__slide"
-                :class="'transition-' + s.transition"
-                :style="slideStyle(slide)"
-            >
+            <div ref="slideViewport" class="pb-pro-slides__viewport pb-canvas-slide-viewport" :class="{ 'can-drag-slides': maxIndex > 0 }">
                 <div
-                    class="pb-pro-slides__content"
-                    :class="'animation-' + s.contentAnimation"
-                    :style="slidesContentStyle"
+                    class="pb-pro-slides__track"
+                    :class="{ 'is-slide-track': s.transition === 'slide' }"
+                    :style="{ '--slides-track-index': activeIndex, transitionDuration: (reducedMotion ? 0 : s.transitionSpeed) + 'ms' }"
                 >
-                    <component
-                        :is="safeTag(s.titleTag, 'h2')"
-                        class="pb-pro-slides__title"
-                        :style="slideTitleStyle(slide)"
-                        >{{ slide.title }}</component
-                    ><component
-                        :is="safeTag(s.descriptionTag, 'div')"
-                        class="pb-pro-slides__description"
-                        :style="slideDescriptionStyle(slide)"
-                        >{{ slide.description }}</component
-                    ><span
-                        v-if="slide.buttonText"
-                        class="pb-pro-button"
-                        :style="buttonStyle"
-                        >{{ slide.buttonText }}</span
+                    <article
+                        v-for="(slide, index) in s.slides"
+                        v-show="s.transition === 'slide' || index === activeIndex"
+                        :key="slide.id"
+                        class="pb-pro-slides__slide"
+                        :class="{ 'transition-fade': s.transition === 'fade' }"
+                        :inert="index !== activeIndex"
+                        :style="slideStyle(slide)"
                     >
+                        <div
+                            class="pb-pro-slides__content"
+                            :class="index === activeIndex ? 'animation-' + s.contentAnimation : ''"
+                            :style="slidesContentStyle"
+                        >
+                            <component
+                                :is="safeTag(s.titleTag, 'h2')"
+                                class="pb-pro-slides__title"
+                                :style="slideTitleStyle(slide)"
+                            >{{ slide.title }}</component>
+                            <component
+                                :is="safeTag(s.descriptionTag, 'div')"
+                                class="pb-pro-slides__description"
+                                :style="slideDescriptionStyle(slide)"
+                            >{{ slide.description }}</component>
+                            <span
+                                v-if="slide.buttonText"
+                                class="pb-pro-button"
+                                :style="buttonStyle"
+                            >{{ slide.buttonText }}</span>
+                        </div>
+                    </article>
                 </div>
-            </article>
+            </div>
             <button
                 v-if="hasArrows"
                 type="button"
@@ -2188,9 +2196,15 @@ export default {
                 },
                 Math.max(400, Number(this.s.delay) || 2500),
             );
+        this.cleanupSlideDrag = window.PageBuilderElementorV24Runtime?.bindSlideDrag?.(this.$refs.slideViewport, {
+            enabled: () => this.maxIndex > 0,
+            duration: () => this.s.transitionSpeed,
+            navigate: direction => { if (direction) this[direction > 0 ? "next" : "previous"](); },
+        });
         this.startSliderAutoplay();
     },
     beforeUnmount() {
+        this.cleanupSlideDrag?.();
         window.clearInterval(this.timer);
         window.clearInterval(this.wordTimer);
         window.clearInterval(this.sliderTimer);
@@ -2516,13 +2530,15 @@ export default {
             )
                 return;
             this.sliderTimer = window.setInterval(
-                () =>
+                () => {
+                    if (this.$refs.slideViewport?.classList.contains("is-dragging")) return;
                     this.goTo(
                         this.activeIndex +
                             (["carousel", "reviews", "media_carousel", "testimonial_carousel"].includes(this.type)
                                 ? this.carouselStep
                                 : 1),
-                    ),
+                    );
+                },
                 Math.max(100, Number(this.s.autoplaySpeed) || 5000),
             );
         },
@@ -3978,6 +3994,27 @@ export default {
 .pb-pro-slides {
     position: relative;
     overflow: hidden;
+}
+.pb-pro-slides__viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.pb-pro-slides__track {
+    position: relative;
+    height: 100%;
+}
+.pb-pro-slides__track.is-slide-track {
+    display: flex;
+    transform: translateX(calc(-100% * var(--slides-track-index)));
+    transition: transform .4s ease;
+}
+.pb-pro-slides__track.is-slide-track:dir(rtl) {
+    transform: translateX(calc(100% * var(--slides-track-index)));
+}
+.pb-pro-slides__track.is-slide-track > .pb-pro-slides__slide {
+    position: relative;
+    flex: 0 0 100%;
 }
 .pb-pro-slides__slide {
     position: absolute;

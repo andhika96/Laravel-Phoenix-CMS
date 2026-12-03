@@ -1,0 +1,57 @@
+PHPUnit 12.5.38 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\phpunit.xml
+
+Time: 01:20.590, Memory: 184.00 MB
+
+There were 4 failures:
+
+1) Tests\Feature\PageBuilderElementorV23ShellTest::test_v23_create_shell_loads_only_the_v23_editor_context_and_runtime
+Expected response status code [200] but received 302.
+Failed asserting that 302 is identical to 200.
+
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+D:\Laragon\www\laravel-13-phoenix\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:16
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\PageBuilderElementorV23ShellTest.php:11
+
+2) Tests\Feature\PageBuilderElementorV24CustomJavaScriptTest::test_store_and_update_persist_custom_javascript_and_mode
+Failed asserting that null is identical to 'document.documentElement.dataset.ready = '1';'.
+
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\PageBuilderElementorV24CustomJavaScriptTest.php:71
+
+3) Tests\Feature\PageBuilderElementorV24CustomJavaScriptTest::test_published_custom_javascript_is_emitted_only_for_a_published_public_page
+Failed asserting that '<!DOCTYPE html>\n
+<html lang="en">\n
+<head>\n
+	<meta charset="UTF-8">\n
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+	<title>Published JS</title>\n
+\n
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n
+		<link href="http://localhost/assets/plugins/fontawesome/5.15.3/css/all.min.css?v=" rel="stylesheet">\n
+	\n
+	<link href="http://localhost/assets/css/pagebuilder/elementor-v24/frontend_elementor_v24.css?v=1796267574" rel="stylesheet">\n
+	\n
+	</head>\n
+<body>\n
+\n
+<div class="el-page-wrapper">\n
+	</div>\n
+\n
+<script src="http://localhost/js/pagebuilder_elementor_v24/frontend-runtime.js?v=1796267576"></script>\n
+\n
+</body>\n
+</html>\n
+' [ASCII](length: 688) contains "data-pb-custom-javascript="published"" [ASCII](length: 37).
+
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\PageBuilderElementorV24CustomJavaScriptTest.php:116
+
+4) Tests\Feature\PageBuilderElementorV24CustomJavaScriptTest::test_custom_javascript_update_keeps_the_existing_owner_boundary
+Failed asserting that null is identical to ''.
+
+D:\Laragon\www\laravel-13-phoenix\project-artifacts\phoenix-bug-2-5-20261203-1796267516372\sandbox\tests\Feature\PageBuilderElementorV24CustomJavaScriptTest.php:219
+
+FAILURES!
+Tests: 904, Assertions: 22398, Failures: 4.

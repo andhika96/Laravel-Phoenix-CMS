@@ -521,7 +521,8 @@
 
 		<div id="ph-app-site-config">
 			<div class="ph-fetch-listdata" id="ph-form-config-data" data-url="{{ url('awesome_admin/config/listdata') }}">
-				<form action="{{ route('cms.admin.awesome_admin.config.update') }}" method="post" ref="formHTML" @submit.prevent="submitData">
+				<form action="{{ route('cms.admin.awesome_admin.config.update') }}" method="post" ref="formHTML"
+					@submit.prevent="submitData" @input="siteConfigDirty = true" @change="siteConfigDirty = true">
 					
 					<div class="ph-notice" v-cloak>
 						<div aria-live="polite" aria-atomic="true" class="position-relative">
@@ -558,6 +559,7 @@
 							: asset('assets/images/aruna_card_1200.jpg');
 					@endphp
 
+					<fieldset class="m-0 p-0 border-0" :disabled="siteLogo.submitting">
 					<div id="generalSettingsSection" class="ph-content rounded p-4 mb-4">
 						<div class="border-bottom pb-3 mb-4">
 							<h5><i class="fas fa-cog fa-fw me-1"></i> {{ t('General Settings') }}</h5>
@@ -719,6 +721,7 @@
 					</div>
 
 					@include('awesome_admin.sidebar_branding_settings')
+					@include('awesome_admin.frontend_branding_settings')
 
 					<div class="ph-content rounded p-4 mb-4">
 						<div class="border-bottom pb-3 mb-4">
@@ -933,12 +936,24 @@
 									</div>
 								</div>
 
-								<div class="col-12 mt-3 text-end">
-									<input type="submit" class="btn ph-btn-theme btn-submit-data font-size-inherit" value="{{ t('Submit') }}">
-								</div>
 							</div>
 						</div>
 					</div>
+					</fieldset>
+
+					<footer class="ph-content rounded px-4 py-3 d-flex align-items-center justify-content-between flex-wrap gap-2" v-cloak>
+						<p class="mb-0 text-body-secondary" role="status">
+							<span v-if="siteLogo.submitting">{{ t('Menyimpan…') }}</span>
+							<span v-else-if="siteConfigDirty || frontendBrandingDirty || siteLogo.editing || siteThumbnail.isNew">{{ t('Perubahan belum disimpan') }}</span>
+							<span v-else-if="siteConfigSaved">{{ t('Perubahan tersimpan') }}</span>
+						</p>
+						<div class="d-flex flex-wrap gap-2 ms-auto">
+							<button id="cancelSiteConfig" type="button" class="btn btn-outline-secondary font-size-inherit"
+								:disabled="siteLogo.submitting" v-on:click="cancelSiteConfig">{{ t('Batal') }}</button>
+							<button id="saveSiteConfig" type="submit" class="btn ph-btn-theme btn-submit-data font-size-inherit"
+								:disabled="!responseData || siteLogo.submitting || siteConfigArtworkLoading">{{ t('Simpan perubahan') }}</button>
+						</div>
+					</footer>
 				</form>
 			</div>
 		</div>

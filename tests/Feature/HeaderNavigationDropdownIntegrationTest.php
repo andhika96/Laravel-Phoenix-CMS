@@ -47,6 +47,9 @@ class HeaderNavigationDropdownIntegrationTest extends TestCase
             $table->string('lang_from');
             $table->string('lang_to');
         });
+        Schema::create('site_config', static function (Blueprint $table): void {
+            $table->id();
+        });
         foreach ([
             '2026_07_05_130500_create_menu_fe_parentmenu_dropdown_configs_table.php',
             '2026_07_10_152700_create_header_navigation_settings_table.php',

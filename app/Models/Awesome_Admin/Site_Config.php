@@ -14,4 +14,8 @@ class Site_Config extends Model
 	protected $guarded = [
 		'id',
 	];
+
+	protected $casts = [
+		'frontend_logo_widths' => 'array',
+	];
 }

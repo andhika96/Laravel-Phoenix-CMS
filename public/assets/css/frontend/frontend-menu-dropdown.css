@@ -524,6 +524,38 @@
 	letter-spacing: 0;
 }
 
+.ph-fe-brand-logo
+{
+	--ph-fe-logo-width: var(--ph-fe-logo-width-desktop);
+	display: block;
+	width: var(--ph-fe-logo-width, auto);
+	height: auto;
+	max-width: min(100%, 500px, calc(100vw - 96px), calc(64px * var(--ph-fe-logo-aspect, 8)));
+	max-height: 64px;
+	font-size: 18px;
+}
+
+@media (max-width: 991.98px)
+{
+	.ph-fe-brand:has(> .ph-fe-brand-logo)
+	{
+		max-width: max(0px, calc(100% - 56px - var(--bs-navbar-brand-margin-end, 1rem)));
+	}
+
+	.ph-fe-brand-logo
+	{
+		--ph-fe-logo-width: var(--ph-fe-logo-width-tablet);
+	}
+}
+
+@media (max-width: 575.98px)
+{
+	.ph-fe-brand-logo
+	{
+		--ph-fe-logo-width: var(--ph-fe-logo-width-mobile);
+	}
+}
+
 .ph-fe-navbar
 {
 	gap: 4px;

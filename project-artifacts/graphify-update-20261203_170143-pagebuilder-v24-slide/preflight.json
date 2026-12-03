@@ -1,0 +1,55 @@
+{
+  "new_sources": [
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/styles.css"
+  ],
+  "changed_code": [
+    "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+    "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/carousel/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Settings.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/definition.js",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/reviews/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/slides/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/testimonial-carousel/Canvas.vue",
+    "tests/Feature/PageBuilderElementorV24MediaCarouselWidgetTest.php",
+    "tests/pagebuilder-v24-media-carousel-widget-parity.test.mjs"
+  ],
+  "changed_stylesheets": [
+    "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/styles.css"
+  ],
+  "matched_scope": [
+    "resources/views/pagebuilder_elementor_v24/editor_shell.blade.php",
+    "resources/views/pagebuilder_elementor_v24/frontend_renderer.blade.php"
+  ],
+  "baseline_graph_sha256": "f0548668d6aac8cac3c03fac44d78a44d82a8f4a86b759ed7b58e5630ab48907",
+  "source_sha256": {
+    "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css": "42fe9c61122d2aade38094e9c7f23fa1b10adcea0891b07201a7958fee58c550",
+    "public/js/pagebuilder_elementor_v24/frontend-runtime.js": "c766f7385c84f1dc5584d3f3ca437c52da19a94ed055a89398228eff9471f14b",
+    "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue": "f658223ec63292ab8692832783a8454df86ff0579a45cc89d5306a9b22951437",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/carousel/Canvas.vue": "012ff35c65c3352b8e058d0a1898b75c4db604e005d67797455c1136f9fda82b",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/Canvas.vue": "c123f3c7cb6c67c5d56ff88d64bedca9f22b608d463d99c919f2b3d1e161eac8",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue": "7b16999aab08a2bbf24c821d70eab8c697b274907921254b1b4b39fb5d24fffc",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Settings.vue": "8b2d51d5856768b2b8cec66abd9c6af7127ca30da119ebea9d2b3f21c27fadd7",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/definition.js": "9af66ef1488c453ed376e27d327c153e4f9b9b302ba7e79027ce4f3805ee4117",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php": "0e4b58080624516c41c3e9c0773968cae8b28cfdf73703c0e42c856610ee2bf2",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json": "5592f383f526dbde4dfe54f439e1c88ea382b5b60c15a46a916282c99a7b5b46",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js": "22e8a11472105f9eb384824b821940ff652086242ee3eec81af5c8e1f62fde3a",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/styles.css": "286406ed09f58b8ffc0b7a8047659c7cd282c197f6e37dad91e71b7e42d8d1b7",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/reviews/Canvas.vue": "ff299bedd87fbdfbe283b24116449379cedf1ec4004f3b907313e0a848c2ca8c",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/slides/Canvas.vue": "292824792115bc618751017022b6c7a36798e17cf95281056c3f90a86497fdba",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/testimonial-carousel/Canvas.vue": "f6de93366ebd5ec91a0345f30a9c1823cf17ac53dc0770d9b88d5b4e0a0d7a38",
+    "resources/views/pagebuilder_elementor_v24/editor_shell.blade.php": "ea0f198dd1c193010110f6281eead966c15bcce94b726f7728ba9fdb7c378cca",
+    "resources/views/pagebuilder_elementor_v24/frontend_renderer.blade.php": "4bed844073d7a35190d483553b58f90fcc2b479b6c27f311c943fceeb97ddde9",
+    "tests/Feature/PageBuilderElementorV24MediaCarouselWidgetTest.php": "01a8ae6ff118c03036ef9c42d935f4d814a6c8ce1e03895765b5f8e907599966",
+    "tests/pagebuilder-v24-media-carousel-widget-parity.test.mjs": "1753f7edb553f61da9507356ec773bf5d9b6f0a3c748b057164f1a70613044a3"
+  },
+  "head": "f71c490ffc1802abf4b5453ce81164cb2e65fe24",
+  "baseline_nodes": 22161,
+  "baseline_edges": 40105
+}

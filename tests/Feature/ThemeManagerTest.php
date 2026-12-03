@@ -6,9 +6,9 @@ use App\Models\Awesome_Admin\Account;
 
 use Illuminate\Support\Facades\DB;
 
-use Tests\TestCase;
+use Tests\CmsDatabaseTestCase;
 
-class ThemeManagerTest extends TestCase
+class ThemeManagerTest extends CmsDatabaseTestCase
 {
 	public function test_administrator_can_open_theme_manager_from_awesome_admin(): void
 	{

@@ -1,0 +1,7 @@
+Verified 12 backups. Extracting 15 code files and recording 2 stylesheets.
+  warning: 1 code file(s) yielded no symbols (0.13 MB) — a data file, or source this extractor models no symbols for: resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php
+[graphify] Replaced 1560 node(s) from re-extracted source file(s).
+Graph has 22197 nodes (above 5000 limit). Building aggregated community view...
+graph.html written (aggregated: 1555 community nodes, 1317 cross-community edges)
+Tip: run with --obsidian for full node-level detail.
+{"mode": "scoped incremental local static Graphify", "semantic_extraction_tokens": {"input": 0, "output": 0}, "before_nodes": 22161, "nodes": 22197, "before_edges": 40105, "edges": 40214, "code_extracted": 15, "stylesheet_metadata_updated": 2, "unaffected_nodes_preserved": 20348, "unaffected_edges_preserved": 36973, "duplicate_nodes": 0, "duplicate_edges": 0, "dangling_edges": 0, "source_hash_mismatches": 0, "literal_references_verified": 41, "symbols_verified": 14, "confidence": {"EXTRACTED": 38822, "INFERRED": 1392}, "backup": "D:\\Laragon\\www\\laravel-13-phoenix\\project-artifacts\\graphify-update-20261203_170143-pagebuilder-v24-slide\\backup_20261203_170306\\graphify-out", "verified_backups": 12, "graph_sha256": "42ff95800e87b533110e75708ceb9656b8e21f297264fd23bc7aac26fd7fdd98", "offline_scripts": ["./vis-network.min.js"], "git_and_source_preserved": true}

@@ -1,0 +1,227 @@
+{
+  "browser": "Chrome 158.0.8127.38",
+  "endpoints": {
+    "extending-css-bootstrap-5": {
+      "status": 200,
+      "bytes": 174154,
+      "matchingSource": true,
+      "conditionalStatus": 304
+    },
+    "phoenix-cms": {
+      "status": 200,
+      "bytes": 41856,
+      "matchingSource": true,
+      "conditionalStatus": 304
+    },
+    "theme-responsive-typography": {
+      "status": 200,
+      "bytes": 8607,
+      "matchingSource": true,
+      "conditionalStatus": 304
+    }
+  },
+  "pages": {
+    "Laragon /home": {
+      "status": 200,
+      "url": "https://laravel-13-phoenix.aruna/home",
+      "links": [
+        "https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css?v=1796272094",
+        "https://laravel-13-phoenix.aruna/assets/css/shared/extending-css-bootstrap-5.css?v=1796272094",
+        "https://laravel-13-phoenix.aruna/assets/css/shared/phoenix-cms.css?v=1796272094",
+        "https://laravel-13-phoenix.aruna/assets/css/themes/arunika_lucent/arunika_lucent.css?v=1796272094",
+        "https://laravel-13-phoenix.aruna/assets/css/shared/theme-responsive-typography.css?v=1796272094",
+        "https://laravel-13-phoenix.aruna/assets/css/frontend/frontend-menu-dropdown.css?v=1796272094",
+        "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+        "https://laravel-13-phoenix.aruna/storage/fonts/andika/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/fira_sans/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/lato/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/lobster_two/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/montserrat/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/nunito/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/open_sans/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/plus_jakarta_sans/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/poppins/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/roboto/fonts.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/source_code_pro/fonts.css",
+        "https://laravel-13-phoenix.aruna/assets/plugins/fontawesome/5.15.3/css/all.min.css?v=1615882514",
+        "https://laravel-13-phoenix.aruna/assets/css/pagebuilder/elementor-v24/frontend_elementor_v24.css?v=1787837823"
+      ],
+      "inlineStyleElements": 102,
+      "widgetStyles": 8,
+      "responses": {
+        "https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css?v=1796272094": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/themes/arunika_lucent/arunika_lucent.css?v=1796272094": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/andika/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/frontend/frontend-menu-dropdown.css?v=1796272094": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/fira_sans/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/lato/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/lobster_two/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/montserrat/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/nunito/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/open_sans/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/plus_jakarta_sans/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/roboto/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/poppins/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/source_code_pro/fonts.css": 200,
+        "https://laravel-13-phoenix.aruna/assets/plugins/fontawesome/5.15.3/css/all.min.css?v=1615882514": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/pagebuilder/elementor-v24/frontend_elementor_v24.css?v=1787837823": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/shared/phoenix-cms.css?v=1796272094": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/shared/extending-css-bootstrap-5.css?v=1796272094": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/shared/theme-responsive-typography.css?v=1796272094": 200
+      }
+    },
+    "Laragon /article": {
+      "status": 200,
+      "url": "https://laravel-13-phoenix.aruna/article",
+      "links": [
+        "https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css?v=1796272095",
+        "https://laravel-13-phoenix.aruna/assets/css/shared/extending-css-bootstrap-5.css?v=1796272095",
+        "https://laravel-13-phoenix.aruna/assets/css/shared/phoenix-cms.css?v=1796272095",
+        "https://laravel-13-phoenix.aruna/assets/css/themes/arunika_lucent/arunika_lucent.css?v=1796272095",
+        "https://laravel-13-phoenix.aruna/assets/css/shared/theme-responsive-typography.css?v=1796272095",
+        "https://laravel-13-phoenix.aruna/assets/css/frontend/frontend-menu-dropdown.css?v=1796272095",
+        "https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css?v=1796272095",
+        "https://laravel-13-phoenix.aruna/assets/css/shared/theme-responsive-typography.css?v=1796272095",
+        "https://laravel-13-phoenix.aruna/assets/css/article/article-frontend-2026.css?v=1796272095"
+      ],
+      "inlineStyleElements": 4,
+      "widgetStyles": 0,
+      "responses": {
+        "https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css?v=1796272095": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/themes/arunika_lucent/arunika_lucent.css?v=1796272095": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/frontend/frontend-menu-dropdown.css?v=1796272095": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/article/article-frontend-2026.css?v=1796272095": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/shared/extending-css-bootstrap-5.css?v=1796272095": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/shared/phoenix-cms.css?v=1796272095": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/shared/theme-responsive-typography.css?v=1796272095": 200
+      }
+    },
+    "Laragon /auth/login": {
+      "status": 200,
+      "url": "https://laravel-13-phoenix.aruna/auth/login",
+      "links": [
+        "https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css",
+        "https://laravel-13-phoenix.aruna/assets/plugins/fontawesome/5.15.3/css/all.min.css",
+        "https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css?v=1796272095",
+        "https://laravel-13-phoenix.aruna/assets/css/auth/auth-base.css?v=1794890593",
+        "https://laravel-13-phoenix.aruna/assets/css/auth/login.css?v=1793352920",
+        "https://laravel-13-phoenix.aruna/assets/css/auth/auth-modern.css?v=1794890593"
+      ],
+      "inlineStyleElements": 2,
+      "widgetStyles": 0,
+      "responses": {
+        "https://laravel-13-phoenix.aruna/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css": 200,
+        "https://laravel-13-phoenix.aruna/assets/plugins/fontawesome/5.15.3/css/all.min.css": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/auth/auth-base.css?v=1794890593": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/auth/login.css?v=1793352920": 200,
+        "https://laravel-13-phoenix.aruna/storage/fonts/noto_sans/fonts.css?v=1796272095": 200,
+        "https://laravel-13-phoenix.aruna/assets/css/auth/auth-modern.css?v=1794890593": 200
+      }
+    },
+    "QA Site Config": {
+      "status": 200,
+      "url": "http://127.0.0.1:18743/awesome_admin/config",
+      "links": [
+        "http://127.0.0.1:18743/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css",
+        "http://127.0.0.1:18743/assets/plugins/fontawesome/5.15.3/css/all.min.css",
+        "http://127.0.0.1:18743/storage/fonts/nunito/fonts.css?v=1796272096",
+        "http://127.0.0.1:18743/assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css",
+        "http://127.0.0.1:18743/assets/plugins/simplebar/6.3.1/css/simplebar.css",
+        "http://127.0.0.1:18743/assets/css/shared/phoenix-cms.css?v=1796272096",
+        "http://127.0.0.1:18743/assets/css/themes/arunika_prism/arunika_prism.css?v=1796272096",
+        "http://127.0.0.1:18743/assets/css/shared/theme-responsive-typography.css?v=1796272096",
+        "http://127.0.0.1:18743/assets/css/themes/arunika_prism/mobile-v2.css?v=1796272096",
+        "http://127.0.0.1:18743/assets/css/cms/cms-bootstrap-theme.css?v=1794554649",
+        "http://127.0.0.1:18743/assets/css/cms/sidebar-branding.css?v=1796116287",
+        "http://127.0.0.1:18743/assets/css/cms/site-branding-settings.css?v=1796271382",
+        "http://127.0.0.1:18743/assets/css/cms/sidebar-hover.css?v=1796202493"
+      ],
+      "inlineStyleElements": 2,
+      "widgetStyles": 0,
+      "responses": {
+        "http://127.0.0.1:18743/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css": 200,
+        "http://127.0.0.1:18743/assets/plugins/fontawesome/5.15.3/css/all.min.css": 200,
+        "http://127.0.0.1:18743/storage/fonts/nunito/fonts.css?v=1796272096": 404,
+        "http://127.0.0.1:18743/assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css": 200,
+        "http://127.0.0.1:18743/assets/plugins/simplebar/6.3.1/css/simplebar.css": 200,
+        "http://127.0.0.1:18743/assets/css/shared/phoenix-cms.css?v=1796272096": 200,
+        "http://127.0.0.1:18743/assets/css/shared/theme-responsive-typography.css?v=1796272096": 200,
+        "http://127.0.0.1:18743/assets/css/themes/arunika_prism/arunika_prism.css?v=1796272096": 200,
+        "http://127.0.0.1:18743/assets/css/themes/arunika_prism/mobile-v2.css?v=1796272096": 200,
+        "http://127.0.0.1:18743/assets/css/cms/cms-bootstrap-theme.css?v=1794554649": 200,
+        "http://127.0.0.1:18743/assets/css/cms/sidebar-branding.css?v=1796116287": 200,
+        "http://127.0.0.1:18743/assets/css/cms/site-branding-settings.css?v=1796271382": 200,
+        "http://127.0.0.1:18743/assets/css/cms/sidebar-hover.css?v=1796202493": 200
+      }
+    },
+    "QA Header Navigation": {
+      "status": 200,
+      "url": "http://127.0.0.1:18743/awesome_admin/header-navigation",
+      "links": [
+        "http://127.0.0.1:18743/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css",
+        "http://127.0.0.1:18743/assets/plugins/fontawesome/5.15.3/css/all.min.css",
+        "http://127.0.0.1:18743/storage/fonts/nunito/fonts.css?v=1796272097",
+        "http://127.0.0.1:18743/assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css",
+        "http://127.0.0.1:18743/assets/plugins/simplebar/6.3.1/css/simplebar.css",
+        "http://127.0.0.1:18743/assets/css/shared/phoenix-cms.css?v=1796272097",
+        "http://127.0.0.1:18743/assets/css/themes/arunika_prism/arunika_prism.css?v=1796272097",
+        "http://127.0.0.1:18743/assets/css/shared/theme-responsive-typography.css?v=1796272097",
+        "http://127.0.0.1:18743/assets/css/themes/arunika_prism/mobile-v2.css?v=1796272097",
+        "http://127.0.0.1:18743/assets/css/cms/cms-bootstrap-theme.css?v=1794554649",
+        "http://127.0.0.1:18743/assets/css/cms/sidebar-branding.css?v=1796116287",
+        "http://127.0.0.1:18743/assets/vendor/coloris/coloris.min.css?v=1796272097",
+        "http://127.0.0.1:18743/assets/css/header-navigation/awesome-admin-header-navigation.css?v=1796272097",
+        "http://127.0.0.1:18743/assets/css/header-navigation/awesome-admin-header-navigation-fullscreen.css?v=1796272097",
+        "http://127.0.0.1:18743/assets/css/header-navigation/awesome-admin-header-navigation-menu.css?v=1796272097",
+        "http://127.0.0.1:18743/assets/css/cms/sidebar-hover.css?v=1796202493"
+      ],
+      "inlineStyleElements": 1,
+      "widgetStyles": 0,
+      "preview": {
+        "links": [
+          "http://127.0.0.1:18743/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css",
+          "http://127.0.0.1:18743/storage/fonts/nunito/fonts.css?v=1796272097",
+          "http://127.0.0.1:18743/assets/css/shared/extending-css-bootstrap-5.css?v=1796272097",
+          "http://127.0.0.1:18743/assets/css/themes/calm_green/phoenix-cms-calm-green.css?v=1796272097",
+          "http://127.0.0.1:18743/assets/css/shared/phoenix-cms.css?v=1796272097",
+          "http://127.0.0.1:18743/assets/css/frontend/frontend-menu-dropdown.css?v=1796272097",
+          "http://127.0.0.1:18743/assets/css/header-navigation/awesome-admin-header-navigation-preview.css?v=1796272097"
+        ],
+        "inlineStyleElements": 3,
+        "widgetStyles": 0
+      },
+      "responses": {
+        "http://127.0.0.1:18743/assets/plugins/bootstrap/5.3.6_custom/bootstrap.min.css": 200,
+        "http://127.0.0.1:18743/assets/plugins/fontawesome/5.15.3/css/all.min.css": 200,
+        "http://127.0.0.1:18743/storage/fonts/nunito/fonts.css?v=1796272097": 404,
+        "http://127.0.0.1:18743/assets/plugins/vue/plugins/vue-select/css/vue-select.3.20.3.css": 200,
+        "http://127.0.0.1:18743/assets/plugins/simplebar/6.3.1/css/simplebar.css": 200,
+        "http://127.0.0.1:18743/assets/css/shared/phoenix-cms.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/shared/theme-responsive-typography.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/themes/arunika_prism/arunika_prism.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/themes/arunika_prism/mobile-v2.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/cms/cms-bootstrap-theme.css?v=1794554649": 200,
+        "http://127.0.0.1:18743/assets/css/cms/sidebar-branding.css?v=1796116287": 200,
+        "http://127.0.0.1:18743/assets/vendor/coloris/coloris.min.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/header-navigation/awesome-admin-header-navigation.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/header-navigation/awesome-admin-header-navigation-fullscreen.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/header-navigation/awesome-admin-header-navigation-menu.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/cms/sidebar-hover.css?v=1796202493": 200,
+        "http://127.0.0.1:18743/assets/css/shared/extending-css-bootstrap-5.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/themes/calm_green/phoenix-cms-calm-green.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/frontend/frontend-menu-dropdown.css?v=1796272097": 200,
+        "http://127.0.0.1:18743/assets/css/header-navigation/awesome-admin-header-navigation-preview.css?v=1796272097": 200
+      }
+    }
+  },
+  "homepageSharedCssQueryVersions": [
+    "1796272102",
+    "1796272109"
+  ]
+}

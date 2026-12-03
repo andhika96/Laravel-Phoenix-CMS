@@ -1,0 +1,14 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'180' !== '100'
+
+    at expectWidth (D:\Laragon\www\laravel-13-phoenix\project-artifacts\branding-frontend-intrinsic-width-preview-20261203_135327\qa\verify-preview.cjs:11:10)
+    at async D:\Laragon\www\laravel-13-phoenix\project-artifacts\branding-frontend-intrinsic-width-preview-20261203_135327\qa\verify-preview.cjs:63:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '180',
+  expected: '100',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+

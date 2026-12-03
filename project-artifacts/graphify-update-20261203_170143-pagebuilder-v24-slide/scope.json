@@ -1,0 +1,394 @@
+{
+  "Page Builder v2.4": [
+    "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css",
+    "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+    "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/carousel/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Settings.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/definition.js",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/styles.css",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/reviews/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/slides/Canvas.vue",
+    "resources/pagebuilder_elementor_v24/modules/widgets/pro/testimonial-carousel/Canvas.vue",
+    "resources/views/pagebuilder_elementor_v24/editor_shell.blade.php",
+    "resources/views/pagebuilder_elementor_v24/frontend_renderer.blade.php",
+    "tests/Feature/PageBuilderElementorV24MediaCarouselWidgetTest.php",
+    "tests/pagebuilder-v24-media-carousel-widget-parity.test.mjs"
+  ],
+  "literal_references": [
+    [
+      "resources/views/pagebuilder_elementor_v24/editor_shell.blade.php",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "asset('js/pagebuilder_elementor_v24/frontend-runtime.js')",
+      "loads_asset"
+    ],
+    [
+      "resources/views/pagebuilder_elementor_v24/frontend_renderer.blade.php",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "asset('js/pagebuilder_elementor_v24/frontend-runtime.js')",
+      "loads_asset"
+    ],
+    [
+      "resources/views/pagebuilder_elementor_v24/editor_shell.blade.php",
+      "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css",
+      "asset('assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css')",
+      "loads_asset"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+      "\"canvas\": \"Canvas.vue\"",
+      "registers_asset"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Settings.vue",
+      "\"settings\": \"Settings.vue\"",
+      "registers_asset"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/definition.js",
+      "\"definition\": \"definition.js\"",
+      "registers_asset"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php",
+      "\"view\": \"frontend.blade.php\"",
+      "registers_asset"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "\"runtime\": \"runtime.js\"",
+      "registers_asset"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/styles.css",
+      "\"styles\": \"styles.css\"",
+      "registers_asset"
+    ],
+    [
+      "tests/pagebuilder-v24-media-carousel-widget-parity.test.mjs",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json",
+      "source('resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/module.json')",
+      "tests_asset"
+    ]
+  ],
+  "paired_references": [
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/carousel/Canvas.vue",
+      null,
+      "window.PageBuilderElementorV24Runtime?.bindSlideDrag?.(",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "bindSlideDrag()",
+      "function bindSlideDrag(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/Canvas.vue",
+      null,
+      "window.PageBuilderElementorV24Runtime?.bindSlideDrag?.(",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "bindSlideDrag()",
+      "function bindSlideDrag(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+      null,
+      "window.PageBuilderElementorV24Runtime?.bindSlideDrag?.(",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "bindSlideDrag()",
+      "function bindSlideDrag(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/reviews/Canvas.vue",
+      null,
+      "window.PageBuilderElementorV24Runtime?.bindSlideDrag?.(",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "bindSlideDrag()",
+      "function bindSlideDrag(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/slides/Canvas.vue",
+      null,
+      "window.PageBuilderElementorV24Runtime?.bindSlideDrag?.(",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "bindSlideDrag()",
+      "function bindSlideDrag(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/testimonial-carousel/Canvas.vue",
+      null,
+      "window.PageBuilderElementorV24Runtime?.bindSlideDrag?.(",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "bindSlideDrag()",
+      "function bindSlideDrag(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/carousel/Canvas.vue",
+      null,
+      "pb-canvas-slide-viewport",
+      "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css",
+      null,
+      ".pb-preview .pb-canvas-slide-viewport.can-drag-slides",
+      "uses_selector"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/hero-slider/Canvas.vue",
+      null,
+      "pb-canvas-slide-viewport",
+      "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css",
+      null,
+      ".pb-preview .pb-canvas-slide-viewport.can-drag-slides",
+      "uses_selector"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/reviews/Canvas.vue",
+      null,
+      "pb-canvas-slide-viewport",
+      "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css",
+      null,
+      ".pb-preview .pb-canvas-slide-viewport.can-drag-slides",
+      "uses_selector"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/slides/Canvas.vue",
+      null,
+      "pb-canvas-slide-viewport",
+      "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css",
+      null,
+      ".pb-preview .pb-canvas-slide-viewport.can-drag-slides",
+      "uses_selector"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/testimonial-carousel/Canvas.vue",
+      null,
+      "pb-canvas-slide-viewport",
+      "public/assets/css/pagebuilder/elementor-v24/pagebuilder_elementor_v24.css",
+      null,
+      ".pb-preview .pb-canvas-slide-viewport.can-drag-slides",
+      "uses_selector"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+      null,
+      "@pointerdown.stop=\"startDrag($event)\"",
+      "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+      "startDrag()",
+      "startDrag(event)",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+      null,
+      "@pointermove.stop=\"moveDrag($event)\"",
+      "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+      "moveDrag()",
+      "moveDrag(event)",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+      null,
+      "@pointerup.stop=\"endDrag($event)\"",
+      "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+      "endDrag()",
+      "endDrag(event)",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+      null,
+      "runtime?.prepareSideDrag?.(track",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "prepareSideDrag()",
+      "function prepareSideDrag(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+      "goTo()",
+      "runtime?.animateSideSlides?.(track",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "animateSideSlides()",
+      "function animateSideSlides(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+      "mediaSideCrop()",
+      "runtime?.sideCropFraction?.(",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "sideCropFraction()",
+      "function sideCropFraction(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "bindProSlider()",
+      "core.bindSlideDrag?.(viewport",
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "bindSlideDrag()",
+      "function bindSlideDrag(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "bindProSlider()",
+      "prepareSideDrag(track, active",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "prepareSideDrag()",
+      "function prepareSideDrag(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "bindProSlider()",
+      "if (cropped) animateSideSlides(track",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "animateSideSlides()",
+      "function animateSideSlides(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "prepareSideDrag()",
+      "const copies = loop ? coverSideSlots(track, center",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "coverSideSlots()",
+      "function coverSideSlots(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "animateSideSlides()",
+      "const copies = loop ? coverSideSlots(track, to",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "coverSideSlots()",
+      "function coverSideSlots(",
+      "calls"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "parseProConfig()",
+      "root.getAttribute('data-pro-config')",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php",
+      null,
+      "data-pro-config=\"{{ $jsonConfig($mediaConfig) }}\"",
+      "reads_markup"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "bindProSlider()",
+      "config.sideSlidesCrop?.[currentDevice()]",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php",
+      null,
+      "'sideSlidesCrop'=>[",
+      "reads_setting"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Settings.vue",
+      null,
+      "base=\"sideSlidesCrop\"",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/definition.js",
+      null,
+      "sideSlidesCrop: \"42%\"",
+      "uses_setting"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Settings.vue",
+      null,
+      "base=\"sideSlidesCrop\"",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php",
+      null,
+      "$settings['sideSlidesCrop']",
+      "shares_setting"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+      "mediaSideCrop()",
+      "this.s[\"sideSlidesCrop\" + suffix]",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/definition.js",
+      null,
+      "sideSlidesCrop: \"42%\"",
+      "uses_setting"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "coverSideSlots()",
+      "copy.setAttribute('data-media-crop-copy', '')",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/styles.css",
+      null,
+      ".pb-pro-media-carousel__slide[data-media-crop-copy]",
+      "uses_selector"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+      null,
+      "pb-pro-carousel__viewport pb-pro-media-carousel__viewport",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/styles.css",
+      null,
+      ".pb-pro-media-carousel__viewport.can-drag-slides",
+      "uses_selector"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php",
+      null,
+      "pb-pro-carousel__viewport pb-pro-media-carousel__viewport",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/styles.css",
+      null,
+      ".pb-pro-media-carousel__viewport.can-drag-slides",
+      "uses_selector"
+    ],
+    [
+      "tests/Feature/PageBuilderElementorV24MediaCarouselWidgetTest.php",
+      null,
+      "'sideSlidesCropTablet' => '0%'",
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/frontend.blade.php",
+      null,
+      "$settings['sideSlidesCropTablet']",
+      "tests_setting"
+    ]
+  ],
+  "symbols": [
+    [
+      "public/js/pagebuilder_elementor_v24/frontend-runtime.js",
+      "bindSlideDrag()"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/general/image-carousel/Canvas.vue",
+      "startDrag()",
+      "moveDrag()",
+      "endDrag()"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/Canvas.vue",
+      "goTo()",
+      "mediaSideCrop()"
+    ],
+    [
+      "resources/pagebuilder_elementor_v24/modules/widgets/pro/media-carousel/runtime.js",
+      "bindProSlider()",
+      "parseProConfig()",
+      "sideCropFraction()",
+      "sideSlideLayout()",
+      "clearSideMotion()",
+      "coverSideSlots()",
+      "prepareSideDrag()",
+      "animateSideSlides()"
+    ]
+  ]
+}

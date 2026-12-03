@@ -11,6 +11,7 @@ use App\Services\Account\LoginDeviceLimit;
 use App\Support\SiteBranding;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -18,6 +19,8 @@ use Illuminate\Validation\Rule;
 
 class Awesome_Admin_Config_Controller extends Controller
 {
+	private const LOGO_RULES = ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'];
+
 	public function __construct(Account $user)
 	{
 		if ( ! $user->isAdmin())
@@ -85,13 +88,13 @@ class Awesome_Admin_Config_Controller extends Controller
 			->values()
 			->all();
 
-		$request->validate([
+		$rules = [
 			'file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
-			'site_logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
+			'site_logo' => self::LOGO_RULES,
 			'site_logo_width_value' => ['sometimes', 'required', 'numeric', 'min:1', 'max:'.$logoWidthMax],
 			'site_logo_width_unit' => ['sometimes', 'required', Rule::in(SiteBranding::WIDTH_UNITS)],
 			'remove_site_logo' => ['sometimes', 'boolean'],
-			'site_brand_logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
+			'site_brand_logo' => self::LOGO_RULES,
 			'site_brand_logo_width_value' => ['sometimes', 'required', 'numeric', 'min:1', 'max:'.$brandLogoWidthMax],
 			'site_brand_logo_width_unit' => ['sometimes', 'required', Rule::in(SiteBranding::WIDTH_UNITS)],
 			'remove_site_brand_logo' => ['sometimes', 'boolean'],
@@ -102,10 +105,23 @@ class Awesome_Admin_Config_Controller extends Controller
 			'font_size' => ['sometimes', 'required', 'numeric', 'min:'.$fontSizeMin, 'max:'.$fontSizeMax],
 			'font_size_unit' => ['sometimes', 'required', Rule::in(['px', 'em', 'rem'])],
 			'device_login_limit' => ['sometimes', 'required', 'integer', 'min:1', 'max:'.LoginDeviceLimit::MAXIMUM],
-		]);
+			'frontend_branding_type' => ['sometimes', 'required', 'string', Rule::in(SiteBranding::FRONTEND_MODES)],
+			'frontend_logo' => self::LOGO_RULES,
+			'remove_frontend_logo' => ['sometimes', 'boolean'],
+			'frontend_logo_widths' => ['sometimes', 'array:desktop,tablet,mobile'],
+		];
+		foreach (SiteBranding::FRONTEND_DEVICES as $device)
+		{
+			$profile = 'frontend_logo_widths.'.$device;
+			$unit = $request->input($profile.'.unit') === '%' ? '%' : 'px';
+			$rules[$profile] = ['sometimes', 'array:value,unit', 'required_array_keys:value,unit'];
+			$rules[$profile.'.value'] = ['nullable', 'numeric', 'decimal:0,2', 'min:1', 'max:'.SiteBranding::widthLimit($unit)];
+			$rules[$profile.'.unit'] = ['required_with:'.$profile, 'string', Rule::in(SiteBranding::WIDTH_UNITS)];
+		}
+		$validated = $request->validate($rules);
 
-		$newLogoFiles = [];
-		$obsoleteLogoFiles = [];
+		$newFiles = [];
+		$obsoleteFiles = [];
 		$committed = false;
 
 		// We use DB transaction for safety
@@ -119,47 +135,73 @@ class Awesome_Admin_Config_Controller extends Controller
 			{
 				$getRequest = $request->except([
 					'remove_site_logo', 'site_logo', 'remove_site_brand_logo', 'site_brand_logo', 'site_thumbnail', 'file',
+					'frontend_branding_type', 'frontend_logo', 'remove_frontend_logo', 'frontend_logo_widths',
 				]);
 				$getRequest['enable_ratelimit_login'] = $request->has('enable_ratelimit_login') ? 0 : 1;
 				$getRequest['enable_ratelimit_signup'] = $request->has('enable_ratelimit_signup') ? 0 : 1;
 
-				foreach (['site_logo', 'site_brand_logo'] as $field)
+				if (isset($validated['frontend_branding_type']))
+				{
+					$getDetailSiteConfig->frontend_branding_type = $validated['frontend_branding_type'];
+				}
+				if (isset($validated['frontend_logo_widths']))
+				{
+					$getDetailSiteConfig->frontend_logo_widths = SiteBranding::frontendLogoWidths(array_replace(
+						SiteBranding::frontendLogoWidths($getDetailSiteConfig->frontend_logo_widths),
+						$validated['frontend_logo_widths'],
+					));
+				}
+
+				$logoDirectories = [
+					'site_logo' => 'site-logo',
+					'site_brand_logo' => 'site-logo',
+					'frontend_logo' => SiteBranding::FRONTEND_LOGO_DIRECTORY,
+				];
+				foreach ($logoDirectories as $field => $directory)
 				{
 					if (! $request->boolean('remove_'.$field) && ! $request->hasFile($field))
 					{
 						continue;
 					}
 
-					$obsoleteLogoFiles[] = $getDetailSiteConfig->{$field};
-					$getRequest[$field] = null;
+					$obsoleteFiles[$directory][] = $getDetailSiteConfig->{$field};
+					$getDetailSiteConfig->{$field} = null;
 					if (! $request->boolean('remove_'.$field))
 					{
-						$path = Storage::disk('public')->putFile('site-logo', $request->file($field));
-						if ($path === false)
-						{
-							throw new \RuntimeException(t('Unable to save the branding image.'));
-						}
-						$getRequest[$field] = basename($path);
-						$newLogoFiles[] = $getRequest[$field];
+						$storedLogo = $this->storeLogoFile($request->file($field), $directory);
+						$getDetailSiteConfig->{$field} = $storedLogo;
+						$newFiles[$directory][] = $storedLogo;
 					}
 				}
 
 				// If you upload a file we can detect
 				if ($request->hasFile('file'))
 				{
-					$this->deleteFile($getDetailSiteConfig->site_thumbnail, 'thumbnail');
-					$getRequest['site_thumbnail'] = $this->upload_thumbnail($request->all());
+					$thumbnail = $this->upload_thumbnail($request->all());
+					if (! $thumbnail || ! Storage::disk('public')->exists('thumbnail/'.$thumbnail))
+					{
+						throw new \RuntimeException(t('Unable to save the site thumbnail.'));
+					}
+
+					$obsoleteFiles['thumbnail'][] = $getDetailSiteConfig->site_thumbnail;
+					$getDetailSiteConfig->site_thumbnail = $thumbnail;
+					$newFiles['thumbnail'][] = $thumbnail;
 				}
 
 				$getDetailSiteConfig->fill($getRequest);
 
 				if ($getDetailSiteConfig->save())
 				{
-					$obsoleteLogoFiles = array_diff(
-						$obsoleteLogoFiles,
-						[$getDetailSiteConfig->site_logo, $getDetailSiteConfig->site_brand_logo],
-					);
-					DB::afterCommit(fn () => $this->discardLogoFiles($obsoleteLogoFiles));
+					$storedFiles = [
+						'site-logo' => [$getDetailSiteConfig->site_logo, $getDetailSiteConfig->site_brand_logo],
+						SiteBranding::FRONTEND_LOGO_DIRECTORY => [$getDetailSiteConfig->frontend_logo],
+						'thumbnail' => [$getDetailSiteConfig->site_thumbnail],
+					];
+					foreach ($obsoleteFiles as $directory => $names)
+					{
+						$unused = array_diff($names, $storedFiles[$directory]);
+						DB::afterCommit(fn () => $this->discardLogoFiles($unused, $directory));
+					}
 					DB::commit();
 					$committed = true;
 
@@ -171,6 +213,7 @@ class Awesome_Admin_Config_Controller extends Controller
 							'status'    => 'success',
 							'message'   => t('Data successfully updated'),
 							'branding'  => SiteBranding::resolve($getDetailSiteConfig),
+							'frontendBranding' => SiteBranding::resolveFrontend($getDetailSiteConfig),
 						]);
 					} 
 					else 
@@ -215,7 +258,10 @@ class Awesome_Admin_Config_Controller extends Controller
 			}
 			if (! $committed)
 			{
-				$this->discardLogoFiles($newLogoFiles);
+				foreach ($newFiles as $directory => $names)
+				{
+					$this->discardLogoFiles($names, $directory);
+				}
 			}
 
 			if ($request->wantsJson()) 
@@ -241,15 +287,26 @@ class Awesome_Admin_Config_Controller extends Controller
 		}
 	}
 
-	private function discardLogoFiles(array $names): void
+	private function storeLogoFile(UploadedFile $file, string $directory): string
+	{
+		$path = Storage::disk('public')->putFile($directory, $file);
+		if ($path === false)
+		{
+			throw new \RuntimeException(t('Unable to save the branding image.'));
+		}
+
+		return basename($path);
+	}
+
+	private function discardLogoFiles(array $names, string $directory): void
 	{
 		foreach (array_unique(array_filter($names)) as $name)
 		{
 			try
 			{
-				if (basename($name) === $name && ! Storage::disk('public')->delete('site-logo/'.$name))
+				if (basename($name) === $name && ! Storage::disk('public')->delete($directory.'/'.$name))
 				{
-					logger()->warning('Unable to remove unused sidebar branding file.', ['file' => $name]);
+					logger()->warning('Unable to remove unused branding file.', ['file' => $name, 'directory' => $directory]);
 				}
 			}
 			catch (\Throwable $exception)
@@ -412,16 +469,6 @@ class Awesome_Admin_Config_Controller extends Controller
 			$file->storeAs("{$type}", $fileName, 'public');
 
 			return $fileName;
-		}
-
-		return null;
-	}
-
-	protected function deleteFile($file, $type = "photos")
-	{
-		if ($file) 
-		{
-			Storage::disk('public')->delete("{$type}/{$file}");
 		}
 
 		return null;

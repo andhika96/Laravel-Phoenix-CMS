@@ -1,0 +1,516 @@
+<div id="phoenix-config-one-save" lang="id">
+  <aside class="site-rail" aria-hidden="true">
+    <img src="__PHOENIX_ICON__" alt="" width="28" height="28">
+    <i data-lucide="house"></i>
+    <i data-lucide="panels-top-left"></i>
+    <span><i data-lucide="settings"></i></span>
+  </aside>
+
+  <div class="config-page">
+    <header class="page-heading">
+      <strong>Site Config</strong>
+      <span class="secondary">Simulasi desain</span>
+    </header>
+
+    <div class="config-content">
+      <div class="site-name-setting">
+        <label for="one-save-site-name"><i data-lucide="globe" aria-hidden="true"></i> Site Name</label>
+        <input id="one-save-site-name" type="text" maxlength="100" value="LaraPhoenix CMS">
+      </div>
+
+      <section class="branding-panel" aria-labelledby="one-save-branding-title">
+        <header class="branding-heading">
+          <h1 id="one-save-branding-title">Branding Frontend</h1>
+          <p class="secondary">Atur identitas pada header website publik.</p>
+        </header>
+
+        <div class="branding-grid">
+          <div class="branding-controls">
+            <fieldset class="branding-modes">
+              <legend>Tipe branding</legend>
+              <div class="brand-choices">
+                <label><input type="radio" name="one-save-mode" value="name"> <span>Nama situs</span></label>
+                <label><input type="radio" name="one-save-mode" value="logo" checked> <span>Logo</span></label>
+              </div>
+            </fieldset>
+
+            <div id="one-save-logo-fields">
+              <h2>File logo</h2>
+              <div class="file-display">
+                <span class="file-thumb" aria-hidden="true">
+                  <img id="one-save-file-thumb" alt="" hidden>
+                  <span id="one-save-file-placeholder"><i data-lucide="image" aria-hidden="true"></i></span>
+                </span>
+                <span class="file-label">
+                  <strong id="one-save-file-name">Logo contoh Phoenix</strong>
+                  <small id="one-save-file-description">176 × 54 px</small>
+                </span>
+              </div>
+              <input id="one-save-file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="File logo" hidden>
+              <div class="file-actions">
+                <button type="button" id="one-save-choose" class="action"><i data-lucide="upload" aria-hidden="true"></i> <span>Ganti logo</span></button>
+                <button type="button" id="one-save-remove" class="quiet remove">Hapus</button>
+                <button type="button" id="one-save-use-example" class="quiet" hidden>Pakai contoh</button>
+              </div>
+              <p class="secondary small">PNG, JPG, WebP · Maks. 5 MB</p>
+              <p id="one-save-file-error" class="field-error" role="alert"></p>
+            </div>
+          </div>
+
+          <section class="preview-panel" aria-labelledby="one-save-preview-title">
+            <div class="preview-toolbar">
+              <div class="preview-heading">
+                <h2 id="one-save-preview-title">Frontend Preview</h2>
+                <span id="one-save-viewport" class="secondary small">1440 px</span>
+              </div>
+              <div class="preview-controls">
+                <div class="device-switch" role="group" aria-label="Perangkat preview">
+                  <button type="button" data-device="desktop" aria-pressed="true"><i data-lucide="monitor" aria-hidden="true"></i> Desktop</button>
+                  <button type="button" data-device="tablet" aria-pressed="false"><i data-lucide="tablet" aria-hidden="true"></i> Tablet</button>
+                  <button type="button" data-device="mobile" aria-pressed="false"><i data-lucide="smartphone" aria-hidden="true"></i> Mobile</button>
+                </div>
+                <div id="one-save-width-settings" class="logo-width">
+                  <label for="one-save-width">Lebar logo</label>
+                  <span class="width-inputs">
+                    <input id="one-save-width" type="number" inputmode="decimal" min="1" max="100" step="0.01"
+                      value="100" placeholder="100" aria-describedby="one-save-width-hint">
+                    <select id="one-save-unit" aria-label="Satuan lebar logo">
+                      <option value="px">px</option>
+                      <option value="%" selected>%</option>
+                      <option value="em">em</option>
+                      <option value="rem">rem</option>
+                      <option value="pt">pt</option>
+                    </select>
+                  </span>
+                </div>
+              </div>
+              <p id="one-save-width-hint" class="secondary small">100% mengikuti lebar asli file logo.</p>
+            </div>
+
+            <div class="preview-stage">
+              <div id="one-save-screen" class="preview-screen" data-device="desktop">
+                <div class="site-header">
+                  <div class="site-identity">
+                    <img id="one-save-site-logo" alt="LaraPhoenix CMS" hidden>
+                    <span id="one-save-site-text">LaraPhoenix CMS</span>
+                  </div>
+                  <div class="site-nav" aria-hidden="true"><span>Beranda</span><span>Artikel</span><span>Tentang</span></div>
+                  <span class="mobile-menu" aria-hidden="true"><i data-lucide="menu"></i></span>
+                </div>
+                <div class="site-hero">Room for bigger ideas.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-actions">
+      <p id="one-save-status" role="status" class="secondary">Perubahan belum disimpan</p>
+      <div>
+        <button type="button" id="one-save-cancel" class="action">Batal</button>
+        <button type="button" id="one-save-submit" class="action primary">Simpan perubahan</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<style>
+#phoenix-config-one-save {
+  color-scheme: light dark;
+  --surface: light-dark(#fff, #211f29);
+  --background: light-dark(#f6f6fa, #191822);
+  --text: light-dark(#231e32, #f5f1fc);
+  --muted: light-dark(#625b73, #c4bad7);
+  --rule: light-dark(#e5e1ec, #41394f);
+  --accent: light-dark(#5542bc, #c7b8ff);
+  --accent-soft: light-dark(#f1edfd, #332a4d);
+  --primary: light-dark(#6350da, #b6a5ff);
+  --on-primary: light-dark(#fff, #23183f);
+  --error: light-dark(#a22b45, #ff9cb4);
+  display: grid;
+  grid-template-columns: 49px minmax(0, 1fr);
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--background);
+  font: 400 14px/1.4 "Segoe UI", system-ui, sans-serif;
+
+  &, * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :is(h1,h2,p) { margin: 0; }
+  h1 { font-size: 21px; line-height: 1.24; font-weight: 700; letter-spacing: -.3px; }
+  h2 { font-size: 14px; font-weight: 700; }
+  svg { width: 15px; height: 15px; flex-shrink: 0; }
+  :is(button,input,select) { font: inherit; color: inherit; }
+  :is(button,input,select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+  .secondary, small { color: var(--muted); }
+  .small, small { font-size: 12px; }
+
+  .site-rail {
+    display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 14px 0;
+    background: var(--surface); color: var(--muted); border-inline-end: 1px solid var(--rule);
+  }
+  .site-rail img { object-fit: contain; margin-bottom: 4px; }
+  .site-rail span {
+    display: grid; place-items: center; width: 33px; height: 33px; margin-top: -8px;
+    color: var(--accent); background: var(--accent-soft); border-radius: 8px;
+  }
+  .config-page { min-width: 0; }
+  .page-heading, .page-actions {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 8px 14px; padding: 12px 21px; background: var(--surface);
+  }
+  .page-heading { min-height: 48px; border-bottom: 1px solid var(--rule); }
+  .page-heading > .secondary, .page-actions > .secondary { font-size: 12px; }
+  .config-content { display: grid; gap: 13px; padding: 17px 19px; }
+  .site-name-setting, .branding-panel {
+    min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+  }
+  .site-name-setting {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 9px 14px;
+  }
+  .site-name-setting label { display: inline-flex; align-items: center; gap: 7px; font-weight: 650; font-size: 13px; }
+  .site-name-setting svg { color: var(--muted); }
+  .site-name-setting input, .width-inputs :is(input,select) {
+    min-width: 0; min-height: 34px; padding: 5px 8px;
+    border: 1px solid var(--rule); border-radius: 6px; background: var(--surface);
+    font-size: 13px;
+  }
+  .site-name-setting input { flex: 1 1 180px; max-width: 280px; }
+  .branding-heading { padding: 16px 16px 13px; border-bottom: 1px solid var(--rule); }
+  .branding-heading p { margin-top: 4px; font-size: 13px; }
+  .branding-grid {
+    display: grid; grid-template-columns: minmax(185px, .60fr) minmax(0, 1.40fr);
+    align-items: start; gap: 16px; padding: 16px;
+  }
+  .branding-controls { display: grid; gap: 14px; min-width: 0; }
+  .branding-modes { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .branding-modes legend { padding: 0; margin-bottom: 7px; font-weight: 650; font-size: 13px; }
+  .brand-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .brand-choices label {
+    display: flex; gap: 5px; align-items: center; padding: 7px;
+    min-height: 36px; border: 1px solid var(--rule); border-radius: 7px;
+    cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .brand-choices label:has(input:checked) { border-color: var(--primary); color: var(--accent); background: var(--accent-soft); }
+  .brand-choices input { margin: 0; accent-color: var(--accent); }
+  #one-save-logo-fields { display: grid; gap: 7px; }
+  #one-save-logo-fields h2 { font-size: 13px; }
+  .file-display {
+    display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px;
+    border: 1px solid var(--rule); background: var(--background); border-radius: 8px;
+  }
+  .file-thumb {
+    display: grid; place-items: center; flex: 0 0 51px; height: 34px; padding: 4px;
+    color: #625789; background: #fff; border-radius: 5px;
+  }
+  .file-thumb img { max-width: 100%; max-height: 26px; }
+  .file-label { display: grid; min-width: 0; overflow-wrap: anywhere; }
+  .file-label strong { font-size: 13px; }
+  .file-actions, .page-actions > div { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+  .action, .quiet {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 34px; padding: 5px 9px; border: 1px solid var(--rule); border-radius: 7px;
+    background: var(--surface); font-size: 13px; font-weight: 600;
+  }
+  .action:hover:not(:disabled), .quiet:hover:not(:disabled) { color: var(--accent); background: var(--accent-soft); }
+  .quiet { border-color: transparent; background: transparent; }
+  .remove { color: var(--error); }
+  .field-error { color: var(--error); font-size: 12px; }
+  .field-error:empty { display: none; }
+
+  .preview-panel { min-width: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+  .preview-toolbar { display: grid; gap: 8px; padding: 10px 11px; }
+  .preview-heading, .preview-controls {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px;
+  }
+  .preview-controls { justify-content: flex-start; }
+  .device-switch {
+    display: inline-flex; flex-wrap: wrap; gap: 1px; padding: 2px;
+    border: 1px solid var(--rule); border-radius: 7px; background: var(--background);
+  }
+  .device-switch button {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 4px 6px;
+    border: 0; border-radius: 5px; color: var(--muted); background: transparent;
+    font-size: 11px; font-weight: 650;
+  }
+  .device-switch svg { width: 12px; height: 12px; }
+  .device-switch button[aria-pressed=true] { color: var(--accent); background: var(--accent-soft); }
+  .logo-width { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .logo-width label { font-size: 12px; font-weight: 650; }
+  .width-inputs { display: grid; grid-template-columns: minmax(0, 77px) 53px; max-width: 100%; }
+  .width-inputs input { border-radius: 6px 0 0 6px; width: 100%; }
+  .width-inputs select { border-radius: 0 6px 6px 0; margin-inline-start: -1px; }
+  .width-inputs :focus-visible { z-index: 1; }
+  .preview-stage {
+    display: grid; justify-items: center; min-width: 0; padding: 12px;
+    border-top: 1px solid var(--rule); border-radius: 0 0 10px 10px;
+    background-color: var(--background);
+    background-image: radial-gradient(var(--rule) .8px, transparent .85px); background-size: 12px 12px;
+  }
+  .preview-screen {
+    container-type: inline-size; width: 100%; overflow: hidden;
+    color-scheme: light; color: #172232; background: #fff;
+    border: 1px solid var(--rule); border-radius: 7px; box-shadow: 0 4px 14px rgb(32 28 59 / .10);
+  }
+  .preview-screen[data-device=tablet] { width: 86%; }
+  .preview-screen[data-device=mobile] { width: min(100%, 240px); }
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 7px; min-height: 48px; padding: 7px 10px; }
+  .site-identity { min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+  .site-identity img {
+    display: block; width: var(--brand-width, auto); height: auto;
+    max-width: min(100%, calc(64px * var(--brand-aspect, 1)));
+  }
+  .site-nav {
+    display: flex; flex: none; justify-content: end; gap: 2px 8px;
+    font-size: 11px; font-weight: 650;
+  }
+  .mobile-menu { display: none; }
+  .preview-screen:not([data-device=desktop]) .site-nav { display: none; }
+  .preview-screen:not([data-device=desktop]) .mobile-menu { display: inline-flex; flex: none; }
+  .site-hero {
+    display: flex; align-items: end; min-height: 135px; padding: 13px; color: #fff;
+    background: linear-gradient(90deg, #06170fc2, #06170f43), #17312a url("__PHOENIX_FOREST__") center 56% / cover no-repeat;
+    font-size: 19px; font-weight: 700; line-height: 1.2;
+  }
+
+  .page-actions { border-top: 1px solid var(--rule); }
+  .primary { color: var(--on-primary); background: var(--primary); border-color: var(--primary); padding-inline: 12px; }
+  .primary:hover:not(:disabled) { color: var(--on-primary); background: var(--accent); }
+
+  @container (max-width: 290px) {
+    .site-nav { display: none; }
+    .mobile-menu { display: inline-flex; flex: none; }
+  }
+  @media (max-width: 720px) {
+    .branding-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 500px) {
+    & { grid-template-columns: minmax(0, 1fr); }
+    .site-rail { display: none; }
+    .config-content { padding: 9px; }
+    :is(.branding-grid, .branding-heading, .page-heading, .page-actions) { padding-inline: 11px; }
+    .preview-stage { padding: 8px; }
+  }
+  @media (pointer: coarse) {
+    :is(.action, .quiet, .brand-choices label, .device-switch button, .site-name-setting input, .width-inputs input, .width-inputs select) { min-height: 44px; }
+    :is(.site-name-setting input, .width-inputs input, .width-inputs select) { font-size: 16px; }
+  }
+}
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('phoenix-config-one-save');
+  const get = name => root.querySelector('#one-save-' + name);
+  const devices = { desktop: 1440, tablet: 820, mobile: 430 };
+  const modes = [...root.querySelectorAll('input[name="one-save-mode"]')];
+  const deviceButtons = [...root.querySelectorAll('button[data-device]')];
+  const siteName = get('site-name');
+  const width = get('width');
+  const unit = get('unit');
+  const fileInput = get('file');
+  const choose = get('choose');
+  const status = get('status');
+  const error = get('file-error');
+  const example = { src: '__PHOENIX_WORDMARK__', name: 'Logo contoh Phoenix', width: 176, height: 54 };
+  const defaultName = 'LaraPhoenix CMS';
+  const defaultWidths = () => Object.fromEntries(Object.keys(devices).map(device => [device, { value: 100, unit: '%' }]));
+  const copy = state => ({
+    ...state,
+    widths: Object.fromEntries(Object.entries(state.widths).map(([device, profile]) => [device, { ...profile }])),
+  });
+  let saved = { siteName: defaultName, mode: 'name', logo: null, widths: defaultWidths() };
+  let draft = { siteName: defaultName, mode: 'logo', logo: example, widths: defaultWidths() };
+  let device = 'desktop';
+  let fileVersion = 0;
+  let readingFile = false;
+  let hasSaved = false;
+
+  function setImg(element, artwork) {
+    element.hidden = !artwork;
+    if (artwork && element.getAttribute('src') !== artwork.src) element.src = artwork.src;
+    if (!artwork) element.removeAttribute('src');
+  }
+
+  function repaint() {
+    const isLogo = draft.mode === 'logo';
+    const currentLogo = isLogo ? draft.logo : null;
+    const profile = draft.widths[device];
+    const previewLogo = get('site-logo');
+    const label = draft.siteName.trim() || defaultName;
+
+    get('logo-fields').hidden = !isLogo;
+    get('width-settings').hidden = !isLogo;
+    get('width-hint').hidden = !isLogo || profile.unit !== '%';
+    get('file-name').textContent = draft.logo?.name ?? 'Belum ada logo';
+    get('file-description').textContent = draft.logo
+      ? draft.logo.width + ' × ' + draft.logo.height + ' px'
+      : 'Header menampilkan nama situs.';
+    get('file-placeholder').hidden = Boolean(draft.logo);
+    get('remove').hidden = !draft.logo;
+    get('use-example').hidden = draft.logo === example;
+    choose.querySelector('span').textContent = draft.logo ? 'Ganti logo' : 'Pilih logo';
+    setImg(get('file-thumb'), draft.logo);
+
+    setImg(previewLogo, currentLogo);
+    previewLogo.alt = label;
+    if (currentLogo) {
+      const logoWidth = profile.unit === '%'
+        ? currentLogo.width * (profile.value / 100) + 'px'
+        : profile.value + profile.unit;
+      previewLogo.style.setProperty('--brand-width', logoWidth);
+      previewLogo.style.setProperty('--brand-aspect', currentLogo.width / currentLogo.height);
+    }
+    get('site-text').textContent = label;
+    get('site-text').hidden = Boolean(currentLogo);
+
+    const dirty = draft.mode !== saved.mode || draft.siteName !== saved.siteName || draft.logo !== saved.logo ||
+      Object.keys(devices).some(key => draft.widths[key].value !== saved.widths[key].value || draft.widths[key].unit !== saved.widths[key].unit);
+    get('submit').disabled = !dirty || readingFile;
+    get('cancel').disabled = !dirty && !readingFile;
+    status.textContent = readingFile ? 'Membaca file logo…' : dirty ? 'Perubahan belum disimpan' : hasSaved ? 'Perubahan tersimpan' : 'Siap';
+  }
+
+  function syncWidthField() {
+    const profile = draft.widths[device];
+    width.value = profile.value;
+    unit.value = profile.unit;
+    width.max = profile.unit === '%' ? '100' : '500';
+  }
+
+  function syncFields() {
+    siteName.value = draft.siteName;
+    modes.forEach(choice => { choice.checked = choice.value === draft.mode; });
+    syncWidthField();
+    get('screen').dataset.device = device;
+    get('viewport').textContent = devices[device] + ' px';
+    deviceButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.device === device)));
+  }
+
+  function storeWidth() {
+    const value = width.valueAsNumber;
+    const profile = draft.widths[device];
+    if (Number.isFinite(value)) {
+      profile.value = Math.round(Math.min(Number(width.max), Math.max(1, value)) * 100) / 100;
+      profile.unit = unit.value;
+    } else {
+      profile.value = 100;
+      profile.unit = '%';
+    }
+  }
+
+  function discardUnused(logo) {
+    if (logo && logo !== draft.logo && logo !== saved.logo && logo.src.startsWith('blob:')) URL.revokeObjectURL(logo.src);
+  }
+
+  function setLogo(logo) {
+    const previous = draft.logo;
+    draft.logo = logo;
+    error.textContent = '';
+    repaint();
+    discardUnused(previous);
+  }
+
+  async function selectFile(file) {
+    const version = ++fileVersion;
+    readingFile = false;
+    error.textContent = '';
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      error.textContent = 'Pilih PNG, JPG, atau WebP dengan ukuran maksimal 5 MB.';
+      repaint();
+      return;
+    }
+
+    readingFile = true;
+    repaint();
+    const src = URL.createObjectURL(file);
+    const image = new Image();
+    image.src = src;
+    try {
+      await image.decode();
+      if (version !== fileVersion) {
+        URL.revokeObjectURL(src);
+        return;
+      }
+      readingFile = false;
+      setLogo({ src, name: file.name, width: image.naturalWidth, height: image.naturalHeight });
+    } catch {
+      URL.revokeObjectURL(src);
+      if (version === fileVersion) {
+        readingFile = false;
+        error.textContent = 'Gambar ini tidak dapat dibuka.';
+        repaint();
+      }
+    }
+  }
+
+  siteName.addEventListener('input', () => { draft.siteName = siteName.value; repaint(); });
+  modes.forEach(choice => choice.addEventListener('change', () => { draft.mode = choice.value; repaint(); }));
+  deviceButtons.forEach(button => button.addEventListener('click', () => {
+    device = button.dataset.device;
+    syncFields();
+    repaint();
+  }));
+  width.addEventListener('input', () => { storeWidth(); repaint(); });
+  width.addEventListener('change', syncWidthField);
+  unit.addEventListener('change', () => {
+    width.max = unit.value === '%' ? '100' : '500';
+    storeWidth();
+    syncWidthField();
+    repaint();
+  });
+  choose.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    fileInput.value = '';
+    if (file) selectFile(file);
+  });
+  get('remove').addEventListener('click', () => {
+    ++fileVersion;
+    readingFile = false;
+    setLogo(null);
+    choose.focus();
+  });
+  get('use-example').addEventListener('click', () => {
+    ++fileVersion;
+    readingFile = false;
+    setLogo(example);
+    choose.focus();
+  });
+
+  get('cancel').addEventListener('click', () => {
+    ++fileVersion;
+    readingFile = false;
+    const previous = draft.logo;
+    draft = copy(saved);
+    error.textContent = '';
+    syncFields();
+    repaint();
+    discardUnused(previous);
+    siteName.focus();
+  });
+  get('submit').addEventListener('click', () => {
+    const previous = saved.logo;
+    draft.siteName = draft.siteName.trim() || defaultName;
+    saved = copy(draft);
+    hasSaved = true;
+    error.textContent = '';
+    syncFields();
+    repaint();
+    discardUnused(previous);
+    siteName.focus();
+  });
+  width.addEventListener('keydown', event => {
+    if (event.key === 'Enter') get('submit').click();
+  });
+
+  syncFields();
+  repaint();
+})();
+</script>

@@ -1,0 +1,37 @@
+{
+    "cms.core.auth.setup.process": [
+        "web"
+    ],
+    "cms.core.pagebuilder.update": [
+        "web"
+    ],
+    "cms.core.pagebuilder_elementor.update": [
+        "web"
+    ],
+    "cms.core.pagebuilder_elementor_v24.update": [
+        "web",
+        "auth",
+        "checkSuspended"
+    ],
+    "filemanager_v2.settings.save": [
+        "web",
+        "auth",
+        "checkSuspended"
+    ],
+    "api.v1.file_manager.settings.save": [
+        "api",
+        "App\\Http\\Middleware\\ApiV1Json:api",
+        "checkSuspended",
+        "Spatie\\Permission\\Middleware\\RoleMiddleware:Super Admin|Administrator,api"
+    ],
+    "cms.core.auth.login.authenticate": [
+        "web"
+    ],
+    "api.v1.auth.login": [
+        "api",
+        "guest"
+    ],
+    "cms.core.testing.benchmark": [
+        "web"
+    ]
+}

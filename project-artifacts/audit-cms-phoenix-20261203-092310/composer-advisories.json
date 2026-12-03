@@ -1,0 +1,154 @@
+[
+  {
+    "packageName": "laravel/framework",
+    "advisoryId": "PKSA-nbbk-znnv-3y2b",
+    "severity": "medium",
+    "cve": "CVE-2026-142611",
+    "title": "Laravel: Empty array key validation bypass",
+    "link": "https://github.com/advisories/GHSA-cq3g-fj94-c8p3"
+  },
+  {
+    "packageName": "laravel/framework",
+    "advisoryId": "PKSA-273f-gxck-7gpy",
+    "severity": "high",
+    "cve": "CVE-2026-142612",
+    "title": "Laravel: Denial of service via crafted JSON request body",
+    "link": "https://github.com/advisories/GHSA-8h64-cpq2-9h2g"
+  },
+  {
+    "packageName": "laravel/framework",
+    "advisoryId": "PKSA-yxbx-3c9s-cjt9",
+    "severity": "low",
+    "cve": "CVE-2026-128083",
+    "title": "Laravel: Task Output Injection - Concurrency Process",
+    "link": "https://github.com/advisories/GHSA-63hm-g96r-2m2q"
+  },
+  {
+    "packageName": "phpseclib/phpseclib",
+    "advisoryId": "PKSA-h7cz-q7zq-mdkt",
+    "severity": null,
+    "cve": null,
+    "title": "phpseclib unbounded PBKDF iteration count in encrypted key/PFX/CMS parsing enables CPU-exhaustion DoS",
+    "link": "https://github.com/phpseclib/phpseclib/security/advisories/GHSA-w3p9-g4p2-h3rr"
+  },
+  {
+    "packageName": "symfony/filesystem",
+    "advisoryId": "PKSA-455j-x2ky-s2n8",
+    "severity": null,
+    "cve": "CVE-2026-135803",
+    "title": "CVE-2026-135803: Filesystem Path Treats Any Prefix Before \"://\" as a Root, Letting Paths Escape Their Base Directory",
+    "link": "https://symfony.com/cve-2026-135803"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-nxjs-s6hn-vb6m",
+    "severity": null,
+    "cve": "CVE-2026-121619",
+    "title": "The \"private_ranges\" Trusted Proxies Shortcut Trusts Clients Presenting an IPv4-Mapped, 6to4, Teredo or NAT64 Address as Reverse Proxies",
+    "link": "https://github.com/symfony/symfony/security/advisories/GHSA-xg2q-4rrq-657q"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-7b9s-mkdg-qfhs",
+    "severity": null,
+    "cve": "CVE-2026-133748",
+    "title": "CVE-2026-133748: NoPrivateNetworkHttpClient With Custom Subnets Lets IPv4-Mapped Addresses Through",
+    "link": "https://symfony.com/cve-2026-133748"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-qgp8-6q73-5w6n",
+    "severity": null,
+    "cve": "CVE-2026-135802",
+    "title": "CVE-2026-135802: Generated URLs Can Point to a Host Chosen by the Client",
+    "link": "https://symfony.com/cve-2026-135802"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-mfk7-7n9q-vfyt",
+    "severity": null,
+    "cve": "CVE-2026-135801",
+    "title": "CVE-2026-135801: Path Rules Enforced in Front of PHP Can Be Bypassed by Appending the Path to the Script Name",
+    "link": "https://symfony.com/cve-2026-135801"
+  },
+  {
+    "packageName": "symfony/http-foundation",
+    "advisoryId": "PKSA-24ph-xkrh-y79j",
+    "severity": null,
+    "cve": "CVE-2026-118514",
+    "title": "CVE-2026-118514: HEAD Requests Bypass the methods Option of security.access_control Rules and Firewalls: Incomplete Fix for CVE-2026-45075",
+    "link": "https://symfony.com/cve-2026-118514"
+  },
+  {
+    "packageName": "symfony/http-kernel",
+    "advisoryId": "PKSA-k1tg-4k6j-w4xf",
+    "severity": null,
+    "cve": "CVE-2026-133743",
+    "title": "CVE-2026-133743: Inline Fragments Let Untrusted Forwarded Headers Change the URLs of asset() and absolute_url(): Incomplete Fix for CVE-2026-123339",
+    "link": "https://symfony.com/cve-2026-133743"
+  },
+  {
+    "packageName": "symfony/http-kernel",
+    "advisoryId": "PKSA-3gxv-7xhq-mgmz",
+    "severity": "low",
+    "cve": "CVE-2026-123339",
+    "title": "Inline Fragments Let Untrusted Forwarded Headers Set the Host, Scheme and Port of the URLs Generated for the Main Request",
+    "link": "https://github.com/symfony/symfony/security/advisories/GHSA-wg5q-m2ww-f3c9"
+  },
+  {
+    "packageName": "symfony/mailer",
+    "advisoryId": "PKSA-vqxj-j8fm-1q3k",
+    "severity": null,
+    "cve": "CVE-2026-133751",
+    "title": "CVE-2026-133751: Mailer's require_tls Can Be Bypassed by a Man in the Middle",
+    "link": "https://symfony.com/cve-2026-133751"
+  },
+  {
+    "packageName": "symfony/mailer",
+    "advisoryId": "PKSA-9r8k-3vgs-8f3v",
+    "severity": null,
+    "cve": "CVE-2026-133755",
+    "title": "CVE-2026-133755: Mailer Trusts Replies That a Man in the Middle Injects Right After STARTTLS",
+    "link": "https://symfony.com/cve-2026-133755"
+  },
+  {
+    "packageName": "symfony/mime",
+    "advisoryId": "PKSA-wtxr-p26d-nn42",
+    "severity": "medium",
+    "cve": "CVE-2026-45070",
+    "title": "CVE-2026-45070: Email Header Injection via Non-Token Characters in Mime Parameter Names",
+    "link": "https://symfony.com/cve-2026-45070"
+  },
+  {
+    "packageName": "symfony/routing",
+    "advisoryId": "PKSA-pbtx-4qgh-mmkh",
+    "severity": null,
+    "cve": "CVE-2026-133746",
+    "title": "CVE-2026-133746: UrlGenerator Can Still Generate URLs to Another Host: Incomplete Fix for CVE-2026-45065",
+    "link": "https://symfony.com/cve-2026-133746"
+  },
+  {
+    "packageName": "symfony/routing",
+    "advisoryId": "PKSA-2vy6-qchn-f13r",
+    "severity": null,
+    "cve": "CVE-2026-133754",
+    "title": "CVE-2026-133754: UrlGenerator Lets Host Placeholder Values Send Generated URLs to Another Host",
+    "link": "https://symfony.com/cve-2026-133754"
+  },
+  {
+    "packageName": "symfony/routing",
+    "advisoryId": "PKSA-y8c5-1b7f-r1gj",
+    "severity": "medium",
+    "cve": "CVE-2026-118516",
+    "title": "CVE-2026-118516: Host Placeholders Can Match the Start of the Path in Compiled URL Matchers, Bypassing Path-Based Access Control",
+    "link": "https://symfony.com/cve-2026-118516"
+  },
+  {
+    "packageName": "symfony/yaml",
+    "advisoryId": "PKSA-nktx-f1n1-b4yd",
+    "severity": null,
+    "cve": "CVE-2026-123792",
+    "title": "Exponential and Quadratic Parse Times in the YAML Parser Let a Single Document Hold a Process",
+    "link": "https://github.com/symfony/symfony/security/advisories/GHSA-hwfg-qwvh-2wfx"
+  }
+]

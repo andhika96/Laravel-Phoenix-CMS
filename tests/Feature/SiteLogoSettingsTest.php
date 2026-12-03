@@ -9,9 +9,9 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
-use Tests\TestCase;
+use Tests\CmsDatabaseTestCase;
 
-class SiteLogoSettingsTest extends TestCase
+class SiteLogoSettingsTest extends CmsDatabaseTestCase
 {
 	public function test_real_site_config_page_contains_interactive_logo_settings_below_general_settings(): void
 	{
