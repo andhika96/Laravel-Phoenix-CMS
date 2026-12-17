@@ -8,6 +8,8 @@
     const parent = get('menuParent');
     const tab = root.querySelector('#headerNavigationMenuTab');
     const previewToggle = get('menuPreviewToggle');
+    const resetMenu = get('menuReset');
+    const toolbar = panel.querySelector('.menu-toolbar');
     const fileInput = get('menuToggleIconFile');
     const fileHint = get('menuUploadHint');
     const customIconInput = panel.querySelector('[data-menu-field="toggle_icon_custom"]');
@@ -24,6 +26,16 @@
         return [select.dataset.menuUnit, { input, min: Number(input.min), max: Number(input.max), step: Number(input.step) }];
     }));
     const spacingSection = get('menuBootstrapSpacing');
+    const styleSection = get('menuStyles');
+    const styleColors = [...styleSection.querySelectorAll('[data-style-field]')].map(row => ({
+        row, key: row.dataset.styleField, select: row.querySelector('select'),
+        picker: row.querySelector('.coloris-control'), input: row.querySelector('[data-coloris]'),
+    }));
+    const styleSizes = [...styleSection.querySelectorAll('[data-style-size]')];
+    const styleShadow = get('menuPanelShadow');
+    const styleReset = get('menuStyleReset');
+    const acceptedColor = /^(?:#[0-9a-f]{6}(?:[0-9a-f]{2})?|rgba?\([0-9\s.,%/+-]+\)|hsla?\([0-9\s.,%/+-]+\)|transparent)$/i;
+    const validColor = value => value.length <= 64 && acceptedColor.test(value) && CSS.supports('color', value);
     const verticalSpacingPair = ['top', 'bottom'];
     const horizontalSpacingPair = ['right', 'left'];
     const spacingLinkGroups = {
@@ -93,28 +105,6 @@
         return Number((value / pixelsPerUnit(draft.config_json.units[key] || 'px')).toFixed(2));
     }
 
-    function iconClasses(markup) {
-        return String(markup || '').match(/<i\b[^>]*\sclass\s*=\s*(["'])([a-z0-9_\s-]+)\1/i)?.[2].trim() || '';
-    }
-
-    function fontAwesomeIcon(classes) {
-        const icon = document.createElement('i');
-        icon.className = classes;
-        icon.setAttribute('aria-hidden', 'true');
-        return icon;
-    }
-
-    function syncIconButton(markup) {
-        const classes = iconClasses(markup);
-        const preview = get('menuDropdownIconPreview');
-        if (preview.dataset.iconClass === classes) return;
-        preview.dataset.iconClass = classes;
-        preview.replaceChildren(fontAwesomeIcon(classes || 'fas fa-icons'));
-        const name = classes.split(/\s+/).find(token => token.startsWith('fa-'))?.slice(3);
-        get('menuDropdownIconName').textContent = name
-            ? name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-            : 'Choose an icon';
-    }
 
     const spacingLinkMode = (record, key) => record.draft.config_json.bootstrap.spacing_link_modes[key];
     const linkedSpacingGroup = (mode, side) => spacingLinkGroups[mode].find(group => group.includes(side));
@@ -151,7 +141,7 @@
         const { group, link, linkMenu } = openSpacingLink;
         const pane = inspector.getBoundingClientRect();
         const anchor = link.getBoundingClientRect();
-        const viewportTop = Math.max(0, pane.top);
+        const viewportTop = Math.max(0, pane.top, toolbar.getBoundingClientRect().bottom);
         const viewportBottom = Math.min(document.documentElement.clientHeight, pane.bottom);
         if (anchor.bottom <= viewportTop || anchor.top >= viewportBottom) {
             closeSpacingLinkMenu();
@@ -184,7 +174,7 @@
 
     const isSpacingLinkControl = ({ link, linkMenu }, target) => link.contains(target) || linkMenu.contains(target);
 
-    function syncSpacing(record) {
+    function syncSpacing(record, convertedKey = null) {
         const bootstrap = record.draft.config_json.bootstrap;
         for (const spacing of spacingGroups) {
             const { key, unit, reset, sides } = spacing;
@@ -196,7 +186,7 @@
             for (const { input, side, max } of sides) {
                 input.max = Number((max / factor).toFixed(2));
                 input.step = unit.value === 'px' ? '1' : '0.01';
-                if (input !== document.activeElement) {
+                if (key === convertedKey || input !== document.activeElement) {
                     input.value = box[side] == null ? '' : Number((box[side] / factor).toFixed(2));
                 }
             }
@@ -210,7 +200,7 @@
         const spacing = bootstrap.spacing;
         if (Object.keys(box).length) spacing[key] = box;
         else delete spacing[key];
-        syncSpacing(record);
+        syncSpacing(record, current.unit !== box.unit ? key : null);
         if (hasDropdown(record) && openParent !== parent.value) showDropdown(parent.value, true);
         changed();
     }
@@ -220,14 +210,113 @@
         const isOpen = canOpen && openParent === parent.value;
         previewToggle.disabled = !canOpen;
         previewToggle.setAttribute('aria-pressed', String(isOpen));
-        previewToggle.querySelector('span').textContent = isOpen ? 'Close preview' : 'Open in preview';
+        const label = isOpen ? 'Close preview' : 'Open in preview';
+        previewToggle.title = label;
+        previewToggle.querySelector('span').textContent = label;
+        previewStyleState();
+    }
+
+    function styleSelection() {
+        const area = styleSection.querySelector('[name="menu-style-area"]:checked').value;
+        const state = styleSection.querySelector('[name="menu-style-state"]:checked').value;
+        const styles = selected().draft.config_json.styles;
+        const values = area === 'panel' ? styles.panel : styles[area]?.[state];
+        return { area, state, styles, values: values ?? {} };
+    }
+
+    // A simulated state exists only in this iframe, never in the saved menu.
+    function previewStyleState() {
+        const doc = frame.contentDocument;
+        doc?.querySelector('.ph-fe-dropdown-menu [data-preview-state]')?.removeAttribute('data-preview-state');
+        if (!doc || !styleSection.open || panel.hidden || !selected() || openParent !== parent.value) return;
+        const { area, state } = styleSelection();
+        if (area === 'panel' || state === 'normal') return;
+        const selector = area === 'featured' ? '.ph-fe-featured-menu-item' : '.ph-fe-mega-item, .ph-fe-bootstrap-item';
+        itemIn(doc, parent.value)?.querySelector(selector)?.setAttribute('data-preview-state', state);
+    }
+
+    function syncStyles(draft) {
+        const mega = draft.dropdown_type === 'mega';
+        const featured = mega && draft.mega_layout === 'featured';
+        get('menuStyleFeatured').hidden = !featured;
+        if (!featured && get('menuStyleFeatured').querySelector('input').checked) {
+            styleSection.querySelector('[value="item"][type="radio"]').checked = true;
+        }
+        const { area, state, values } = styleSelection();
+        const isPanel = area === 'panel';
+        const normal = state === 'normal';
+        const highlight = area === 'featured';
+        const { show_images, show_description } = draft.config_json.mega;
+        get('menuStyleStates').hidden = isPanel;
+        get('menuPanelStyle').hidden = !isPanel;
+        const defaults = {
+            background: isPanel ? 'Match header' : normal ? 'Match dropdown' : 'Match link',
+            title: 'Match link', description: normal ? 'Default' : 'Match title',
+            icon: 'Match title', icon_background: 'Automatic', category: 'Match title',
+            border: isPanel || normal ? 'Default' : 'Match link',
+        };
+        for (const { row, key, select, input, picker } of styleColors) {
+            row.hidden = (isPanel && key !== 'background' && key !== 'border')
+                || (key === 'description' && (!mega || !show_description))
+                || (key === 'category' && (!mega || draft.mega_layout !== 'category_grid'))
+                || (key.startsWith('icon') && mega && !show_images);
+            if (row.hidden) continue;
+            const defaultLabel = highlight ? (normal && key === 'background' ? 'Soft gray' : 'Match item') : defaults[key];
+            select.options[0].textContent = defaultLabel;
+            for (const option of select.options) {
+                if (option.value === 'dropdown') option.hidden = isPanel || (!highlight && normal);
+                if (option.value === 'item') option.hidden = !highlight || !normal;
+                if (option.value === 'title') option.hidden = !highlight && (key !== 'description' || !normal);
+            }
+            const value = values[key] ?? '';
+            select.value = [...select.options].some(option => option.value === value) ? value : 'custom';
+            picker.hidden = select.value !== 'custom';
+            if (!picker.hidden && input !== document.activeElement) {
+                input.value = value;
+                updateColorisThumbnail(input);
+            }
+        }
+        if (isPanel) {
+            const dropdown = itemIn(frame.contentDocument, parent.value)?.querySelector('.ph-fe-dropdown-menu');
+            const css = dropdown && frame.contentWindow.getComputedStyle(dropdown);
+            for (const input of styleSizes) {
+                const key = input.dataset.styleSize;
+                if (document.activeElement !== input) input.value = values[key] ?? '';
+                input.placeholder = String(parseFloat(key === 'radius' ? css?.borderTopLeftRadius : css?.borderLeftWidth) || 0);
+            }
+            styleShadow.value = values.shadow ?? '';
+        }
+        styleReset.disabled = Object.keys(values).length === 0;
+        const target = isPanel ? 'Panel' : highlight ? 'Featured item' : 'Menu item';
+        styleReset.title = isPanel ? 'Reset panel style' : 'Reset ' + target.toLowerCase() + ' (' + state + ')';
+        get('menuStyleStatus').textContent = isPanel ? 'Panel style' : target + ' · ' + state;
+        previewStyleState();
+    }
+
+    function editStyle(key, value) {
+        const { area, state, styles, values } = styleSelection();
+        const next = key ? { ...values } : {};
+        if (key && value !== '') next[key] = value;
+        else if (key) delete next[key];
+        if (JSON.stringify(values) === JSON.stringify(next)) return;
+        const group = area === 'panel' ? styles : (styles[area] ??= {});
+        const name = area === 'panel' ? area : state;
+        if (Object.keys(next).length) group[name] = next;
+        else delete group[name];
+        if (area !== 'panel' && !Object.keys(group).length) delete styles[area];
+        syncStyles(selected().draft);
+        if (openParent !== parent.value) showDropdown(parent.value, true);
+        changed();
     }
 
     function syncPanel() {
+        root.dispatchEvent(new Event('header-navigation:menu-sync'));
         const record = selected();
+        resetMenu.disabled = !record;
         get('menuDropdownType').disabled = !record;
         get('menuDropdownType').hidden = !record;
         if (!record) {
+            get('menuBootstrapModel').hidden = true;
             get('menuSettings').hidden = true;
             get('menuSubmenuCount').textContent = '';
             get('menuEmpty').hidden = true;
@@ -243,7 +332,7 @@
         const visible = mega || bootstrap ? Math.min(count, megaSettings.max_items) : count;
         get('menuSubmenuCount').textContent = (visible < count ? visible + ' of ' + count : String(count))
             + (count === 1 ? ' submenu' : ' submenus');
-        get('menuSettings').hidden = !mega && !bootstrap;
+        get('menuSettings').hidden = !hasDropdown(record);
         get('menuEmpty').hidden = count > 0 && draft.dropdown_type !== 'none';
         get('menuEmpty').textContent = count === 0
             ? 'This parent has no submenus. It remains a regular link in the preview.'
@@ -262,14 +351,19 @@
         get('menuWidthMode').hidden = !mega;
         get('menuCustomWidth').hidden = !mega || dropdown.width_mode !== 'custom';
         get('menuAlign').hidden = !bootstrap && !(mega && dropdown.width_mode === 'custom');
+        const inlineCompact = bootstrap && draft.config_json.bootstrap.model === 'compact'
+            && !frame.contentWindow?.PhoenixHeaderDesign?.desktop;
+        get('menuAlign').querySelector('.form-label').textContent = inlineCompact ? 'Desktop alignment' : 'Alignment';
+        root.querySelector('[data-menu-field="show_arrow"] + .form-check-label').textContent =
+            inlineCompact ? 'Show arrow on desktop' : 'Show arrow pointer';
         get('menuMegaLayout').hidden = !mega;
+        if (styleSection.open) syncStyles(draft);
         get('menuFeatured').hidden = !mega || draft.mega_layout !== 'featured';
         get('menuPointerAppearance').hidden = !dropdown.show_arrow;
         for (const { key, select, picker } of pointerModes) {
             select.value = dropdown[key] ? 'custom' : 'match';
             picker.hidden = select.value === 'match';
         }
-        syncIconButton(dropdown.toggle_icon_custom);
 
         for (const select of units) {
             const key = select.dataset.menuUnit;
@@ -302,7 +396,9 @@
         records.clear();
         for (const item of items) {
             const draft = structuredClone(item.dropdown_config);
+            draft.config_json.responsive = { ...draft.config_json.responsive };
             const config = draft.config_json;
+            config.styles = { ...config.styles };
             config.units = { ...config.units };
             config.bootstrap.spacing = { ...config.bootstrap.spacing };
             const modes = config.bootstrap.spacing_link_modes;
@@ -354,7 +450,10 @@
     function closeDropdown() {
         const doc = frame.contentDocument;
         const toggle = itemIn(doc, openParent)?.querySelector(toggleSelector);
-        if (toggle) doc.defaultView.bootstrap?.Dropdown.getInstance(toggle)?.hide();
+        if (toggle?.closest('[data-inline-items]')) {
+            const panel = toggle.closest('.navbar-collapse.show');
+            if (panel) doc.defaultView.bootstrap?.Collapse.getInstance(panel)?.hide();
+        } else if (toggle) doc.defaultView.bootstrap?.Dropdown.getInstance(toggle)?.hide();
         openParent = null;
         updateToggle();
     }
@@ -389,7 +488,7 @@
         const bootstrap = win?.bootstrap;
         if (target && bootstrap) {
             const show = () => updatePreviewDropdown(target, () => {
-                bootstrap.Dropdown.getOrCreateInstance(target).show();
+                if (!target.closest('[data-inline-items]')) bootstrap.Dropdown.getOrCreateInstance(target).show();
             }, restoreFocus);
             const header = target.closest('.ph-fe-header');
             const rect = header.getBoundingClientRect();
@@ -412,8 +511,11 @@
     function capturePreview(header) {
         const active = frame === document.activeElement ? header.ownerDocument.activeElement : null;
         const item = active?.closest(menuItemSelector);
+        const collapse = header.querySelector('.navbar-collapse');
         const view = {
-            expanded: header.querySelector('.navbar-collapse')?.classList.contains('show'),
+            expanded: collapse?.classList.contains('show') || header.querySelector('.navbar-toggler')?.getAttribute('aria-expanded') === 'true',
+            menuScroll: collapse?.scrollTop,
+            dropdownScroll: header.querySelector('.dropdown-menu.show')?.scrollTop,
             code: item?.dataset.frontendMenuParent,
             focusIndex: item ? [...item.querySelectorAll(focusable)].indexOf(active) : -1,
             focusTarget: active?.closest('.navbar-toggler') ? '.navbar-toggler' : active?.closest('.ph-fe-brand') ? '.ph-fe-brand' : null,
@@ -439,13 +541,20 @@
                 updateToggle();
             });
             doc.addEventListener('hide.bs.dropdown', event => {
+                if (event.target.closest('[data-resizing]')) return;
                 if (event.target.closest(menuItemSelector)?.dataset.frontendMenuParent === openParent) {
                     openParent = null;
                     updateToggle();
                 }
             });
             doc.addEventListener('hide.bs.collapse', event => {
-                if (event.target.id === 'frontendHeaderMenu') closeDropdown();
+                if (event.target.id === 'frontendHeaderMenu') {
+                    const current = itemIn(doc, openParent);
+                    if (current?.hasAttribute('data-inline-items')) {
+                        openParent = null;
+                        updateToggle();
+                    } else closeDropdown();
+                }
             });
             doc.defaultView.addEventListener('resize', () => {
                 if (openParent) showDropdown(openParent);
@@ -455,7 +564,11 @@
 
         const collapse = doc.querySelector('#frontendHeaderMenu');
         const bootstrap = doc.defaultView.bootstrap;
-        if (view?.expanded && collapse && bootstrap) bootstrap.Collapse.getOrCreateInstance(collapse, { toggle: false }).show();
+        if (view?.expanded && collapse && bootstrap) {
+            // A replacement keeps the current state without replaying the opening animation.
+            collapse.classList.add('show');
+            bootstrap.Collapse.getOrCreateInstance(collapse, { toggle: false });
+        }
         const restoreFocus = () => {
             if (document.activeElement !== frame && document.activeElement !== document.body) return;
             if (view?.focusTarget) doc.querySelector('header.ph-fe-header ' + view.focusTarget)?.focus({ preventScroll: true });
@@ -466,6 +579,13 @@
         };
         if (openParent) showDropdown(openParent, false, restoreFocus);
         else restoreFocus();
+        if (view?.menuScroll || view?.dropdownScroll) {
+            doc.defaultView.requestAnimationFrame(() => {
+                if (collapse && view.menuScroll) collapse.scrollTop = view.menuScroll;
+                const dropdown = collapse?.querySelector('.dropdown-menu.show');
+                if (dropdown && view.dropdownScroll) dropdown.scrollTop = view.dropdownScroll;
+            });
+        }
         if (selected()) syncPanel();
     }
 
@@ -535,7 +655,10 @@
 
     panel.addEventListener('click', event => {
         const button = event.target.closest('.stepper-btn[data-stepper-delta]');
-        if (button) stepNumericInput(button.closest('.number-stepper').querySelector('input'), Number(button.dataset.stepperDelta));
+        if (!button) return;
+        const input = button.closest('.number-stepper').querySelector('input');
+        if (input.dataset.styleSize && !input.value) input.value = input.placeholder;
+        stepNumericInput(input, Number(button.dataset.stepperDelta));
     });
     document.addEventListener('pointerdown', event => {
         if (openSpacingLink && !isSpacingLinkControl(openSpacingLink, event.target)) closeSpacingLinkMenu();
@@ -628,6 +751,40 @@
             });
         }
     }
+    styleSection.addEventListener('toggle', () => {
+        if (!styleSection.open || !hasDropdown(selected())) return previewStyleState();
+        syncStyles(selected().draft);
+        if (openParent !== parent.value) showDropdown(parent.value, true);
+    });
+    styleSection.addEventListener('change', event => {
+        if (event.target.type !== 'radio' || !selected()) return;
+        syncStyles(selected().draft);
+        if (openParent !== parent.value) showDropdown(parent.value, true);
+    });
+    for (const { key, select, input } of styleColors) {
+        select.addEventListener('change', () => {
+            editStyle(key, select.value === 'custom' ? input.defaultValue : select.value);
+        });
+        input.addEventListener('input', () => {
+            // Keep the editor visible while the user replaces a color. Transparency has its own mode.
+            const value = input.value.trim();
+            if (validColor(value)) editStyle(key, value);
+        });
+        input.addEventListener('change', () => {
+            input.value = styleSelection().values[key] ?? input.defaultValue;
+            updateColorisThumbnail(input);
+        });
+    }
+    for (const input of styleSizes) {
+        input.addEventListener('input', () => {
+            const value = input.value === '' ? '' : Math.max(0, Math.min(Number(input.max), Math.trunc(input.valueAsNumber)));
+            editStyle(input.dataset.styleSize, value);
+        });
+        input.addEventListener('change', () => { input.value = styleSelection().values[input.dataset.styleSize] ?? ''; });
+    }
+    styleShadow.addEventListener('change', () => editStyle('shadow', styleShadow.value));
+    styleReset.addEventListener('click', () => editStyle(null));
+
     panel.addEventListener('input', event => {
         const input = event.target;
         const key = input.dataset.menuField;
@@ -638,8 +795,7 @@
         let value = input.type === 'checkbox' ? input.checked : input.value;
         if (input.hasAttribute('data-coloris')) {
             value = value.trim() || 'transparent';
-            const accepted = /^(?:#[0-9a-f]{6}(?:[0-9a-f]{2})?|rgba?\([0-9\s.,%/+-]+\)|hsla?\([0-9\s.,%/+-]+\)|transparent)$/i;
-            if (!accepted.test(value) || !CSS.supports('color', value)) return;
+            if (!validColor(value)) return;
         }
         if (input.type === 'number') {
             const limits = lengthFields.get(key);
@@ -687,6 +843,43 @@
             changed();
         });
     }
+    resetMenu.addEventListener('click', () => {
+        const record = selected();
+        if (!record) return;
+        const refresh = dirty(record) || record.pending;
+        // Discard only this parent's local edits, including an in-flight icon preview.
+        record.iconRequest++;
+        record.pending = false;
+        record.file = null;
+        record.fileError = '';
+        record.iconPreview = null;
+        record.draft = JSON.parse(record.saved);
+        fileInput.value = '';
+        closeSpacingLinkMenu();
+        closeDropdown();
+        syncPanel();
+        if (hasDropdown(record)) showDropdown(parent.value, true);
+        if (refresh) changed();
+        inspector.scrollTop = 0;
+    });
+    for (const group of panel.querySelectorAll('.menu-setting-group')) {
+        group.addEventListener('toggle', () => {
+            if (!group.open || !group.offsetHeight) return;
+            requestAnimationFrame(async () => {
+                await Promise.allSettled(group.getAnimations({ subtree: true }).map(animation => animation.finished));
+                if (!group.open || !group.offsetHeight) return;
+                const rect = group.getBoundingClientRect();
+                const available = inspector.getBoundingClientRect();
+                const overflow = rect.bottom - available.bottom + 10;
+                if (overflow > 0) {
+                    inspector.scrollBy({
+                        top: Math.min(rect.top - toolbar.getBoundingClientRect().bottom, overflow),
+                        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                    });
+                }
+            });
+        });
+    }
     parent.addEventListener('change', () => {
         closeSpacingLinkMenu();
         fileInput.value = '';
@@ -705,164 +898,27 @@
         get('menuIconPreview').src = iconSource(selected());
         get('menuImageDialog').showModal();
     });
-    setupIconLibrary();
-
-    function setupIconLibrary() {
-        const dialog = get('menuIconLibrary');
-        const trigger = get('menuOpenIconLibrary');
-        const groups = get('menuIconLibraryGroups');
-        const search = get('menuIconLibrarySearch');
-        const grid = get('menuIconLibraryGrid');
-        const more = get('menuIconLibraryMore');
-        const retry = get('menuIconLibraryRetry');
-        const status = get('menuIconLibraryStatus');
-        const insert = get('menuIconLibraryInsert');
-        const selection = get('menuIconLibrarySelected');
-        const batchSize = 72;
-        let catalogPromise;
-        let catalog;
-        let record;
-        let startingIcon;
-        let selectedIcon;
-        let group;
-        let limit;
-        let loadId = 0;
-
-        function iconButton(icon, label) {
-            const button = document.createElement('button');
-            const name = document.createElement('span');
-            button.type = 'button';
-            name.textContent = label;
-            button.append(fontAwesomeIcon(icon), name);
-            return button;
-        }
-
-        function renderSelection() {
-            insert.disabled = !selectedIcon;
-            selection.textContent = selectedIcon
-                ? selectedIcon.label + ' · ' + catalog.FONT_AWESOME_ICON_GROUPS.find(entry => entry.key === selectedIcon.style)?.label
-                : 'Select an icon';
-            for (const button of grid.children) {
-                button.setAttribute('aria-pressed', String(button.dataset.iconId === selectedIcon?.id));
-            }
-        }
-
-        function renderIcons() {
-            if (!catalog) return;
-            const { items, total } = catalog.filterIconLibrary(catalog.icons, { group, query: search.value, limit });
-            if (group === 'all' && search.value === '' && startingIcon && !items.some(icon => icon.id === startingIcon.id)) {
-                items.unshift(startingIcon);
-            }
-            grid.replaceChildren(...items.map(icon => {
-                const button = iconButton(icon.className, icon.label);
-                button.dataset.iconId = icon.id;
-                button.title = icon.className;
-                return button;
-            }));
-            status.hidden = total > 0;
-            status.textContent = 'No icons match this filter.';
-            more.hidden = total <= limit;
-            renderSelection();
-        }
-
-        async function loadIcons() {
-            const request = ++loadId;
-            groups.replaceChildren();
-            grid.replaceChildren();
-            more.hidden = retry.hidden = true;
-            status.hidden = false;
-            status.textContent = 'Loading Font Awesome icons…';
-            renderSelection();
-            try {
-                catalogPromise ??= import(dialog.dataset.catalogModule).then(async module => {
-                    const icons = await module.loadFontAwesomeIconLibrary();
-                    return { ...module, icons, byId: new Map(icons.map(icon => [icon.id, icon])) };
-                }).catch(error => {
-                    catalogPromise = undefined;
-                    throw error;
-                });
-                catalog = await catalogPromise;
-                if (!dialog.open || request !== loadId) return;
-                const tokens = new Set(iconClasses(record.draft.config_json.dropdown.toggle_icon_custom).split(/\s+/));
-                if (tokens.has('fa')) tokens.add('fas');
-                startingIcon = catalog.icons.find(icon => icon.className.split(' ').every(token => tokens.has(token)));
-                selectedIcon = startingIcon;
-                groups.replaceChildren(...catalog.FONT_AWESOME_ICON_GROUPS.map(entry => {
-                    const button = iconButton(entry.icon, entry.label);
-                    button.dataset.iconGroup = entry.key;
-                    button.setAttribute('aria-pressed', String(entry.key === group));
-                    return button;
-                }));
-                renderIcons();
-            } catch {
-                if (!dialog.open || request !== loadId) return;
-                status.textContent = 'The Font Awesome library could not be loaded.';
-                retry.hidden = false;
-            }
-        }
-
-        trigger.addEventListener('click', () => {
-            record = selected();
-            if (!record) return;
-            startingIcon = selectedIcon = null;
-            group = 'all';
-            limit = batchSize;
-            search.value = '';
-            dialog.showModal();
-            loadIcons();
+    get('menuOpenIconLibrary').addEventListener('click', event => {
+        const record = selected();
+        if (!record) return;
+        window.PhoenixMenuIcons.open(event.currentTarget, record.draft.config_json.dropdown.toggle_icon_custom, markup => {
+            if (selected() !== record) return;
+            customIconInput.value = markup;
+            customIconInput.dispatchEvent(new Event('input', { bubbles: true }));
         });
-        retry.addEventListener('click', loadIcons);
-        for (const id of ['menuIconLibraryDismiss', 'menuIconLibraryClose']) {
-            get(id).addEventListener('click', () => dialog.close());
-        }
-        dialog.addEventListener('keydown', event => {
-            if (event.key === 'Escape') event.stopPropagation();
-        });
-        search.addEventListener('input', () => {
-            limit = batchSize;
-            renderIcons();
-        });
-        groups.addEventListener('click', event => {
-            const clicked = event.target.closest('[data-icon-group]');
-            if (!clicked) return;
-            group = clicked.dataset.iconGroup;
-            for (const button of groups.children) button.setAttribute('aria-pressed', String(button === clicked));
-            limit = batchSize;
-            renderIcons();
-        });
-        grid.addEventListener('click', event => {
-            const clicked = event.target.closest('[data-icon-id]');
-            if (!clicked) return;
-            selectedIcon = catalog.byId.get(clicked.dataset.iconId);
-            renderSelection();
-        });
-        grid.addEventListener('dblclick', event => {
-            if (event.target.closest('[data-icon-id]')) insert.click();
-        });
-        more.addEventListener('click', () => {
-            const previousCount = grid.childElementCount;
-            limit += batchSize;
-            renderIcons();
-            grid.children[previousCount]?.focus({ preventScroll: true });
-        });
-        insert.addEventListener('click', () => {
-            if (!selectedIcon || selected() !== record) return;
-            // Reopening and confirming a legacy icon preserves its existing classes and modifiers.
-            if (selectedIcon !== startingIcon) {
-                customIconInput.value = '<i class="' + selectedIcon.className + '"></i>';
-                customIconInput.dispatchEvent(new Event('input', { bubbles: true }));
-            }
-            dialog.close();
-        });
-    }
+    });
     root.addEventListener('header-navigation:tab-selected', event => {
         if (event.detail === 'menu') loadCatalog();
         else closeSpacingLinkMenu();
+        previewStyleState();
     });
     get('menuCatalogRetry').addEventListener('click', loadCatalog);
 
     window.headerNavigationMenuEditor = {
         revision: () => revision,
+        responsive: () => selected()?.draft.config_json.responsive,
+        model: () => selected()?.draft.dropdown_type === 'mega' ? selected().draft.mega_layout : selected()?.draft.dropdown_type,
+        updateResponsive: changed,
         hasChanges: () => hasPendingIcon() || [...records.values()].some(dirty),
         hasPendingIcon,
         setSaving: saving => { panel.inert = saving; },

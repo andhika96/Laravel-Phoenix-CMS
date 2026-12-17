@@ -374,8 +374,8 @@ export default {
             shareActionStatus: "",
             shareActionStatusTimer: 0,
             progressValue: 50,
-            progressScrollHandler: null,
-            progressResizeHandler: null,
+            progressScrollContainer: null,
+            progressResizeObserver: null,
             activePlaylistIndex: 0,
             activePlaylistTab: 0,
             playlistTabsExpanded: true,
@@ -2100,6 +2100,8 @@ export default {
                 this.resolveReviewImages();
             },
         },
+        "s.relativeTo": "updateProgressTracker",
+        "s.selector": "updateProgressTracker",
         responsiveDevice() {
             this.goTo(this.activeIndex);
             this.startSliderAutoplay();
@@ -2110,10 +2112,16 @@ export default {
                 this.now = Date.now();
             }, 1000);
             if (this.type === "progress_tracker") {
-                this.progressScrollHandler = () => this.updateProgressTracker();
-                this.progressResizeHandler = () => this.updateProgressTracker();
-                window.addEventListener("scroll", this.progressScrollHandler, { passive: true });
-                window.addEventListener("resize", this.progressResizeHandler, { passive: true });
+                const scroller = this.$el.closest(".canvas-region");
+                const canvas = this.$el.closest(".pb-canvas");
+                this.progressScrollContainer = scroller;
+                (scroller || window).addEventListener("scroll", this.updateProgressTracker, { passive: true });
+                window.addEventListener("resize", this.updateProgressTracker, { passive: true });
+                if (scroller && typeof ResizeObserver === "function") {
+                    this.progressResizeObserver = new ResizeObserver(this.updateProgressTracker);
+                    this.progressResizeObserver.observe(scroller);
+                    if (canvas) this.progressResizeObserver.observe(canvas);
+                }
                 this.updateProgressTracker();
             }
             if (this.type === "form") {
@@ -2148,8 +2156,9 @@ export default {
         window.clearInterval(this.sliderTimer);
         window.clearTimeout(this.codeCopyStatusTimer);
         window.clearTimeout(this.shareActionStatusTimer);
-        if (this.progressScrollHandler) window.removeEventListener("scroll", this.progressScrollHandler);
-        if (this.progressResizeHandler) window.removeEventListener("resize", this.progressResizeHandler);
+        (this.progressScrollContainer || window).removeEventListener("scroll", this.updateProgressTracker);
+        window.removeEventListener("resize", this.updateProgressTracker);
+        this.progressResizeObserver?.disconnect();
         if (this.formMessagePreviewHandler) {
             window.removeEventListener(
                 "pagebuilder:v24-form-message-preview",
@@ -2324,29 +2333,33 @@ export default {
             if (this.s.indicateWatched) this.playlistWatched = Array.from(new Set([...this.playlistWatched, this.activePlaylistIndex]));
             if (this.s.autoplayNext && this.activePlaylistIndex < this.videoPlaylistItems.length - 1) this.selectVideoPlaylistItem(this.activePlaylistIndex + 1);
         },
-        progressTrackerTarget() {
-            if (typeof document === "undefined") return null;
+        progressTrackerTarget(content) {
             if (this.s.relativeTo === "selector") {
-                try { return document.querySelector(String(this.s.selector || "")); } catch (_) { return null; }
+                const selector = String(this.s.selector || "");
+                try { return content.matches?.(selector) ? content : content.querySelector(selector); } catch (_) { return null; }
             }
-            if (this.s.relativeTo === "post_content") return document.querySelector(".post-content, .entry-content, article, main") || document.documentElement;
-            return document.documentElement;
+            const fallback = content === document ? document.documentElement : content;
+            if (this.s.relativeTo === "post_content") return content.querySelector(".post-content, .entry-content, article, main") || fallback;
+            return fallback;
         },
         updateProgressTracker() {
             if (this.type !== "progress_tracker" || typeof window === "undefined" || typeof document === "undefined") return;
-            const viewport = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
-            const scrollTop = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-            const target = this.progressTrackerTarget();
-            if (!target) { this.progressValue = 0; return; }
+            const scroller = this.progressScrollContainer;
+            const viewport = Math.max(1, scroller ? scroller.clientHeight : window.innerHeight || document.documentElement.clientHeight || 1);
             if (this.s.relativeTo === "page") {
-                const max = Math.max(0, document.documentElement.scrollHeight - viewport);
+                const scrollTop = Math.max(0, scroller ? scroller.scrollTop : window.scrollY || document.documentElement.scrollTop || 0);
+                const scrollHeight = scroller ? scroller.scrollHeight : document.documentElement.scrollHeight;
+                const max = Math.max(0, scrollHeight - viewport);
                 this.progressValue = max ? (scrollTop / max) * 100 : 50;
                 return;
             }
-            const rect = target.getBoundingClientRect ? target.getBoundingClientRect() : { top: 0, height: target.scrollHeight || 0 };
-            const top = rect.top + scrollTop;
+            const content = scroller ? this.$el.closest(".pb-canvas") || scroller : document;
+            const target = this.progressTrackerTarget(content);
+            if (!target) { this.progressValue = 0; return; }
+            const rect = target.getBoundingClientRect();
+            const viewportTop = scroller ? scroller.getBoundingClientRect().top + scroller.clientTop : 0;
             const height = Math.max(1, rect.height || target.scrollHeight || 1);
-            this.progressValue = Math.max(0, Math.min(100, ((scrollTop - top + viewport) / (height + viewport)) * 100));
+            this.progressValue = Math.max(0, Math.min(100, ((viewportTop + viewport - rect.top) / (height + viewport)) * 100));
         },
         openMediaLightbox(entry) {
             const isVideo = entry?.type === "video";

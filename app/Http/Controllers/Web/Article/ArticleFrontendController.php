@@ -108,18 +108,7 @@ class ArticleFrontendController extends Controller
             ->paginate($this->perPage($settings->archive_per_page))
             ->withPath(route('cms.core.article'))
             ->withQueryString();
-        $popularArticles = collect();
-        if ($settings->archive_template === 'minimal-reading-list') {
-            // ponytail: use the latest four eligible articles until a popularity metric exists; add ranking only when product data supports it.
-            $popularArticles = $this->publicArticleQuery
-                ->eligible()
-                ->withoutEagerLoads()
-                ->select(['id', 'uri', 'title', 'thumb_s', 'created_at'])
-                ->orderByDesc('created_at')
-                ->orderByDesc('id')
-                ->limit(4)
-                ->get();
-        }
+        $popularArticles = $settings->archive_template === 'minimal-reading-list' ? $this->publicArticleQuery->popular() : collect();
 
         return [
             'articles' => $articles,
@@ -127,9 +116,9 @@ class ArticleFrontendController extends Controller
             'archiveView' => $this->templateCatalog->view('archive', $settings->archive_template),
             'articleCategories' => $this->publicArticleCategoryOptions->all(),
             'popularArticles' => $popularArticles,
-            'templateOptions' => $this->articleTemplateOptions->archive(
+            'templateOptions' => $this->articleTemplateOptions->storedArchive(
                 $settings->archive_template,
-                (array) data_get($settings->archive_template_options, $settings->archive_template, [])
+                (array) $settings->archive_template_options,
             ),
         ];
     }

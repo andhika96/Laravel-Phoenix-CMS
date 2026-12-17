@@ -166,6 +166,15 @@ class FrontendMenuDropdownConfigNormalizer
 			}
 		}
 
+		$responsive = HeaderNavigationDesign::menu($configJson['responsive'] ?? []);
+		if ($responsive) $normalized['config_json']['responsive'] = $responsive;
+
+		$styles = FrontendMenuDropdownStyle::normalize($configJson['styles'] ?? []);
+		if ($styles !== [])
+		{
+			$normalized['config_json']['styles'] = $styles;
+		}
+
 		return $normalized;
 	}
 

@@ -49,6 +49,16 @@
 						<span class="lead">{{ t('Submenus') }}</span>
 					</a>
 				</div>
+
+				<div class="col-6 col-md-3 col-xl-2">
+					<a href="{{ route('cms.admin.awesome_admin.menu.fe.sidemenu') }}" class="text-decoration-none">
+						<div class="fa-layers fa-fw fa-4x d-block mx-auto mb-2">
+							<i class="fad fa-project-diagram"></i>
+						</div>
+
+						<span class="lead">{{ t('Sidemenus') }}</span>
+					</a>
+				</div>
 			</div>
 		</div>
 	</div>

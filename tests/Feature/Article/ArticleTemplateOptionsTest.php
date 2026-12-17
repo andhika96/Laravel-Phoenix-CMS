@@ -7,15 +7,32 @@ use Tests\TestCase;
 
 class ArticleTemplateOptionsTest extends TestCase
 {
+    public function test_new_templates_reuse_compatible_legacy_options_without_a_database_write(): void
+    {
+        $options = app(ArticleTemplateOptions::class)->archives([
+            'editorial-journal' => ['editorial_journal' => ['card' => ['border' => ['type' => 'dashed']]]],
+            'mosaic-classic' => ['mosaic_classic' => ['lead_height' => ['mobile' => '9rem'], 'lead_ratio' => '67-33']],
+            'mosaic-magazine' => ['mosaic_magazine' => ['supporting_count' => 3]],
+            'balanced-card-grid' => ['balanced_grid' => ['excerpt_lines' => 4]],
+        ]);
+
+        $this->assertSame('dashed', data_get($options, 'featured-blog.editorial_journal.card.border.type'));
+        $this->assertSame('9rem', data_get($options, 'featured-blog.editorial_journal.lead.height.mobile'));
+        $this->assertSame('67-33', data_get($options, 'featured-blog.editorial_journal.lead.ratio'));
+        $this->assertSame(3, data_get($options, 'featured-blog.mosaic_magazine.supporting_count'));
+        $this->assertSame(4, data_get($options, 'blog-news.balanced_grid.excerpt_lines'));
+        $this->assertSame('button-list', data_get($options, 'blog-news.toolbar.category.mode'));
+    }
+
     public function test_revamped_pagination_starts_without_a_frame_but_respects_explicit_frame_settings(): void
     {
         $options = app(ArticleTemplateOptions::class);
-        foreach (['minimal-reading-list', 'editorial-journal', 'mosaic-magazine', 'mosaic-classic', 'balanced-card-grid'] as $template) {
+        foreach (['minimal-reading-list', 'featured-blog', 'blog-news'] as $template) {
             $this->assertFalse($options->archive($template)['pagination']['frame']['enabled']);
             $this->assertTrue($options->archive($template, ['pagination' => ['frame' => ['enabled' => true]]])['pagination']['frame']['enabled']);
         }
-        $this->assertSame('14rem', $options->archive('mosaic-classic')['mosaic_classic']['side_height']['mobile']);
-        $this->assertSame('8rem', $options->archive('mosaic-classic', ['mosaic_classic' => ['side_height' => ['mobile' => '8rem']]])['mosaic_classic']['side_height']['mobile']);
+        $this->assertSame('13rem', $options->archive('featured-blog')['editorial_journal']['lead']['height']['mobile']);
+        $this->assertSame('8rem', $options->archive('featured-blog', ['editorial_journal' => ['lead' => ['height' => ['mobile' => '8rem']]]])['editorial_journal']['lead']['height']['mobile']);
 
         $enabled = $options->archive('minimal-reading-list', [
             'pagination' => ['frame' => ['enabled' => true, 'border_width' => '3px', 'radius' => '18px']],
@@ -52,12 +69,12 @@ class ArticleTemplateOptionsTest extends TestCase
         $this->assertFalse($minimalSidebar['sidebar']['enabled']);
         $this->assertFalse($minimalSidebar['sidebar']['categories']['enabled']);
         $this->assertFalse($minimalSidebar['sidebar']['popular']['enabled']);
-        $this->assertArrayNotHasKey('sidebar', $options->archive('balanced-card-grid'));
+        $this->assertArrayNotHasKey('sidebar', $options->archive('blog-news'));
 
         $focusedDefaults = $options->detail('focused-reader');
         $this->assertTrue($focusedDefaults['header']['title']['enabled']);
 
-        $archive = $options->archive('editorial-journal', [
+        $archive = $options->archive('featured-blog', [
             'header' => [
                 'eyebrow' => ['enabled' => false, 'text' => '  Stories  '],
                 'title' => ['enabled' => true, 'text' => 'Journal custom'],
@@ -96,7 +113,7 @@ class ArticleTemplateOptionsTest extends TestCase
     {
         $options = app(ArticleTemplateOptions::class);
 
-        $archive = $options->archive('balanced-card-grid', [
+        $archive = $options->archive('blog-news', [
             'thumbnail' => [
                 'mode' => 'asset',
                 'fit' => 'contain',
@@ -278,11 +295,11 @@ class ArticleTemplateOptionsTest extends TestCase
         $this->assertSame('1rem', $archive['shell']['frame']['radius']);
     }
 
-    public function test_it_normalizes_editorial_journal_options_and_keeps_the_new_thumbnail_default_template_scoped(): void
+    public function test_it_normalizes_featured_blog_options_and_keeps_the_new_thumbnail_default_template_scoped(): void
     {
         $options = app(ArticleTemplateOptions::class);
 
-        $defaults = $options->archive('editorial-journal');
+        $defaults = $options->archive('featured-blog');
 
         $this->assertSame('13.5rem', $defaults['thumbnail']['height']);
         $this->assertTrue($defaults['editorial_journal']['lead_grid']['divider']['enabled']);
@@ -306,7 +323,7 @@ class ArticleTemplateOptionsTest extends TestCase
         $this->assertSame('fas fa-arrow-right', $defaults['editorial_journal']['read_more']['icon']);
         $this->assertSame('9.3rem', $options->archive('minimal-reading-list')['thumbnail']['height']);
 
-        $custom = $options->archive('editorial-journal', [
+        $custom = $options->archive('featured-blog', [
             'editorial_journal' => [
                 'lead_grid' => [
                     'divider' => ['enabled' => false],
@@ -340,7 +357,7 @@ class ArticleTemplateOptionsTest extends TestCase
         $this->assertSame('center', $journal['read_more']['position']);
         $this->assertSame('fas fa-chevron-right', $journal['read_more']['icon']);
 
-        $unsafe = $options->archive('editorial-journal', [
+        $unsafe = $options->archive('featured-blog', [
             'editorial_journal' => [
                 'lead_grid' => ['spacing' => ['with_divider' => 'calc(1rem)', 'without_divider' => 'url(javascript:alert(1))']],
                 'card' => [

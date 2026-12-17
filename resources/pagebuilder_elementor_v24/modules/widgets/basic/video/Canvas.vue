@@ -1,18 +1,26 @@
 <template>
 	<div :class="['el-widget-video', customClass]">
-		<div class="el-widget-video-wrapper" :style="wrapperStyle">
-			<button v-if="showOverlay" type="button" class="el-video-overlay" :style="overlayStyle" @click="dismissOverlay">
+		<div class="el-widget-video-wrapper" :style="wrapperStyle" @pointerdown.stop @mousedown.stop @touchstart.stop>
+			<button v-if="showOverlay" type="button" class="el-video-overlay" :style="overlayStyle" aria-label="Play video" data-pb-interactive="true" @click.stop="dismissOverlay">
 				<span class="el-video-overlay-play" aria-hidden="true"></span>
 			</button>
 			<iframe
 				v-else-if="isIframeSource"
+				ref="player"
 				:src="iframeUrl"
 				title="Video"
+				:data-pb-interactive="iframeUrl ? 'true' : null"
 				:loading="iframeLoading"
 				:allow="iframeAllow"
 				allowfullscreen
 			></iframe>
-			<video v-else v-bind="videoAttributes"></video>
+			<video
+				v-else
+				ref="player"
+				v-bind="videoAttributes"
+				aria-label="Video player"
+				:data-pb-interactive="settings.playerControls !== false && videoUrl ? 'true' : null"
+			></video>
 		</div>
 	</div>
 </template>
@@ -199,6 +207,7 @@ export default {
 		},
 		dismissOverlay() {
 			this.overlayDismissed = true;
+			this.$nextTick(() => this.$refs.player?.focus({ preventScroll: true }));
 		},
 		youtubeUrl() {
 			const videoId = this.extractYoutubeId(this.settings.youtubeUrl || this.settings.youtubeEmbed || '');
@@ -262,3 +271,7 @@ export default {
 	},
 };
 </script>
+
+<style scoped>
+.el-widget-video-wrapper > [data-pb-interactive="true"] { pointer-events: auto; }
+</style>

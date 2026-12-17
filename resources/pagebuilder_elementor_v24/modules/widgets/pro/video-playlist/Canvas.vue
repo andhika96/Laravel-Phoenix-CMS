@@ -30,6 +30,9 @@
             :class="['position-' + videoPlaylistPosition]"
             :style="videoPlaylistRootStyle"
             aria-label="Video Playlist"
+            @pointerdown.stop
+            @mousedown.stop
+            @touchstart.stop
         >
             <header class="pb-pro-video-playlist__topbar">
                 <component :is="safeTag(s.playlistTitleTag, 'h3')" class="pb-pro-video-playlist__name" :style="videoPlaylistNameStyle">{{ s.playlistName }}</component>
@@ -42,9 +45,15 @@
                         <p>{{ videoPlaylistActiveItem.sectionContent }}</p>
                     </div>
                     <div v-else class="pb-pro-video-playlist__media">
-                        <img v-if="s.imageOverlay && videoPlaylistOverlayImage" class="pb-pro-video-playlist__overlay-image" :src="videoPlaylistOverlayImage" alt="" />
-                        <iframe v-if="videoPlaylistEmbedUrl(videoPlaylistActiveItem)" :src="videoPlaylistEmbedUrl(videoPlaylistActiveItem)" :title="videoPlaylistActiveItem?.title || 'Video'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        <video v-else-if="videoPlaylistActiveItem?.type === 'self_hosted' && safeMediaUrl(videoPlaylistActiveItem.link)" :src="safeMediaUrl(videoPlaylistActiveItem.link)" controls :autoplay="s.autoplayOnLoad" @ended="playNextVideo"></video>
+                        <button v-if="videoPlaylistShowsPoster" type="button" class="pb-pro-video-playlist__poster" aria-label="Play video" data-pb-interactive="true" @click.stop="playPlaylistPoster">
+                            <img class="pb-pro-video-playlist__overlay-image" :src="videoPlaylistOverlayImage" alt="" draggable="false" />
+                            <span v-if="s.playIconSource !== 'none'" class="pb-pro-video-playlist__poster-play" aria-hidden="true">
+                                <span v-if="proIconSvg(s, 'playIcon')" class="pb-pro-icon-svg" v-html="proIconSvg(s, 'playIcon')"></span>
+                                <i v-else :class="proIconClass(s, 'playIcon', 'fas fa-play')"></i>
+                            </span>
+                        </button>
+                        <iframe v-else-if="videoPlaylistEmbedUrl(videoPlaylistActiveItem)" ref="playlistPlayer" :src="videoPlaylistEmbedUrl(videoPlaylistActiveItem)" :title="videoPlaylistActiveItem?.title || 'Video'" data-pb-interactive="true" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                        <video v-else-if="videoPlaylistLocalSource" ref="playlistPlayer" :src="videoPlaylistLocalSource" :aria-label="videoPlaylistActiveItem.title || 'Video'" data-pb-interactive="true" controls playsinline :autoplay="videoPlaylistAutoplay" @ended="playNextVideo"></video>
                         <div v-else class="pb-pro-video-playlist__placeholder">Select a video</div>
                     </div>
                 </section>
@@ -52,9 +61,9 @@
                     <button type="button" class="pb-pro-video-playlist__dropdown-toggle" :class="{ 'is-active': playlistDropdownExpanded }" :style="videoPlaylistDropdownStyle" data-playlist-dropdown-toggle data-pb-interactive="true" :aria-expanded="playlistDropdownExpanded ? 'true' : 'false'" :aria-controls="item.id + '-playlist-items'" aria-label="Toggle playlist" @click.stop="playlistDropdownExpanded = !playlistDropdownExpanded">
                         <span v-if="videoPlaylistDropdownIconSvg" class="pb-pro-icon-svg" v-html="videoPlaylistDropdownIconSvg"></span><i v-else-if="videoPlaylistDropdownIconClass" :class="videoPlaylistDropdownIconClass"></i>
                     </button>
-                    <nav v-show="playlistDropdownExpanded" :id="item.id + '-playlist-items'" class="pb-pro-video-playlist__items" aria-label="Playlist videos">
-                        <button v-for="(entry, index) in videoPlaylistItems" :key="entry.id || index" type="button" class="pb-pro-video-playlist__item" :class="{ 'is-active': index === activePlaylistIndex, 'is-watched': playlistWatched.includes(index) }" :data-playlist-index="index" :style="videoPlaylistItemStyle(index)" @click.stop="selectVideoPlaylistItem(index)">
-                            <span v-if="s.showThumbnails !== false" class="pb-pro-video-playlist__thumbnail"><img v-if="videoPlaylistThumbnail(entry)" :src="videoPlaylistThumbnail(entry)" alt="" /><span v-else class="pb-pro-video-playlist__thumbnail-placeholder"><span v-if="videoPlaylistItemIconSvg(index)" class="pb-pro-icon-svg" v-html="videoPlaylistItemIconSvg(index)"></span><i v-else-if="videoPlaylistIconClass(index)" :class="videoPlaylistIconClass(index)"></i></span></span>
+                    <nav v-show="playlistDropdownExpanded" :id="item.id + '-playlist-items'" class="pb-pro-video-playlist__items" aria-label="Playlist videos" data-pb-interactive="true">
+                        <button v-for="(entry, index) in videoPlaylistItems" :key="entry.id || index" type="button" class="pb-pro-video-playlist__item" :class="{ 'is-active': index === activePlaylistIndex, 'is-watched': playlistWatched.includes(index) }" :data-playlist-index="index" :style="videoPlaylistItemStyle(index)" :aria-current="index === activePlaylistIndex ? 'true' : null" @click.stop="selectVideoPlaylistItem(index)">
+                            <span v-if="s.showThumbnails !== false" class="pb-pro-video-playlist__thumbnail"><img v-if="videoPlaylistThumbnail(entry)" :src="videoPlaylistThumbnail(entry)" alt="" draggable="false" /><span v-else class="pb-pro-video-playlist__thumbnail-placeholder"><span v-if="videoPlaylistItemIconSvg(index)" class="pb-pro-icon-svg" v-html="videoPlaylistItemIconSvg(index)"></span><i v-else-if="videoPlaylistIconClass(index)" :class="videoPlaylistIconClass(index)"></i></span></span>
                             <span class="pb-pro-video-playlist__item-copy">
                                 <component :is="safeTag(entry.titleTag, 'h4')" :style="videoPlaylistItemTitleStyle(entry)">{{ entry.title }}</component>
                                 <span v-if="s.showDuration !== false && entry.duration" class="pb-pro-video-playlist__duration" :style="videoPlaylistDurationStyle">{{ entry.duration }}</span>
@@ -65,11 +74,24 @@
                 </aside>
             </div>
             <div v-if="videoPlaylistTabs.length" class="pb-pro-video-playlist__tabs" data-playlist-tabs>
-                <div class="pb-pro-video-playlist__tab-buttons" role="tablist">
-                    <button v-for="(tab, index) in videoPlaylistTabs" :key="tab.title + index" type="button" :class="{ 'is-active': activePlaylistTab === index }" :style="videoPlaylistTabButtonStyle(index)" @click.stop="activePlaylistTab = index">{{ tab.title }}</button>
+                <div class="pb-pro-video-playlist__tab-buttons" role="tablist" aria-label="Video details" @keydown="onPlaylistTabKeydown">
+                    <button
+                        v-for="(tab, index) in videoPlaylistTabs"
+                        :id="item.id + '-playlist-tab-' + index"
+                        :key="tab.title + index"
+                        type="button"
+                        role="tab"
+                        :aria-selected="activePlaylistTab === index ? 'true' : 'false'"
+                        :aria-controls="item.id + '-playlist-details'"
+                        :tabindex="activePlaylistTab === index ? 0 : -1"
+                        :class="{ 'is-active': activePlaylistTab === index }"
+                        :style="videoPlaylistTabButtonStyle(index)"
+                        data-pb-interactive="true"
+                        @click.stop="activePlaylistTab = index"
+                    >{{ tab.title }}</button>
                 </div>
-                <div v-if="!s.tabsCollapsible || playlistTabsExpanded" class="pb-pro-video-playlist__tab-content" :style="{ ...videoPlaylistTabContentStyle, maxHeight: s.tabsCollapsible ? safeLength(responsiveValue('tabsHeight', '120px'), '120px') : 'none', overflow: s.tabsCollapsible ? 'auto' : 'visible' }">{{ videoPlaylistTabs[activePlaylistTab]?.content }}</div>
-                <button v-if="s.tabsCollapsible" type="button" class="pb-pro-video-playlist__show-more" :style="videoPlaylistShowMoreStyle" @click.stop="playlistTabsExpanded = !playlistTabsExpanded">{{ playlistTabsExpanded ? (s.readLessLabel || 'Read Less') : (s.readMoreLabel || 'Read More') }}</button>
+                <div v-show="!s.tabsCollapsible || playlistTabsExpanded" :id="item.id + '-playlist-details'" class="pb-pro-video-playlist__tab-content" role="tabpanel" :aria-labelledby="item.id + '-playlist-tab-' + activePlaylistTab" tabindex="0" data-pb-interactive="true" :style="{ ...videoPlaylistTabContentStyle, maxHeight: s.tabsCollapsible ? safeLength(responsiveValue('tabsHeight', '120px'), '120px') : 'none', overflow: s.tabsCollapsible ? 'auto' : 'visible' }">{{ videoPlaylistTabs[activePlaylistTab]?.content }}</div>
+                <button v-if="s.tabsCollapsible" type="button" class="pb-pro-video-playlist__show-more" :style="videoPlaylistShowMoreStyle" :aria-expanded="playlistTabsExpanded ? 'true' : 'false'" :aria-controls="item.id + '-playlist-details'" data-pb-interactive="true" @click.stop="playlistTabsExpanded = !playlistTabsExpanded">{{ playlistTabsExpanded ? (s.readLessLabel || 'Read Less') : (s.readMoreLabel || 'Read More') }}</button>
             </div>
         </div>
 
@@ -401,6 +423,7 @@ export default {
             progressScrollHandler: null,
             progressResizeHandler: null,
             activePlaylistIndex: 0,
+            playlistPlayRequested: false,
             activePlaylistTab: 0,
             playlistTabsExpanded: true,
             playlistDropdownExpanded: true,
@@ -1535,6 +1558,17 @@ export default {
             if (!this.s.imageOverlay) return "";
             return this.safeMediaUrl(this.s.overlayImageUrl) || this.videoPlaylistThumbnail(this.videoPlaylistActiveItem);
         },
+        videoPlaylistLocalSource() {
+            const entry = this.videoPlaylistActiveItem;
+            return entry.type === "self_hosted" ? this.safeMediaUrl(entry.link) : "";
+        },
+        videoPlaylistAutoplay() {
+            return Boolean(this.s.autoplayOnLoad || this.playlistPlayRequested);
+        },
+        videoPlaylistShowsPoster() {
+            return !this.videoPlaylistAutoplay && this.videoPlaylistOverlayImage
+                && (this.videoPlaylistLocalSource || this.videoPlaylistEmbedUrl(this.videoPlaylistActiveItem));
+        },
         videoPlaylistTabs() {
             const entry = this.videoPlaylistActiveItem;
             if (!entry || entry.type === "section" || !entry.showContentTabs) return [];
@@ -2336,7 +2370,7 @@ export default {
             if (!entry || !["youtube", "vimeo"].includes(entry.type)) return "";
             const base = this.safeVideoEmbedUrl(entry.link);
             if (!base) return "";
-            if (!this.s.autoplayOnLoad) return base;
+            if (!this.videoPlaylistAutoplay) return base;
             return base + (base.includes("?") ? "&" : "?") + "autoplay=1";
         },
         videoPlaylistThumbnail(entry) {
@@ -2359,17 +2393,39 @@ export default {
         videoPlaylistItemTitleStyle(entry = {}) {
             return this.tagTypographyStyle("videoPlaylistItem", entry.titleTag, "14px", "500", "1.3em", "videoPlaylistItemFontSizeMode");
         },
-        selectVideoPlaylistItem(index) {
+        playPlaylistPoster() {
+            this.playlistPlayRequested = true;
+            this.$nextTick(() => this.$refs.playlistPlayer?.focus({ preventScroll: true }));
+        },
+        selectVideoPlaylistItem(index, autoplay = false) {
             const next = Math.max(0, Math.min(this.videoPlaylistItems.length - 1, Number(index) || 0));
             if (this.s.indicateWatched && this.activePlaylistIndex !== next) {
                 this.playlistWatched = Array.from(new Set([...this.playlistWatched, this.activePlaylistIndex]));
             }
+            if (this.activePlaylistIndex !== next) this.playlistPlayRequested = autoplay;
             this.activePlaylistIndex = next;
             this.activePlaylistTab = 0;
         },
+        onPlaylistTabKeydown(event) {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            const count = this.videoPlaylistTabs.length;
+            if (!count) return;
+            const tablist = event.currentTarget;
+            const step = getComputedStyle(tablist).direction === "rtl" ? -1 : 1;
+            const next = {
+                ArrowLeft: (this.activePlaylistTab - step + count) % count,
+                ArrowRight: (this.activePlaylistTab + step + count) % count,
+                Home: 0,
+                End: count - 1,
+            };
+            event.preventDefault();
+            event.stopPropagation();
+            this.activePlaylistTab = next[event.key];
+            tablist.querySelectorAll('[role="tab"]')[this.activePlaylistTab]?.focus({ preventScroll: true });
+        },
         playNextVideo() {
             if (this.s.indicateWatched) this.playlistWatched = Array.from(new Set([...this.playlistWatched, this.activePlaylistIndex]));
-            if (this.s.autoplayNext && this.activePlaylistIndex < this.videoPlaylistItems.length - 1) this.selectVideoPlaylistItem(this.activePlaylistIndex + 1);
+            if (this.s.autoplayNext && this.activePlaylistIndex < this.videoPlaylistItems.length - 1) this.selectVideoPlaylistItem(this.activePlaylistIndex + 1, true);
         },
         progressTrackerTarget() {
             if (typeof document === "undefined") return null;
@@ -4680,15 +4736,35 @@ export default {
     border: 0;
 }
 .pb-pro-video-playlist__media { position: relative; }
+.pb-pro-video-playlist__poster {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
 .pb-pro-video-playlist__overlay-image {
     position: absolute;
-    z-index: 1;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: .9;
     pointer-events: none;
+}
+.pb-pro-video-playlist__poster-play {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--video-playlist-icon-background, #fff);
+    color: var(--video-playlist-icon-color, #344054);
+    font-size: 22px;
 }
 .pb-pro-video-playlist__placeholder {
     display: grid;

@@ -65,7 +65,31 @@ class FrontendMenuDropdownConfigNormalizerTest extends TestCase
 		}
 	}
 
-	public function test_pointer_colors_and_border_width_are_normalized(): void
+    public function test_dropdown_styles_are_sparse_bounded_and_only_accept_known_properties(): void
+    {
+        $style = [
+            'panel' => ['background' => '#12345678', 'radius' => 95, 'border_width' => 0, 'shadow' => 'soft', 'other' => 1],
+            'item' => [
+                'normal' => ['title' => '#223344', 'icon_background' => 'transparent', 'category' => 'title'],
+                'hover' => ['icon' => 'rgb(20, 10, 15)', 'title' => 'url(invalid)', 'background' => 'dropdown'],
+                'focus' => ['description' => 'title', 'border' => '#ffffff'],
+                'active' => ['background' => 'hsl(200, 50%, 25%)'],
+                'unknown' => ['icon' => '#ffffff'],
+            ],
+            'featured' => ['normal' => ['background' => 'item', 'category' => '#445566']],
+        ];
+        $config = FrontendMenuDropdownConfigNormalizer::normalize(['config_json' => ['styles' => $style]]);
+        $style['panel']['radius'] = 64;
+        unset($style['panel']['other'], $style['item']['unknown'], $style['item']['hover']['title'], $style['featured']['normal']['category']);
+        $this->assertEquals($style, $config['config_json']['styles']);
+        $this->assertSame($config, FrontendMenuDropdownConfigNormalizer::normalize($config));
+        foreach ([null, 'x', [], ['item' => 'oops'], ['panel' => ['shadow' => 'invalid', 'border' => 'url(x)']]] as $invalid) {
+            $normalized = FrontendMenuDropdownConfigNormalizer::normalize(['config_json' => ['styles' => $invalid]]);
+            $this->assertArrayNotHasKey('styles', $normalized['config_json']);
+        }
+    }
+
+    public function test_pointer_colors_and_border_width_are_normalized(): void
 	{
 		$config = FrontendMenuDropdownConfigNormalizer::normalize(['config_json' => [
 			'dropdown' => ['arrow_color' => 'rgba(250, 243, 229, .8)', 'arrow_border_color' => '#526780aa', 'arrow_border_width' => '0.25'],

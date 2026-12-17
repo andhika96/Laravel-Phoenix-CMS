@@ -8,7 +8,7 @@ use App\Models\Article\ArticleTemplateSetting;
 use App\Support\Article\ArticleTemplateCatalog;
 use App\Support\Article\ArticleTemplatePreviewFixture;
 use App\Support\Article\ArticleTemplateOptions;
-use App\Support\Article\PublicArticleCategoryOptions;
+use App\Support\Article\ArticleWidget;
 use App\Support\Article\PublicArticleQuery;
 use App\Support\CkfinderSessionBridge;
 use Illuminate\Http\Request;
@@ -18,7 +18,6 @@ class ManageArticleTemplateController extends Controller
     public function __construct(
         private readonly ArticleTemplateCatalog $catalog,
         private readonly ArticleTemplatePreviewFixture $previewFixture,
-        private readonly PublicArticleCategoryOptions $publicArticleCategoryOptions,
         private readonly ArticleTemplateOptions $articleTemplateOptions,
         private readonly PublicArticleQuery $publicArticleQuery,
     ) {
@@ -26,6 +25,34 @@ class ManageArticleTemplateController extends Controller
     }
 
     public function index(Request $request): mixed
+    {
+        return $this->templatesView($request, $request->query('embed') === 'detail' ? 'detail' : null);
+    }
+
+    public function widgetOptions(Request $request): mixed
+    {
+        return $this->templatesView($request, 'archive');
+    }
+
+    public function widgetPreview(Request $request, ArticleWidget $widget): mixed
+    {
+        $draft = $request->validate([
+            'node' => ['required', 'string', 'max:128'],
+            'settings' => ['required', 'array'],
+            'settings.archiveTemplate' => ['nullable', 'string', 'max:40'],
+            'settings.archivePerPage' => ['nullable', 'integer', 'in:0,12,18,24'],
+            'settings.archiveOptions' => ['nullable', 'array', 'max:3'],
+            'device' => ['nullable', 'in:desktop,tablet,mobile'],
+        ]);
+
+        return view('manage_article.templates.preview', $widget->archive($draft['settings'], $draft['node'], $request) + [
+            'surface' => 'archive',
+            'previewDevice' => $draft['device'] ?? null,
+            'articleWidgetPreview' => true,
+        ]);
+    }
+
+    private function templatesView(Request $request, ?string $embedMode): mixed
     {
         app(CkfinderSessionBridge::class)->prepare($request);
         $settings = ArticleTemplateSetting::current();
@@ -35,6 +62,7 @@ class ManageArticleTemplateController extends Controller
 
         return view('manage_article.templates.index', [
             'settings' => $settings,
+            'articleEmbedMode' => $embedMode,
             'frontendArchiveUrl' => route('cms.core.article'),
             'frontendDetailUrl' => $frontendArticle ? route('cms.core.article.detail', $frontendArticle->uri ?: $frontendArticle->id) : null,
             'archiveTemplates' => $this->withPreviewUrls($this->catalog->archive()),
@@ -47,18 +75,23 @@ class ManageArticleTemplateController extends Controller
     public function update(UpdateArticleTemplateSettingRequest $request): mixed
     {
         $settings = ArticleTemplateSetting::current();
-        $settings->fill([
-            'archive_template' => $request->string('archive_template')->toString(),
+        $changes = [
             'detail_template' => $request->string('detail_template')->toString(),
-            'archive_per_page' => $request->integer('archive_per_page'),
-            'archive_template_options' => $this->articleTemplateOptions->archives(
-                (array) $request->input('archive_template_options', $settings->archive_template_options ?? [])
-            ),
-            'detail_template_options' => $this->articleTemplateOptions->details(
-                (array) $request->input('detail_template_options', $settings->detail_template_options ?? [])
+            'detail_template_options' => array_replace(
+                (array) $settings->detail_template_options,
+                $this->articleTemplateOptions->details((array) $request->input('detail_template_options', $settings->detail_template_options ?? [])),
             ),
             'updated_by' => auth()->id(),
-        ])->save();
+        ];
+        if (! $request->boolean('detail_only')) {
+            $changes['archive_template'] = $request->string('archive_template')->toString();
+            $changes['archive_per_page'] = $request->integer('archive_per_page');
+            $changes['archive_template_options'] = array_replace(
+                (array) $settings->archive_template_options,
+                $this->articleTemplateOptions->archives((array) $request->input('archive_template_options', $settings->archive_template_options ?? [])),
+            );
+        }
+        $settings->fill($changes)->save();
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -100,13 +133,11 @@ class ManageArticleTemplateController extends Controller
             $previewArticles = $this->previewFixture->archivePaginator(
                 $request->integer('page', 1),
                 $previewPath,
-                $template === 'mosaic-classic' ? 12 : 6
+                $template === 'featured-blog' ? 12 : 6
             );
             $popularArticles = $this->previewFixture->archivePaginator(1, $previewPath)->getCollection()->take(4);
             $previewCategories = $previewArticles->getCollection()->pluck('category')->filter()->unique('id')->values();
-            $articleCategories = $template === 'minimal-reading-list'
-                ? $previewCategories
-                : $this->publicArticleCategoryOptions->all();
+            $articleCategories = $previewCategories;
 
             return view('manage_article.templates.preview', [
                 'surface' => $surface,
@@ -157,10 +188,9 @@ class ManageArticleTemplateController extends Controller
         $draft = is_array($draft) ? $draft : [];
 
         if ($surface === 'archive') {
-            return $this->articleTemplateOptions->archive(
-                $template,
-                $draft !== [] ? $draft : (array) data_get($settings->archive_template_options, $template, [])
-            );
+            return $draft !== []
+                ? $this->articleTemplateOptions->archive($template, $draft)
+                : $this->articleTemplateOptions->storedArchive($template, (array) $settings->archive_template_options);
         }
 
         return $this->articleTemplateOptions->detail(

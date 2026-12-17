@@ -49,6 +49,9 @@
 	<link href="{{ asset('assets/plugins/fontawesome/5.15.3/css/all.min.css') }}?v={{ @filemtime(public_path('assets/plugins/fontawesome/5.15.3/css/all.min.css')) }}" rel="stylesheet">
 	{{-- SAMA PERSIS dengan canvas builder — WYSIWYG terjamin --}}
 	<link href="{{ asset('assets/css/pagebuilder/elementor-v24/frontend_elementor_v24.css') }}?v={{ @filemtime(public_path('assets/css/pagebuilder/elementor-v24/frontend_elementor_v24.css')) }}" rel="stylesheet">
+	@if (in_array('article', $pbUsedModuleTypes, true))
+		<link href="{{ asset('assets/css/article/article-frontend-2026.css') }}?v={{ filemtime(public_path('assets/css/article/article-frontend-2026.css')) }}" rel="stylesheet">
+	@endif
 	@foreach($pbUsedModuleAssets as $pbUsedModuleType => $pbUsedAssets)
 	@if(isset($pbUsedAssets['styles']) && is_file($pbUsedAssets['styles']))
 	<style data-pb-module-style="{{ $pbUsedModuleType }}">{!! file_get_contents($pbUsedAssets['styles']) !!}</style>

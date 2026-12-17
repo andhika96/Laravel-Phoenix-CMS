@@ -4,6 +4,8 @@
 	$headerNavigationActive = $headerNavigationSetting['is_active'];
 	$headerNavigationConfig = $headerNavigationSetting['config_json'];
 	$headerNavigationLayout = $headerNavigationConfig['layout'];
+	$headerDesign = $headerNavigationActive ? ($headerNavigationConfig['design'] ?? []) : [];
+	$headerBreakpoints = $headerDesign['breakpoints'] ?? [];
 	$headerNavigationBehavior = $headerNavigationConfig['behavior'];
 	$headerNavigationCanAnimate = $headerNavigationBehavior['position'] !== 'stay' && $headerNavigationBehavior['animate_on_scroll'];
 	$headerNavigationDesktopVariables = \App\Support\FrontendHeaderNavigationConfigNormalizer::cssVariables($headerNavigationConfig, 'desktop');
@@ -37,8 +39,8 @@
 	$headerNavigationPreview = $headerNavigationPreview ?? false;
 	$frontendBranding = \App\Support\SiteBranding::resolveFrontend(site_config());
 	$frontendLogo = $frontendBranding['mode'] === 'logo' ? $frontendBranding['logo']['src'] : null;
-	$currentUrl = rtrim(url()->current(), '/');
-	$isCurrentUrl = static fn (string $url) => ! $headerNavigationPreview && rtrim(substr($url, 0, strcspn($url, '?#')), '/') === $currentUrl;
+	$currentUrl = rtrim($headerNavigationPreview ? route('cms.core.homepage') : url()->current(), '/');
+	$isCurrentUrl = static fn (string $url) => rtrim(substr($url, 0, strcspn($url, '?#')), '/') === $currentUrl;
 @endphp
 
 @if ($headerNavigationActive)
@@ -54,7 +56,7 @@
 			{{ $headerNavigationVariableString($headerNavigationDesktopVariables) }}
 		}
 
-		@media (max-width: 991.98px)
+		@media (max-width: {{ ($headerBreakpoints['desktop'] ?? 992) - 0.02 }}px)
 		{
 			.ph-fe-header-configured
 			{
@@ -62,7 +64,15 @@
 			}
 		}
 
-		@media (max-width: 575.98px)
+		@if (($headerBreakpoints['auto'] ?? 'no') === 'yes')
+			/* Auto collapse can select the tablet layout at a desktop width. */
+			.ph-fe-header-configured:where([data-nav-device="tablet"])
+			{
+				{{ $headerNavigationVariableString(array_diff_assoc($headerNavigationTabletVariables, $headerNavigationDesktopVariables)) }}
+			}
+		@endif
+
+		@media (max-width: {{ ($headerBreakpoints['mobile'] ?? 576) - 0.02 }}px)
 		{
 			.ph-fe-header-configured
 			{
@@ -74,20 +84,23 @@
 
 <header class="navbar navbar-expand-lg ph-header ph-fe-header {{ $headerNavigationClasses }}"
 	@if ($headerNavigationActive) data-header-navigation="active" @endif
+	@if ($headerDesign) data-nav-design="{{ json_encode($headerDesign) }}" @endif
 	@if ($headerNavigationActive && $headerNavigationConfig['sizing']['container_margin_after_scroll'] !== null) data-custom-scroll-margin @endif>
 	<div class="{{ $headerNavigationContainerClass }} ph-fe-header-container">
-		<a class="navbar-brand ph-fe-brand" href="{{ url('/') }}">
-			@if ($frontendLogo !== null)
-				<img class="ph-fe-brand-logo" src="{{ $frontendLogo }}" alt="{{ $frontendBranding['siteName'] }}"
-					@style(\App\Support\SiteBranding::frontendLogoStyle($frontendBranding['widths']))>
-			@else
-				{{ $frontendBranding['siteName'] }}
-			@endif
-		</a>
-		
-		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#frontendHeaderMenu" aria-controls="frontendHeaderMenu" aria-expanded="false" aria-label="Toggle navigation">
-			<span class="navbar-toggler-icon"></span>
-		</button>
+		<div class="ph-fe-header-bar">
+			<a class="navbar-brand ph-fe-brand" href="{{ url('/') }}">
+				@if ($frontendLogo !== null)
+					<img class="ph-fe-brand-logo" src="{{ $frontendLogo }}" alt="{{ $frontendBranding['siteName'] }}"
+						@style(\App\Support\SiteBranding::frontendLogoStyle($frontendBranding['widths']))>
+				@else
+					{{ $frontendBranding['siteName'] }}
+				@endif
+			</a>
+
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#frontendHeaderMenu" aria-controls="frontendHeaderMenu" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+		</div>
 		
 		<div class="collapse navbar-collapse ph-fe-navbar-collapse" id="frontendHeaderMenu">
 			<ul class="navbar-nav ph-fe-navbar {{ $headerNavigationActive ? '' : 'ms-auto' }}">
@@ -102,7 +115,18 @@
 						$visibleSubmenus = array_slice($submenus, 0, (int) $megaBox['max_items']);
 						$hasDropdown = $dropdownType !== 'none' && count($submenus) > 0;
 						$arrowClass = $dropdownBox['show_arrow'] && $dropdownBox['arrow_size'] > 0 ? 'ph-fe-dropdown-has-arrow' : '';
-						$arrowStyles = $headerNavigationVariableString(array_filter([
+						$responsiveMenu = $headerNavigationActive ? ($dropdownConfig['config_json']['responsive'] ?? []) : [];
+						// Include optional content if a smaller viewport explicitly shows it.
+						foreach (['images', 'description'] as $part)
+						{
+							if (!$megaBox['show_'.$part] && in_array('show', array_column($responsiveMenu, $part), true))
+							{
+								$megaBox['show_'.$part] = true;
+								$responsiveMenu['desktop'][$part] ??= 'hide';
+							}
+						}
+						$styles = $dropdownConfig['config_json']['styles'] ?? [];
+						$panelStyles = $headerNavigationVariableString(\App\Support\FrontendMenuDropdownStyle::panelVariables($styles) + array_filter([
 							'--ph-fe-dropdown-arrow-size' => $dropdownBox['arrow_size'].'px',
 							'--ph-fe-dropdown-arrow-color' => $dropdownBox['arrow_color'],
 							'--ph-fe-dropdown-arrow-border-color' => $dropdownBox['arrow_border_color'],
@@ -116,7 +140,7 @@
 						$hasToggleIcon = ($toggleIconType == 'upload_file' && $toggleIconUrl !== '') || ($toggleIconType == 'custom_input' && $toggleIconHtml !== '');
 						$toggleIconClass = $hasToggleIcon ? ' ph-fe-link-custom-caret' : '';
 						$splitClass = $loop->index === $headerNavigationSplitIndex ? 'ph-fe-menu-split-before' : '';
-						$isCurrentParent = $headerNavigationPreview ? $headerNavigationActive && $loop->first : $isCurrentUrl($item['parent_url']);
+						$isCurrentParent = $isCurrentUrl($item['parent_url']);
 						$hasCurrentChild = $hasDropdown && collect($visibleSubmenus)->contains(static fn (array $submenu) => $isCurrentUrl($submenu['submenu_url']));
 						$activeLinkClass = $headerNavigationActive && ($isCurrentParent || $hasCurrentChild) ? ' active' : '';
 					@endphp
@@ -158,10 +182,10 @@
 									static fn (array $submenu) => $submenu['icon_url'] !== '' || $submenu['icon_html'] !== ''
 								);
 							@endphp
-							<ul id="{{ $dropdownId }}" class="dropdown-menu ph-fe-dropdown-menu ph-fe-bootstrap-dropdown ph-fe-dropdown-align-{{ $dropdownBox['align'] }} {{ $arrowClass }}" data-dropdown-model="{{ $bootstrapModel }}"
+							<ul id="{{ $dropdownId }}" @if ($responsiveMenu) data-nav-responsive="{{ json_encode($responsiveMenu) }}" @endif class="dropdown-menu ph-fe-dropdown-menu ph-fe-bootstrap-dropdown ph-fe-dropdown-align-{{ $dropdownBox['align'] }} {{ $arrowClass }}" data-dropdown-model="{{ $bootstrapModel }}"
 								@if ($hasPanelInsets) data-dropdown-panel-inset @endif
 								@if ($hasItemMargins) data-dropdown-item-margin @endif
-								style="--ph-fe-bootstrap-width: {{ $bootstrapBox['width'] }}px; {{ $arrowStyles }} {{ $headerNavigationVariableString($bootstrapSpacingVariables) }}">
+								style="--ph-fe-bootstrap-width: {{ $bootstrapBox['width'] }}px; {{ $panelStyles }} {{ $headerNavigationVariableString($bootstrapSpacingVariables) }}">
 								@foreach ($visibleSubmenus as $submenu)
 									@php
 										$submenuHasIcon = $submenu['icon_url'] !== '' || $submenu['icon_html'] !== '';
@@ -200,14 +224,14 @@
 								@endif
 							</a>
 
-							<div id="{{ $dropdownId }}" class="dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-{{ $dropdownConfig['mega_layout'] }} ph-fe-mega-width-{{ $megaWidthMode }} ph-fe-dropdown-align-{{ $dropdownBox['align'] }} {{ $arrowClass }}" style="--ph-fe-mega-custom-width: {{ $dropdownBox['width'] }}px; --ph-fe-mega-columns: {{ (int) $megaBox['columns'] }}; {{ $arrowStyles }}">
+							<div id="{{ $dropdownId }}" @if ($responsiveMenu) data-nav-responsive="{{ json_encode($responsiveMenu) }}" @endif class="dropdown-menu ph-fe-dropdown-menu ph-fe-mega-menu ph-fe-mega-{{ $dropdownConfig['mega_layout'] }} ph-fe-mega-width-{{ $megaWidthMode }} ph-fe-dropdown-align-{{ $dropdownBox['align'] }} {{ $arrowClass }}" style="--ph-fe-mega-custom-width: {{ $dropdownBox['width'] }}px; --ph-fe-mega-columns: {{ (int) $megaBox['columns'] }}; {{ $panelStyles }}">
 								@if ($dropdownConfig['mega_layout'] == 'featured' && count($visibleSubmenus) > 0)
 									@php
 										$featuredIndex = min(count($visibleSubmenus) - 1, max(0, (int) $megaBox['featured_index']));
 										$featuredItem = $visibleSubmenus[$featuredIndex];
 									@endphp
 
-									<a class="ph-fe-featured-menu-item" href="{{ $featuredItem['submenu_url'] }}" @if ($isCurrentUrl($featuredItem['submenu_url'])) aria-current="page" @endif>
+									<a class="ph-fe-featured-menu-item ph-fe-image-{{ $megaBox['image_position'] }}" style="{{ $headerNavigationVariableString(\App\Support\FrontendMenuDropdownStyle::featuredVariables($styles)) }}" href="{{ $featuredItem['submenu_url'] }}" @if ($isCurrentUrl($featuredItem['submenu_url'])) aria-current="page" @endif>
 										@if ($megaBox['show_images'])
 											<span class="ph-fe-featured-media">
 												@include('themes.partials.frontend_menu_icon', ['iconUrl' => $featuredItem['icon_url'], 'iconHtml' => $featuredItem['icon_html'], 'className' => 'ph-fe-featured-icon'])
@@ -259,10 +283,13 @@
 					@endif
 				@endforeach
 			</ul>
+			@if ($headerNavigationActive)
+				@include('themes.partials.frontend_sidemenu', [
+					'sideItems' => \App\Support\FrontendMenuBuilder::sidemenus(),
+					'sideProfiles' => $headerNavigationLayout['sidemenus']
+				])
+			@endif
 		</div>
-		@if ($headerNavigationPreview && $headerNavigationActive)
-			<button class="ph-fe-preview-action" type="button">Get started</button>
-		@endif
 	</div>
 </header>
 @if ($headerNavigationActive && $headerNavigationBehavior['position'] === 'fixed')
@@ -272,6 +299,8 @@
 
 @unless (isset($headerNavigationDraft))
 	@once
+		<link rel="stylesheet" href="{{ asset('assets/css/frontend/frontend-header-design.css?v=').time() }}">
+		<script src="{{ asset('assets/js/frontend-header-design.js?v=').time() }}"></script>
 		<script src="{{ asset('assets/js/frontend-header-navigation.js?v=').time() }}"></script>
 	@endonce
 @endunless

@@ -64,13 +64,13 @@ class ArticleTemplatePreviewControllerTest extends TestCase
     {
         $controller = app(ManageArticleTemplateController::class);
 
-        $archive = $controller->preview(Request::create('/manage_article/templates/preview/archive/mosaic-classic?template_options='.urlencode(json_encode([
+        $archive = $controller->preview(Request::create('/manage_article/templates/preview/archive/blog-news?template_options='.urlencode(json_encode([
             'toolbar' => ['search' => ['enabled' => false, 'position' => 'center']],
             'thumbnail' => ['mode' => 'asset', 'fit' => 'contain', 'frame' => ['enabled' => true, 'border_width' => '2pt']],
             'pagination' => ['show_total' => false, 'position' => 'left', 'padding' => ['enabled' => true, 'desktop' => ['top' => '1rem', 'right' => '2px', 'bottom' => '3%', 'left' => '4pt']]],
             'article_title' => ['tag' => 'h2'],
             'shell' => ['frame' => ['enabled' => true, 'radius' => '1.5rem']],
-        ], JSON_THROW_ON_ERROR)), 'GET'), 'archive', 'mosaic-classic');
+        ], JSON_THROW_ON_ERROR)), 'GET'), 'archive', 'blog-news');
         $detail = $controller->preview(Request::create('/manage_article/templates/preview/detail/focused-reader', 'GET'), 'detail', 'focused-reader');
 
         $archiveData = $archive->getData();
@@ -78,7 +78,7 @@ class ArticleTemplatePreviewControllerTest extends TestCase
 
         $this->assertTrue($archiveData['isPreviewFixture']);
         $this->assertSame(48, $archiveData['articles']->total());
-        $this->assertStringContainsString('/manage_article/templates/preview/archive/mosaic-classic?template_options=', $archiveData['articles']->url(2));
+        $this->assertStringContainsString('/manage_article/templates/preview/archive/blog-news?template_options=', $archiveData['articles']->url(2));
         $this->assertFalse(data_get($archiveData['templateOptions'], 'toolbar.search.enabled'));
         $this->assertSame('center', data_get($archiveData['templateOptions'], 'toolbar.search.position'));
         $this->assertSame('asset', data_get($archiveData['templateOptions'], 'thumbnail.mode'));
@@ -126,7 +126,7 @@ class ArticleTemplatePreviewControllerTest extends TestCase
         $this->assertStringContainsString('data-pagination-range-active="2"', $html);
     }
 
-    public function test_editorial_journal_preview_carries_normalized_template_options_into_the_blade_renderer(): void
+    public function test_featured_blog_preview_carries_normalized_template_options_into_the_blade_renderer(): void
     {
         $draft = [
             'thumbnail' => ['height' => '12.5rem'],
@@ -141,8 +141,8 @@ class ArticleTemplatePreviewControllerTest extends TestCase
                 'read_more' => ['enabled' => true, 'position' => 'center', 'icon' => 'fas fa-chevron-right'],
             ],
         ];
-        $url = '/manage_article/templates/preview/archive/editorial-journal?template_options='.urlencode(json_encode($draft, JSON_THROW_ON_ERROR));
-        $data = app(ManageArticleTemplateController::class)->preview(Request::create($url, 'GET'), 'archive', 'editorial-journal')->getData();
+        $url = '/manage_article/templates/preview/archive/featured-blog?template_options='.urlencode(json_encode($draft, JSON_THROW_ON_ERROR));
+        $data = app(ManageArticleTemplateController::class)->preview(Request::create($url, 'GET'), 'archive', 'featured-blog')->getData();
 
         $this->assertSame('12.5rem', data_get($data['templateOptions'], 'thumbnail.height'));
         $this->assertFalse(data_get($data['templateOptions'], 'editorial_journal.lead_grid.divider.enabled'));

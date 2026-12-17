@@ -87,8 +87,8 @@ final class ArticleTemplatePreviewFixture
                 'created_at' => $baseDate->subDays($index * 2),
                 'updated_at' => $baseDate->subDays($index * 2),
             ]);
-            $article->setRelation('category', new Article_Categories([
-                'id' => 9200 + $index,
+            $article->setRelation('category', (new Article_Categories)->forceFill([
+                'id' => crc32($definition['code']),
                 'name' => $definition['category'],
                 'code' => $definition['code'],
             ]));

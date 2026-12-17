@@ -95,7 +95,8 @@
 						</div>
 					</div>
 
-					<div class="arv7-menu px-2 mb-0 overflow-y-visible" data-simplebar>
+					@include('components.cms.sidebar-search', ['menuId' => 'cms-sidebar-menu'])
+					<div class="arv7-menu px-2 mb-0 overflow-y-visible" data-simplebar id="cms-sidebar-menu">
 						<div class="arv7-title row d-none">
 							<div class="col-auto fw-bold">
 								{{ t('All') }}
@@ -223,7 +224,8 @@
 					</div>
 
 					<div class="offcanvas-body py-0">
-						<div class="arv7-menu-mobile px-0 py-0" data-simplebar>
+						@include('components.cms.sidebar-search', ['menuId' => 'cms-sidebar-menu-mobile'])
+						<div class="arv7-menu-mobile px-0 py-0" data-simplebar id="cms-sidebar-menu-mobile">
 							<div class="arv7-title row">
 								<div class="col-auto fw-bold">
 									{{ t('All') }}

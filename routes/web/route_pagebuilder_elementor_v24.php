@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\PageBuilderElementorV24\FormDatasetController;
 use App\Http\Controllers\Web\PageBuilderElementorV24\ModuleAssetController;
 use App\Http\Controllers\Web\PageBuilderElementorV24\PageBuilderElementorV24Controller;
 use App\Http\Controllers\Web\PageBuilderElementorV24\SharedAssetController;
+use App\Http\Controllers\Web\Manage_Article\ManageArticleTemplateController;
 use Illuminate\Support\Facades\Route;
 
 Route::get(
@@ -54,4 +55,14 @@ Route::controller(FormDatasetController::class)
         Route::post('/', 'store')->name('cms.core.pagebuilder_elementor_v24.datasets.store');
         Route::put('/{datasetId}', 'update')->name('cms.core.pagebuilder_elementor_v24.datasets.update');
         Route::delete('/{datasetId}', 'destroy')->name('cms.core.pagebuilder_elementor_v24.datasets.destroy');
+    });
+
+Route::controller(ManageArticleTemplateController::class)
+    ->prefix('pagebuilder-elementor/v2.4/article')
+    ->name('cms.core.pagebuilder_elementor_v24.article.')
+    ->middleware(['auth', 'checkSuspended'])
+    ->group(function () {
+        Route::get('/options', 'widgetOptions')->name('options');
+        Route::get('/options/preview/{surface}/{template}', 'preview')->where('surface', 'archive')->name('options_preview');
+        Route::post('/preview', 'widgetPreview')->name('preview');
     });

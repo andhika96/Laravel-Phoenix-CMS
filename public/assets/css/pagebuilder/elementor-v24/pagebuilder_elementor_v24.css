@@ -5534,6 +5534,42 @@ body {
 .workspace.left-collapsed,
 .workspace.preview-mode { grid-template-columns: 0 minmax(440px, 1fr); }
 
+.workspace > .pb-canvas-image-lightbox {
+	position: absolute;
+	grid-column: 2 / 3;
+	inset: var(--pb-canvas-toolbar-height, 48px) 0 0;
+	z-index: 13;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px clamp(50px, 6%, 84px);
+}
+.pb-canvas-image-lightbox > img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+.pb-canvas-image-lightbox > button {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, .48);
+	color: #fff;
+	font-size: 32px;
+	line-height: 1;
+	cursor: pointer;
+}
+.pb-canvas-image-lightbox > button:focus-visible { outline: 2px solid #fff; }
+.pb-canvas-image-lightbox__close { top: 6px; inset-inline-end: 8px; }
+.pb-canvas-image-lightbox__arrow { top: calc(50% - 22px); }
+.pb-canvas-image-lightbox__arrow.is-previous { left: 5px; }
+.pb-canvas-image-lightbox__arrow.is-next { right: 5px; }
+
 .workspace.left-collapsed .canvas-meta { margin-left: 42px; }
 
 .workspace.left-collapsed .side-panel,

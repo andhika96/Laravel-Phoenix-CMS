@@ -304,6 +304,14 @@ const ArticleFrontendOptions = {
                 link.classList.toggle('is-active', active);
                 if (active) link.setAttribute('aria-current', 'page');
                 else link.removeAttribute('aria-current');
+                if (link.hasAttribute?.('data-article-topic-link')) {
+                    const destination = new URL(link.href, window.location.origin);
+                    ['search', 'tag'].forEach((name) => {
+                        if (this.filters[name]) destination.searchParams.set(name, this.filters[name]);
+                        else destination.searchParams.delete(name);
+                    });
+                    link.href = destination.href;
+                }
             });
 
             articleFrontendRoot?.querySelectorAll('[data-article-category-search]').forEach((input) => {

@@ -2888,8 +2888,11 @@
 			activeTabsItem() {
 				const items = this.tabsItemsList();
 				if (!items.length) return null;
+				const previewId = this.editorServices.tabsPreviewId?.(this.node);
 				const activeId = String(this.node?.settings?.activeTabId || '').trim();
-				return items.find((item) => item && String(item.id || '') === activeId) || items[0];
+				return items.find((item) => item && String(item.id || '') === previewId)
+					|| items.find((item) => item && String(item.id || '') === activeId)
+					|| items[0];
 			},
 			activeTabsChildren() {
 				const item = this.activeTabsItem();
@@ -3240,7 +3243,13 @@
 		<template v-else-if="isTabsNode">
 			<div class="pb-preview pb-preview-tabs">
 				<div class="pb-preview-inner">
-					<component :is="loadWidget(node.type)" :item="node" :responsive-device="responsiveDevice">
+					<component
+						:is="loadWidget(node.type)"
+						:item="node"
+						:responsive-device="responsiveDevice"
+						:preview-tab-id="String(activeTabsItem()?.id || '')"
+						@activate-tab="editorServices.selectTabsPreviewItem?.(node, $event)"
+					>
 						<draggable
 							:list="activeTabsChildren()"
 							item-key="id"
@@ -4783,6 +4792,7 @@
 			const containerResizeOverlay = ref({ visible: false, text: '', x: 0, y: 0 });
 			const pendingInsertTarget = ref(null);
 			const selectedGridColumnStyleTarget = ref(null);
+			const tabsPreviewIds = Vue.reactive(new WeakMap());
 			const accordionRuntimeState = ref({});
 			const accordionStyleState = ref('normal');
 			const accordionTitleStyleState = ref('normal');
@@ -5843,8 +5853,7 @@
 					if (!tabsNode || !isTabs(tabsNode.type) || !Array.isArray(tabsNode.tabItems)) return false;
 					const targetTab = tabsNode.tabItems.find((tab) => String(tab && tab.id || '') === String(target.tabId || ''));
 					if (!targetTab || !Array.isArray(targetTab.children)) return false;
-					if (!tabsNode.settings || typeof tabsNode.settings !== 'object') tabsNode.settings = {};
-					tabsNode.settings.activeTabId = targetTab.id;
+					selectTabsPreviewItem(tabsNode, targetTab.id);
 					targetTab.children.push(item);
 					selectedId.value = item.id;
 					clearPendingInsertTarget();
@@ -5895,6 +5904,10 @@
 				if (pendingInsertTarget.value) return insertToolIntoPendingTarget(toolDef, pendingInsertTarget.value);
 				return insertToolAtRoot(toolDef);
 			}
+			function selectTabsPreviewItem(node, itemId) {
+				const id = String(itemId || '').trim();
+				if (id && node?.tabItems?.some((item) => String(item.id || '') === id)) tabsPreviewIds.set(node, id);
+			}
 			function selectTabsItem(node, itemId) {
 				if (!node || !isTabs(node.type)) return;
 				const items = tabsItemsForNode(node);
@@ -5902,14 +5915,14 @@
 				if (!match) return;
 				if (!node.settings || typeof node.settings !== 'object') node.settings = {};
 				node.settings.activeTabId = match.id;
+				tabsPreviewIds.delete(node);
 			}
 			function addTabsItem(node = selectedNode.value) {
 				if (!node || !isTabs(node.type)) return;
 				const items = tabsItemsForNode(node);
 				const next = tabsItemDefaults(items.length);
 				items.push(next);
-				if (!node.settings || typeof node.settings !== 'object') node.settings = {};
-				node.settings.activeTabId = next.id;
+				selectTabsItem(node, next.id);
 			}
 			function duplicateTabsItem(node = selectedNode.value, itemId = '') {
 				if (!node || !isTabs(node.type)) return;
@@ -5922,8 +5935,7 @@
 				copy.children = norm(copy.children || []);
 				(copy.children || []).forEach(regenIds);
 				items.splice(index + 1, 0, copy);
-				if (!node.settings || typeof node.settings !== 'object') node.settings = {};
-				node.settings.activeTabId = copy.id;
+				selectTabsItem(node, copy.id);
 			}
 			function removeTabsItem(node = selectedNode.value, itemId = '') {
 				if (!node || !isTabs(node.type)) return;
@@ -5933,8 +5945,7 @@
 				if (index < 0) return;
 				items.splice(index, 1);
 				const fallbackIndex = Math.max(0, index - 1);
-				if (!node.settings || typeof node.settings !== 'object') node.settings = {};
-				node.settings.activeTabId = items[fallbackIndex].id;
+				selectTabsItem(node, items[fallbackIndex].id);
 			}
 			function tabsItemSummary(item, index) {
 				if (!item) return 'Tab #' + (index + 1);
@@ -8472,6 +8483,8 @@
 				draggable,
 				tabsItemsForNode,
 				tabsActiveItem,
+				tabsPreviewId: node => tabsPreviewIds.get(node),
+				selectTabsPreviewItem,
 				selectTabsItem,
 				addTabsItem,
 				duplicateTabsItem,

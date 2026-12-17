@@ -233,14 +233,26 @@ test('new Pro canvases render visible, safe, and interactive markup', async () =
     assert.match(progressHtml, /50%/);
 
     const playlistComponent = await loadSfc('resources/pagebuilder_elementor_v24/modules/widgets/pro/video-playlist/Canvas.vue');
-    const playlistHtml = await renderToString(Vue.createSSRApp(playlistComponent, { item: { id: 'playlist-test', type: 'video_playlist', settings: { ...playlistSettings, items: [{ ...playlistSettings.items[0], title: '<script>alert(1)<\/script>' }] } }, responsiveDevice: 'desktop' }));
+    const item = {
+        id: 'playlist-test',
+        type: 'video_playlist',
+        settings: { ...playlistSettings, items: [{ ...playlistSettings.items[0], title: '<script>alert(1)<\/script>' }] },
+    };
+    const playlistHtml = await renderCanvas(playlistComponent, { item, responsiveDevice: 'desktop' });
     assert.match(playlistHtml, /data-video-playlist/);
     assert.match(playlistHtml, /pb-pro-video-playlist/);
     assert.match(playlistHtml, /Getting Started|script/);
     assert.match(playlistHtml, /data-playlist-index/);
     assert.match(playlistHtml, /data-playlist-player/);
-    assert.match(playlistHtml, /iframe|placeholder/);
+    assert.match(playlistHtml, /<button[^>]*class="pb-pro-video-playlist__poster"[^>]*aria-label="Play video"[^>]*data-pb-interactive="true"/);
+    assert.doesNotMatch(playlistHtml, /<iframe\b/);
     assert.doesNotMatch(playlistHtml, /<script>alert\(1\)<\/script>/);
+
+    const playerHtml = await renderCanvas(playlistComponent, {
+        item: { ...item, settings: { ...item.settings, imageOverlay: false } },
+        responsiveDevice: 'desktop',
+    });
+    assert.match(playerHtml, /<iframe[^>]*src="https:\/\/www\.youtube\.com\/embed\/dQw4w9WgXcQ"[^>]*data-pb-interactive="true"/);
 });
 
 test('Progress Tracker keeps root direction separate from progress indicator alignment', async () => {

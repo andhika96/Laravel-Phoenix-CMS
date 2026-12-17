@@ -1,10 +1,11 @@
 html {
-    overflow-x: clip;
+    /* Keep the same document scroller as the frontend so sticky uses the viewport. */
     overscroll-behavior-y: contain;
     scrollbar-width: thin;
 }
 
-body {
+/* The fixed header uses this canvas behind both the spacer and hero. */
+body:has(.header-preview-hero) {
     background: #152822 linear-gradient(90deg, #091814c7, #09181459);
     background-image: linear-gradient(90deg, #091814c7, #09181459), url('../../images/trees-on-forest-at-daytime-1083515.jpg');
     background-position: center top;
@@ -35,65 +36,6 @@ body[data-header-preview-first-section="page"] .header-preview-journal-section {
 main {
     font-family: var(--ph-font-family, sans-serif);
     font-size: 13px;
-}
-
-.ph-fe-header .ph-fe-parent-icon {
-    display: none;
-}
-
-.ph-fe-preview-action {
-    display: none;
-    order: 4;
-    border: 0;
-    border-radius: var(--ph-fe-link-radius);
-    padding: 10px 16px;
-    background: var(--ph-fe-link-active);
-    box-shadow: 0 9px 20px color-mix(in srgb, var(--ph-fe-link-active) 23%, transparent);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-@media (min-width: 992px) {
-    .ph-fe-header-configured:not(.ph-fe-layout-logo-center) .ph-fe-header-container {
-        display: grid;
-        grid-template-columns: max-content minmax(0, 1fr) max-content;
-    }
-
-    .ph-fe-header-configured:not(.ph-fe-layout-logo-center.ph-fe-layout-menu-center) .ph-fe-preview-action {
-        display: block;
-    }
-
-    .ph-fe-layout-logo-right .ph-fe-preview-action {
-        order: 1;
-    }
-
-    .ph-fe-header-configured.ph-fe-layout-logo-right:not(.ph-fe-layout-menu-center) .ph-fe-header-container {
-        grid-template-columns: minmax(0, 1fr) max-content max-content;
-    }
-
-    .ph-fe-layout-logo-right.ph-fe-layout-menu-right .ph-fe-preview-action {
-        justify-self: end;
-    }
-
-    .ph-fe-header-configured.ph-fe-layout-logo-right.ph-fe-layout-menu-left .ph-fe-navbar-collapse {
-        order: 1;
-    }
-
-    .ph-fe-layout-logo-right.ph-fe-layout-menu-left .ph-fe-preview-action {
-        order: 2;
-    }
-
-    .ph-fe-layout-logo-center.ph-fe-layout-menu-left .ph-fe-preview-action {
-        grid-area: 1 / 3;
-        justify-self: end;
-    }
-
-    .ph-fe-layout-logo-center.ph-fe-layout-menu-right .ph-fe-preview-action {
-        grid-area: 1 / 1;
-        justify-self: end;
-    }
 }
 
 .header-preview-hero {

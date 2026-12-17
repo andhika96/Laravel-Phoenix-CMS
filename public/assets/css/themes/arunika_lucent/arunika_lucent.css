@@ -4178,7 +4178,7 @@ html[data-bs-theme=dark] body.ph-theme-arunika-lucent
 	font-size: clamp(20px, 1.6vw, 24px);
 }
 
-.ph-theme-arunika-lucent a:not(.btn),
+.ph-theme-arunika-lucent a:not(.btn, :where(.ph-fe-header-configured :is(.ph-fe-link, .ph-fe-brand, .ph-fe-side-button, .ph-fe-bootstrap-item, .ph-fe-mega-item, .ph-fe-featured-menu-item))),
 .ph-theme-arunika-lucent .btn-link,
 .ph-theme-arunika-lucent .link-primary,
 .ph-theme-arunika-lucent .text-primary,
@@ -4187,7 +4187,7 @@ html[data-bs-theme=dark] body.ph-theme-arunika-lucent
 	color: var(--ph-lucent-accent) !important;
 }
 
-.ph-theme-arunika-lucent a:not(.btn):hover,
+.ph-theme-arunika-lucent a:not(.btn, :where(.ph-fe-header-configured :is(.ph-fe-link, .ph-fe-brand, .ph-fe-side-button, .ph-fe-bootstrap-item, .ph-fe-mega-item, .ph-fe-featured-menu-item))):hover,
 .ph-theme-arunika-lucent .btn-link:hover
 {
 	color: var(--ph-lucent-accent-hover) !important;
@@ -4806,7 +4806,7 @@ html[data-bs-theme=dark] body.ph-theme-arunika-lucent
 	margin-top: 14px;
 }
 
-.ph-theme-arunika-lucent a:not(.btn),
+.ph-theme-arunika-lucent a:not(.btn, :where(.ph-fe-header-configured :is(.ph-fe-link, .ph-fe-brand, .ph-fe-side-button, .ph-fe-bootstrap-item, .ph-fe-mega-item, .ph-fe-featured-menu-item))),
 .ph-theme-arunika-lucent .btn-link,
 .ph-theme-arunika-lucent .link-primary,
 .ph-theme-arunika-lucent .text-primary,

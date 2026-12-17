@@ -8,7 +8,7 @@
     <link href="{{ asset('assets/plugins/fontawesome/5.15.3/css/all.min.css') }}?v={{ @filemtime(public_path('assets/plugins/fontawesome/5.15.3/css/all.min.css')) }}" rel="stylesheet">
     <link href="{{ asset('storage/fonts/'.$articleTypography['fontFamilyCode'].'/fonts.css?v=').time() }}" rel="stylesheet">
     <link href="{{ asset('assets/css/shared/theme-responsive-typography.css?v=').time() }}" rel="stylesheet">
-    <script src="{{ url('assets/js/article/article-theme-color-sync-2026.js?v=').time() }}"></script>
+    @unless ($articleWidgetPreview ?? false)<script src="{{ url('assets/js/article/article-theme-color-sync-2026.js?v=').time() }}"></script>@endunless
     <link href="{{ url('assets/css/article/article-frontend-2026.css?v=').time() }}" rel="stylesheet">
     <link href="{{ asset('assets/css/article/article-editor-content.css?v=').filemtime(public_path('assets/css/article/article-editor-content.css')) }}" rel="stylesheet">
     <style>body{margin:0;background:#fff}.article-preview-fixture-note{position:fixed;top:12px;right:14px;z-index:10;padding:4px 8px;border:1px solid var(--article-accent-ring,#ded5ff);border-radius:999px;background:rgb(255 255 255 / .92);color:var(--article-accent,#6542d7);font:700 11px/1 var(--ph-font-family,Arial,sans-serif);letter-spacing:.04em;text-transform:uppercase}</style>
@@ -16,7 +16,9 @@
 <body @if ($isPreviewFixture ?? false) data-preview-fixture="true" @endif>
     @if ($isPreviewFixture ?? false)<span class="article-preview-fixture-note">{{ t('Sample editorial content') }}</span>@endif
     @if ($surface === 'archive')
-        @include($templateView, ['articles' => $articles, 'templateSettings' => $templateSettings, 'templateOptions' => $templateOptions, 'previousArticle' => $previousArticle, 'nextArticle' => $nextArticle, 'articleCategories' => $articleCategories ?? collect(), 'popularArticles' => $popularArticles ?? collect(), 'previewDevice' => $previewDevice ?? null])
+        @if ($articleWidgetPreview ?? false)<div class="article-widget" data-article-widget-preview>@endif
+        @include($templateView, ['articles' => $articles, 'templateSettings' => $templateSettings, 'templateOptions' => $templateOptions, 'previousArticle' => $previousArticle ?? null, 'nextArticle' => $nextArticle ?? null, 'articleCategories' => $articleCategories ?? collect(), 'popularArticles' => $popularArticles ?? collect(), 'previewDevice' => $previewDevice ?? null])
+        @if ($articleWidgetPreview ?? false)</div>@endif
     @elseif ($article)
         @include($templateView, ['article' => $article, 'templateSettings' => $templateSettings, 'templateOptions' => $templateOptions, 'previousArticle' => $previousArticle, 'nextArticle' => $nextArticle])
     @else

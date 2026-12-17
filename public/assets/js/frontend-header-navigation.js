@@ -1,6 +1,8 @@
 (function()
 {
-	const desktopQuery = window.matchMedia('(min-width: 992px)');
+	const desktopQuery = {
+		get matches() { return window.PhoenixHeaderDesign?.desktop ?? window.matchMedia('(min-width: 992px)').matches; }
+	};
 	const scrollRoot = document.scrollingElement || document.documentElement;
 	let releaseScrollAnchor = 0;
 	let configuredHeader;
@@ -60,11 +62,53 @@
 		logo.style.setProperty('--ph-fe-logo-aspect', logo.naturalWidth / logo.naturalHeight);
 	}
 
+	const mobileQuery = {
+		get matches() { return window.PhoenixHeaderDesign?.mobile ?? window.matchMedia('(max-width: 575.98px)').matches; }
+	};
+
+	// Move one group so visual order and keyboard order stay in sync.
+	function positionSidemenus()
+	{
+		const group = document.querySelector('.ph-fe-header .ph-fe-sidemenus');
+		if (!group) return;
+
+		const menu = group.closest('.ph-fe-header').querySelector('.ph-fe-navbar-collapse');
+		const device = desktopQuery.matches ? 'desktop' : mobileQuery.matches ? 'mobile' : 'tablet';
+		const position = group.dataset[device];
+		group.dataset.position = position;
+		group.hidden = position === 'hidden';
+		if (position === 'bar') {
+			if (menu.previousElementSibling !== group) menu.before(group);
+		} else if (position === 'before') {
+			if (menu.firstElementChild !== group) menu.prepend(group);
+		} else if (menu.lastElementChild !== group) menu.append(group);
+
+		const links = menu.querySelector('.ph-fe-navbar');
+		const inPanel = device !== 'desktop' && (position === 'before' || position === 'after') && links?.childElementCount;
+		// Only override the two facing edges. The opposite edges keep the panel's padding.
+		for (const [element, key, start] of [[links, 'Menu', position === 'before'], [group, 'Button', position === 'after']]) {
+			if (!element) continue;
+			const spacing = group.dataset[device + key + 'Spacing'];
+			element.style.removeProperty('padding-block-start');
+			element.style.removeProperty('padding-block-end');
+			if (inPanel && spacing !== undefined) {
+				element.style.setProperty(start ? 'padding-block-start' : 'padding-block-end', spacing + 'px', 'important');
+			}
+		}
+	}
+
+	window.addEventListener('resize', () => {
+		if (window.PhoenixHeaderDesign) window.PhoenixHeaderDesign.resize();
+		else positionSidemenus();
+	}, { passive: true });
+
 	function refreshHeaderNavigation()
 	{
+		configuredHeader = document.querySelector('.ph-fe-header-configured');
+		if (window.PhoenixHeaderDesign) window.PhoenixHeaderDesign.refresh(configuredHeader, positionSidemenus);
+		else positionSidemenus();
 		sizeHeaderLogo(document.querySelector('.ph-fe-brand-logo'));
 		headerSizeObserver?.disconnect();
-		configuredHeader = document.querySelector('.ph-fe-header-configured');
 		const fixedSpacer = document.querySelector('.ph-fe-header-spacer');
 		const color = document.createElement('span').style;
 		if (configuredHeader)
@@ -144,19 +188,21 @@
 			return;
 		}
 
-		if (menu.hasAttribute('data-dropdown-panel-inset') && desktopQuery.matches)
+		if (menu.classList.contains('ph-fe-bootstrap-dropdown') && desktopQuery.matches)
 		{
-			menu.style.removeProperty('--ph-fe-bootstrap-edge-shift');
 			const bounds = menu.getBoundingClientRect();
+			const previous = parseFloat(menu.style.getPropertyValue('--ph-fe-bootstrap-edge-shift')) || 0;
 			const gutter = 16;
 			const right = document.documentElement.clientWidth - gutter;
-			const shift = Math.max(gutter - bounds.left, Math.min(0, right - bounds.right));
-			if (shift !== 0) menu.style.setProperty('--ph-fe-bootstrap-edge-shift', shift+'px');
+			const shift = Math.max(gutter - bounds.left + previous, Math.min(0, right - bounds.right + previous));
+			if (Math.abs(shift - previous) > 0.01) menu.style.setProperty('--ph-fe-bootstrap-edge-shift', shift+'px');
 		}
 
 		const menuRect = menu.getBoundingClientRect();
 		const toggleRect = toggle.getBoundingClientRect();
-		const arrowLeft = (toggleRect.left + (toggleRect.width / 2)) - menuRect.left;
+		const arrowLeft = desktopQuery.matches
+			? toggleRect.left + toggleRect.width / 2 - menuRect.left
+			: menuRect.width / 2;
 
 		menu.style.setProperty('--ph-fe-dropdown-arrow-left', Math.max(0, Math.min(menuRect.width, arrowLeft))+'px');
 	}
@@ -189,7 +235,15 @@
 		let left = gutter;
 		let width = availableWidth;
 
-		if (menu.classList.contains('ph-fe-mega-width-container'))
+		const override = Number(menu.dataset.panelWidth);
+		if (override)
+		{
+			width = Math.min(override, availableWidth);
+			left = triggerRect.left + (triggerRect.width - width) / 2;
+			if (menu.classList.contains('ph-fe-dropdown-align-start')) left = triggerRect.left;
+			if (menu.classList.contains('ph-fe-dropdown-align-end')) left = triggerRect.right - width;
+		}
+		else if (menu.classList.contains('ph-fe-mega-width-container'))
 		{
 			const containerRect = container.getBoundingClientRect();
 			left = containerRect.left;
@@ -219,15 +273,21 @@
 
 	function updateOpenDropdowns()
 	{
-		document.querySelectorAll('.ph-fe-menu-item.dropdown').forEach(function(item)
+		// Release a scrolled mobile list before measuring its desktop trigger (and vice versa).
+		const pinned = configuredHeader?.matches('.ph-fe-header-position-fixed, .ph-fe-header-position-sticky');
+		const panel = pinned && configuredHeader.querySelector(desktopQuery.matches
+			? '.ph-fe-dropdown-menu.show' : '.ph-fe-navbar-collapse.show');
+		const previous = configuredHeader?.querySelector('.ph-fe-menu-scrollable');
+		if (previous && previous !== panel)
 		{
-			const menu = item.querySelector('.dropdown-menu.show');
+			previous.scrollTop = 0;
+			previous.classList.remove('ph-fe-menu-scrollable');
+			previous.style.removeProperty('--ph-fe-menu-room');
+		}
 
-			if (!menu)
-			{
-				return;
-			}
-
+		document.querySelectorAll('.ph-fe-menu-item.dropdown > .dropdown-menu.show').forEach(function(menu)
+		{
+			const item = menu.parentElement;
 			if (menu.classList.contains('ph-fe-mega-menu'))
 			{
 				positionMegaMenu(item);
@@ -236,34 +296,38 @@
 
 			setArrowPosition(item, menu);
 		});
+
+		// Pinned menus need their own scroll area only if the last item would be unreachable.
+		if (panel)
+		{
+			const bounds = panel.getBoundingClientRect();
+			const below = desktopQuery.matches ? 0 : Math.max(0, configuredHeader.getBoundingClientRect().bottom - bounds.bottom);
+			const room = Math.max(0, Math.floor(document.documentElement.clientHeight - bounds.top - below - 8));
+			const overflow = panel.scrollHeight > room;
+			panel.classList.toggle('ph-fe-menu-scrollable', overflow);
+			if (overflow)
+			{
+				panel.style.setProperty('--ph-fe-menu-room', room+'px');
+				if (panel !== previous) panel.scrollTop = 0;
+			}
+			else panel.style.removeProperty('--ph-fe-menu-room');
+		}
 	}
 
 	document.addEventListener('shown.bs.dropdown', function(event)
 	{
-		const item = event.target.closest('.ph-fe-menu-item.dropdown');
-
-		if (!item)
+		if (event.target.closest('.ph-fe-menu-item.dropdown'))
 		{
-			return;
+			window.requestAnimationFrame(updateOpenDropdowns);
 		}
-
-		window.requestAnimationFrame(function()
-		{
-			const menu = item.querySelector('.dropdown-menu.show');
-
-			if (menu && menu.classList.contains('ph-fe-mega-menu'))
-			{
-				positionMegaMenu(item);
-			}
-			else if (menu)
-			{
-				setArrowPosition(item, menu);
-			}
-		});
 	});
+	document.addEventListener('hidden.bs.dropdown', updateOpenDropdowns);
+	document.addEventListener('shown.bs.collapse', updateOpenDropdowns);
+	document.addEventListener('hidden.bs.collapse', updateOpenDropdowns);
 
 	document.addEventListener('hide.bs.dropdown', function(event)
 	{
+		if (event.defaultPrevented) return;
 		const item = event.target.closest('.ph-fe-menu-item.dropdown');
 		const menu = item ? item.querySelector('.ph-fe-mega-menu') : null;
 

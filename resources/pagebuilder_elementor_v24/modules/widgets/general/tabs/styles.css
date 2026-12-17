@@ -278,6 +278,7 @@
 }
 
 .pb-preview-tabs .el-widget-tabs.is-accordion-preview .el-widget-tabs__accordion-title {
+	display: inline-flex;
 	width: 100% !important;
 	flex: 0 0 auto !important;
 	justify-content: center;

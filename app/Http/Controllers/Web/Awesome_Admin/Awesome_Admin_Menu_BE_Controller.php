@@ -13,6 +13,7 @@ use App\Models\Awesome_Admin\Sub_Menu_BE_JSON;
 use App\Models\Awesome_Admin\Parent_Menu_BE_JSON;
 use App\Models\Awesome_Admin\Category_Menu_BE_JSON;
 
+use App\Support\MenuIcon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Number;
@@ -206,13 +207,14 @@ class Awesome_Admin_Menu_BE_Controller extends Controller
 
 	public function update_parentmenu(Request $request)
 	{
+		$getJSONDecodeMenuVars = MenuIcon::normalizeItems(json_decode($request->input('menu_vars'), true), 'parent');
+
 		// We use DB transaction for sabety
 		DB::beginTransaction();	
 
 		try 
 		{
 			$getDetailMenuParentJSON 	= Parent_Menu_BE_JSON::find(1);
-			$getJSONDecodeMenuVars 		= json_decode($request->input('menu_vars'), true);
 
 			for ($i = 0; $i < count($getJSONDecodeMenuVars); $i++) 
 			{
@@ -259,13 +261,7 @@ class Awesome_Admin_Menu_BE_Controller extends Controller
 					$getJSONDecodeMenuVars[$i]['parent_icon_type'] = '';
 				}
 
-				if ( ! isset($getJSONDecodeMenuVars[$i]['parent_icon_custom']))
-				{
-					$getJSONDecodeMenuVars[$i]['parent_icon_custom'] = str_replace('"', "'", $getJSONDecodeMenuVars[$i]['parent_icon_custom_default']);
-				}
-
-				if (isset($getJSONDecodeMenuVars[$i]['parent_icon_type']) &&
-					$getJSONDecodeMenuVars[$i]['parent_icon_type'] == 'custom_input')
+				if ($getJSONDecodeMenuVars[$i]['parent_icon_type'] == 'custom_input')
 				{
 					// Delete old image and replace with the above one
 					if (Storage::disk('public')->exists('icons/parent_menu/'.$getJSONDecodeMenuVars[$i]['parent_icon_path']))
@@ -347,13 +343,14 @@ class Awesome_Admin_Menu_BE_Controller extends Controller
 
 	public function update_submenu_detail(string $idOrSlug)
 	{
+		$getJSONDecodeMenuVars = MenuIcon::normalizeItems(json_decode(request()->input('menu_vars'), true), 'submenu');
+
 		// We use DB transaction for sabety
 		DB::beginTransaction();	
 
 		try 
 		{
 			$getDetailMenuParentJSON 	= Sub_Menu_BE_JSON::where('parent_code', $idOrSlug)->first();
-			$getJSONDecodeMenuVars 		= json_decode(request()->input('menu_vars'), true);
 
 			for ($i = 0; $i < count($getJSONDecodeMenuVars); $i++) 
 			{
@@ -400,13 +397,7 @@ class Awesome_Admin_Menu_BE_Controller extends Controller
 					$getJSONDecodeMenuVars[$i]['submenu_icon_type'] = '';
 				}
 
-				if ( ! isset($getJSONDecodeMenuVars[$i]['submenu_icon_custom']))
-				{
-					$getJSONDecodeMenuVars[$i]['submenu_icon_custom'] = str_replace('"', "'", $getJSONDecodeMenuVars[$i]['submenu_icon_custom_default']);
-				}
-
-				if (isset($getJSONDecodeMenuVars[$i]['submenu_icon_type']) &&
-					$getJSONDecodeMenuVars[$i]['submenu_icon_type'] == 'custom_input')
+				if ($getJSONDecodeMenuVars[$i]['submenu_icon_type'] == 'custom_input')
 				{
 					// Delete old image and replace with the above one
 					if (Storage::disk('public')->exists('icons/sub_menu/'.$getJSONDecodeMenuVars[$i]['submenu_icon_path']))

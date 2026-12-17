@@ -45,6 +45,8 @@ const ManageParentMenuVue3 = createApp(
 	},
 	components:
 	{
+		MenuIconPicker: window.MenuIconPicker,
+		MenuIconPreview: window.MenuIconPreview,
 		draggable: vuedraggable,
 		vSelect: window["vue-select"]
 	},
@@ -565,7 +567,7 @@ const ManageParentMenuVue3 = createApp(
 		},
 		getVersionMenu: async function()
 		{				
-			await axios.get(site_url+'/awesome_admin/menu/getversionmenu')
+			await axios.get(site_url+'/awesome_admin/menu/be/getversionmenu')
 			.then(response => 
 			{
 				this.responseDataVersionMenu = response.data;
@@ -1063,10 +1065,6 @@ const ManageParentMenuVue3 = createApp(
 
 			this.responseNewDataParentMenu.parent_name = getSpliteValue[0];
 			this.responseNewDataParentMenu.parent_link = getSpliteValue[1];
-		},
-		selectParentMenuIconType: function(event)
-		{
-			this.responseNewDataParentMenu.parent_icon_type = event.target.value;
 		}
 	},
 	mounted()

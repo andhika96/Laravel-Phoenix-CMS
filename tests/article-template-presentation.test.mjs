@@ -44,13 +44,9 @@ test('Article title and short description use separate responsive CMS-bound scal
 test('all Article templates provide an image fallback for empty thumbnails', () => {
 	for (const relativePath of [
 		'archive/minimal-reading-list.blade.php',
-		'archive/mosaic-magazine.blade.php',
-		'archive/editorial-journal.blade.php',
-		'archive/mosaic-classic.blade.php',
-		'archive/balanced-card-grid.blade.php',
+		'archive/featured-blog.blade.php',
+		'archive/blog-news.blade.php',
 		'detail/focused-reader.blade.php',
-		'detail/editorial-feature.blade.php',
-		'detail/knowledge-toc.blade.php',
 	]) {
 		const source = readFileSync(path.join(root, 'resources/views/article/templates', relativePath), 'utf8');
 
@@ -143,7 +139,7 @@ test('tablet and mobile previews compact editorial spacing and retain a visible 
 	const css = readFileSync(path.join(root, 'public/assets/css/article/article-frontend-2026.css'), 'utf8');
 	const header = readFileSync(path.join(root, 'resources/views/article/templates/partials/archive-header.blade.php'), 'utf8');
 
-	assert.match(header, /name="search"/);
+	assert.match(header, /name="\{\{ \$fieldNames\['search'\] \}\}"/);
 	assert.match(header, /fa-search/);
 	assert.match(css, /\.article-template-toolbar \.ph-btn-theme[\s\S]*?background: var\(--article-accent\)/);
 	assert.match(css, /\.article-search-icon__label\s*\{[\s\S]*?display: inline/);
@@ -177,10 +173,11 @@ test('responsive Minimal Reading List mockup exposes focused desktop, tablet, an
 	assert.match(mockup, /@container \(max-width: 560px\)[\s\S]*?aspect-ratio: 16 \/ 9/);
 });
 
-test('Balanced Card Grid uses a named category select instead of a numeric category field', () => {
+test('Blog & News uses a named category select instead of a numeric category field', () => {
 	const header = readFileSync(path.join(root, 'resources/views/article/templates/partials/archive-header.blade.php'), 'utf8');
 
-	assert.match(header, /<select[^>]*name="category"/);
+	assert.match(header, /<select[^>]*name="\{\{ \$fieldNames\['category'\] \}\}"/);
+	assert.match(header, /article-topic-filters/);
 	assert.match(header, /articleCategories/);
 	assert.doesNotMatch(header, /type="number"/);
 });
@@ -188,10 +185,8 @@ test('Balanced Card Grid uses a named category select instead of a numeric categ
 test('archive and detail templates expose shared configurable headers and toolbar placement hooks', () => {
 	for (const relativePath of [
 		'archive/minimal-reading-list.blade.php',
-		'archive/editorial-journal.blade.php',
-		'archive/mosaic-magazine.blade.php',
-		'archive/mosaic-classic.blade.php',
-		'archive/balanced-card-grid.blade.php',
+		'archive/featured-blog.blade.php',
+		'archive/blog-news.blade.php',
 	]) {
 		const source = readFileSync(path.join(root, 'resources/views/article/templates', relativePath), 'utf8');
 		assert.match(source, /article\.templates\.partials\.archive-header/);
@@ -199,8 +194,6 @@ test('archive and detail templates expose shared configurable headers and toolba
 
 	for (const relativePath of [
 		'detail/focused-reader.blade.php',
-		'detail/editorial-feature.blade.php',
-		'detail/knowledge-toc.blade.php',
 	]) {
 		const source = readFileSync(path.join(root, 'resources/views/article/templates', relativePath), 'utf8');
 		assert.match(source, /article\.templates\.partials\.detail-header-copy/);
@@ -217,10 +210,8 @@ test('all archive list titles use a validated configurable heading partial with 
 
 	for (const relativePath of [
 		'archive/minimal-reading-list.blade.php',
-		'archive/editorial-journal.blade.php',
-		'archive/mosaic-magazine.blade.php',
-		'archive/mosaic-classic.blade.php',
-		'archive/balanced-card-grid.blade.php',
+		'archive/featured-blog.blade.php',
+		'archive/blog-news.blade.php',
 	]) {
 		const source = readFileSync(path.join(root, 'resources/views/article/templates', relativePath), 'utf8');
 		assert.match(source, /article\.templates\.partials\.archive-title/);
@@ -420,13 +411,13 @@ test('pagination radius and number gap occupy separate full-width rows', () => {
 	assert.match(css, /article-template-pagination-style-fields > \.article-template-radius-control,[\s\S]*?article-template-pagination-number-gap[\s\S]*?grid-column:\s*1\s*\/\s*-1/);
 });
 
-test('Editorial Journal manager controls stay scoped and expose the complete new options surface', () => {
+test('Featured Blog manager controls stay scoped and expose the complete new options surface', () => {
 	const styling = readFileSync(path.join(root, 'resources/views/manage_article/templates/partials/options-styling.blade.php'), 'utf8');
 	const manager = readFileSync(path.join(root, 'public/assets/js/vue3/manage_article_templates/vueV3-manage-article-templates-2026.js'), 'utf8');
-	const frontend = readFileSync(path.join(root, 'resources/views/article/templates/archive/editorial-journal.blade.php'), 'utf8');
+	const frontend = readFileSync(path.join(root, 'resources/views/article/templates/archive/featured-blog.blade.php'), 'utf8');
 	const css = readFileSync(path.join(root, 'public/assets/css/article/article-frontend-2026.css'), 'utf8');
 
-	assert.match(styling, /optionsModal\.section === 'editorial-journal'/);
+	assert.match(styling, /optionsModal\.section === 'featured-blog'/);
 	assert.match(styling, /Show divider/);
 	assert.match(styling, /Spacing with divider/);
 	assert.match(styling, /Spacing without divider/);
@@ -438,7 +429,7 @@ test('Editorial Journal manager controls stay scoped and expose the complete new
 	assert.match(styling, /Show Read More/);
 	assert.match(manager, /editorial_journal/);
 	assert.match(manager, /chooseEditorialJournalBackground/);
-	assert.match(frontend, /article-editorial-lead--\{\{ \$dividerEnabled \? 'with' : 'without' \}\}-divider/);
+	assert.match(frontend, /article-editorial-lead--\{\{ \$divider \? 'with' : 'without' \}\}-divider/);
 	assert.match(frontend, /article-editorial-card__body/);
 	assert.match(frontend, /article-editorial-read-more/);
 	assert.match(css, /article-editorial-card--thumbnail-edge/);

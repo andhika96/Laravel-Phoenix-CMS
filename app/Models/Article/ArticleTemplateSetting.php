@@ -32,4 +32,18 @@ class ArticleTemplateSetting extends Model
 
         return static::query()->firstOrCreate(['id' => 1], $defaults);
     }
+
+    public function getArchiveTemplateAttribute(?string $value): string
+    {
+        $catalog = app(ArticleTemplateCatalog::class);
+
+        return $catalog->isAllowed('archive', (string) $value) ? $value : $catalog->defaultSettings()['archive_template'];
+    }
+
+    public function getDetailTemplateAttribute(?string $value): string
+    {
+        $catalog = app(ArticleTemplateCatalog::class);
+
+        return $catalog->isAllowed('detail', (string) $value) ? $value : $catalog->defaultSettings()['detail_template'];
+    }
 }

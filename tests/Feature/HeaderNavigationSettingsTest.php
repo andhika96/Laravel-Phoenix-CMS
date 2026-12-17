@@ -393,7 +393,7 @@ class HeaderNavigationSettingsTest extends CmsDatabaseTestCase
 			'layout' => ['Preview', 'Layout', 'Sizing'],
 			'style' => ['Colors', 'Link shadow'],
 			'advanced' => ['Behavior', 'Configuration'],
-			'menu' => ['Parent menu', 'Dropdown Type', 'Placement & Size'],
+			'menu' => ['Dropdown settings', 'Parent menu', 'Dropdown type', 'Dropdown model', 'Size & position', 'Arrow & indicator', 'Dropdown icon', 'Spacing', 'Mega menu layout'],
 		] as $panelName => $labels)
 		{
 			$panels = $xpath->query('//*[@data-inspector-panel="'.$panelName.'"]');

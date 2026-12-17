@@ -81,7 +81,7 @@
 														
 														<span class="ms-2">
 															<span v-if="element.parent_icon_type == 'custom_input'">
-																<span v-if="element.parent_icon_custom !== ''" v-html="element.parent_icon_custom"></span>
+																<menu-icon-preview :markup="element.parent_icon_custom"></menu-icon-preview>
 															</span>
 
 															<span v-if="element.parent_icon_type == 'upload_file'">
@@ -158,7 +158,7 @@
 															<select name="parent_icon_type" class="form-select font-size-inherit" aria-label="Select Parent Menu Icon Type" v-model="element.parent_icon_type">
 																<option value="">{{ t('Select') }}</option>
 																<option value="upload_file">{{ t('Upload File') }}</option>
-																<option value="custom_input">{{ t('Custom Input') }}</option>
+																<option value="custom_input">{{ t('Input Custom Icon') }}</option>
 															</select>
 														</div>
 
@@ -174,8 +174,8 @@
 														</div>
 
 														<div v-else-if="element.parent_icon_type == 'custom_input'" class="col-12 form-group mb-3">
-															<label class="form-label">{{ t('Parent Menu Icon Custom') }}</label>
-															<input type="text" name="parent_icon_custom_default" class="form-control font-size-inherit" v-model="element.parent_icon_custom">
+															<label class="form-label" :for="'menuIcon'+index">{{ t('Parent Menu Icon') }}</label>
+															<menu-icon-picker :input-id="'menuIcon'+index" name="parent_icon_custom_default" v-model="element.parent_icon_custom"></menu-icon-picker>
 														</div>
 
 													@if (site_config()->management_menu == 'v1')
@@ -320,7 +320,7 @@
 								<div class="col-12 form-group">
 									<label class="form-label">{{ t('Menu Icon Type') }}</label>
 
-									<select name="parent_icon_type" class="form-select font-size-inherit" aria-label="Select Parent Menu Icon Type" v-on:change="selectParentMenuIconType($event)">
+									<select name="parent_icon_type" class="form-select font-size-inherit" aria-label="Select Parent Menu Icon Type" v-model="responseNewDataParentMenu.parent_icon_type">
 										<option value="">{{ t('Select') }}</option>
 										<option value="upload_file">{{ t('Upload File') }}</option>
 										<option value="custom_input">{{ t('Input Custom Icon') }}</option>
@@ -333,8 +333,8 @@
 								</div>
 
 								<div v-else-if="responseNewDataParentMenu.parent_icon_type == 'custom_input'" class="col-12 form-group" v-cloak>
-									<label class="form-label">{{ t('Menu Icon Custom') }}</label>
-									<input type="text" name="parent_icon_custom_default" class="form-control font-size-inherit" v-model="responseNewDataParentMenu.parent_icon_custom">
+									<label class="form-label" for="newMenuIcon">{{ t('Menu Icon') }}</label>
+									<menu-icon-picker input-id="newMenuIcon" name="parent_icon_custom_default" v-model="responseNewDataParentMenu.parent_icon_custom"></menu-icon-picker>
 								</div>
 
 							@if (site_config()->management_menu == 'v1')
@@ -492,7 +492,7 @@
 															<select class="form-select font-size-inherit" v-model="dropdownConfig.config_json.dropdown.toggle_icon_type">
 																<option value="">{{ t('Default') }}</option>
 																<option value="upload_file">{{ t('Upload File') }}</option>
-																<option value="custom_input">{{ t('Custom Input') }}</option>
+																<option value="custom_input">{{ t('Input Custom Icon') }}</option>
 															</select>
 														</div>
 
@@ -505,8 +505,8 @@
 														</div>
 
 														<div v-else-if="dropdownConfig.config_json.dropdown.toggle_icon_type == 'custom_input'" class="col-md-6">
-															<label class="form-label">{{ t('Dropdown Icon Custom') }}</label>
-															<input type="text" class="form-control font-size-inherit" v-model="dropdownConfig.config_json.dropdown.toggle_icon_custom">
+															<label class="form-label" for="dropdownIcon">{{ t('Dropdown Icon') }}</label>
+															<menu-icon-picker input-id="dropdownIcon" v-model="dropdownConfig.config_json.dropdown.toggle_icon_custom"></menu-icon-picker>
 														</div>
 													</div>
 												</div>
@@ -673,7 +673,7 @@
 																<span>@{{ dropdownParentMenu.parent_name || 'Parent Menu' }}</span>
 																<span v-if="dropdownToggleHasIcon()" class="ph-preview-toggle-icon" aria-hidden="true">
 																	<img v-if="dropdownToggleIconUrl() !== ''" :src="dropdownToggleIconUrl()" alt="">
-																	<span v-else v-html="dropdownToggleIconHtml()"></span>
+																	<menu-icon-preview v-else :markup="dropdownToggleIconHtml()"></menu-icon-preview>
 																</span>
 															</a>
 														</li>
@@ -692,7 +692,7 @@
 														<a v-for="(item, index) in limitedDropdownSubmenus()" href="javascript:void(0)" class="dropdown-item ph-preview-bootstrap-item">
 															<span v-if="dropdownItemHasIcon(item)" class="ph-preview-bootstrap-icon-slot">
 																<img v-if="dropdownItemIconUrl(item) !== ''" :src="dropdownItemIconUrl(item)" alt="">
-																<span v-else v-html="dropdownItemIconHtml(item)"></span>
+																<menu-icon-preview v-else :markup="dropdownItemIconHtml(item)"></menu-icon-preview>
 															</span>
 															<span class="ph-preview-bootstrap-label">@{{ item.submenu_name || 'Submenu' }}</span>
 														</a>
@@ -704,7 +704,7 @@
 														<div v-if="dropdownConfig.mega_layout == 'featured' && featuredDropdownItem() !== null" class="ph-preview-featured-item">
 															<div v-if="dropdownConfig.config_json.mega.show_images && dropdownItemHasIcon(featuredDropdownItem())" class="ph-preview-featured-media">
 																<img v-if="dropdownItemIconUrl(featuredDropdownItem()) !== ''" :src="dropdownItemIconUrl(featuredDropdownItem())" alt="">
-																<span v-else v-html="dropdownItemIconHtml(featuredDropdownItem())"></span>
+																<menu-icon-preview v-else :markup="dropdownItemIconHtml(featuredDropdownItem())"></menu-icon-preview>
 															</div>
 
 															<div>
@@ -717,7 +717,7 @@
 															<a v-for="(item, index) in limitedDropdownSubmenus()" href="javascript:void(0)" :class="'ph-preview-mega-item ph-image-'+dropdownConfig.config_json.mega.image_position">
 																<div v-if="dropdownConfig.config_json.mega.show_images && dropdownItemHasIcon(item)" class="ph-preview-menu-thumb">
 																	<img v-if="dropdownItemIconUrl(item) !== ''" :src="dropdownItemIconUrl(item)" alt="">
-																	<span v-else v-html="dropdownItemIconHtml(item)"></span>
+																	<menu-icon-preview v-else :markup="dropdownItemIconHtml(item)"></menu-icon-preview>
 																</div>
 
 																<div class="ph-preview-item-body">
@@ -823,6 +823,7 @@
 			</div>
 		</Teleport>
 	</div>
+	@include('awesome_admin.menu.icon_library')
 @endsection
 
 @pushonce('css')

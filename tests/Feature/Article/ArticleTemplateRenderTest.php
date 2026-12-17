@@ -25,10 +25,8 @@ class ArticleTemplateRenderTest extends CmsDatabaseTestCase
     {
         foreach ([
             'minimal-reading-list',
-            'mosaic-magazine',
-            'editorial-journal',
-            'mosaic-classic',
-            'balanced-card-grid',
+            'featured-blog',
+            'blog-news',
         ] as $key) {
             $source = file_get_contents(resource_path('views/article/templates/archive/'.$key.'.blade.php'));
 
@@ -48,8 +46,6 @@ class ArticleTemplateRenderTest extends CmsDatabaseTestCase
 
         foreach ([
             'focused-reader',
-            'editorial-feature',
-            'knowledge-toc',
         ] as $key) {
             $source = file_get_contents(resource_path('views/article/templates/detail/'.$key.'.blade.php'));
 
@@ -64,11 +60,11 @@ class ArticleTemplateRenderTest extends CmsDatabaseTestCase
         $this->assertStringContainsString("aria-current=\"page\"", $pagination);
     }
 
-    public function test_mosaic_classic_renders_a_placeholder_when_an_article_has_no_thumbnail(): void
+    public function test_featured_blog_renders_a_placeholder_when_an_article_has_no_thumbnail(): void
     {
         $article = new Article([
-            'uri' => 'mosaic-classic-test',
-            'title' => 'Mosaic Classic Test',
+            'uri' => 'featured-blog-test',
+            'title' => 'Featured Blog Test',
             'content' => '<p>Preview content</p>',
         ]);
         $article->setRelation('category', null);
@@ -77,14 +73,14 @@ class ArticleTemplateRenderTest extends CmsDatabaseTestCase
             'path' => route('cms.core.article'),
         ]);
 
-        $html = view('article.templates.archive.mosaic-classic', [
+        $html = view('article.templates.archive.featured-blog', [
             'articles' => $articles,
             'templateSettings' => null,
         ])->render();
 
-        $this->assertStringContainsString('Mosaic Classic', $html);
+        $this->assertStringContainsString('Recent articles', $html);
         $this->assertStringContainsString('article-image-placeholder.svg', $html);
-        $this->assertStringContainsString('mosaic-classic-test', $html);
+        $this->assertStringContainsString('featured-blog-test', $html);
     }
 
     public function test_every_archive_renderer_places_stable_vue_slots_inside_the_shell_before_server_pagination(): void
@@ -124,6 +120,22 @@ class ArticleTemplateRenderTest extends CmsDatabaseTestCase
             $this->assertGreaterThan($listContent, $controlSlot, $key.' pagination slot must follow the list content');
             $this->assertGreaterThan($controlSlot, $pagination, $key.' SSR pagination must remain after the Vue pagination slot');
         }
+    }
+
+    public function test_blog_news_renders_category_links_and_configurable_card_metadata(): void
+    {
+        $article = new Article(['uri' => 'news-example', 'title' => 'News Example', 'content' => '<p>News excerpt</p>']);
+        $article->setRelation('category', null);
+        $articles = new LengthAwarePaginator([$article], 1, 12);
+        $articleCategories = collect([(object) ['id' => 12, 'name' => 'Updates']]);
+        $templateOptions = ['balanced_grid' => ['show_excerpt' => false, 'latest_title' => 'Newsroom']];
+
+        $html = view('article.templates.archive.blog-news', compact('articles', 'articleCategories', 'templateOptions'))->render();
+
+        $this->assertStringContainsString('article-topic-filters', $html);
+        $this->assertStringContainsString('data-category-id="12"', $html);
+        $this->assertStringContainsString('Newsroom', $html);
+        $this->assertStringNotContainsString('News excerpt', $html);
     }
 
     public function test_public_pagination_uses_the_cms_visual_contract_with_result_context(): void
@@ -244,13 +256,13 @@ class ArticleTemplateRenderTest extends CmsDatabaseTestCase
         $this->assertStringNotContainsString('--article-thumbnail-height:', $asset);
     }
 
-    public function test_editorial_journal_renders_template_specific_card_and_read_more_options(): void
+    public function test_featured_blog_renders_template_specific_card_and_read_more_options(): void
     {
         $articles = collect(range(1, 4))->map(function (int $index): Article {
             $article = new Article([
-                'uri' => 'editorial-journal-'.$index,
-                'title' => 'Editorial Journal Article '.$index,
-                'content' => '<p>Editorial Journal preview content.</p>',
+                'uri' => 'featured-blog-'.$index,
+                'title' => 'Featured Blog Article '.$index,
+                'content' => '<p>Featured Blog preview content.</p>',
             ]);
             $article->setRelation('category', null);
             $article->created_at = now()->subDays($index);
@@ -258,7 +270,7 @@ class ArticleTemplateRenderTest extends CmsDatabaseTestCase
             return $article;
         });
         $paginator = new LengthAwarePaginator($articles, 4, 12, 1, ['path' => route('cms.core.article')]);
-        $options = app(ArticleTemplateOptions::class)->archive('editorial-journal', [
+        $options = app(ArticleTemplateOptions::class)->archive('featured-blog', [
             'thumbnail' => ['mode' => 'background'],
             'editorial_journal' => [
                 'lead_grid' => [
@@ -275,7 +287,7 @@ class ArticleTemplateRenderTest extends CmsDatabaseTestCase
             ],
         ]);
 
-        $html = view('article.templates.archive.editorial-journal', [
+        $html = view('article.templates.archive.featured-blog', [
             'articles' => $paginator,
             'templateOptions' => $options,
             'templateSettings' => null,
@@ -302,19 +314,19 @@ class ArticleTemplateRenderTest extends CmsDatabaseTestCase
         $this->assertStringContainsString('article-editorial-read-more--right', $html);
     }
 
-    public function test_editorial_journal_keeps_existing_featured_link_when_optional_read_more_is_disabled(): void
+    public function test_featured_blog_keeps_existing_featured_link_when_optional_read_more_is_disabled(): void
     {
         $article = new Article([
-            'uri' => 'editorial-journal-default-link',
-            'title' => 'Editorial Journal Default Link',
+            'uri' => 'featured-blog-default-link',
+            'title' => 'Featured Blog Default Link',
             'content' => '<p>Preview content</p>',
         ]);
         $article->setRelation('category', null);
         $article->created_at = now();
         $articles = new LengthAwarePaginator([$article], 1, 12, 1, ['path' => route('cms.core.article')]);
-        $options = app(ArticleTemplateOptions::class)->archive('editorial-journal');
+        $options = app(ArticleTemplateOptions::class)->archive('featured-blog');
 
-        $html = view('article.templates.archive.editorial-journal', [
+        $html = view('article.templates.archive.featured-blog', [
             'articles' => $articles,
             'templateOptions' => $options,
             'templateSettings' => null,

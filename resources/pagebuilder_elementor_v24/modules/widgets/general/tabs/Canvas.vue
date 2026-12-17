@@ -7,8 +7,9 @@
 					class="el-widget-tabs__tab el-widget-tabs__accordion-title"
 					:class="{ 'is-active': activeTab && activeTab.id===tab.id, 'has-icon': hasIcon(tab) }"
 					:style="tabButtonStyle"
+					:aria-expanded="activeTab && activeTab.id===tab.id ? 'true' : 'false'"
 					data-pb-interactive="true"
-					@click.stop="activateTab(tab.id)"
+					@click.stop="$emit('activate-tab', tab.id)"
 				>
 					<img v-if="iconSource(tab)==='svg'" class="el-widget-tabs__icon-svg" :src="iconSvgDataUri(tab)" alt="" aria-hidden="true">
 					<i v-else-if="iconSource(tab)==='library'" :class="iconClassFor(tab)" aria-hidden="true"></i>
@@ -28,7 +29,7 @@
 				:class="{ 'is-active': activeTab && activeTab.id===tab.id, 'has-icon': hasIcon(tab) }"
 				:style="tabButtonStyle"
 				data-pb-interactive="true"
-				@click.stop="activateTab(tab.id)"
+				@click.stop="$emit('activate-tab', tab.id)"
 			>
 				<img v-if="iconSource(tab)==='svg'" class="el-widget-tabs__icon-svg" :src="iconSvgDataUri(tab)" alt="" aria-hidden="true">
 				<i v-else-if="iconSource(tab)==='library'" :class="iconClassFor(tab)" aria-hidden="true"></i>
@@ -54,7 +55,9 @@ export default {
 			default: 'desktop',
 		},
 		dynamicContext: { type: Object, default: () => ({}) },
+		previewTabId: { type: String, default: '' },
 	},
+	emits: ['activate-tab'],
 	computed: {
 		settings() {
 			return this.item.settings || {};
@@ -64,7 +67,7 @@ export default {
 		},
 		activeTab() {
 			if (!this.tabItems.length) return null;
-			const activeId = String(this.settings.activeTabId || '').trim();
+			const activeId = String(this.previewTabId || this.settings.activeTabId || '').trim();
 			return this.tabItems.find((tab) => String(tab.id || '') === activeId) || this.tabItems[0];
 		},
 		direction() {
@@ -255,10 +258,6 @@ export default {
 			return `${parts.join(' ')} ${this.cssColor(this.settings[prefix + 'BoxShadowColor'], 'rgba(0,0,0,.2)')}${this.settings[prefix + 'BoxShadowInset'] ? ' inset' : ''}`;
 		},
 		safeShadow(value) { const raw=String(value||'none').trim(); return raw==='none'||/^-?\d+(?:\.\d+)?(?:px|em|rem)?\s+-?\d+(?:\.\d+)?(?:px|em|rem)?\s+\d+(?:\.\d+)?(?:px|em|rem)?(?:\s+[#a-z0-9(),.%\s-]+)?$/i.test(raw)?raw:'none'; },
-		activateTab(tabId) {
-			if (!this.item.settings || typeof this.item.settings !== 'object') return;
-			this.item.settings.activeTabId = tabId;
-		},
 		resolveItemDynamic(tab, field, fallback) { const binding=String(tab?.dynamicBindings?.[field]||''); return binding&&Object.prototype.hasOwnProperty.call(this.dynamicContext,binding)&&this.dynamicContext[binding]!=null?this.dynamicContext[binding]:fallback; },
 		tabTitle(tab) { return String(this.resolveItemDynamic(tab, 'title', tab?.title || 'Tab')); },
 		iconSource(tab) { const value=String(tab?.iconSource||'').toLowerCase(); if(value==='svg'&&String(tab?.iconSvg||'').trim())return'svg';if(value==='library'&&String(tab?.iconClass||'').trim())return'library';return'none'; },

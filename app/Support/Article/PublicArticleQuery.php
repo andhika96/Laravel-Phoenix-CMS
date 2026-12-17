@@ -4,6 +4,7 @@ namespace App\Support\Article;
 
 use App\Models\Article\Article;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 
 final class PublicArticleQuery
@@ -32,5 +33,13 @@ final class PublicArticleQuery
             ->when($request->filled('tag'), fn (Builder $query) => $query->where('tags', 'like', '%'.trim((string) $request->input('tag')).'%'))
             ->orderByDesc('created_at')
             ->orderByDesc('id');
+    }
+
+    public function popular(): Collection
+    {
+        // shortcut: use the four latest public articles until a popularity metric is available.
+        return $this->eligible()->withoutEagerLoads()
+            ->select(['id', 'uri', 'title', 'thumb_s', 'created_at'])
+            ->orderByDesc('created_at')->orderByDesc('id')->limit(4)->get();
     }
 }

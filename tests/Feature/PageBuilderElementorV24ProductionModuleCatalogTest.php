@@ -59,6 +59,7 @@ class PageBuilderElementorV24ProductionModuleCatalogTest extends TestCase
             'alert',
             'rating',
             'text_path',
+            'article',
         ]);
     }
 

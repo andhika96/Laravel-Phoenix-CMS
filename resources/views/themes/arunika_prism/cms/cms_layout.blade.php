@@ -93,6 +93,7 @@
 				
 				@include('components.cms.sidebar-branding')
 
+				@include('components.cms.sidebar-search', ['menuId' => 'sidebar-scroll-content'])
 				<div id="sidebar-scroll-content">
 					
 					<div class="list-group list-group-flush w-100">

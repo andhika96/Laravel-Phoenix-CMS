@@ -1,155 +1,64 @@
 <section id="headerNavigationMenuPanel" class="inspector-tab-panel" data-inspector-panel="menu" role="tabpanel" aria-labelledby="headerNavigationMenuTab" hidden>
-    <h2 class="menu-inspector-heading">Dropdown settings</h2>
-    <label class="menu-field" for="menuParent">
-        <span class="form-label">Parent menu</span>
-        <select id="menuParent" class="form-select form-select-sm" disabled></select>
-    </label>
-    <div class="menu-parent-tools">
-        <span id="menuSubmenuCount" class="menu-muted" role="status"></span>
-        <button type="button" id="menuPreviewToggle" class="menu-preview-toggle" aria-pressed="false" disabled>
-            <i class="far fa-eye" aria-hidden="true"></i> <span>Open in preview</span>
+    <div class="menu-toolbar">
+        <h2 class="menu-inspector-heading">Dropdown settings</h2>
+        <button type="button" id="menuReset" class="menu-text-button" aria-label="Reset selected menu to its saved settings" disabled>
+            <i class="far fa-undo" aria-hidden="true"></i> Reset
         </button>
     </div>
-
-    <p id="menuCatalogStatus" class="menu-setting-note" role="status" hidden></p>
-    <button type="button" id="menuCatalogRetry" class="menu-text-button" hidden>Retry loading menus</button>
-    <fieldset id="menuDropdownType" class="menu-type" disabled>
-        <legend>Dropdown Type</legend>
-        <div class="menu-segments">
-            <label><input type="radio" name="menu-dropdown-type" data-menu-field="dropdown_type" value="none"><span>None</span></label>
-            <label><input type="radio" name="menu-dropdown-type" data-menu-field="dropdown_type" value="bootstrap"><span>Bootstrap 5</span></label>
-            <label><input type="radio" name="menu-dropdown-type" data-menu-field="dropdown_type" value="mega"><span>Mega Menu</span></label>
-        </div>
-    </fieldset>
-    <p id="menuEmpty" class="menu-setting-note" hidden></p>
-
-    <div id="menuSettings" hidden>
-        <fieldset id="menuBootstrapModel" hidden>
-            <legend>Dropdown model</legend>
-            <div class="menu-layout-options menu-model-options">
-                @foreach (\App\Support\FrontendMenuDropdownConfigNormalizer::BOOTSTRAP_MODELS as $model => $label)
-                    <label>
-                        <input type="radio" name="menu-bootstrap-model" data-menu-field="bootstrap_model" value="{{ $model }}">
-                        <span class="menu-model-option">
-                            <span class="menu-model-sample" data-model="{{ $model }}" aria-hidden="true"><i></i><i></i><i></i></span>
-                            {{ $label }}
-                        </span>
-                    </label>
-                @endforeach
-            </div>
-        </fieldset>
-        <details class="menu-setting-group" open>
-            <summary>Appearance &amp; Indicator</summary>
-            <div class="menu-group-fields">
-                <label class="menu-check form-check form-switch">
-                    <input type="checkbox" class="form-check-input" role="switch" data-menu-field="show_arrow">
-                    <span class="form-check-label">Show arrow pointer</span>
-                </label>
-                <div class="inspector-inline-setting menu-number-field">
-                    <label class="form-label" for="menuMarginTop">Margin to menu</label>
-                    <div class="unit-control">
-                        <div class="number-stepper">
-                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease margin to menu"><i class="fas fa-minus" aria-hidden="true"></i></button>
-                            <input id="menuMarginTop" class="form-control form-control-sm" type="number" min="0" max="80" step="1" inputmode="numeric" data-menu-field="margin_top">
-                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase margin to menu"><i class="fas fa-plus" aria-hidden="true"></i></button>
-                        </div>
-                        <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="margin_top" aria-label="Margin to menu unit">
-                            <option value="px">px</option>
-                            <option value="em">em</option>
-                            <option value="rem">rem</option>
-                            <option value="pt">pt</option>
-                        </select>
-                    </div>
+    <details class="menu-setting-group" open>
+        <summary class="header-setting-summary">Menu setup</summary>
+        <div class="menu-primary">
+            <div class="menu-field">
+                <div class="menu-parent-label">
+                    <label class="form-label" for="menuParent">Parent menu</label>
+                    <span id="menuSubmenuCount" class="menu-muted" role="status"></span>
                 </div>
-                <div class="inspector-inline-setting menu-number-field">
-                    <label class="form-label" for="menuArrowSize">Arrow size</label>
-                    <div class="unit-control">
-                        <div class="number-stepper">
-                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease arrow size"><i class="fas fa-minus" aria-hidden="true"></i></button>
-                            <input id="menuArrowSize" class="form-control form-control-sm" type="number" min="0" max="32" step="1" inputmode="numeric" data-menu-field="arrow_size">
-                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase arrow size"><i class="fas fa-plus" aria-hidden="true"></i></button>
-                        </div>
-                        <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="arrow_size" aria-label="Arrow size unit">
-                            <option value="px">px</option>
-                            <option value="em">em</option>
-                            <option value="rem">rem</option>
-                            <option value="pt">pt</option>
-                        </select>
-                    </div>
-                </div>
-                <div id="menuPointerAppearance" class="menu-pointer-fields" hidden>
-                    @foreach ([
-                        'arrow_color' => ['Pointer color', 'Match dropdown', '#ffffff'],
-                        'arrow_border_color' => ['Pointer border color', 'Match panel border', '#1118271a'],
-                    ] as $key => [$label, $matchLabel, $default])
-                        <div class="menu-field">
-                            <div class="header-property-row">
-                                <label for="menuPointerMode_{{ $key }}" class="form-label">{{ $label }}</label>
-                                <select id="menuPointerMode_{{ $key }}" class="form-select form-select-sm" data-menu-pointer-mode="{{ $key }}">
-                                    <option value="match">{{ $matchLabel }}</option>
-                                    <option value="custom">Custom color</option>
-                                </select>
-                            </div>
-                            <div class="coloris-control" data-menu-pointer-picker="{{ $key }}" hidden>
-                                <input id="menuPointerColor_{{ $key }}" class="form-control form-control-sm coloris-field" data-coloris data-menu-field="{{ $key }}" value="{{ $default }}" aria-label="{{ $label }} value" autocomplete="off">
-                            </div>
-                        </div>
-                    @endforeach
-                    <div class="inspector-inline-setting menu-number-field">
-                        <label class="form-label" for="menuArrowBorderWidth">Pointer border width</label>
-                        <div class="unit-control">
-                            <div class="number-stepper">
-                                <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease pointer border width"><i class="fas fa-minus" aria-hidden="true"></i></button>
-                                <input id="menuArrowBorderWidth" class="form-control form-control-sm" type="number" min="0" max="4" step="0.25" inputmode="decimal" data-menu-field="arrow_border_width" aria-describedby="menuArrowBorderWidthHelp">
-                                <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase pointer border width"><i class="fas fa-plus" aria-hidden="true"></i></button>
-                            </div>
-                            <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="arrow_border_width" aria-label="Pointer border width unit">
-                                <option value="px">px</option>
-                                <option value="em">em</option>
-                                <option value="rem">rem</option>
-                                <option value="pt">pt</option>
-                            </select>
-                        </div>
-                        <span id="menuArrowBorderWidthHelp" class="menu-muted">Set to 0 to remove the border.</span>
-                    </div>
-                </div>
-                <label class="menu-field">
-                    <span class="form-label">Dropdown Icon Type</span>
-                    <select class="form-select form-select-sm" data-menu-field="toggle_icon_type">
-                        <option value="">Default</option>
-                        <option value="upload_file">Upload File</option>
-                        <option value="custom_input">Icon Library</option>
-                    </select>
-                </label>
-                <div id="menuUploadGroup" hidden>
-                    <label class="menu-field" for="menuToggleIconFile">
-                        <span class="form-label">Dropdown Icon</span>
-                        <input id="menuToggleIconFile" class="form-control form-control-sm" type="file" accept="image/png,image/jpeg">
-                    </label>
-                    <div class="menu-file-meta">
-                        <span id="menuUploadHint" class="menu-muted">PNG or JPEG · up to 3 MB</span>
-                        <button type="button" id="menuViewImage" class="menu-text-button" hidden>View image</button>
-                    </div>
-                </div>
-                <div class="menu-field" id="menuCustomIconGroup" hidden>
-                    <span class="form-label" id="menuDropdownIconLabel">Dropdown Icon</span>
-                    <input type="hidden" data-menu-field="toggle_icon_custom">
-                    <button type="button" id="menuOpenIconLibrary" class="menu-icon-picker" aria-haspopup="dialog" aria-controls="menuIconLibrary" aria-labelledby="menuDropdownIconLabel menuDropdownIconName">
-                        <span class="menu-icon-picker-preview" id="menuDropdownIconPreview" aria-hidden="true"></span>
-                        <span class="menu-icon-picker-copy">
-                            <strong id="menuDropdownIconName">Choose an icon</strong>
-                            <small id="menuDropdownIconStyle">Font Awesome</small>
-                        </span>
-                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                <div class="menu-parent-tools">
+                    <select id="menuParent" class="form-select form-select-sm" disabled></select>
+                    <button type="button" id="menuPreviewToggle" class="menu-preview-toggle" aria-pressed="false" aria-controls="headerPreviewPage" disabled>
+                        <i class="far fa-eye" aria-hidden="true"></i>
+                        <i class="far fa-eye-slash" aria-hidden="true"></i>
+                        <span class="visually-hidden">Open in preview</span>
                     </button>
                 </div>
             </div>
-        </details>
+            <p id="menuCatalogStatus" class="menu-setting-note" role="status" hidden></p>
+            <button type="button" id="menuCatalogRetry" class="menu-text-button" hidden>Retry loading menus</button>
+            <fieldset id="menuDropdownType" class="menu-type" disabled>
+                <legend>Dropdown type</legend>
+                <div class="menu-segments">
+                    <label><input type="radio" name="menu-dropdown-type" data-menu-field="dropdown_type" value="none"><span>None</span></label>
+                    <label><input type="radio" name="menu-dropdown-type" data-menu-field="dropdown_type" value="bootstrap"><span>Bootstrap 5</span></label>
+                    <label><input type="radio" name="menu-dropdown-type" data-menu-field="dropdown_type" value="mega"><span>Mega Menu</span></label>
+                </div>
+            </fieldset>
+            <fieldset id="menuBootstrapModel" hidden>
+                <legend>Dropdown model</legend>
+                <div class="menu-layout-options menu-model-options">
+                    @foreach (\App\Support\FrontendMenuDropdownConfigNormalizer::BOOTSTRAP_MODELS as $model => $label)
+                        <label>
+                            <input type="radio" name="menu-bootstrap-model" data-menu-field="bootstrap_model" value="{{ $model }}">
+                            <span class="menu-model-option">
+                                <span class="menu-model-sample" data-model="{{ $model }}" aria-hidden="true"><i></i><i></i><i></i></span>
+                                {{ $label }}
+                                <i class="fas fa-check menu-model-check" aria-hidden="true"></i>
+                            </span>
+                        </label>
+                    @endforeach
+                </div>
+            </fieldset>
+            <p id="menuEmpty" class="menu-setting-note" hidden></p>
+            <a class="design-submenu-link" target="_blank" rel="noopener" href="{{ route('cms.admin.awesome_admin.menu.fe.submenu') }}">
+                Manage Submenus <i class="far fa-external-link" aria-hidden="true"></i>
+            </a>
+        </div>
+    </details>
 
+    <div id="menuSettings" hidden>
         <details class="menu-setting-group" open>
-            <summary>Placement &amp; Size</summary>
+            <summary class="header-setting-summary">Size &amp; position</summary>
             <div class="menu-group-fields">
-                <div class="inspector-inline-setting menu-number-field" id="menuBootstrapWidth" hidden>
+                <div class="menu-row menu-number-field" id="menuBootstrapWidth" hidden>
                     <label class="form-label" for="menuBootstrapWidthValue">Menu width</label>
                     <div class="unit-control">
                         <div class="number-stepper">
@@ -165,7 +74,7 @@
                         </select>
                     </div>
                 </div>
-                <label class="menu-field" id="menuWidthMode" hidden>
+                <label class="menu-row" id="menuWidthMode" hidden>
                     <span class="form-label">Width mode</span>
                     <select class="form-select form-select-sm" data-menu-field="width_mode">
                         <option value="container">Container</option>
@@ -173,7 +82,7 @@
                         <option value="custom">Custom</option>
                     </select>
                 </label>
-                <div class="inspector-inline-setting menu-number-field" id="menuCustomWidth" hidden>
+                <div class="menu-row menu-number-field" id="menuCustomWidth" hidden>
                     <label class="form-label" for="menuCustomWidthValue">Dropdown width</label>
                     <div class="unit-control">
                         <div class="number-stepper">
@@ -189,21 +98,219 @@
                         </select>
                     </div>
                 </div>
-                <label class="menu-field" id="menuAlign" hidden>
-                    <span class="form-label">Dropdown align</span>
+                <label class="menu-row" id="menuAlign" hidden>
+                    <span class="form-label">Alignment</span>
                     <select class="form-select form-select-sm" data-menu-field="align">
                         <option value="start">Left</option>
                         <option value="center">Center</option>
                         <option value="end">Right</option>
                     </select>
                 </label>
+                <div class="menu-row menu-number-field">
+                    <label class="form-label" for="menuMarginTop">Margin to menu</label>
+                    <div class="unit-control">
+                        <div class="number-stepper">
+                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease margin to menu"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                            <input id="menuMarginTop" class="form-control form-control-sm" type="number" min="0" max="80" step="1" inputmode="numeric" data-menu-field="margin_top">
+                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase margin to menu"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                        </div>
+                        <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="margin_top" aria-label="Margin to menu unit">
+                            <option value="px">px</option>
+                            <option value="em">em</option>
+                            <option value="rem">rem</option>
+                            <option value="pt">pt</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details class="menu-setting-group">
+            <summary class="header-setting-summary">Arrow &amp; indicator</summary>
+            <div class="menu-group-fields">
+                <label class="menu-check form-check form-switch">
+                    <input type="checkbox" class="form-check-input" role="switch" data-menu-field="show_arrow">
+                    <span class="form-check-label">Show arrow pointer</span>
+                </label>
+                <div id="menuPointerAppearance" class="menu-pointer-fields" hidden>
+                    <div class="menu-row menu-number-field">
+                        <label class="form-label" for="menuArrowSize">Arrow size</label>
+                        <div class="unit-control">
+                            <div class="number-stepper">
+                                <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease arrow size"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                                <input id="menuArrowSize" class="form-control form-control-sm" type="number" min="0" max="32" step="1" inputmode="numeric" data-menu-field="arrow_size">
+                                <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase arrow size"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                            </div>
+                            <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="arrow_size" aria-label="Arrow size unit">
+                                <option value="px">px</option>
+                                <option value="em">em</option>
+                                <option value="rem">rem</option>
+                                <option value="pt">pt</option>
+                            </select>
+                        </div>
+                    </div>
+                    @foreach ([
+                        'arrow_color' => ['Pointer color', 'Match dropdown', '#ffffff'],
+                        'arrow_border_color' => ['Border color', 'Match border', '#1118271a'],
+                    ] as $key => [$label, $matchLabel, $default])
+                        <div class="menu-field">
+                            <div class="menu-row">
+                                <label for="menuPointerMode_{{ $key }}" class="form-label">{{ $label }}</label>
+                                <select id="menuPointerMode_{{ $key }}" class="form-select form-select-sm" data-menu-pointer-mode="{{ $key }}">
+                                    <option value="match">{{ $matchLabel }}</option>
+                                    <option value="custom">Custom color</option>
+                                </select>
+                            </div>
+                            <div class="coloris-control" data-menu-pointer-picker="{{ $key }}" hidden>
+                                <input id="menuPointerColor_{{ $key }}" class="form-control form-control-sm coloris-field" data-coloris data-menu-field="{{ $key }}" value="{{ $default }}" aria-label="{{ $label }} value" autocomplete="off">
+                            </div>
+                        </div>
+                    @endforeach
+                    <div class="menu-row menu-number-field">
+                        <label class="form-label" for="menuArrowBorderWidth">Border width</label>
+                        <div class="unit-control">
+                            <div class="number-stepper">
+                                <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease pointer border width"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                                <input id="menuArrowBorderWidth" class="form-control form-control-sm" type="number" min="0" max="4" step="0.25" inputmode="decimal" data-menu-field="arrow_border_width" aria-describedby="menuArrowBorderWidthHelp">
+                                <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase pointer border width"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                            </div>
+                            <select class="form-select form-select-sm sticky-offset-unit menu-pixel-unit" data-menu-unit="arrow_border_width" aria-label="Pointer border width unit">
+                                <option value="px">px</option>
+                                <option value="em">em</option>
+                                <option value="rem">rem</option>
+                                <option value="pt">pt</option>
+                            </select>
+                        </div>
+                        <span id="menuArrowBorderWidthHelp" class="visually-hidden">Set to 0 to remove the border.</span>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details class="menu-setting-group">
+            <summary class="header-setting-summary">Dropdown icon</summary>
+            <div class="menu-group-fields">
+                <label class="menu-row">
+                    <span class="form-label">Icon type</span>
+                    <select class="form-select form-select-sm" data-menu-field="toggle_icon_type">
+                        <option value="">Default</option>
+                        <option value="upload_file">Upload file</option>
+                        <option value="custom_input">Input Custom Icon</option>
+                    </select>
+                </label>
+                <div id="menuUploadGroup" hidden>
+                    <label class="menu-field" for="menuToggleIconFile">
+                        <span class="form-label">Upload icon</span>
+                        <input id="menuToggleIconFile" class="form-control form-control-sm" type="file" accept="image/png,image/jpeg">
+                    </label>
+                    <div class="menu-file-meta">
+                        <span id="menuUploadHint" class="menu-muted">PNG or JPEG · up to 3 MB</span>
+                        <button type="button" id="menuViewImage" class="menu-text-button" hidden>View image</button>
+                    </div>
+                </div>
+                <div class="menu-field" id="menuCustomIconGroup" hidden>
+                    <label class="form-label" for="menuCustomIconInput">Icon markup</label>
+                    <div class="input-group ph-menu-icon-group">
+                        <input id="menuCustomIconInput" class="form-control form-control-sm" type="text" data-menu-field="toggle_icon_custom" maxlength="65535" autocomplete="off" spellcheck="false" placeholder="Paste SVG or icon HTML">
+                        <button type="button" id="menuOpenIconLibrary" class="btn btn-outline-secondary ph-menu-icon-picker" aria-haspopup="dialog" aria-controls="menuIconLibrary" aria-label="Open Font Awesome Icon Library" title="Font Awesome Icon Library">
+                            <i class="fab fa-font-awesome-flag fa-fw" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details id="menuStyles" class="menu-setting-group">
+            <summary class="header-setting-summary">Colors &amp; style</summary>
+            <div class="menu-group-fields">
+                <fieldset>
+                    <legend class="menu-sr-only">Style target</legend>
+                    <div class="menu-segments menu-style-target">
+                        <label><input type="radio" name="menu-style-area" value="panel" checked><span>Panel</span></label>
+                        <label><input type="radio" name="menu-style-area" value="item"><span>Menu item</span></label>
+                        <label id="menuStyleFeatured" hidden><input type="radio" name="menu-style-area" value="featured"><span>Featured</span></label>
+                    </div>
+                </fieldset>
+                <fieldset id="menuStyleStates" hidden>
+                    <legend class="menu-sr-only">Interaction state</legend>
+                    <div class="menu-segments menu-style-states">
+                        @foreach (\App\Support\FrontendMenuDropdownStyle::STATES as $state)
+                            <label><input type="radio" name="menu-style-state" value="{{ $state }}" @checked($state === 'normal')><span>{{ ucfirst($state) }}</span></label>
+                        @endforeach
+                    </div>
+                </fieldset>
+                @foreach ([
+                    'background' => ['Background', '#ffffff'],
+                    'title' => ['Title color', '#17191c'],
+                    'description' => ['Description', '#667085'],
+                    'category' => ['Category label', '#17191c'],
+                    'icon' => ['Icon color', '#17191c'],
+                    'icon_background' => ['Icon background', '#f0f1f3'],
+                    'border' => ['Border color', '#e5e7eb'],
+                ] as $key => [$label, $default])
+                    <div class="menu-field" data-style-field="{{ $key }}">
+                        <div class="menu-row">
+                            <label class="form-label" for="menuStyleMode_{{ $key }}">{{ $label }}</label>
+                            <select id="menuStyleMode_{{ $key }}" class="form-select form-select-sm">
+                                <option value="">Default</option>
+                                @if ($key === 'background')
+                                    <option value="dropdown">Match dropdown</option>
+                                    <option value="item">Match item</option>
+                                @elseif (in_array($key, ['description', 'category', 'icon'], true))
+                                    <option value="title">Match title</option>
+                                @endif
+                                <option value="custom">Custom color</option>
+                                @if (in_array($key, ['background', 'icon_background', 'border'], true))
+                                    <option value="transparent">Transparent</option>
+                                @endif
+                            </select>
+                        </div>
+                        <div class="coloris-control" hidden>
+                            <input id="menuStyleColor_{{ $key }}" class="form-control form-control-sm coloris-field" data-coloris
+                                aria-label="{{ $label }} value" value="{{ $default }}" maxlength="64" autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                @endforeach
+                <div id="menuPanelStyle" class="menu-group-fields">
+                    @foreach (\App\Support\FrontendMenuDropdownStyle::PANEL_SIZES as $key => $max)
+                        @php
+                            $label = $key === 'radius' ? 'Border radius' : 'Border width';
+                        @endphp
+                        <div class="menu-row menu-number-field">
+                            <label class="form-label" for="menuPanel_{{ $key }}">{{ $label }}</label>
+                            <div class="unit-control">
+                                <div class="number-stepper">
+                                    <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease {{ strtolower($label) }}"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                                    <input id="menuPanel_{{ $key }}" data-style-size="{{ $key }}" class="form-control form-control-sm"
+                                        type="number" min="0" max="{{ $max }}" step="1" inputmode="numeric" aria-describedby="menuPanelSizeHint">
+                                    <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase {{ strtolower($label) }}"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                                </div>
+                                <span class="menu-style-unit">px</span>
+                            </div>
+                        </div>
+                    @endforeach
+                    <div class="menu-row">
+                        <label class="form-label" for="menuPanelShadow">Box shadow</label>
+                        <select id="menuPanelShadow" class="form-select form-select-sm">
+                            <option value="">Default</option>
+                            @foreach (\App\Support\FrontendMenuDropdownStyle::SHADOWS as $key => $shadow)
+                                <option value="{{ $key }}">{{ ucfirst($key) }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <p id="menuPanelSizeHint" class="menu-muted mb-0">Clear a size to use the model default.</p>
+                </div>
+                <div class="menu-style-footer">
+                    <span class="menu-muted" id="menuStyleStatus" role="status"></span>
+                    <button id="menuStyleReset" type="button" class="menu-text-button" disabled>Use defaults</button>
+                </div>
             </div>
         </details>
 
         <details id="menuBootstrapSpacing" class="menu-setting-group" hidden>
-            <summary>Dropdown Spacing</summary>
+            <summary class="header-setting-summary">Spacing</summary>
             <div class="menu-group-fields">
-                <p id="menuSpacingHint" class="menu-muted mb-0">Empty sides use the model's spacing. Enter 0 to remove that spacing.</p>
+                <p id="menuSpacingHint" class="menu-muted mb-0">Leave a side blank to use the model default. Enter 0 to remove its spacing.</p>
                 @php
                     $spacingLinkModes = [
                         'all' => ['link', 'Link all sides', 'All sides linked'],
@@ -214,7 +321,7 @@
                     ];
                 @endphp
                 @foreach (['panel_padding' => 'Panel padding', 'panel_margin' => 'Panel margin', 'item_padding' => 'Item padding', 'item_margin' => 'Item margin', 'divider_margin' => 'Divider margin'] as $key => $label)
-                    <fieldset class="menu-spacing-box" data-menu-spacing="{{ $key }}" data-menu-spacing-link-mode="all" aria-describedby="menuSpacingHint" @if ($key === 'divider_margin') hidden @endif>
+                    <fieldset class="menu-spacing-box" data-menu-spacing="{{ $key }}" data-menu-spacing-link-mode="all" aria-describedby="menuSpacingHint{{ $key === 'panel_margin' ? ' menuPanelMarginHint' : '' }}" @if ($key === 'divider_margin') hidden @endif>
                         <legend class="visually-hidden">{{ $label }}</legend>
                         <div class="menu-spacing-toolbar">
                             <span class="form-label mb-0" aria-hidden="true">{{ $label }}</span>
@@ -260,7 +367,7 @@
                             @endforeach
                         </div>
                         @if ($key === 'panel_margin')
-                            <p class="menu-muted mb-0 mt-2">Top adds to Margin to menu. Bottom adds space in the collapsed navigation.</p>
+                            <p class="visually-hidden" id="menuPanelMarginHint">Top adds to Margin to menu. Bottom adds space in the collapsed navigation.</p>
                         @endif
                     </fieldset>
                 @endforeach
@@ -268,7 +375,7 @@
         </details>
 
         <details id="menuMegaLayout" class="menu-setting-group" open hidden>
-            <summary>Mega Menu Layout</summary>
+            <summary class="header-setting-summary">Mega menu layout</summary>
             <div class="menu-group-fields">
                 <fieldset>
                     <legend class="menu-sr-only">Mega Menu Layout</legend>
@@ -279,25 +386,23 @@
                         <label><input type="radio" name="menu-mega-layout" data-menu-field="mega_layout" value="category_grid"><span><i class="fas fa-th" aria-hidden="true"></i> Category Grid</span></label>
                     </div>
                 </fieldset>
-                <div class="menu-field-grid">
-                    <div class="inspector-inline-setting menu-number-field">
-                        <label class="form-label" for="menuColumns">Columns</label>
-                        <div class="number-stepper">
-                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease columns"><i class="fas fa-minus" aria-hidden="true"></i></button>
-                            <input id="menuColumns" class="form-control form-control-sm" type="number" min="1" max="6" step="1" inputmode="numeric" data-menu-field="columns">
-                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase columns"><i class="fas fa-plus" aria-hidden="true"></i></button>
-                        </div>
-                    </div>
-                    <div class="inspector-inline-setting menu-number-field">
-                        <label class="form-label" for="menuMaxItems">Max items</label>
-                        <div class="number-stepper">
-                            <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease max items"><i class="fas fa-minus" aria-hidden="true"></i></button>
-                            <input id="menuMaxItems" class="form-control form-control-sm" type="number" min="1" max="24" step="1" inputmode="numeric" data-menu-field="max_items">
-                            <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase max items"><i class="fas fa-plus" aria-hidden="true"></i></button>
-                        </div>
+                <div class="menu-row menu-number-field">
+                    <label class="form-label" for="menuColumns">Columns</label>
+                    <div class="number-stepper">
+                        <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease columns"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                        <input id="menuColumns" class="form-control form-control-sm" type="number" min="1" max="6" step="1" inputmode="numeric" data-menu-field="columns">
+                        <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase columns"><i class="fas fa-plus" aria-hidden="true"></i></button>
                     </div>
                 </div>
-                <div class="inspector-inline-setting menu-number-field" id="menuFeatured" hidden>
+                <div class="menu-row menu-number-field">
+                    <label class="form-label" for="menuMaxItems">Max items</label>
+                    <div class="number-stepper">
+                        <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease max items"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                        <input id="menuMaxItems" class="form-control form-control-sm" type="number" min="1" max="24" step="1" inputmode="numeric" data-menu-field="max_items">
+                        <button type="button" class="stepper-btn" data-stepper-delta="1" aria-label="Increase max items"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="menu-row menu-number-field" id="menuFeatured" hidden>
                     <label class="form-label" for="menuFeaturedIndex">Featured item</label>
                     <div class="number-stepper">
                         <button type="button" class="stepper-btn" data-stepper-delta="-1" aria-label="Decrease featured item"><i class="fas fa-minus" aria-hidden="true"></i></button>
@@ -310,11 +415,11 @@
                     <input type="checkbox" class="form-check-input" role="switch" data-menu-field="show_images">
                     <span class="form-check-label">Show images</span>
                 </label>
-                <label class="menu-field">
+                <label class="menu-row">
                     <span class="form-label">Image position</span>
                     <select class="form-select form-select-sm" data-menu-field="image_position"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
                 </label>
-                <label class="menu-field">
+                <label class="menu-row">
                     <span class="form-label">Title position</span>
                     <select class="form-select form-select-sm" data-menu-field="title_position"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
                 </label>
@@ -322,39 +427,14 @@
                     <input type="checkbox" class="form-check-input" role="switch" data-menu-field="show_description">
                     <span class="form-check-label">Show description</span>
                 </label>
-                <label class="menu-field">
+                <label class="menu-row">
                     <span class="form-label">Description position</span>
                     <select class="form-select form-select-sm" data-menu-field="description_position"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
                 </label>
             </div>
         </details>
     </div>
-    <dialog id="menuIconLibrary" aria-labelledby="menuIconLibraryTitle" data-catalog-module="{{ asset('assets/js/vue3/workflow/workflow-icons.js') }}">
-        <div class="menu-icon-library-header">
-            <h2 id="menuIconLibraryTitle"><i class="fab fa-font-awesome-flag" aria-hidden="true"></i> Icon Library</h2>
-            <button type="button" class="btn-close" id="menuIconLibraryDismiss" aria-label="Close Icon Library"></button>
-        </div>
-        <div class="menu-icon-library-body">
-            <div id="menuIconLibraryGroups" class="menu-icon-library-groups" role="group" aria-label="Icon styles"></div>
-            <div class="menu-icon-library-content">
-                <label for="menuIconLibrarySearch" class="visually-hidden">Search Font Awesome icons</label>
-                <input type="search" class="form-control" id="menuIconLibrarySearch" placeholder="Filter by name…" autocomplete="off" autofocus>
-                <div class="menu-icon-library-results">
-                    <p id="menuIconLibraryStatus" class="menu-muted" role="status" hidden></p>
-                    <div id="menuIconLibraryGrid" class="menu-icon-library-grid" role="group" aria-label="Matching icons"></div>
-                    <button type="button" id="menuIconLibraryMore" class="btn btn-outline-secondary btn-sm" hidden>Show more icons</button>
-                    <button type="button" id="menuIconLibraryRetry" class="btn btn-outline-secondary btn-sm" hidden>Try again</button>
-                </div>
-            </div>
-        </div>
-        <div class="menu-icon-library-footer">
-            <span id="menuIconLibrarySelected" aria-live="polite">Select an icon</span>
-            <div class="menu-icon-library-actions">
-                <button type="button" id="menuIconLibraryClose" class="btn btn-outline-secondary btn-sm">Cancel</button>
-                <button type="button" id="menuIconLibraryInsert" class="btn btn-primary btn-sm" disabled>Insert</button>
-            </div>
-        </div>
-    </dialog>
+    @include('awesome_admin.menu.icon_library')
     <dialog id="menuImageDialog" aria-labelledby="menuIconTitle">
         <h3 id="menuIconTitle" class="menu-inspector-heading">Dropdown icon</h3>
         <img id="menuIconPreview" alt="Selected dropdown icon">

@@ -1,4 +1,4 @@
-@extends('themes.'.custom_theme('cms'))
+@extends(!empty($articleEmbedMode) ? 'manage_article.templates.embedded' : 'themes.'.custom_theme('cms'))
 
 @section('title')
     {{ t('Manage Article Templates') }}
@@ -6,19 +6,29 @@
 
 @section('content')
     <div id="ph-app-manage-article-templates"
-        data-save-url="{{ route('cms.core.manage_article.templates.update') }}"
-        data-preview-base-url="{{ url('manage_article/templates/preview/__SURFACE__/__TEMPLATE__') }}"
+        data-embed-mode="{{ $articleEmbedMode ?? '' }}"
+        data-save-url="{{ route('cms.core.manage_article.templates.update', ($articleEmbedMode ?? null) === 'detail' ? ['detail_only' => 1] : []) }}"
+        data-preview-base-url="{{ url(($articleEmbedMode ?? null) === 'archive' ? 'pagebuilder-elementor/v2.4/article/options/preview/__SURFACE__/__TEMPLATE__' : 'manage_article/templates/preview/__SURFACE__/__TEMPLATE__') }}"
         data-placeholder-thumbnail="{{ asset('assets/images/article/article-image-placeholder.svg') }}"
         data-frontend-archive-url="{{ $frontendArchiveUrl ?? route('cms.core.article') }}"
         data-frontend-detail-url="{{ $frontendDetailUrl ?? '' }}"
         data-payload="{{ json_encode(['settings' => ['archive_template' => $settings->archive_template, 'detail_template' => $settings->detail_template, 'archive_per_page' => (int) $settings->archive_per_page, 'archive_template_options' => $archiveTemplateOptions, 'detail_template_options' => $detailTemplateOptions], 'templates' => ['archive' => $archiveTemplates, 'detail' => $detailTemplates], 'copy' => ['archiveHint' => t('Choose an archive template to manage and preview.'), 'detailHint' => t('Choose a detail template to manage and preview.'), 'previewTitle' => t('Article template preview'), 'desktop' => t('Desktop'), 'tablet' => t('Tablet'), 'mobile' => t('Mobile'), 'scaledToFit' => t('Scaled to fit'), 'loadingPreview' => t('Loading preview'), 'search' => t('Search'), 'categoryFilter' => t('Category filter')]]) }}">
-        <div class="mb-3">{{ Breadcrumbs::render('manage_article.templates') }}</div>
+        @empty($articleEmbedMode)<div class="mb-3">{{ Breadcrumbs::render('manage_article.templates') }}</div>@endempty
         <section class="article-template-manager ph-content rounded">
-            <header class="article-template-manager__header"><div><h4>{{ t('Manage Article Templates') }}</h4><p>{{ t('Choose how article archive and detail pages are displayed.') }}</p></div><div class="article-template-manager__header-actions"><button id="article-template-options-trigger" type="button" class="btn ph-btn-theme-outline" @click="openTemplateOptions"><i class="fas fa-sliders-h me-1" aria-hidden="true"></i>{{ t('Template Options') }}</button><button type="button" class="btn ph-btn-theme" :disabled="saving" @click="save"><span v-if="saving" class="spinner-border spinner-border-sm me-1"></span>{{ t('Save Template') }}</button></div></header>
+            <header class="article-template-manager__header">
+                <div>
+                    <h4>{{ t(match ($articleEmbedMode ?? null) { 'archive' => 'Article widget templates', 'detail' => 'Article detail template', default => 'Manage Article Templates' }) }}</h4>
+                    <p>{{ t(match ($articleEmbedMode ?? null) { 'archive' => 'These options are saved with this Page Builder widget.', 'detail' => 'These options apply to all article detail pages.', default => 'Choose how article archive and detail pages are displayed.' }) }}</p>
+                </div>
+                <div class="article-template-manager__header-actions">
+                    <button id="article-template-options-trigger" type="button" class="btn ph-btn-theme-outline" @click="openTemplateOptions"><i class="fas fa-sliders-h me-1" aria-hidden="true"></i>{{ t('Template Options') }}</button>
+                    <button type="button" class="btn ph-btn-theme" :disabled="saving" @click="save"><span v-if="saving" class="spinner-border spinner-border-sm me-1"></span>{{ t(match ($articleEmbedMode ?? null) { 'archive' => 'Apply to widget', 'detail' => 'Save detail for site', default => 'Save Template' }) }}</button>
+                </div>
+            </header>
 
             <div class="article-template-manager__body">
                 <aside class="article-template-manager__picker">
-                    <div class="article-template-manager__tabs" role="tablist"><button type="button" :class="{ active: surface === 'archive' }" @click="setSurface('archive')">{{ t('Archive Templates') }}</button><button type="button" :class="{ active: surface === 'detail' }" @click="setSurface('detail')">{{ t('Detail Templates') }}</button></div>
+                    @empty($articleEmbedMode)<div class="article-template-manager__tabs" role="tablist"><button type="button" :class="{ active: surface === 'archive' }" @click="setSurface('archive')">{{ t('Archive Templates') }}</button><button type="button" :class="{ active: surface === 'detail' }" @click="setSurface('detail')">{{ t('Detail Templates') }}</button></div>@endempty
                     <p class="article-template-manager__hint"><span v-if="surface === 'archive'">@{{ copy.archiveHint }}</span><span v-else>@{{ copy.detailHint }}</span></p>
                     <div class="article-template-manager__cards">
                         <button v-for="(template, key) in activeTemplates" :key="key" type="button" class="article-template-card" :class="{ selected: activeTemplateKey === key }" @click="selectTemplate(key)">
@@ -31,7 +41,7 @@
                 </aside>
                 <section class="article-template-manager__preview">
                     <div class="article-template-manager__preview-bar">
-                        <div><strong>{{ t('Preview') }}: @{{ activeTemplate?.label }}</strong><small>{{ t('Live preview of the selected template.') }}</small><div class="mt-2"><a v-if="surface === 'archive' ? frontendArchiveUrl : frontendDetailUrl" :href="surface === 'archive' ? frontendArchiveUrl : frontendDetailUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm ph-btn-theme-outline" title="{{ t('Opens the public page using the last saved template and settings.') }}"><i class="fas fa-external-link-alt me-1" aria-hidden="true"></i>{{ t('View frontend') }}</a><span v-else class="text-muted small">{{ t('Publish a public article to open its frontend page.') }}</span><small>{{ t('Frontend uses saved settings. Save Template to publish changes.') }}</small></div></div>
+                        <div><strong>{{ t('Preview') }}: @{{ activeTemplate?.label }}</strong><small>{{ t('Live preview of the selected template.') }}</small>@if (($articleEmbedMode ?? null) !== 'archive')<div class="mt-2"><a v-if="surface === 'archive' ? frontendArchiveUrl : frontendDetailUrl" :href="surface === 'archive' ? frontendArchiveUrl : frontendDetailUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm ph-btn-theme-outline" title="{{ t('Opens the public page using the last saved template and settings.') }}"><i class="fas fa-external-link-alt me-1" aria-hidden="true"></i>{{ t('View frontend') }}</a><span v-else class="text-muted small">{{ t('Publish a public article to open its frontend page.') }}</span>@empty($articleEmbedMode)<small>{{ t('Frontend uses saved settings. Save Template to publish changes.') }}</small>@endempty</div>@endif</div>
                         <div class="article-template-manager__preview-controls">
                             <div class="article-template-manager__device-meta" aria-live="polite"><strong>@{{ activeDevice.label }} · @{{ activeDevice.width }} × @{{ activeDevice.height }}</strong><small>@{{ copy.scaledToFit }}</small></div>
                             <div class="article-template-manager__devices" role="group" aria-label="{{ t('Preview device') }}">
@@ -103,7 +113,7 @@
                                             <div class="article-template-option-row article-template-option-row--toolbar">
                                                 <label class="form-check form-switch"><input class="form-check-input" type="checkbox" v-model="optionsModal.value.toolbar[field].enabled"><span class="form-check-label">@{{ field === 'category' ? copy.categoryFilter : copy.search }}</span></label>
                                                 <div v-if="optionsModal.value.toolbar[field].enabled && (field !== 'category' || optionsModal.value.toolbar.category.enabled)" class="article-template-toolbar-option-controls" :class="{ 'article-template-toolbar-option-controls--category': field === 'category' }">
-                                                    <template v-if="field === 'category' && activeTemplateKey === 'minimal-reading-list'">
+                                                    <template v-if="field === 'category' && ['minimal-reading-list', 'blog-news'].includes(activeTemplateKey)">
                                                         <label v-if="optionsModal.value.toolbar.category.enabled" class="article-template-reading-list-control article-template-category-position">{{ t('Position') }}<select class="form-select" v-model="optionsModal.value.toolbar.category.position"><option value="left">{{ t('Left') }}</option><option value="center">{{ t('Center') }}</option><option value="right">{{ t('Right') }}</option></select></label>
                                                         <label v-if="optionsModal.value.toolbar.category.enabled" class="article-template-reading-list-control">{{ t('Category filter style') }}<select class="form-select" v-model="optionsModal.value.toolbar.category.mode"><option value="button-list">{{ t('Button list') }}</option><option value="select">{{ t('Form select') }}</option></select></label>
                                                     </template>
@@ -150,9 +160,9 @@
                                     </div>
                                 </section>
                                 <section v-if="optionsModal.section === 'grid' && surface === 'archive' && optionsModal.value.grid" id="article-template-option-panel-grid" role="tabpanel" aria-labelledby="article-template-option-tab-grid" tabindex="-1" class="article-template-options-section"><div class="article-template-options-section__heading"><span>3</span><div><h5>{{ t('Grid columns') }}</h5><small>{{ t('Set the Article grid for each device.') }}</small></div></div><div class="article-template-device-tabs" role="group" aria-label="{{ t('Device') }}"><button v-for="device in ['desktop', 'tablet', 'mobile']" :key="device" type="button" :class="{ active: optionsDevice === device }" :aria-pressed="optionsDevice === device" @click="selectOptionsDevice(device)"><i :class="device === 'desktop' ? 'fas fa-desktop' : (device === 'tablet' ? 'fas fa-tablet-alt' : 'fas fa-mobile-alt')" aria-hidden="true"></i>@{{ device }}</button></div><div class="article-template-columns" role="group" aria-label="{{ t('Grid columns') }}"><button v-for="column in columnChoices(optionsDevice)" :key="column" type="button" :class="{ active: optionsModal.value.grid[optionsDevice] === column }" :aria-pressed="optionsModal.value.grid[optionsDevice] === column" @click="optionsModal.value.grid[optionsDevice] = column">@{{ column }} {{ t('columns') }}</button></div></section>
-                                @include('manage_article.templates.partials.options-mosaic-magazine')
+                                @include('manage_article.templates.partials.options-featured-supporting')
                                 @include('manage_article.templates.partials.options-focused-reader')
-                                @include('manage_article.templates.partials.options-classic-balanced')
+                                @include('manage_article.templates.partials.options-blog-news')
                                 @include('manage_article.templates.partials.options-styling')
                                         </div>
                                     </div>

@@ -4,6 +4,8 @@ namespace App\Http\Requests\Awesome_Admin;
 
 use App\Support\FrontendHeaderNavigationConfigNormalizer;
 use App\Support\FrontendMenuDropdownConfigNormalizer;
+use App\Support\FrontendMenuDropdownStyle;
+use App\Support\HeaderNavigationDesign;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -30,7 +32,7 @@ class HeaderNavigationRequest extends FormRequest
 			], 422));
 		}
 
-		$this->merge(array_intersect_key($decoded, array_flip(['is_active', 'config_json', 'dropdown_changes'])));
+		$this->merge(array_intersect_key($decoded, array_flip(['is_active', 'config_json', 'dropdown_changes', 'header_version'])));
 	}
 
 	/**
@@ -58,9 +60,23 @@ class HeaderNavigationRequest extends FormRequest
 
 		$rules = [
 			'is_active' => 'required|boolean',
+			'header_version' => 'sometimes|string|size:64',
 			'config_json' => 'required|array',
 			'config_json.colors' => 'required|array',
 			'config_json.layout' => 'required|array',
+			'config_json.layout.sidemenus' => 'sometimes|array:desktop,tablet,mobile',
+			'config_json.layout.sidemenus.desktop' => 'sometimes|array:position,direction,align,content,gap',
+			'config_json.layout.sidemenus.tablet' => 'sometimes|array:position,direction,align,content,gap,menu_spacing,button_spacing',
+			'config_json.layout.sidemenus.mobile' => 'sometimes|array:position,direction,align,content,gap,menu_spacing,button_spacing',
+			'config_json.layout.sidemenus.desktop.position' => 'sometimes|in:before,after,below,hidden',
+			'config_json.layout.sidemenus.tablet.position' => 'sometimes|in:before,after,bar,hidden',
+			'config_json.layout.sidemenus.mobile.position' => 'sometimes|in:before,after,bar,hidden',
+			'config_json.layout.sidemenus.*.direction' => 'sometimes|in:row,column',
+			'config_json.layout.sidemenus.*.align' => 'sometimes|in:start,center,end,stretch',
+			'config_json.layout.sidemenus.*.content' => 'sometimes|in:both,label,icon',
+			'config_json.layout.sidemenus.*.gap' => 'sometimes|integer|between:0,32',
+			'config_json.layout.sidemenus.*.menu_spacing' => 'sometimes|integer|between:0,240',
+			'config_json.layout.sidemenus.*.button_spacing' => 'sometimes|integer|between:0,240',
 			'config_json.behavior' => 'required|array',
 			'config_json.effects' => 'required|array',
 			'config_json.sizing' => 'required|array',
@@ -69,7 +85,9 @@ class HeaderNavigationRequest extends FormRequest
 			'dropdown_changes.*.parent_code' => 'required|string|max:100|distinct:strict',
 			'dropdown_changes.*.dropdown_type' => 'required|in:none,bootstrap,mega',
 			'dropdown_changes.*.mega_layout' => 'required|in:columns,cards,featured,category_grid',
-			'dropdown_changes.*.config_json' => 'present|array:dropdown,bootstrap,mega,units',
+			'dropdown_changes.*.config_json' => 'present|array:dropdown,bootstrap,mega,units,styles,responsive',
+			'config_json.design' => 'sometimes|array:desktop,tablet,mobile,breakpoints',
+			'dropdown_changes.*.config_json.responsive' => 'sometimes|array:desktop,tablet,mobile',
 			'dropdown_changes.*.config_json.dropdown' => 'sometimes|array',
 			'dropdown_changes.*.config_json.dropdown.show_arrow' => 'sometimes|boolean',
 			'dropdown_changes.*.config_json.dropdown.margin_top' => 'sometimes|numeric',
@@ -106,6 +124,29 @@ class HeaderNavigationRequest extends FormRequest
 			'dropdown_icons.*' => 'required|file|mimetypes:image/png,image/jpeg|max:3000',
 		];
 
+		$style = 'dropdown_changes.*.config_json.styles';
+		$rules[$style] = 'sometimes|array:panel,item,featured';
+		$rules[$style.'.panel'] = 'sometimes|array:background,border,border_width,radius,shadow';
+		$rules[$style.'.panel.background'] = $pointerColor;
+		$rules[$style.'.panel.border'] = $pointerColor;
+		$rules[$style.'.panel.shadow'] = ['sometimes', 'string', Rule::in(array_keys(FrontendMenuDropdownStyle::SHADOWS))];
+		foreach (FrontendMenuDropdownStyle::PANEL_SIZES as $key => $max)
+		{
+			$rules[$style.'.panel.'.$key] = 'sometimes|integer|between:0,'.$max;
+		}
+		foreach (['item', 'featured'] as $area)
+		{
+			$rules[$style.'.'.$area] = 'sometimes|array:'.implode(',', FrontendMenuDropdownStyle::STATES);
+			$rules[$style.'.'.$area.'.*'] = 'array:'.implode(',', FrontendMenuDropdownStyle::fields($area));
+			$rules[$style.'.'.$area.'.*.*'] = ['required', 'string', 'max:64', static function ($attribute, $value, $fail) use ($area): void {
+				$key = substr($attribute, strrpos($attribute, '.') + 1);
+				if (FrontendMenuDropdownStyle::color($area, $key, $value) === null)
+				{
+					$fail(__('Choose a matching color or enter a valid dropdown color.'));
+				}
+			}];
+		}
+
 		foreach (FrontendMenuDropdownConfigNormalizer::BOOTSTRAP_SPACING as $group => $max)
 		{
 			$path = 'dropdown_changes.*.config_json.bootstrap.spacing.'.$group;
@@ -128,9 +169,20 @@ class HeaderNavigationRequest extends FormRequest
 				return;
 			}
 
+			$design = $this->input('config_json.design', []);
+			if (HeaderNavigationDesign::normalize($design) != $design)
+			{
+				$validator->errors()->add('config_json.design', __('Check the responsive values and breakpoint order.'));
+			}
+
 			$changes = $this->input('dropdown_changes', []);
 			foreach ($changes as $index => $change)
 			{
+				$responsive = $change['config_json']['responsive'] ?? [];
+				if (HeaderNavigationDesign::menu($responsive) != $responsive)
+				{
+					$validator->errors()->add("dropdown_changes.$index.config_json.responsive", __('Check the responsive menu values.'));
+				}
 				$icon = $change['icon_preview'] ?? null;
 				if ($icon !== null && ! $this->isValidDropdownIconPreview($icon))
 				{

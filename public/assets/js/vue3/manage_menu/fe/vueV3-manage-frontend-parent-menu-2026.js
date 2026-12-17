@@ -61,6 +61,8 @@ const ManageParentMenuVue3 = createApp(
 	},
 	components:
 	{
+		MenuIconPicker: window.MenuIconPicker,
+		MenuIconPreview: window.MenuIconPreview,
 		draggable: vuedraggable,
 		vSelect: window["vue-select"]
 	},
@@ -1452,10 +1454,6 @@ const ManageParentMenuVue3 = createApp(
 
 			this.responseNewDataParentMenu.parent_name = getSpliteValue[0];
 			this.responseNewDataParentMenu.parent_link = getSpliteValue[1];
-		},
-		selectParentMenuIconType: function(event)
-		{
-			this.responseNewDataParentMenu.parent_icon_type = event.target.value;
 		}
 	},
 	mounted()

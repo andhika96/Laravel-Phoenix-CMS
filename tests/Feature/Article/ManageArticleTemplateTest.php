@@ -48,37 +48,43 @@ class ManageArticleTemplateTest extends TestCase
         $admin = Account::create(['email' => 'article-template-admin@example.test', 'username' => 'article-template-admin', 'fullname' => 'Article Template Admin']);
 
         $this->withoutMiddleware()->actingAs($admin, 'web')->postJson(route('cms.core.manage_article.templates.update'), [
-            'archive_template' => 'mosaic-magazine',
-            'detail_template' => 'editorial-feature',
+            'archive_template' => 'featured-blog',
+            'detail_template' => 'focused-reader',
             'archive_per_page' => 18,
             'archive_template_options' => [
-                'editorial-journal' => [
+                'featured-blog' => [
                     'toolbar' => ['search' => ['enabled' => true, 'position' => 'center']],
                     'grid' => ['desktop' => 4, 'tablet' => 3, 'mobile' => 2],
                 ],
             ],
             'detail_template_options' => [
-                'editorial-feature' => [
+                'focused-reader' => [
                     'header' => ['description' => ['enabled' => true, 'mode' => 'custom', 'text' => 'Feature copy']],
                 ],
             ],
         ])->assertOk()->assertJsonPath('success', true);
 
         $settings = ArticleTemplateSetting::current();
-        $this->assertSame('mosaic-magazine', $settings->archive_template);
-        $this->assertSame('editorial-feature', $settings->detail_template);
+        $this->assertSame('featured-blog', $settings->archive_template);
+        $this->assertSame('focused-reader', $settings->detail_template);
         $this->assertSame(18, $settings->archive_per_page);
         $this->assertSame($admin->id, $settings->updated_by);
-        $this->assertSame('center', data_get($settings->archive_template_options, 'editorial-journal.toolbar.search.position'));
-        $this->assertSame(4, data_get($settings->archive_template_options, 'editorial-journal.grid.desktop'));
-        $this->assertSame('custom', data_get($settings->detail_template_options, 'editorial-feature.header.description.mode'));
-        $this->assertSame('Feature copy', data_get($settings->detail_template_options, 'editorial-feature.header.description.text'));
+        $this->assertSame('center', data_get($settings->archive_template_options, 'featured-blog.toolbar.search.position'));
+        $this->assertSame(4, data_get($settings->archive_template_options, 'featured-blog.grid.desktop'));
+        $this->assertSame('custom', data_get($settings->detail_template_options, 'focused-reader.header.description.mode'));
+        $this->assertSame('Feature copy', data_get($settings->detail_template_options, 'focused-reader.header.description.text'));
 
         $this->withoutMiddleware()->actingAs($admin, 'web')->postJson(route('cms.core.manage_article.templates.update'), [
             'archive_template' => '../../unsafe-view',
             'detail_template' => 'focused-reader',
             'archive_per_page' => 12,
         ])->assertStatus(422);
+
+        $this->postJson(route('cms.core.manage_article.templates.update'), [
+            'archive_template' => 'mosaic-magazine',
+            'detail_template' => 'editorial-feature',
+            'archive_per_page' => 12,
+        ])->assertUnprocessable()->assertJsonValidationErrors(['archive_template', 'detail_template']);
     }
 
     public function test_administrator_save_persists_only_normalized_structured_style_options(): void
@@ -86,11 +92,11 @@ class ManageArticleTemplateTest extends TestCase
         $admin = Account::create(['email' => 'article-template-style-admin@example.test', 'username' => 'article-template-style-admin', 'fullname' => 'Article Template Style Admin']);
 
         $this->withoutMiddleware()->actingAs($admin, 'web')->postJson(route('cms.core.manage_article.templates.update'), [
-            'archive_template' => 'balanced-card-grid',
-            'detail_template' => 'knowledge-toc',
+            'archive_template' => 'blog-news',
+            'detail_template' => 'focused-reader',
             'archive_per_page' => 12,
             'archive_template_options' => [
-                'balanced-card-grid' => [
+                'blog-news' => [
                     'thumbnail' => [
                         'mode' => 'asset',
                         'fit' => 'contain',
@@ -109,15 +115,15 @@ class ManageArticleTemplateTest extends TestCase
                 ],
             ],
             'detail_template_options' => [
-                'knowledge-toc' => [
+                'focused-reader' => [
                     'shell' => ['padding' => ['enabled' => true, 'mobile' => ['top' => '1rem', 'right' => '2%', 'bottom' => '4pt', 'left' => '8px']]],
                 ],
             ],
         ])->assertOk()->assertJsonPath('success', true);
 
         $settings = ArticleTemplateSetting::current();
-        $archive = data_get($settings->archive_template_options, 'balanced-card-grid');
-        $detail = data_get($settings->detail_template_options, 'knowledge-toc');
+        $archive = data_get($settings->archive_template_options, 'blog-news');
+        $detail = data_get($settings->detail_template_options, 'focused-reader');
 
         $this->assertSame('asset', data_get($archive, 'thumbnail.mode'));
         $this->assertSame('contain', data_get($archive, 'thumbnail.fit'));
@@ -134,16 +140,16 @@ class ManageArticleTemplateTest extends TestCase
         $this->assertSame('2%', data_get($detail, 'shell.padding.mobile.right'));
     }
 
-    public function test_administrator_save_persists_normalized_editorial_journal_options(): void
+    public function test_administrator_save_persists_normalized_featured_blog_options(): void
     {
-        $admin = Account::create(['email' => 'editorial-journal-options-admin@example.test', 'username' => 'editorial-journal-options-admin', 'fullname' => 'Editorial Journal Options Admin']);
+        $admin = Account::create(['email' => 'featured-blog-options-admin@example.test', 'username' => 'featured-blog-options-admin', 'fullname' => 'Featured Blog Options Admin']);
 
         $this->withoutMiddleware()->actingAs($admin, 'web')->postJson(route('cms.core.manage_article.templates.update'), [
-            'archive_template' => 'editorial-journal',
+            'archive_template' => 'featured-blog',
             'detail_template' => 'focused-reader',
             'archive_per_page' => 12,
             'archive_template_options' => [
-                'editorial-journal' => [
+                'featured-blog' => [
                     'thumbnail' => ['height' => '12.5rem'],
                     'editorial_journal' => [
                         'lead_grid' => ['divider' => ['enabled' => false], 'spacing' => ['without_divider' => '3rem']],
@@ -159,7 +165,7 @@ class ManageArticleTemplateTest extends TestCase
             ],
         ])->assertOk()->assertJsonPath('success', true);
 
-        $journal = data_get(ArticleTemplateSetting::current()->archive_template_options, 'editorial-journal.editorial_journal');
+        $journal = data_get(ArticleTemplateSetting::current()->archive_template_options, 'featured-blog.editorial_journal');
 
         $this->assertFalse(data_get($journal, 'lead_grid.divider.enabled'));
         $this->assertSame('3rem', data_get($journal, 'lead_grid.spacing.without_divider'));
@@ -172,6 +178,33 @@ class ManageArticleTemplateTest extends TestCase
         $this->assertTrue(data_get($journal, 'read_more.enabled'));
         $this->assertSame('center', data_get($journal, 'read_more.position'));
         $this->assertSame('fas fa-chevron-right', data_get($journal, 'read_more.icon'));
+    }
+
+    public function test_detail_only_save_keeps_the_current_archive_selection_and_options(): void
+    {
+        $admin = Account::create(['email' => 'article-editor@example.test', 'username' => 'article-editor', 'fullname' => 'Article Editor']);
+        $archiveOptions = ['featured-blog' => ['grid' => ['desktop' => 4]]];
+        ArticleTemplateSetting::current()->update([
+            'archive_template' => 'featured-blog',
+            'archive_per_page' => 24,
+            'archive_template_options' => $archiveOptions,
+        ]);
+
+        $this->withoutMiddleware()->actingAs($admin, 'web')
+            ->postJson(route('cms.core.manage_article.templates.update', ['detail_only' => 1]), [
+                'archive_template' => 'blog-news',
+                'archive_per_page' => 12,
+                'archive_template_options' => ['blog-news' => ['grid' => ['desktop' => 2]]],
+                'detail_template' => 'focused-reader',
+                'detail_template_options' => ['focused-reader' => ['focused_reader' => ['cover_width_mode' => 'reading']]],
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.detail_template_options.focused-reader.focused_reader.cover_width_mode', 'reading');
+
+        $settings = ArticleTemplateSetting::current();
+        $this->assertSame('featured-blog', $settings->archive_template);
+        $this->assertSame(24, $settings->archive_per_page);
+        $this->assertSame($archiveOptions, $settings->archive_template_options);
     }
 
 }

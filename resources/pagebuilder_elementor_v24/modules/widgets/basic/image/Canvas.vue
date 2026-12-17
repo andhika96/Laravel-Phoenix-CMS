@@ -1,14 +1,28 @@
 <template>
 	<div class="el-widget-image pb-image" :class="hoverAnimationClass" :style="rootStyle" data-basic-image>
 		<figure class="pb-image__figure">
-			<a v-if="linkUrl" class="pb-image__link" :href="linkUrl" :target="linkTarget" :rel="linkRel" v-bind="safeCustomAttributes" :data-basic-image-lightbox="usesLightbox ? 'true' : null" data-pb-interactive="true" @click.stop="onImageClick">
-				<img v-if="imageUrl" class="pb-image__img" :src="imageUrl" :alt="alt" :style="imageStyle">
+			<component
+				v-if="linkUrl"
+				:is="usesLightbox ? 'button' : 'a'"
+				class="pb-image__link"
+				:type="usesLightbox ? 'button' : null"
+				:aria-label="usesLightbox ? (alt ? 'Open image: ' + alt : 'Open image') : null"
+				:href="usesLightbox ? null : linkUrl"
+				:target="linkTarget"
+				:rel="linkRel"
+				v-bind="safeCustomAttributes"
+				data-pb-interactive="true"
+				@pointerdown.stop
+				@mousedown.stop
+				@touchstart.stop
+				@click.stop="onImageClick"
+			>
+				<img v-if="imageUrl" class="pb-image__img" :src="imageUrl" :alt="alt" :style="imageStyle" draggable="false">
 				<div v-else class="pb-image__empty" role="img" aria-label="Choose an image"><i class="far fa-image" aria-hidden="true"></i></div>
-			</a>
+			</component>
 			<template v-else><img v-if="imageUrl" class="pb-image__img" :src="imageUrl" :alt="alt" :style="imageStyle"><div v-else class="pb-image__empty" role="img" aria-label="Choose an image"><i class="far fa-image" aria-hidden="true"></i></div></template>
 			<figcaption v-if="caption" class="pb-image__caption" :style="captionStyle">{{ caption }}</figcaption>
 		</figure>
-		<div v-if="lightboxUrl" class="pb-image-lightbox" role="dialog" aria-modal="true" @click.self="lightboxUrl=''" @keydown.esc="lightboxUrl=''" data-pb-interactive="true"><button type="button" aria-label="Close lightbox" @click="lightboxUrl=''">&times;</button><img :src="lightboxUrl" :alt="alt"></div>
 	</div>
 </template>
 
@@ -18,7 +32,7 @@ const OBJECT_FITS=Object.freeze(['fill','cover','contain','scale-down']);
 const ALIGNMENTS=Object.freeze(['left','center','right']);
 export default{
 	name:'BasicImage',props:{item:{type:Object,required:true},responsiveDevice:{type:String,default:'desktop'},dynamicContext:{type:Object,default:()=>({})}},
-	data(){return{resolvedImageUrl:'',renditionRequest:0,lightboxUrl:''};},
+	data(){return{resolvedImageUrl:'',renditionRequest:0,closeLightbox:null};},
 	computed:{
 		settings(){return this.item.settings||{};},
 		rawImageUrl(){return this.safeImageUrl(this.resolveDynamicValue('src',this.settings.src||''));},
@@ -41,6 +55,7 @@ export default{
 		hoverAnimationClass(){const value=String(this.settings.imageHoverAnimation||'none').replace(/[^a-z0-9-]/g,'');return value&&value!=='none'?`pb-image--hover-${value}`:'';},
 	},
 	watch:{imageRenditionKey:{immediate:true,handler(){this.resolveImageRendition();}}},
+	beforeUnmount() { this.closeLightbox?.(); },
 	methods:{
 		responsiveValue(base,fallback=''){const settings=this.settings;const device=String(this.responsiveDevice||'desktop').toLowerCase();const keys=device==='mobile'?[base+'Mobile',base+'Tablet',base]:device==='tablet'?[base+'Tablet',base]:[base];for(const key of keys){const value=settings[key];if(value!==''&&value!=null)return value;}return fallback;},
 		resolveDynamicValue(field,fallback){const binding=String(this.settings.dynamicBindings?.[field]||'');return binding&&Object.prototype.hasOwnProperty.call(this.dynamicContext,binding)?this.dynamicContext[binding]:fallback;},
@@ -51,12 +66,25 @@ export default{
 		opacity(value,fallback){const number=Number(value);return Number.isFinite(number)?Math.min(1,Math.max(0,number)):fallback;},duration(value){const number=Number(value);return Number.isFinite(number)?Math.min(10,Math.max(0,number)):0.3;},
 		filterCss(filters){const source=filters&&typeof filters==='object'?filters:{};const clamp=(value,min,max,fallback)=>Math.min(max,Math.max(min,Number(value??fallback)||0));return`blur(${clamp(source.blur,0,100,0)}px) brightness(${clamp(source.brightness,0,200,100)}%) contrast(${clamp(source.contrast,0,200,100)}%) saturate(${clamp(source.saturation,0,200,100)}%) hue-rotate(${clamp(source.hue,0,360,0)}deg)`;},
 		customDimension(key){const raw=String(this.settings[key]??'').trim();if(!raw)return null;const value=Math.round(Number(raw));return Number.isFinite(value)?Math.min(4096,Math.max(1,value)):null;},
-		onImageClick(event){if(!this.usesLightbox)return;if(event)event.preventDefault();this.lightboxUrl=this.imageUrl;},
+		onImageClick(event) {
+			if (!this.usesLightbox) return;
+			this.closeLightbox?.();
+			this.closeLightbox = window.PageBuilderElementorV24Runtime?.openMediaLightbox(this.imageUrl, 'image', this.alt, {
+				trigger: event.currentTarget,
+			});
+		},
 		async resolveImageRendition(){const request=++this.renditionRequest;const original=this.rawImageUrl;this.resolvedImageUrl=original;if(!original||typeof window==='undefined')return;const size=String(this.settings.imageResolution||'large');const endpoint=String(window.PAGE_BUILDER_ELEMENTOR_V24_CONTEXT?.imageRenditionUrl||'');if(!endpoint||!window.axios||size==='full')return;const params={url:original,size};if(size==='custom'){const width=this.customDimension('customImageWidth');const height=this.customDimension('customImageHeight');if(!width&&!height)return;if(width)params.width=width;if(height)params.height=height;}try{const response=await window.axios.get(endpoint,{params});if(request===this.renditionRequest)this.resolvedImageUrl=this.safeImageUrl(response.data?.url)||original;}catch(_){if(request===this.renditionRequest)this.resolvedImageUrl=original;}},
 	},
 };
 </script>
 
 <style scoped>
-.pb-image{width:100%;min-width:0}.pb-image__figure{display:inline-flex;max-width:100%;margin:0;flex-direction:column}.pb-image__link{display:inline-block;max-width:100%;color:inherit}.pb-image__img{transition:filter var(--pb-image-hover-duration,.3s) ease,opacity var(--pb-image-hover-duration,.3s) ease,transform var(--pb-image-hover-duration,.3s) ease}.pb-image:hover .pb-image__img{filter:var(--pb-image-hover-filter);opacity:var(--pb-image-hover-opacity)}.pb-image__caption{max-width:100%;padding:0}.pb-image__empty{width:min(100%,640px);aspect-ratio:16/9;display:grid;place-items:center;background:#eef1f4;color:#98a2b3;font-size:44px}.pb-image-lightbox{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:40px;background:rgba(0,0,0,.86)}.pb-image-lightbox img{max-width:90vw;max-height:85vh;object-fit:contain}.pb-image-lightbox button{position:absolute;top:14px;right:20px;border:0;background:transparent;color:#fff;font-size:38px}.pb-image--hover-grow:hover .pb-image__img,.pb-image--hover-pulse-grow:hover .pb-image__img{transform:scale(1.08)}.pb-image--hover-shrink:hover .pb-image__img,.pb-image--hover-pulse-shrink:hover .pb-image__img{transform:scale(.94)}.pb-image--hover-rotate:hover .pb-image__img{transform:rotate(6deg)}.pb-image--hover-grow-rotate:hover .pb-image__img{transform:scale(1.06) rotate(6deg)}.pb-image--hover-float:hover .pb-image__img,.pb-image--hover-bob:hover .pb-image__img{transform:translateY(-7px)}.pb-image--hover-sink:hover .pb-image__img,.pb-image--hover-hang:hover .pb-image__img{transform:translateY(7px)}.pb-image--hover-skew:hover .pb-image__img,.pb-image--hover-skew-forward:hover .pb-image__img{transform:skewX(-8deg)}.pb-image--hover-skew-backward:hover .pb-image__img{transform:skewX(8deg)}.pb-image--hover-pulse:hover .pb-image__img,.pb-image--hover-push:hover .pb-image__img,.pb-image--hover-pop:hover .pb-image__img,.pb-image[class*="pb-image--hover-bounce"]:hover .pb-image__img,.pb-image[class*="pb-image--hover-wobble"]:hover .pb-image__img,.pb-image[class*="pb-image--hover-buzz"]:hover .pb-image__img{animation:pb-image-pulse .48s ease both}@keyframes pb-image-pulse{35%{transform:scale(1.08)}70%{transform:scale(.98)}}@media(prefers-reduced-motion:reduce){.pb-image__img{animation:none!important;transition:none!important}}
+button.pb-image__link {
+	pointer-events: auto;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: zoom-in;
+}
+.pb-image{width:100%;min-width:0}.pb-image__figure{display:inline-flex;max-width:100%;margin:0;flex-direction:column}.pb-image__link{display:inline-block;max-width:100%;color:inherit}.pb-image__img{transition:filter var(--pb-image-hover-duration,.3s) ease,opacity var(--pb-image-hover-duration,.3s) ease,transform var(--pb-image-hover-duration,.3s) ease}.pb-image:hover .pb-image__img{filter:var(--pb-image-hover-filter);opacity:var(--pb-image-hover-opacity)}.pb-image__caption{max-width:100%;padding:0}.pb-image__empty{width:min(100%,640px);aspect-ratio:16/9;display:grid;place-items:center;background:#eef1f4;color:#98a2b3;font-size:44px}.pb-image--hover-grow:hover .pb-image__img,.pb-image--hover-pulse-grow:hover .pb-image__img{transform:scale(1.08)}.pb-image--hover-shrink:hover .pb-image__img,.pb-image--hover-pulse-shrink:hover .pb-image__img{transform:scale(.94)}.pb-image--hover-rotate:hover .pb-image__img{transform:rotate(6deg)}.pb-image--hover-grow-rotate:hover .pb-image__img{transform:scale(1.06) rotate(6deg)}.pb-image--hover-float:hover .pb-image__img,.pb-image--hover-bob:hover .pb-image__img{transform:translateY(-7px)}.pb-image--hover-sink:hover .pb-image__img,.pb-image--hover-hang:hover .pb-image__img{transform:translateY(7px)}.pb-image--hover-skew:hover .pb-image__img,.pb-image--hover-skew-forward:hover .pb-image__img{transform:skewX(-8deg)}.pb-image--hover-skew-backward:hover .pb-image__img{transform:skewX(8deg)}.pb-image--hover-pulse:hover .pb-image__img,.pb-image--hover-push:hover .pb-image__img,.pb-image--hover-pop:hover .pb-image__img,.pb-image[class*="pb-image--hover-bounce"]:hover .pb-image__img,.pb-image[class*="pb-image--hover-wobble"]:hover .pb-image__img,.pb-image[class*="pb-image--hover-buzz"]:hover .pb-image__img{animation:pb-image-pulse .48s ease both}@keyframes pb-image-pulse{35%{transform:scale(1.08)}70%{transform:scale(.98)}}@media(prefers-reduced-motion:reduce){.pb-image__img{animation:none!important;transition:none!important}}
 </style>

@@ -68,26 +68,20 @@ class ArticleTemplateCatalogTest extends TestCase
 
         $this->assertSame([
             'minimal-reading-list',
-            'editorial-journal',
-            'mosaic-magazine',
-            'mosaic-classic',
-            'balanced-card-grid',
+            'featured-blog',
+            'blog-news',
         ], array_keys($catalog->archive()));
-        $this->assertSame([
-            'focused-reader',
-            'editorial-feature',
-            'knowledge-toc',
-        ], array_keys($catalog->detail()));
+        $this->assertSame(['focused-reader'], array_keys($catalog->detail()));
         $this->assertSame('minimal-reading-list', $catalog->defaultSettings()['archive_template']);
         $this->assertSame('focused-reader', $catalog->defaultSettings()['detail_template']);
-        $this->assertTrue($catalog->isAllowed('archive', 'mosaic-classic'));
-        $this->assertFalse($catalog->isAllowed('detail', 'mosaic-magazine'));
+        $this->assertFalse($catalog->isAllowed('archive', 'mosaic-classic'));
+        $this->assertFalse($catalog->isAllowed('detail', 'knowledge-toc'));
         $this->assertSame(
-            'assets/images/article/template-previews/mosaic-classic.svg',
-            $catalog->archive()['mosaic-classic']['preview_image']
+            'assets/images/article/template-previews/featured-blog.svg',
+            $catalog->archive()['featured-blog']['preview_image']
         );
         $this->assertSame('Long-form reading', $catalog->archive()['minimal-reading-list']['best_for']);
-        $this->assertSame('Visual discovery', $catalog->archive()['balanced-card-grid']['best_for']);
+        $this->assertSame('News and updates', $catalog->archive()['blog-news']['best_for']);
 
         foreach ([$catalog->archive(), $catalog->detail()] as $templates) {
             foreach ($templates as $template) {
@@ -112,7 +106,9 @@ class ArticleTemplateCatalogTest extends TestCase
         ]);
 
         $this->assertSame($settings->id, ArticleTemplateSetting::current()->id);
-        $this->assertSame('mosaic-magazine', ArticleTemplateSetting::current()->archive_template);
+        $this->assertSame('minimal-reading-list', ArticleTemplateSetting::current()->archive_template);
+        $this->assertSame('focused-reader', ArticleTemplateSetting::current()->detail_template);
+        $this->assertSame('mosaic-magazine', $settings->fresh()->getRawOriginal('archive_template'));
         $this->assertSame(18, ArticleTemplateSetting::current()->archive_per_page);
     }
 

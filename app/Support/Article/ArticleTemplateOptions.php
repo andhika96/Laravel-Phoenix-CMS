@@ -41,7 +41,7 @@ final class ArticleTemplateOptions
         'fas fa-angle-right',
     ];
 
-    private const GRID_TEMPLATES = ['editorial-journal', 'mosaic-magazine', 'mosaic-classic', 'balanced-card-grid'];
+    private const GRID_TEMPLATES = ['featured-blog', 'blog-news'];
 
     private const HEADING_TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 
@@ -82,6 +82,9 @@ final class ArticleTemplateOptions
 
     public function archive(string $template, array $input = []): array
     {
+        if (! $this->catalog->isAllowed('archive', $template)) {
+            $template = $this->catalog->defaultSettings()['archive_template'];
+        }
         if ($template === 'minimal-reading-list') {
             $defaults = ['pagination.type' => 'soft', 'pagination.item_radius' => '0px', 'pagination.item_border_width' => '0px', 'pagination.item_border_color' => 'rgba(0,0,0,0)', 'pagination.frame.border_width' => '0px', 'pagination.frame.border_color' => 'rgba(0,0,0,0)', 'pagination.frame.radius' => '0px'];
             foreach ($defaults as $path => $value) { if (!\Illuminate\Support\Arr::has($input, $path)) data_set($input, $path, $value); }
@@ -89,16 +92,15 @@ final class ArticleTemplateOptions
         $definition = $this->catalog->archive()[$template] ?? $this->catalog->archive()['minimal-reading-list'];
         $toolbarDefaults = match ($template) {
             'minimal-reading-list' => ['search' => [true, 'left'], 'category' => [true, 'right']],
-            'mosaic-magazine' => ['search' => [true, 'right'], 'category' => [true, 'left']],
-            'mosaic-classic', 'balanced-card-grid' => ['search' => [true, 'right'], 'category' => [true, 'left']],
-            default => ['search' => [false, 'left'], 'category' => [false, 'right']],
+            'blog-news' => ['search' => [false, 'center'], 'category' => [true, 'center']],
+            default => ['search' => [false, 'right'], 'category' => [false, 'left']],
         };
 
         $result = [
             'display' => $this->displayOptions($input),
             'header' => [
                 'eyebrow' => $this->copyOption($input, 'eyebrow', (string) ($definition['eyebrow'] ?? '')),
-                'title' => $this->copyOption($input, 'title', (string) ($definition['label'] ?? '')),
+                'title' => $this->copyOption($input, 'title', $definition['header_title'] ?? $definition['label']),
                 'description' => $this->copyOption($input, 'description', (string) ($definition['header_description'] ?? ''), 280),
             ],
             'toolbar' => [
@@ -106,15 +108,17 @@ final class ArticleTemplateOptions
                 'category' => $this->toolbarOption($input, 'category', $toolbarDefaults['category'][0], $toolbarDefaults['category'][1]),
             ],
             'thumbnail' => $this->thumbnail($input, $template),
-            'pagination' => $this->pagination($input, !in_array($template, ['minimal-reading-list', 'editorial-journal', 'mosaic-magazine', 'mosaic-classic', 'balanced-card-grid'], true)),
+            'pagination' => $this->pagination($input, false),
             'article_title' => [
                 'tag' => $this->headingTag(data_get($input, 'article_title.tag')),
             ],
             'shell' => $this->shell($input),
         ];
 
-        if ($template === 'minimal-reading-list') {
+        if (in_array($template, ['minimal-reading-list', 'blog-news'], true)) {
             $result['toolbar']['category']['mode'] = $this->categoryMode($input);
+        }
+        if ($template === 'minimal-reading-list') {
             $result['post_list'] = [
                 'item_gap' => $this->dimension(data_get($input, 'post_list.item_gap'), '0.75rem', self::DIMENSION_UNITS),
             ];
@@ -129,15 +133,12 @@ final class ArticleTemplateOptions
             ];
         }
 
-        if ($template === 'editorial-journal') {
+        if ($template === 'featured-blog') {
             $result['editorial_journal'] = $this->editorialJournal($input);
-        }
-
-        if ($template === 'mosaic-magazine') {
             $mosaic = $this->array(data_get($input, 'mosaic_magazine'));
-            $count = filter_var($mosaic['supporting_count'] ?? 2, FILTER_VALIDATE_INT);
+            $count = filter_var($mosaic['supporting_count'] ?? 0, FILTER_VALIDATE_INT);
             $result['mosaic_magazine'] = [
-                'supporting_count' => min(24, max(0, $count === false ? 2 : $count)),
+                'supporting_count' => min(24, max(0, $count === false ? 0 : $count)),
                 'match_grid' => $this->boolean($mosaic['match_grid'] ?? null, false),
                 'columns' => [
                     'desktop' => $this->column(['grid' => $mosaic['columns'] ?? []], 'desktop', 2, 4),
@@ -148,9 +149,8 @@ final class ArticleTemplateOptions
             ];
         }
 
-        if (in_array($template, ['mosaic-classic', 'balanced-card-grid'], true)) {
-            $key = $template === 'mosaic-classic' ? 'mosaic_classic' : 'balanced_grid';
-            $result[$key] = $this->storyLayout($this->array(data_get($input, $key)), $template);
+        if ($template === 'blog-news') {
+            $result['balanced_grid'] = $this->newsCards($this->array(data_get($input, 'balanced_grid')));
         }
 
         return $result;
@@ -165,47 +165,22 @@ final class ArticleTemplateOptions
         return $result;
     }
 
-    private function storyLayout(array $input, string $template): array
+    private function newsCards(array $input): array
     {
         $result = [];
-        foreach (['show_category', 'show_excerpt', 'show_date', 'show_read_more'] as $field) {
-            $result[$field] = $this->boolean($input[$field] ?? null, $field !== 'show_read_more' || $template === 'balanced-card-grid');
+        foreach (['show_category', 'show_excerpt', 'show_date', 'show_read_more', 'show_author', 'show_reading_time'] as $field) {
+            $result[$field] = $this->boolean($input[$field] ?? null, true);
         }
         foreach (['desktop' => '2rem', 'tablet' => '1.5rem', 'mobile' => '1.25rem'] as $device => $default) {
             $result['gap'][$device] = $this->dimension(data_get($input, 'gap.'.$device), $default, self::DIMENSION_UNITS);
         }
-        if ($template === 'mosaic-classic') {
-            $count = filter_var($input['side_count'] ?? 3, FILTER_VALIDATE_INT);
-            $result['side_count'] = min(24, max(0, $count === false ? 3 : $count));
-            $result['side_position'] = in_array($input['side_position'] ?? '', ['left', 'right'], true) ? $input['side_position'] : 'right';
-            $result['lead_ratio'] = in_array($input['lead_ratio'] ?? '', ['50-50', '60-40', '67-33'], true) ? $input['lead_ratio'] : '50-50';
-            $result['side_layout'] = in_array($input['side_layout'] ?? '', ['list', 'stacked'], true) ? $input['side_layout'] : 'list';
-            $result['divider'] = $this->boolean($input['divider'] ?? null, true);
-            $result['side_numbers'] = $this->boolean($input['side_numbers'] ?? null, false);
-            $result['lead_layout'] = in_array($input['lead_layout'] ?? '', ['headline-first', 'image-first'], true) ? $input['lead_layout'] : 'headline-first';
-            $result['side_image_position'] = in_array($input['side_image_position'] ?? '', ['left', 'right'], true) ? $input['side_image_position'] : 'right';
-            $highlightCount = filter_var($input['highlight_count'] ?? 2, FILTER_VALIDATE_INT);
-            $result['highlight_count'] = min(24, max(0, $highlightCount === false ? 2 : $highlightCount));
-            $result['highlight_columns'] = [
-                'desktop' => $this->column(['grid' => $input['highlight_columns'] ?? []], 'desktop', 2, 4),
-                'tablet' => $this->column(['grid' => $input['highlight_columns'] ?? []], 'tablet', 2, 3),
-                'mobile' => $this->column(['grid' => $input['highlight_columns'] ?? []], 'mobile', 1, 2),
-            ];
-            $result['latest_title'] = $this->text($input['latest_title'] ?? null, 'Latest Articles', 80);
-            $result['show_author'] = $this->boolean($input['show_author'] ?? null, true);
-            $result['show_reading_time'] = $this->boolean($input['show_reading_time'] ?? null, true);
-            foreach (['desktop' => '22rem', 'tablet' => '20rem', 'mobile' => '15rem'] as $device => $default) {
-                $result['lead_height'][$device] = $this->dimension(data_get($input, 'lead_height.'.$device), $default, self::BORDER_UNITS);
-                $result['side_height'][$device] = $this->dimension(data_get($input, 'side_height.'.$device), $device === 'mobile' ? '14rem' : '7rem', self::BORDER_UNITS);
-                $result['highlight_height'][$device] = $this->dimension(data_get($input, 'highlight_height.'.$device), $device === 'mobile' ? '14rem' : '16rem', self::BORDER_UNITS);
-            }
-        } else {
-            $result['card_style'] = in_array($input['card_style'] ?? '', ['flat', 'outline', 'elevated'], true) ? $input['card_style'] : 'outline';
-            $result['text_align'] = in_array($input['text_align'] ?? '', ['left', 'center'], true) ? $input['text_align'] : 'left';
-            $result['card_padding'] = $this->dimension($input['card_padding'] ?? null, '1.25rem', self::DIMENSION_UNITS);
-            $result['card_radius'] = $this->dimension($input['card_radius'] ?? null, '0.75rem', self::DIMENSION_UNITS);
-            $result['excerpt_lines'] = min(5, max(1, (int) ($input['excerpt_lines'] ?? 2)));
-        }
+        $result['card_style'] = in_array($input['card_style'] ?? '', ['flat', 'outline', 'elevated'], true) ? $input['card_style'] : 'flat';
+        $result['text_align'] = in_array($input['text_align'] ?? '', ['left', 'center'], true) ? $input['text_align'] : 'left';
+        $result['card_padding'] = $this->dimension($input['card_padding'] ?? null, '1.25rem', self::DIMENSION_UNITS);
+        $result['card_radius'] = $this->dimension($input['card_radius'] ?? null, '0.75rem', self::DIMENSION_UNITS);
+        $result['excerpt_lines'] = min(5, max(1, (int) ($input['excerpt_lines'] ?? 2)));
+        $result['latest_title'] = $this->text($input['latest_title'] ?? null, 'Latest posts', 80);
+
         return $result;
     }
 
@@ -262,10 +237,40 @@ final class ArticleTemplateOptions
         $result = [];
 
         foreach (array_keys($this->catalog->archive()) as $template) {
-            $result[$template] = $this->archive($template, $this->array(data_get($input, $template)));
+            $result[$template] = $this->storedArchive($template, $input);
         }
 
         return $result;
+    }
+
+    public function storedArchive(string $template, array $settings): array
+    {
+        if (isset($settings[$template])) {
+            return $this->archive($template, $this->array($settings[$template]));
+        }
+
+        $input = match ($template) {
+            'featured-blog' => array_replace_recursive(
+                $this->array($settings['mosaic-magazine'] ?? []),
+                $this->array($settings['mosaic-classic'] ?? []),
+                $this->array($settings['editorial-journal'] ?? []),
+            ),
+            'blog-news' => $this->array($settings['balanced-card-grid'] ?? []),
+            default => [],
+        };
+        if (in_array(data_get($input, 'header.title.text'), ['Editorial Journal', 'Mosaic Magazine', 'Mosaic Classic', 'Balanced Card Grid'], true)) {
+            unset($input['header']['title']['text']);
+        }
+        if ($template === 'blog-news' && $input !== []) {
+            data_set($input, 'toolbar.category.mode', 'button-list');
+        }
+        if ($template === 'featured-blog' && isset($input['mosaic_classic'])) {
+            $classic = $this->array($input['mosaic_classic']);
+            data_set($input, 'editorial_journal.lead.height', $classic['lead_height'] ?? []);
+            data_set($input, 'editorial_journal.lead.ratio', $classic['lead_ratio'] ?? '50-50');
+        }
+
+        return $this->archive($template, $input);
     }
 
     public function details(array $input = []): array
@@ -361,12 +366,7 @@ final class ArticleTemplateOptions
     {
         $mode = data_get($input, 'thumbnail.mode', 'background');
         $fit = data_get($input, 'thumbnail.fit', 'cover');
-        $defaultHeight = match ($template) {
-            'minimal-reading-list' => '9.3rem',
-            'editorial-journal' => '13.5rem',
-            'mosaic-magazine', 'mosaic-classic', 'balanced-card-grid' => '13.5rem',
-            default => '5.625rem',
-        };
+        $defaultHeight = $template === 'minimal-reading-list' ? '9.3rem' : '13.5rem';
 
         return [
             'mode' => in_array($mode, ['background', 'asset'], true) ? $mode : 'background',
@@ -387,8 +387,19 @@ final class ArticleTemplateOptions
         $heightMode = data_get($input, 'editorial_journal.card.height.mode', 'auto');
         $readMorePosition = data_get($input, 'editorial_journal.read_more.position', 'left');
         $readMoreIcon = data_get($input, 'editorial_journal.read_more.icon', 'fas fa-arrow-right');
+        $leadRatio = data_get($input, 'editorial_journal.lead.ratio');
+        $leadHeight = [];
+        foreach (['desktop' => '22rem', 'tablet' => '19rem', 'mobile' => '13rem'] as $device => $height) {
+            $leadHeight[$device] = $this->dimension(data_get($input, 'editorial_journal.lead.height.'.$device), $height, self::BORDER_UNITS);
+        }
 
         return [
+            'lead' => [
+                'enabled' => $this->boolean(data_get($input, 'editorial_journal.lead.enabled'), true),
+                'image_position' => data_get($input, 'editorial_journal.lead.image_position') === 'right' ? 'right' : 'left',
+                'ratio' => in_array($leadRatio, ['50-50', '60-40', '67-33'], true) ? $leadRatio : '50-50',
+                'height' => $leadHeight,
+            ],
             'lead_grid' => [
                 'divider' => [
                     'enabled' => $this->boolean($divider, true),

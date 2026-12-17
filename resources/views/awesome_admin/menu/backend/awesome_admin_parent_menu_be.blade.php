@@ -81,7 +81,7 @@
 														
 														<span class="ms-2">
 															<span v-if="element.parent_icon_type == 'custom_input'">
-																<span v-if="element.parent_icon_custom !== ''" v-html="element.parent_icon_custom"></span>
+																<menu-icon-preview :markup="element.parent_icon_custom"></menu-icon-preview>
 															</span>
 
 															<span v-if="element.parent_icon_type == 'upload_file'">
@@ -154,7 +154,7 @@
 															<select name="parent_icon_type" class="form-select font-size-inherit" aria-label="Select Parent Menu Icon Type" v-model="element.parent_icon_type">
 																<option value="">{{ t('Select') }}</option>
 																<option value="upload_file">{{ t('Upload File') }}</option>
-																<option value="custom_input">{{ t('Custom Input') }}</option>
+																<option value="custom_input">{{ t('Input Custom Icon') }}</option>
 															</select>
 														</div>
 
@@ -170,8 +170,8 @@
 														</div>
 
 														<div v-else-if="element.parent_icon_type == 'custom_input'" class="col-12 form-group mb-3">
-															<label class="form-label">{{ t('Parent Menu Icon Custom') }}</label>
-															<input type="text" name="parent_icon_custom_default" class="form-control font-size-inherit" v-model="element.parent_icon_custom">
+															<label class="form-label" :for="'menuIcon'+index">{{ t('Parent Menu Icon') }}</label>
+															<menu-icon-picker :input-id="'menuIcon'+index" name="parent_icon_custom_default" v-model="element.parent_icon_custom"></menu-icon-picker>
 														</div>
 
 													@if (site_config()->management_menu == 'v1')
@@ -316,7 +316,7 @@
 								<div class="col-12 form-group">
 									<label class="form-label">{{ t('Menu Icon Type') }}</label>
 
-									<select name="parent_icon_type" class="form-select font-size-inherit" aria-label="Select Menu Menu Icon Type" v-on:change="selectParentMenuIconType($event)">
+									<select name="parent_icon_type" class="form-select font-size-inherit" aria-label="Select Menu Menu Icon Type" v-model="responseNewDataParentMenu.parent_icon_type">
 										<option value="">{{ t('Select') }}</option>
 										<option value="upload_file">{{ t('Upload File') }}</option>
 										<option value="custom_input">{{ t('Input Custom Icon') }}</option>
@@ -329,8 +329,8 @@
 								</div>
 
 								<div v-else-if="responseNewDataParentMenu.parent_icon_type == 'custom_input'" class="col-12 form-group" v-cloak>
-									<label class="form-label">{{ t('Menu Icon Custom') }}</label>
-									<input type="text" name="parent_icon_custom_default" class="form-control font-size-inherit" v-model="responseNewDataParentMenu.parent_icon_custom">
+									<label class="form-label" for="newMenuIcon">{{ t('Menu Icon') }}</label>
+									<menu-icon-picker input-id="newMenuIcon" name="parent_icon_custom_default" v-model="responseNewDataParentMenu.parent_icon_custom"></menu-icon-picker>
 								</div>
 
 							@if (site_config()->management_menu == 'v1')
@@ -446,6 +446,7 @@
 			</div>
 		</Teleport>
 	</div>
+	@include('awesome_admin.menu.icon_library')
 @endsection
 
 @pushonce('js')

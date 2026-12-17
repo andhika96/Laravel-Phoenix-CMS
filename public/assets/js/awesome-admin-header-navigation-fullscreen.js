@@ -26,7 +26,11 @@
                 }
             }
         }
-        return JSON.stringify({ is_active: payload.is_active, config_json: config });
+        // Removing then restoring one override can change object insertion order.
+        return JSON.stringify({ is_active: payload.is_active, config_json: config }, (_, value) =>
+            value && typeof value === 'object' && !Array.isArray(value)
+                ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value
+        );
     }
     function snapshot() {
         return comparable(headerNavigationPayload());
@@ -37,6 +41,15 @@
     let wasDirty = false;
     function refreshDirtyStatus() {
         const dirty = isDirty();
+        const summary = root.querySelector('#headerChangeSummary');
+        if (summary) {
+            const config = JSON.parse(snapshot()).config_json;
+            const previous = JSON.parse(saved).config_json;
+            const sections = Object.keys({ ...previous, ...config }).filter(key => JSON.stringify(config[key]) !== JSON.stringify(previous[key]));
+            if (menu?.hasChanges()) sections.push('dropdowns');
+            if (active.checked !== savedPayload.is_active) sections.push('activation');
+            summary.textContent = sections.length ? 'Pending · ' + sections.join(', ') : 'No pending changes';
+        }
         if (dirty === wasDirty || saveButton.disabled) return;
         wasDirty = dirty;
         setSaveStatus(dirty ? 'changed' : 'success', dirty ? 'Unsaved changes' : 'All changes saved');
@@ -77,6 +90,20 @@
     options.innerHTML = `
         <summary aria-controls="headerPreviewOptions" aria-expanded="false">Preview options</summary>
         <div id="headerPreviewOptions" class="header-preview-options-panel">
+            <small id="headerChangeSummary">No pending changes</small>
+            <label class="header-preview-condition">Width (px)
+                <input type="number" id="designViewport" class="form-control form-control-sm" min="320" max="3840" placeholder="Device default">
+            </label>
+            <label class="header-preview-condition">Zoom
+                <select id="designZoom" class="form-select form-select-sm">
+                    <option value="0">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option>
+                </select>
+            </label>
+            <label class="header-preview-condition">Backdrop
+                <select id="designBackdrop" class="form-select form-select-sm">
+                    <option value="">Original</option><option value="#fafafa">Light</option><option value="#1a2040">Dark</option>
+                </select>
+            </label>
             <label class="header-preview-condition">First section
                 <select id="headerPreviewFirstSection" class="form-select form-select-sm">
                     <option value="hero">Hero banner</option>
@@ -115,17 +142,27 @@
         }
     });
 
+    const defaultWidths = { desktop: 1440, tablet: 820, mobile: 430 };
+
     function updatePreviewScale() {
-        const widths = { desktop: 1440, tablet: 820, mobile: 430 };
-        const width = widths[device.value] || widths.desktop;
+        const points = headerDesign.breakpoints || {};
+        const widths = {
+            desktop: Math.max(defaultWidths.desktop, points.desktop ?? 992),
+            tablet: Math.max(points.mobile ?? 576, Math.min(defaultWidths.tablet, (points.desktop ?? 992) - 1)),
+            mobile: Math.min(defaultWidths.mobile, (points.mobile ?? 576) - 1)
+        };
+        const manual = options.querySelector('#designViewport').valueAsNumber;
+        const width = manual >= 320 && manual <= 3840 ? manual : widths[device.value] || widths.desktop;
         if (!frame.clientWidth || !frame.clientHeight) return;
-        const scale = Math.min(1, frame.clientWidth / width);
+        const zoom = Number(options.querySelector('#designZoom').value);
+        const scale = zoom || Math.min(1, frame.clientWidth / width);
+        frame.style.overflow = zoom ? 'auto' : '';
         viewport.style.width = `${width}px`;
         viewport.style.height = `${Math.ceil(frame.clientHeight / scale)}px`;
         viewport.style.left = `${Math.max(0, Math.floor((frame.clientWidth - width * scale) / 2))}px`;
         viewport.style.setProperty('--preview-scale', scale);
         viewport.style.transform = scale === 1 ? 'none' : '';
-        scaleStatus.textContent = `${device.options[device.selectedIndex].text} · ${width}px · Fit ${Math.round(scale * 100)}%`;
+        scaleStatus.textContent = `${device.options[device.selectedIndex].text} · ${width}px · ${zoom ? 'Zoom' : 'Fit'} ${Math.round(scale * 100)}%`;
     }
 
     let previewDocument;
@@ -153,6 +190,13 @@
         previewPage.dataset.previewState = message ? 'error' : 'ready';
     }
 
+    function updateSideSummary(header) {
+        root.dispatchEvent(new CustomEvent('header-navigation:rendered', { detail: header }));
+        const names = [...header.querySelectorAll('.ph-fe-side-label')].map(label => label.textContent.trim());
+        root.querySelector('#sideMenuSummary').textContent = !active.checked ? 'Header is inactive.'
+            : names.length ? names.join(' · ') : 'No active buttons. Add up to two in Manage Sidemenus.';
+    }
+
     function insertDraft(doc, html) {
         const draft = new DOMParser().parseFromString(html, 'text/html');
         const draftHeader = draft.querySelector('header.ph-fe-header');
@@ -177,7 +221,7 @@
             header = replacement;
         } else {
             header.className = draftHeader.className;
-            for (const name of ['data-header-navigation', 'data-custom-scroll-margin']) {
+            for (const name of ['data-header-navigation', 'data-custom-scroll-margin', 'data-nav-design']) {
                 if (draftHeader.hasAttribute(name)) {
                     header.setAttribute(name, draftHeader.getAttribute(name));
                 } else {
@@ -186,6 +230,7 @@
             }
         }
         renderedMarkup = draftHeader.innerHTML;
+        updateSideSummary(header);
 
         const draftSpacer = draft.querySelector('.ph-fe-header-spacer');
         const spacer = doc.querySelector('.ph-fe-header-spacer');
@@ -252,6 +297,15 @@
         renderTimer = setTimeout(() => renderPreview(draft, key, doc), 60);
     }
 
+    if ('BroadcastChannel' in window) {
+        const channel = new BroadcastChannel('frontend-sidemenus');
+        channel.addEventListener('message', event => {
+            if (event.data !== 'saved') return;
+            requestedDraft = appliedDraft = null;
+            queuePreview();
+        });
+    }
+
     function ensureScrollSpace() {
         const doc = previewDocument;
         const scroller = doc.scrollingElement;
@@ -293,7 +347,17 @@
             previewDocument.defaultView.scrollTo({ top: midpoint, behavior: 'instant' });
         }
     });
-    root.querySelector('#resetPreview').addEventListener('click', resetPreview);
+    root.querySelector('#resetPreview').addEventListener('click', () => {
+        options.querySelector('#designViewport').value = '';
+        options.querySelector('#designZoom').value = '0';
+        options.querySelector('#designInspect').checked = false;
+        const backdrop = options.querySelector('#designBackdrop');
+        backdrop.value = '';
+        backdrop.dispatchEvent(new Event('change'));
+        root.dispatchEvent(new Event('header-navigation:reset-preview'));
+        updatePreviewScale();
+        resetPreview();
+    });
     firstSection.addEventListener('change', () => {
         if (!previewDocument) return;
         const doc = previewDocument;
@@ -335,6 +399,7 @@
 
         const doc = previewDocument;
         renderedMarkup = header.innerHTML;
+        updateSideSummary(header);
         appliedDraft = null;
         requestedDraft = null;
         simulation.checked = false;
@@ -366,25 +431,63 @@
 
     root.addEventListener('header-navigation:change', updateEditorPreview);
     active.addEventListener('change', updateEditorPreview);
+    for (const input of options.querySelectorAll('#designViewport, #designZoom')) {
+        input.addEventListener('change', () => {
+            const width = input.valueAsNumber;
+            if (width >= 320 && width <= 3840) {
+                const points = headerDesign.breakpoints || {};
+                switchResponsiveBoxMode(null, width >= (points.desktop || 992) ? 'desktop' : width >= (points.mobile || 576) ? 'tablet' : 'mobile');
+                updateAll();
+            }
+            updatePreviewScale();
+        });
+    }
+    root.querySelectorAll('[data-preview-device]').forEach(button => {
+        button.addEventListener('click', () => {
+            options.querySelector('#designViewport').value = '';
+            updatePreviewScale();
+        });
+    });
     new ResizeObserver(updatePreviewScale).observe(frame);
     updatePreviewScale();
     previewPage.src = previewPage.dataset.src;
 
-    function primaryGroup(control, heading) {
-        const target = root.querySelector('#' + control) || root.querySelector('[data-control="' + control + '"]');
-        const group = target.closest('.header-setting-group');
-        const section = document.createElement('section');
-        section.className = 'header-setting-group header-setting-primary';
+    function addPanelToolbar(panel) {
+        const tab = panel.dataset.inspectorPanel;
+        const label = root.querySelector(`[data-inspector-tab="${tab}"]`).textContent.trim();
+        const bar = document.createElement('div');
+        bar.className = 'inspector-toolbar';
         const title = document.createElement('h2');
         title.className = 'header-inspector-heading';
-        title.textContent = heading;
-        section.append(title, group.querySelector('.header-setting-panel'));
-        group.replaceWith(section);
-        return section;
+        title.textContent = label + ' settings';
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.dataset.resetPanel = tab;
+        reset.setAttribute('aria-label', `Reset ${label} to saved settings`);
+        reset.innerHTML = '<i class="far fa-undo" aria-hidden="true"></i> Reset';
+        reset.addEventListener('click', () => {
+            if (saveButton.disabled) return;
+            closeResponsiveBoxMenu();
+            if (tab === 'advanced') active.checked = savedPayload.is_active;
+            applyStoredConfig(savedPayload.config_json, tab);
+            window.headerDesignInspector?.reset(tab, savedPayload.config_json.design || {});
+            updateAll();
+            panel.closest('.inspector-content').scrollTop = 0;
+        });
+        bar.append(title, reset);
+        panel.prepend(bar);
     }
-    primaryGroup('logoPosition', 'Arrangement');
-    const colors = primaryGroup('headerBg', 'Header');
-    const behavior = primaryGroup('headerBehavior', 'Scroll behavior');
+
+    function primaryGroup(control) {
+        const target = root.querySelector('#' + control) || root.querySelector('[data-control="' + control + '"]');
+        const group = target.closest('.header-setting-group');
+        addPanelToolbar(group.closest('[data-inspector-panel]'));
+        group.open = true;
+        return group;
+    }
+    primaryGroup('logoPosition');
+    const colors = primaryGroup('headerBg');
+    const behavior = primaryGroup('headerBehavior');
     const activation = active.closest('label');
     activation.classList.add('header-activation');
     behavior.querySelector('.header-setting-panel').prepend(activation);
@@ -395,9 +498,6 @@
     scrollHelp.className = 'header-setting-help';
     scrollHelp.textContent = 'Choose Fixed or Sticky, then enable scroll animation to use transparency and the after-scroll background.';
     behavior.querySelector('.header-setting-panel').append(scrollHelp);
-    root.querySelectorAll('.box-control').forEach(box => {
-        box.querySelector('.box-control-header').append(box.querySelector('.box-link-toggle'));
-    });
 
     const stateGroup = colors.querySelector('.link-color-state-group');
     const stateList = stateGroup.querySelector('.link-color-state-list');
@@ -519,5 +619,12 @@
     root.querySelector('#headerNavigationSaveStatus').setAttribute('role', 'status');
     root.setAttribute('lang', 'en');
     root.classList.add('header-settings-tabbed');
-    selectInspectorTab(menu && new URLSearchParams(location.search).get('tab') === 'menu' ? 'menu' : 'style');
+    const openSidemenus = location.hash === '#sidemenus';
+    const requestedTab = new URLSearchParams(location.search).get('tab');
+    selectInspectorTab(!openSidemenus && ['style', 'advanced', 'menu'].includes(requestedTab) ? requestedTab : 'layout');
+    if (openSidemenus) {
+        const group = root.querySelector('#sidemenus');
+        group.open = true;
+        requestAnimationFrame(() => group.scrollIntoView({ block: 'nearest' }));
+    }
 })();

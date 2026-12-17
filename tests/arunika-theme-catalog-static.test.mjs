@@ -50,7 +50,7 @@ test('Mosaic CMS runtime files are removed while article Mosaic templates remain
     }
 
     assert.equal(
-        existsSync(path.join(root, 'resources/views/article/templates/archive/mosaic-classic.blade.php')),
+        existsSync(path.join(root, 'resources/views/article/templates/archive/featured-blog.blade.php')),
         true,
         'Article templates must not be removed with the CMS theme',
     );

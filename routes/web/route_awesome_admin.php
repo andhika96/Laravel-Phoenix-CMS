@@ -145,6 +145,8 @@ Route::name('cms.admin.')
 		Route::controller(\Awesome_Admin_Menu_FE_Controller::class)->group(function()
 		{
 			Route::get('/menu/fe', 'index')->name('awesome_admin.menu.fe')->middleware('auth', 'checkSuspended');
+			Route::get('/menu/fe/sidemenu', 'sidemenu')->name('awesome_admin.menu.fe.sidemenu')->middleware('auth', 'checkSuspended');
+			Route::post('/menu/fe/update_sidemenu', 'update_sidemenu')->name('awesome_admin.menu.fe.update_sidemenu')->middleware('auth', 'checkSuspended');
 			Route::get('/menu/fe/submenu', 'submenu')->name('awesome_admin.menu.fe.submenu')->middleware('auth', 'checkSuspended');
 			Route::get('/menu/fe/submenu/detail/{idOrSlug}', 'submenu_detail')->name('awesome_admin.menu.fe.submenu.detail')->middleware('auth', 'checkSuspended');
 			Route::get('/menu/fe/categorymenu', 'categorymenu')->name('awesome_admin.menu.fe.category_menu')->middleware('auth', 'checkSuspended');

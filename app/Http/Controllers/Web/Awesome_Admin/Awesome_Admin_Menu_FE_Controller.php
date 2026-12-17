@@ -10,11 +10,15 @@ use App\Models\Awesome_Admin\Permissions;
 use App\Models\Awesome_Admin\Custom_Permissions;
 
 use App\Models\Awesome_Admin\Sub_Menu_FE_JSON;
+use App\Models\Awesome_Admin\Side_Menu_FE_JSON;
+use App\Support\FrontendMenuBuilder;
+use Illuminate\Validation\ValidationException;
 use App\Models\Awesome_Admin\Parent_Menu_FE_JSON;
 use App\Models\Awesome_Admin\Category_Menu_FE_JSON;
 use App\Models\Awesome_Admin\Parent_Menu_FE_Dropdown_Config;
 use App\Support\FrontendMenuDropdownConfigNormalizer;
 
+use App\Support\MenuIcon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Number;
@@ -139,6 +143,131 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 		//
 	}
 
+	public function sidemenu()
+	{
+		$menu = Side_Menu_FE_JSON::header()->firstOrFail();
+		$pages = ['/', '/home', '/article', '/auth/login', '/auth/signup'];
+
+		return view('awesome_admin.menu.frontend.awesome_admin_menu_sidemenu_fe', [
+			'items' => FrontendMenuBuilder::sidemenus($menu, true),
+			'version' => $menu->version(),
+			'pages' => $pages
+		]);
+	}
+
+	public function update_sidemenu(Request $request)
+	{
+		$data = $request->validate([
+			'version' => 'required|string|size:64',
+			'count' => 'required|integer|min:0|max:'.Side_Menu_FE_JSON::MAX_BUTTONS,
+			'menu_vars' => 'sometimes|array|list|max:'.Side_Menu_FE_JSON::MAX_BUTTONS,
+			'menu_vars.*' => 'required|array:id,sidemenu_name,sidemenu_link,sidemenu_type,sidemenu_icon_type,sidemenu_icon_custom,sidemenu_description,style,active,new_tab,icon',
+			'menu_vars.*.id' => 'nullable|uuid|distinct',
+			'menu_vars.*.sidemenu_name' => 'required|string|max:60',
+			'menu_vars.*.sidemenu_link' => ['required','string','max:2048', function ($attribute, $value, $fail) {
+				if ( ! FrontendMenuBuilder::validSidemenuLink($value)) $fail(t('Enter a valid link or site path.'));
+			}],
+			'menu_vars.*.sidemenu_type' => 'required|in:page,custom',
+			'menu_vars.*.sidemenu_icon_type' => 'required|in:none,custom_input,upload_file',
+			'menu_vars.*.sidemenu_description' => 'nullable|string|max:255',
+			'menu_vars.*.sidemenu_icon_custom' => 'nullable|string|max:'.MenuIcon::MAX_LENGTH,
+			'menu_vars.*.icon' => 'nullable|image|mimes:png,jpg,jpeg|max:3000',
+			'menu_vars.*.style' => 'required|in:solid,outline,link',
+			'menu_vars.*.active' => 'required|boolean',
+			'menu_vars.*.new_tab' => 'required|boolean'
+		]);
+
+		$items = $data['menu_vars'] ?? [];
+		if (count($items) === 2 && $items[0]['sidemenu_link'] === $items[1]['sidemenu_link']
+			&& $items[0]['sidemenu_name'] === $items[1]['sidemenu_name'])
+		{
+			throw ValidationException::withMessages(['menu_vars' => t('Use different labels for buttons with the same link.')]);
+		}
+		if (count($items) !== (int) $data['count'])
+		{
+			throw ValidationException::withMessages(['menu_vars' => t('Check the number of buttons.')]);
+		}
+
+		$uploaded = [];
+		try
+		{
+			$menu = DB::transaction(function () use ($items, $data, &$uploaded)
+			{
+				$menu = Side_Menu_FE_JSON::header()->lockForUpdate()->firstOrFail();
+				if ($menu->version() !== $data['version'])
+				{
+					throw ValidationException::withMessages(['version' => t('Sidemenus changed in another tab. Reload before saving.')]);
+				}
+
+				$previous = collect($menu->menu_vars)->keyBy('id');
+				$buttons = [];
+				foreach ($items as $index => $item)
+				{
+					$id = $item['id'] ?? (string) Str::uuid();
+					$path = '';
+					$custom = '';
+					if ($item['sidemenu_icon_type'] === 'upload_file')
+					{
+						$path = $previous->get($id)['sidemenu_icon_path'] ?? '';
+						if (isset($item['icon']))
+						{
+							$file = $item['icon']->store('icons/side_menu', 'public');
+							if ( ! $file) throw ValidationException::withMessages(['icon' => t('Unable to store the icon.')]);
+							$uploaded[] = $file;
+							$path = basename($file);
+						}
+						if ( ! $path) throw ValidationException::withMessages(["menu_vars.$index.icon" => t('Choose an icon image.')]);
+					}
+					elseif ($item['sidemenu_icon_type'] === 'custom_input')
+					{
+						$custom = FrontendMenuBuilder::safeIconHtml($item['sidemenu_icon_custom'] ?? '');
+						if ($custom === '') throw ValidationException::withMessages(["menu_vars.$index.icon" => t('Enter a static SVG or choose a Font Awesome icon.')]);
+					}
+
+					unset($item['icon']);
+					$item['id'] = $id;
+					$item['active'] = (bool) $item['active'];
+					$item['new_tab'] = (bool) $item['new_tab'];
+					$item['sidemenu_icon_path'] = $path;
+					$item['sidemenu_icon_custom'] = $custom;
+					$buttons[] = $item;
+				}
+
+				// Keep files referenced by the current list and its one-step backup.
+				$oldPaths = array_column($menu->menu_vars_backup ?? [], 'sidemenu_icon_path');
+				$menu->menu_vars_backup = $menu->menu_vars;
+				$menu->menu_vars = $buttons;
+				$menu->save();
+
+				// MySQL may reorder JSON keys. Return the stored version while we still hold the row lock.
+				$menu->refresh();
+
+				$kept = array_column(array_merge($menu->menu_vars_backup ?? [], $buttons), 'sidemenu_icon_path');
+				$unused = array_diff(array_filter($oldPaths), $kept);
+				DB::afterCommit(static function () use ($unused)
+				{
+					foreach ($unused as $path)
+					{
+						rescue(fn () => Storage::disk('public')->delete('icons/side_menu/'.basename($path)));
+					}
+				});
+				return $menu;
+			});
+		}
+		catch (\Throwable $exception)
+		{
+			if ($uploaded) Storage::disk('public')->delete($uploaded);
+			throw $exception;
+		}
+
+		return response()->json([
+			'success' => true,
+			'message' => t('Data successfully updated'),
+			'version' => $menu->version(),
+			'data' => FrontendMenuBuilder::sidemenus($menu, true)
+		]);
+	}
+
 	public function submenu()
 	{
 		return view('awesome_admin.menu.frontend.awesome_admin_menu_submenu_fe');
@@ -208,13 +337,14 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 
 	public function update_parentmenu(Request $request)
 	{
+		$getJSONDecodeMenuVars = MenuIcon::normalizeItems(json_decode($request->input('menu_vars'), true), 'parent');
+
 		// We use DB transaction for safety
 		DB::beginTransaction();	
 
 		try 
 		{
 			$getDetailMenuParentJSON 	= Parent_Menu_FE_JSON::find(1);
-			$getJSONDecodeMenuVars 		= json_decode($request->input('menu_vars'), true);
 
 			for ($i = 0; $i < count($getJSONDecodeMenuVars); $i++) 
 			{
@@ -261,13 +391,7 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 					$getJSONDecodeMenuVars[$i]['parent_icon_type'] = '';
 				}
 
-				if ( ! isset($getJSONDecodeMenuVars[$i]['parent_icon_custom']))
-				{
-					$getJSONDecodeMenuVars[$i]['parent_icon_custom'] = str_replace('"', "'", $getJSONDecodeMenuVars[$i]['parent_icon_custom_default']);
-				}
-
-				if (isset($getJSONDecodeMenuVars[$i]['parent_icon_type']) &&
-					$getJSONDecodeMenuVars[$i]['parent_icon_type'] == 'custom_input')
+				if ($getJSONDecodeMenuVars[$i]['parent_icon_type'] == 'custom_input')
 				{
 					// Delete old image and replace with the above one
 					if (Storage::disk('public')->exists('icons/parent_menu/'.$getJSONDecodeMenuVars[$i]['parent_icon_path']))
@@ -349,13 +473,14 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 
 	public function update_submenu_detail(string $idOrSlug)
 	{
+		$getJSONDecodeMenuVars = MenuIcon::normalizeItems(json_decode(request()->input('menu_vars'), true), 'submenu');
+
 		// We use DB transaction for safety
 		DB::beginTransaction();	
 
 		try 
 		{
 			$getDetailMenuParentJSON 	= Sub_Menu_FE_JSON::where('parent_code', $idOrSlug)->first();
-			$getJSONDecodeMenuVars 		= json_decode(request()->input('menu_vars'), true);
 
 			for ($i = 0; $i < count($getJSONDecodeMenuVars); $i++) 
 			{
@@ -407,13 +532,7 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 					$getJSONDecodeMenuVars[$i]['submenu_description'] = '';
 				}
 
-				if ( ! isset($getJSONDecodeMenuVars[$i]['submenu_icon_custom']))
-				{
-					$getJSONDecodeMenuVars[$i]['submenu_icon_custom'] = str_replace('"', "'", $getJSONDecodeMenuVars[$i]['submenu_icon_custom_default']);
-				}
-
-				if (isset($getJSONDecodeMenuVars[$i]['submenu_icon_type']) &&
-					$getJSONDecodeMenuVars[$i]['submenu_icon_type'] == 'custom_input')
+				if ($getJSONDecodeMenuVars[$i]['submenu_icon_type'] == 'custom_input')
 				{
 					// Delete old image and replace with the above one
 					if (Storage::disk('public')->exists('icons/sub_menu/'.$getJSONDecodeMenuVars[$i]['submenu_icon_path']))
@@ -1086,7 +1205,9 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 				'mega_layout' => $request->input('mega_layout', 'columns'),
 				'config_json' => $configJson
 			]);
-			// The legacy form does not edit link modes and may send an older copy.
+			// The legacy form does not edit styles or link modes and may send an older copy.
+			unset($normalized['config_json']['styles'], $normalized['config_json']['responsive']);
+			$normalized['config_json'] += array_intersect_key($existingSettings['config_json'], ['styles' => true, 'responsive' => true]);
 			unset($normalized['config_json']['bootstrap']['spacing_link_modes']);
 			$normalized['config_json']['bootstrap'] += array_intersect_key($existingSettings['config_json']['bootstrap'], ['spacing_link_modes' => true]);
 			$normalized = $this->storeDropdownToggleIcon($request, $normalized, $existingSettings);
@@ -1193,7 +1314,7 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 			}
 
 			$dropdownConfig['toggle_icon_path'] = '';
-			$dropdownConfig['toggle_icon_custom'] = ($iconType == 'custom_input') ? $dropdownConfig['toggle_icon_custom'] : '';
+			$dropdownConfig['toggle_icon_custom'] = ($iconType == 'custom_input') ? FrontendMenuBuilder::safeIconHtml($dropdownConfig['toggle_icon_custom']) : '';
 		}
 
 		$config['config_json']['dropdown'] = $dropdownConfig;
@@ -1385,6 +1506,13 @@ class Awesome_Admin_Menu_FE_Controller extends Controller
 	public function listDataSubmenu()
 	{		
 		$menulist = Sub_Menu_FE_JSON::get();
+		// Resolve renamed parents without rewriting the stored submenu groups.
+		$parents = Parent_Menu_FE_JSON::where('menu_page', 'awesome_admin')->value('menu_vars');
+		$names = collect(json_decode($parents ?? '[]', true))->pluck('parent_name', 'parent_code');
+		foreach ($menulist as $group)
+		{
+			$group->parent_name = $names->get($group->parent_code, $group->parent_name);
+		}
 
 		if ($menulist)
 		{

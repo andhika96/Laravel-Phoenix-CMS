@@ -350,11 +350,9 @@ test('Vue archive controls and Manage Article-style loaders use stable renderer 
 	const css = readFileSync(path.join(process.cwd(), 'public/assets/css/article/article-frontend-2026.css'), 'utf8');
 	const pagination = readFileSync(path.join(process.cwd(), 'resources/views/article/templates/partials/pagination.blade.php'), 'utf8');
 	const archiveTemplates = [
-		'balanced-card-grid.blade.php',
-		'editorial-journal.blade.php',
+		'blog-news.blade.php',
+		'featured-blog.blade.php',
 		'minimal-reading-list.blade.php',
-		'mosaic-classic.blade.php',
-		'mosaic-magazine.blade.php',
 	];
 
 	for (const template of archiveTemplates) {

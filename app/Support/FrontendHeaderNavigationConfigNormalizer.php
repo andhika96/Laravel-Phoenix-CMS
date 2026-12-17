@@ -62,6 +62,7 @@ class FrontendHeaderNavigationConfigNormalizer
 				'container' => 'container',
 				'background_follows_container' => false,
 				'outer_background' => ['mode' => 'match', 'color' => '#000000'],
+				'sidemenus' => self::sidemenus([]),
 				'logo_between_menu' => false
 			],
 			'behavior' =>
@@ -190,6 +191,7 @@ class FrontendHeaderNavigationConfigNormalizer
 					'mode' => self::choice($outerBackground['mode'] ?? null, ['match', 'custom'], 'match'),
 					'color' => self::color($outerBackground['color'] ?? null, '#000000')
 				],
+				'sidemenus' => self::sidemenus($layout['sidemenus'] ?? []),
 				'logo_between_menu' => self::boolean($layout['logo_between_menu'] ?? false)
 			],
 			'behavior' =>
@@ -226,7 +228,37 @@ class FrontendHeaderNavigationConfigNormalizer
 			]
 		];
 
+		$design = HeaderNavigationDesign::normalize($config['design'] ?? []);
+		if ($design) $normalized['design'] = $design;
+
 		return $normalized;
+	}
+
+	protected static function sidemenus(mixed $value): array
+	{
+		$profiles = [];
+		foreach (self::DEVICES as $device)
+		{
+			$desktop = $device === 'desktop';
+			$item = is_array($value[$device] ?? null) ? $value[$device] : [];
+			$positions = $desktop ? ['before', 'after', 'below', 'hidden'] : ['before', 'after', 'bar', 'hidden'];
+			$profiles[$device] = [
+				'position' => self::choice($item['position'] ?? null, $positions, 'after'),
+				'direction' => self::choice($item['direction'] ?? null, ['row', 'column'], $device === 'mobile' ? 'column' : 'row'),
+				'align' => self::choice($item['align'] ?? null, ['start', 'center', 'end', 'stretch'], $desktop ? 'end' : 'stretch'),
+				'content' => self::choice($item['content'] ?? null, ['both', 'label', 'icon'], 'both'),
+				'gap' => is_numeric($item['gap'] ?? null) ? max(0, min(32, (int) $item['gap'])) : 8
+			];
+
+			// Missing spacing keeps the existing menu and button padding, including responsive overrides.
+			if ($desktop) continue;
+			foreach (['menu_spacing', 'button_spacing'] as $key)
+			{
+				if (is_numeric($item[$key] ?? null)) $profiles[$device][$key] = max(0, min(240, (int) $item[$key]));
+			}
+		}
+
+		return $profiles;
 	}
 
 	public static function cssVariables(array $config, string $device = 'desktop'): array
@@ -244,8 +276,17 @@ class FrontendHeaderNavigationConfigNormalizer
 			: self::boxProfile($afterScrollBox, $device);
 		$height = $config['sizing']['height'];
 		$outerBackground = $config['layout']['outer_background'];
+		$side = $config['layout']['sidemenus'][$device] ?? $config['layout']['sidemenus']['desktop'];
 
 		return [
+			'--ph-side-gap' => $side['gap'].'px',
+			'--ph-side-direction' => $side['direction'],
+			'--ph-side-align' => $side['direction'] === 'column' || $side['align'] === 'stretch' ? 'center' : $side['align'],
+			'--ph-side-items' => $side['direction'] === 'column' ? $side['align'] : 'center',
+			'--ph-side-grow' => $side['align'] === 'stretch' && $side['direction'] === 'row' ? '1 1 0' : '0 1 auto',
+			'--ph-side-width' => $side['align'] === 'stretch' && $side['direction'] === 'column' ? '100%' : 'auto',
+			'--ph-side-icon' => $side['content'] === 'label' ? 'none' : 'inline-flex',
+			'--ph-side-label' => $side['content'] === 'icon' ? 'none' : 'inline',
 			'--ph-fe-header-background' => $colors['header_background'],
 			'--ph-fe-scrolled-background' => $colors['scrolled_background'],
 			'--ph-fe-outer-background' => $outerBackground['mode'] === 'custom'

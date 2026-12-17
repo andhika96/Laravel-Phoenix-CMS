@@ -134,7 +134,7 @@ body[data-ph-mobile-theme="arunika_lucent"] .ph-lucent-sidebar-mobile-header
 		height: 100dvh !important;
 		margin: 0 !important;
 		padding: 0;
-		background: #fafafa !important;
+		background: var(--ph-lucent-sidebar-surface) !important;
 		border: 0;
 		border-right: 1px solid var(--ph-lucent-border);
 		border-radius: 0;

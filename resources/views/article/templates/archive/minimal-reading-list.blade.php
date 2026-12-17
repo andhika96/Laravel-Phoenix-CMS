@@ -1,7 +1,10 @@
 @php
     $categories = collect($articleCategories ?? [])->take(10);
     $popularArticles = collect($popularArticles ?? [])->take(4);
-    $activeCategory = (string) request('category', '');
+    $filters = $articleFilters ?? request();
+    $activeCategory = (string) $filters->input('category', '');
+    $categorySearchId = ($articleWidgetId ?? 'article-minimal-reading-list').'-category-search';
+    $categoryUrl = $articleCategoryUrl ?? fn ($value) => route('cms.core.article', request()->except(['page', 'category']) + ($value === null ? [] : ['category' => $value]));
     $sidebarOptions = ($templateOptions ?? [])['sidebar'] ?? [];
     $categoryOptions = ($templateOptions ?? [])['toolbar']['category'] ?? [];
     $sidebarEnabled = data_get($sidebarOptions, 'enabled', true) !== false;
@@ -29,7 +32,7 @@
                 <div class="article-vue-list-state-slot" data-article-vue-list-state-slot></div>
                 <div data-article-vue-list-content>
                     <div class="article-reading-list__heading">
-                        <h2>{{ request()->filled('search') ? t('Search results') : t('All articles') }}</h2>
+                        <h2>{{ $filters->filled('search') ? t('Search results') : t('All articles') }}</h2>
                         <span>{{ number_format($articles->total()) }} {{ t('articles') }}</span>
                     </div>
                     <div class="article-reading-list" data-article-list style="--article-reading-list-post-gap:{{ $postListGap }}">
@@ -61,16 +64,14 @@
                         <section class="article-reading-list__sidebar-panel article-reading-list__categories" data-article-sidebar-position="{{ $categoriesPosition }}">
                             <h2>{{ t('Categories') }}</h2>
                             <form class="article-reading-list__category-search" action="{{ route('cms.core.article') }}" method="get" role="search" data-article-category-search-form>
-                                <label class="visually-hidden" for="article-minimal-reading-list-category-search">{{ t('Search categories') }}</label>
-                                <input id="article-minimal-reading-list-category-search" type="search" placeholder="{{ t('Search categories') }}" autocomplete="off" data-article-category-search>
+                                <label class="visually-hidden" for="{{ $categorySearchId }}">{{ t('Search categories') }}</label>
+                                <input id="{{ $categorySearchId }}" type="search" placeholder="{{ t('Search categories') }}" autocomplete="off" data-article-category-search>
                             </form>
                             <div class="article-reading-list__category-list">
                                 @if ($categories->isNotEmpty())
-                                    @php($allCategoryQuery = request()->except(['page', 'category']))
-                                    <a class="article-reading-list__category-link {{ $activeCategory === '' ? 'is-active' : '' }}" href="{{ route('cms.core.article', $allCategoryQuery) }}" data-article-category-link data-category-id="" data-category-label="{{ \Illuminate\Support\Str::lower(t('All categories')) }}" @if ($activeCategory === '') aria-current="page" @endif>{{ t('All categories') }}</a>
+                                    <a class="article-reading-list__category-link {{ $activeCategory === '' ? 'is-active' : '' }}" href="{{ $categoryUrl(null) }}" data-article-category-link data-category-id="" data-category-label="{{ \Illuminate\Support\Str::lower(t('All categories')) }}" @if ($activeCategory === '') aria-current="page" @endif>{{ t('All categories') }}</a>
                                     @foreach ($categories as $category)
-                                        @php($categoryQuery = array_merge(request()->except(['page', 'category']), ['category' => $category->id]))
-                                        <a class="article-reading-list__category-link {{ $activeCategory === (string) $category->id ? 'is-active' : '' }}" href="{{ route('cms.core.article', $categoryQuery) }}" data-article-category-link data-category-id="{{ $category->id }}" data-category-label="{{ \Illuminate\Support\Str::lower((string) $category->name) }}" @if ($activeCategory === (string) $category->id) aria-current="page" @endif>{{ $category->name }}</a>
+                                        <a class="article-reading-list__category-link {{ $activeCategory === (string) $category->id ? 'is-active' : '' }}" href="{{ $categoryUrl($category->id) }}" data-article-category-link data-category-id="{{ $category->id }}" data-category-label="{{ \Illuminate\Support\Str::lower((string) $category->name) }}" @if ($activeCategory === (string) $category->id) aria-current="page" @endif>{{ $category->name }}</a>
                                     @endforeach
                                 @else
                                     <span class="article-reading-list__sidebar-empty">{{ t('No categories found') }}</span>

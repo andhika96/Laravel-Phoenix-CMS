@@ -53,6 +53,7 @@ class HeaderNavigationDropdownIntegrationTest extends TestCase
         foreach ([
             '2026_07_05_130500_create_menu_fe_parentmenu_dropdown_configs_table.php',
             '2026_07_10_152700_create_header_navigation_settings_table.php',
+            '2026_12_15_141000_create_menu_fe_sidemenu_json_table.php',
         ] as $migration) {
             (require database_path('migrations/'.$migration))->up();
         }
@@ -148,6 +149,67 @@ class HeaderNavigationDropdownIntegrationTest extends TestCase
         $this->assertNull($reset['arrow_color']);
         $this->assertNull($reset['arrow_border_color']);
         $this->assertSame(0, $reset['arrow_border_width']);
+    }
+
+    public function test_dropdown_colors_apply_per_parent_in_preview_save_reload_and_reset(): void
+    {
+        DB::table('menu_fe_submenu_json')->insert(['parent_code' => 'plain', 'menu_vars' => json_encode([
+            ['submenu_name' => 'More', 'submenu_link' => '/more'],
+        ], JSON_THROW_ON_ERROR)]);
+        $about = $this->dropdown('about', '');
+        $about['mega_layout'] = 'featured';
+        $about['config_json']['styles'] = [
+            'panel' => ['background' => '#203344', 'border' => '#bbccdd', 'border_width' => 0, 'radius' => 16, 'shadow' => 'none'],
+            'item' => ['hover' => ['title' => '#ddffaa', 'description' => '#ccccff', 'icon_background' => 'transparent']],
+            'featured' => ['normal' => ['background' => '#fdf3ee'], 'active' => ['icon' => '#4400ff']],
+        ];
+        $plain = $this->dropdown('plain', '');
+        $plain['dropdown_type'] = 'bootstrap';
+        $plain['config_json']['styles'] = ['item' => ['focus' => ['background' => '#2781ee']]];
+        $payload = $this->payload([$about, $plain]);
+        $draft = $this->controller->previewHeader($this->request('preview-header', $payload))->getContent();
+        $this->assertDatabaseCount('menu_fe_parentmenu_dropdown_configs', 0);
+        $response = $this->save(['payload' => json_encode($payload, JSON_THROW_ON_ERROR)]);
+        $this->assertSame(200, $response->getStatusCode(), $response->getContent());
+        $catalog = $this->controller->previewData()->getData(true)['data'];
+        $this->assertEquals($about['config_json']['styles'], $catalog[0]['dropdown_config']['config_json']['styles']);
+        $this->assertEquals($plain['config_json']['styles'], $catalog[1]['dropdown_config']['config_json']['styles']);
+        foreach ([$draft, view('themes.partials.frontend_menu_dropdown')->render()] as $html) {
+            $doc = new \DOMDocument();
+            $doc->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($doc);
+            $mega = $xpath->evaluate('string(//*[@data-frontend-menu-parent="about"]//div[contains(@class,"ph-fe-mega-menu")]/@style)');
+            $featured = $xpath->evaluate('string(//a[contains(@class,"ph-fe-featured-menu-item")]/@style)');
+            $bootstrap = $xpath->evaluate('string(//*[@data-frontend-menu-parent="plain"]//ul/@style)');
+            $this->assertStringContainsString('--ph-fe-dropdown-panel-background: #203344;', $mega);
+            $this->assertStringContainsString('--ph-fe-dropdown-panel-border-width: 0px;', $mega);
+            $this->assertStringContainsString('--ph-fe-dropdown-panel-shadow: none;', $mega);
+            $this->assertStringContainsString('--ph-fe-item-hover-title: #ddffaa;', $mega);
+            $this->assertStringContainsString('--ph-fe-item-normal-background: #fdf3ee;', $featured);
+            $this->assertStringContainsString('--ph-fe-item-active-icon: #4400ff;', $featured);
+            $this->assertStringContainsString('--ph-fe-item-focus-background: #2781ee;', $bootstrap);
+            $this->assertStringNotContainsString('#203344', $bootstrap);
+            $this->assertStringNotContainsString('#2781ee', $mega);
+        }
+        $about['version'] = $catalog[0]['dropdown_version'];
+        $about['config_json']['styles'] = [];
+        $this->assertSame(200, $this->save($this->payload([$about]))->getStatusCode());
+        $this->assertArrayNotHasKey('styles', Parent_Menu_FE_Dropdown_Config::where('parent_code', 'about')->firstOrFail()->config_json);
+        $this->assertEquals($plain['config_json']['styles'], Parent_Menu_FE_Dropdown_Config::where('parent_code', 'plain')->firstOrFail()->config_json['styles']);
+    }
+
+    public function test_invalid_dropdown_styles_are_rejected_without_writing(): void
+    {
+        $change = $this->dropdown('about', '');
+        foreach ([
+            ['panel' => ['background' => 'url(x)']], ['panel' => ['shadow' => 'x']], ['panel' => ['radius' => -1]],
+            ['item' => ['normal' => ['icon' => 'red; display:none']]], ['featured' => ['active' => ['unknown' => '#123456']]],
+            ['item' => ['other' => ['title' => '#eeeeee']]], ['featured' => 'invalid'],
+        ] as $invalid) {
+            $change['config_json']['styles'] = $invalid;
+            $this->assertSame(422, $this->save($this->payload([$change]))->getStatusCode());
+        }
+        $this->assertDatabaseCount('menu_fe_parentmenu_dropdown_configs', 0);
     }
 
     public function test_all_bootstrap_models_preview_and_persist_for_the_selected_parent(): void
@@ -254,6 +316,7 @@ class HeaderNavigationDropdownIntegrationTest extends TestCase
         $change['config_json']['bootstrap']['model'] = 'rounded';
         $change['config_json']['bootstrap']['spacing'] = ['item_padding' => ['top' => 0, 'bottom' => 8]];
         $change['config_json']['bootstrap']['spacing_link_modes'] = ['item_padding' => 'pairs'];
+        $change['config_json']['styles'] = ['panel' => ['background' => '#102030']];
         $this->assertSame(200, $this->save($this->payload([$change]))->getStatusCode());
 
         $legacy = new Awesome_Admin_Menu_FE_Controller(new class extends Account {
@@ -274,6 +337,7 @@ class HeaderNavigationDropdownIntegrationTest extends TestCase
         $this->assertSame(280, $config['bootstrap']['width']);
         $this->assertSame($change['config_json']['bootstrap']['spacing'], $config['bootstrap']['spacing']);
         $this->assertSame(['item_padding' => 'pairs'], $config['bootstrap']['spacing_link_modes'] ?? []);
+        $this->assertSame($change['config_json']['styles'], $config['styles']);
     }
 
     public function test_spacing_link_modes_persist_independently_of_spacing_values(): void
@@ -395,6 +459,61 @@ class HeaderNavigationDropdownIntegrationTest extends TestCase
                 'units' => ['margin_top' => 'em', 'width' => 'pt', 'arrow_size' => 'px'],
             ],
         ];
+    }
+
+    public function test_responsive_design_round_trip_preview_reset_and_validation(): void
+    {
+        $change = $this->dropdown('about', '');
+        $change['config_json']['responsive'] = ['mobile' => ['mode' => 'grid', 'columns' => 2, 'description' => 'hide']];
+        $payload = $this->payload([$change]);
+        $design = [
+            'breakpoints' => ['desktop' => 1280, 'mobile' => 768],
+            'mobile' => ['container' => ['normal' => ['height' => 56, 'margin_top' => 0]]],
+            'desktop' => ['links' => ['normal' => ['font_size' => 16], 'scrolled_focus' => ['color' => '#ffffff']]],
+        ];
+        $payload['config_json']['design'] = $design;
+        $html = $this->controller->previewHeader($this->request('preview-header', $payload))->getContent();
+        $this->assertSame(0, DB::table('header_navigation_settings')->count());
+        $this->assertSame(200, $this->save($payload)->getStatusCode());
+        $this->assertEquals($design, FrontendHeaderNavigationConfigNormalizer::current()['config_json']['design']);
+        foreach ([$html, view('themes.partials.frontend_menu_dropdown')->render()] as $rendered) {
+            $this->assertStringContainsString('data-nav-design=', $rendered);
+            $this->assertStringContainsString('data-nav-responsive=', $rendered);
+            $this->assertStringContainsString('1279.98px', $rendered);
+        }
+        $change['version'] = \App\Support\FrontendMenuBuilder::items()[0]['dropdown_version'];
+        $change['config_json']['responsive'] = [];
+        $this->assertSame(200, $this->save($this->payload([$change]))->getStatusCode());
+        $this->assertArrayNotHasKey('responsive', \App\Support\FrontendMenuBuilder::items()[0]['dropdown_config']['config_json']);
+        foreach ([
+            ['breakpoints' => ['mobile' => 999, 'desktop' => 900]],
+            ['desktop' => ['group' => ['normal' => ['color' => 'red;position:fixed']]]],
+            ['tablet' => ['brand' => ['normal' => ['logo' => '//example.com/logo.svg']]]],
+        ] as $invalid) {
+            $bad = $this->payload([]);
+            $bad['config_json']['design'] = $invalid;
+            $this->assertSame(422, $this->save($bad)->getStatusCode());
+        }
+    }
+
+    public function test_submenu_list_uses_current_parent_label_without_mutating_groups(): void
+    {
+        $menu = new Awesome_Admin_Menu_FE_Controller(new class extends Account {
+            public function isAdmin(): bool { return true; }
+        });
+        $original = DB::table('menu_fe_submenu_json')->first();
+        $this->assertSame('About Us', $menu->listDataSubmenu()->getData()->data[0]->parent_name);
+        $this->assertEquals($original, DB::table('menu_fe_submenu_json')->first());
+    }
+
+    public function test_stale_header_edit_cannot_overwrite_a_newer_save(): void
+    {
+        $data = $this->payload([]);
+        $this->assertSame(200, $this->save($data)->getStatusCode());
+        $data['header_version'] = str_repeat('0', 64);
+        $data['config_json']['sizing']['height'] = '51px';
+        $this->assertSame(409, $this->save($data)->getStatusCode());
+        $this->assertSame('88.25px', FrontendHeaderNavigationConfigNormalizer::current()['config_json']['sizing']['height']);
     }
 
     private function payload(array $changes): array

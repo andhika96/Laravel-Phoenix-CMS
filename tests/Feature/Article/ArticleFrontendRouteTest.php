@@ -3,9 +3,11 @@
 namespace Tests\Feature\Article;
 
 use App\Models\Article\Article;
+use App\Support\Article\ArticleWidget;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
@@ -114,6 +116,53 @@ class ArticleFrontendRouteTest extends TestCase
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+    }
+
+    public function test_page_builder_renders_two_article_widgets_with_independent_filters(): void
+    {
+        foreach ([['cranberry', 'Cranberry journal', 'public'], ['olive', 'Olive journal', 'public'], ['private-cranberry', 'Cranberry private', 'private']] as [$slug, $title, $visibility]) {
+            Article::create(['uri' => $slug, 'title' => $title, 'content' => '<p>Article content</p>', 'status' => 'publish', 'visibility' => $visibility]);
+        }
+        for ($index = 1; $index <= 12; $index++) {
+            Article::create([
+                'uri' => 'cranberry-post-'.$index,
+                'title' => 'Cranberry post '.$index,
+                'content' => '<p>Article content</p>',
+                'status' => 'publish',
+                'visibility' => 'public',
+                'created_at' => now()->subMinutes($index),
+            ]);
+        }
+
+        $left = ArticleWidget::id('first-article');
+        $right = ArticleWidget::id('second-article');
+        Route::get('/article-widgets-qa', fn () => view('pagebuilder_elementor_v24.frontend_renderer', [
+            'nodes' => [
+                ['id' => 'first-article', 'type' => 'article', 'settings' => ['archiveTemplate' => 'featured-blog', 'archiveOptions' => ['featured-blog' => ['toolbar' => ['search' => ['enabled' => true]]]], 'cacheMode' => 'active', 'entranceAnimation' => 'fadeIn', 'entranceDelay' => 220]],
+                ['id' => 'second-article', 'type' => 'article', 'settings' => ['archiveTemplate' => 'blog-news', 'archiveOptions' => ['blog-news' => ['toolbar' => ['search' => ['enabled' => true]]]]]],
+            ],
+        ]));
+
+        $response = $this->get('/article-widgets-qa?'.http_build_query([$left.'_search' => 'Cranberry', $right.'_search' => 'Olive']));
+        $response->assertOk()->assertSee('article-page--featured-blog')->assertSee('article-page--blog-news')->assertDontSee('Cranberry private');
+        $html = $response->getContent();
+        $secondWidgetStarts = strpos($html, 'id="'.$right.'"');
+        $this->assertNotFalse($secondWidgetStarts);
+        $firstWidget = substr($html, 0, $secondWidgetStarts);
+        $secondWidget = substr($html, $secondWidgetStarts);
+        $this->assertStringContainsString('Cranberry journal', $firstWidget);
+        $this->assertStringContainsString('data-entrance-delay="220"', $firstWidget);
+        $this->assertStringNotContainsString('Olive journal', $firstWidget);
+        $this->assertStringContainsString('Olive journal', $secondWidget);
+        $this->assertStringNotContainsString('Cranberry journal', $secondWidget);
+        $this->assertStringContainsString('name="'.$left.'_search" type="search"', $firstWidget);
+        $this->assertStringContainsString('name="'.$right.'_search" value="Olive"', $firstWidget);
+        $this->assertStringContainsString('name="'.$right.'_search" type="search"', $secondWidget);
+        $this->assertStringContainsString($left.'_page=2#'.$left, $firstWidget);
+        $this->assertStringNotContainsString($right.'_page=2', $secondWidget);
+
+        $this->get('/article-widgets-qa?'.http_build_query([$left.'_search' => 'Cranberry', $left.'_page' => 2, $right.'_search' => 'Olive']))
+            ->assertOk()->assertSee('Cranberry post 12')->assertSee('Olive journal')->assertDontSee('Cranberry journal');
     }
 
     public function test_guest_can_open_archive_detail_and_vue_listdata_while_only_eligible_articles_are_exposed(): void

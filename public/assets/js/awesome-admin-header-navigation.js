@@ -1,6 +1,7 @@
 const editor = document.getElementById('headerNavigationEditor');
 		const editorOptions = window.headerNavigationEditorOptions || {};
 		let currentConfig = null;
+		const headerDesign = structuredClone(editorOptions.config?.design || {});
 
 		const backgroundBlurControls = Array.from(editor.querySelectorAll('[data-header-background-blur]'), group => ({
 			phase: group.dataset.headerBackgroundBlur,
@@ -97,6 +98,9 @@ const editor = document.getElementById('headerNavigationEditor');
 			containerMarginAfterScrollLeft: document.getElementById('containerMarginAfterScrollLeft'),
 			containerMarginAfterScrollUnit: document.getElementById('containerMarginAfterScrollUnit'),
 			containerMarginAfterScrollLinked: document.getElementById('containerMarginAfterScrollLinked'),
+			sideGap: document.getElementById('sideGap'),
+			sideMenuSpacing: document.getElementById('sideMenuSpacing'),
+			sideButtonSpacing: document.getElementById('sideButtonSpacing'),
 			deviceMode: document.getElementById('deviceMode')
 		};
 
@@ -367,7 +371,10 @@ const editor = document.getElementById('headerNavigationEditor');
 				}
 
 				const menu = group.querySelector('.responsive-mode-menu');
-				if (menu) menu.hidden = !isOpen;
+				if (menu) {
+					menu.hidden = !isOpen;
+					if (isOpen) positionResponsiveBoxMenu(group, menu);
+				}
 
 				group.querySelectorAll('button[data-responsive-mode]').forEach(button => {
 					const mode = normalizeResponsiveMode(button.dataset.responsiveMode);
@@ -378,6 +385,17 @@ const editor = document.getElementById('headerNavigationEditor');
 					button.setAttribute('aria-selected', String(active));
 				});
 			});
+		}
+
+		function positionResponsiveBoxMenu(group, menu) {
+			const pane = group.closest('.inspector-content').getBoundingClientRect();
+			const bar = group.closest('[data-inspector-panel]').querySelector('.inspector-toolbar');
+			const anchor = group.getBoundingClientRect();
+			const above = anchor.top - Math.max(0, bar?.getBoundingClientRect().bottom ?? pane.top) - 6;
+			const below = Math.min(pane.bottom, window.innerHeight) - anchor.bottom - 6;
+			const up = below < menu.scrollHeight + 2 && above > below;
+			menu.classList.toggle('opens-up', up);
+			menu.style.maxHeight = Math.max(0, up ? above : below) + 'px';
 		}
 
 		function syncAllResponsiveBoxControls() {
@@ -813,6 +831,60 @@ const editor = document.getElementById('headerNavigationEditor');
 			});
 		}
 
+		const sideDevice = document.getElementById('sideDevice');
+		const sidePosition = document.getElementById('sidePosition');
+		const sideFields = editor.querySelectorAll('[data-side-field]');
+		let sideProfiles;
+
+		function syncSidemenus() {
+			const device = controls.deviceMode.value;
+			const profile = sideProfiles[device];
+			if (sideDevice.value !== device || !sidePosition.options.length) {
+				sideDevice.value = device;
+				const positions = device === 'desktop'
+					? { before: 'Before menu', after: 'After menu', below: 'Below menu' }
+					: { before: 'Menu top', after: 'Menu bottom', bar: 'Below logo' };
+				positions.hidden = 'Hidden';
+				sidePosition.replaceChildren(...Object.entries(positions).map(([value, text]) => new Option(text, value)));
+			}
+
+			const inPanel = device !== 'desktop' && ['before', 'after'].includes(profile.position);
+			if (inPanel) {
+				const first = profile.position === 'before';
+				controls.sideMenuSpacing.labels[0].textContent = first ? 'Above menu (px)' : 'Below menu (px)';
+				controls.sideButtonSpacing.labels[0].textContent = first ? 'Below buttons (px)' : 'Above buttons (px)';
+			}
+			sideFields.forEach(field => {
+				const key = field.dataset.sideField;
+				const value = String(profile[key] ?? '');
+				if (field.value !== value) field.value = value;
+				if (key === 'position') return;
+				const spacing = field === controls.sideMenuSpacing || field === controls.sideButtonSpacing;
+				field.closest('.header-property-row').hidden = spacing ? !inPanel : profile.position === 'hidden';
+			});
+			document.getElementById('sideMenuHelp').textContent = profile.position === 'hidden'
+				? 'Buttons are hidden on this device.'
+				: inPanel
+					? 'Open the menu in preview. Leave spacing on Auto to use the default padding.'
+					: 'Buttons without an icon always show their label.';
+		}
+
+		sideDevice.addEventListener('change', () => {
+			sidePosition.replaceChildren();
+			editor.querySelector('[data-preview-device="' + sideDevice.value + '"]').click();
+		});
+
+		sideFields.forEach(field => {
+			const numeric = field.type === 'number';
+			field.addEventListener(numeric ? 'input' : 'change', () => {
+				const key = field.dataset.sideField;
+				const profile = sideProfiles[controls.deviceMode.value];
+				if (numeric && key !== 'gap' && field.value === '') delete profile[key];
+				else profile[key] = numeric ? Math.max(0, Math.min(Number(field.max), Math.trunc(Number(field.value)))) : field.value;
+				updateAll();
+			});
+		});
+
 		function syncPreviewDeviceButtons() {
 			const activeDevice = controls.deviceMode.value;
 			editor.querySelectorAll('[data-preview-device]').forEach(button => {
@@ -907,6 +979,7 @@ const editor = document.getElementById('headerNavigationEditor');
 						mode: state.outerBackgroundMode,
 						color: colorValue('outerBackgroundColor')
 					},
+					sidemenus: structuredClone(sideProfiles),
 					logo_between_menu: state.logoPosition === 'center' && state.menuPosition === 'center'
 				},
 				behavior: {
@@ -937,6 +1010,7 @@ const editor = document.getElementById('headerNavigationEditor');
 						: null
 				}
 			};
+			if (Object.keys(headerDesign).length) config.design = structuredClone(headerDesign);
 			currentConfig = config;
 			jsonOutput.textContent = JSON.stringify(config, null, 2);
 		}
@@ -1008,6 +1082,13 @@ const editor = document.getElementById('headerNavigationEditor');
 		}
 
 		function initResponsiveBoxModeControls() {
+			const reposition = () => {
+				if (!openResponsiveMenu) return;
+				const group = editor.querySelector('.responsive-mode-control.is-open');
+				if (group) positionResponsiveBoxMenu(group, group.querySelector('.responsive-mode-menu'));
+			};
+			editor.querySelector('.inspector-content').addEventListener('scroll', reposition, { passive: true });
+			window.addEventListener('resize', reposition);
 			document.querySelectorAll('.responsive-mode-control[data-responsive-control]').forEach(group => {
 				group.addEventListener('click', event => {
 					const trigger = event.target.closest('[data-responsive-trigger]');
@@ -1112,7 +1193,9 @@ const editor = document.getElementById('headerNavigationEditor');
 
 		function setSegmentedValue(controlName, value) {
 			editor.querySelectorAll(`.segmented[data-control="${controlName}"] button[data-value]`).forEach(button => {
-				button.classList.toggle('is-active', button.dataset.value === value);
+				const selected = button.dataset.value === value;
+				button.classList.toggle('is-active', selected);
+				button.setAttribute('aria-pressed', String(selected));
 			});
 		}
 
@@ -1123,15 +1206,9 @@ const editor = document.getElementById('headerNavigationEditor');
 			button.setAttribute('aria-pressed', String(Boolean(linked)));
 		}
 
-		function applyStoredConfig(config) {
-			if (!config || typeof config !== 'object') return;
-
+		function applyStoredAppearance(config) {
 			const colors = config.colors || {};
-			const transparent = colors.transparent || {};
-			const layout = config.layout || {};
-			const behavior = config.behavior || {};
 			const shadow = config.effects?.link_shadow || {};
-			const sizing = config.sizing || {};
 
 			controls.headerBg.value = colors.header_background || '#ffffff';
 			controls.scrolledBg.value = colors.scrolled_background || '#ffffff';
@@ -1143,52 +1220,15 @@ const editor = document.getElementById('headerNavigationEditor');
 			controls.linkFocusBorder.value = colors.link_focus_border || controls.linkFocus.value;
 			controls.linkActive.value = colors.link_active || '#e01d24';
 			controls.linkActiveBorder.value = colors.link_active_border || controls.linkActive.value;
-			controls.transparentText.value = transparent.header_text || '#ffffff';
-			controls.transparentHover.value = transparent.hover || controls.linkHover.value;
-			controls.transparentFocus.value = transparent.focus || controls.linkFocus.value;
-			controls.transparentActive.value = transparent.active || controls.linkActive.value;
-
 			setLinkedColorState('hover', colors.link_hover_border_linked !== false);
 			setLinkedColorState('focus', colors.link_focus_border_linked !== false);
 			setLinkedColorState('active', colors.link_active_border_linked !== false);
-
-			state.logoPosition = layout.logo_position || 'left';
-			state.menuPosition = layout.menu_position || 'left';
-			state.containerMode = layout.container || 'container';
-			state.headerBehavior = behavior.position || 'stay';
-			state.headerPlacement = behavior.placement === 'overlay' ? 'overlay' : 'above';
-			state.outerBackgroundMode = layout.outer_background?.mode === 'custom' ? 'custom' : 'match';
-			state.transparentColorMode = behavior.transparent_color_mode || transparent.mode || 'auto';
-			state.linkShape = sizing.link_shape || 'default';
-			state.leafDirection = sizing.leaf_direction || 'forward';
-
-			controls.innerBg.checked = Boolean(layout.background_follows_container);
-			controls.outerBackgroundColor.value = layout.outer_background?.color || '#000000';
-			controls.transparentStart.checked = Boolean(behavior.transparent_before_scroll);
-			controls.animateScroll.checked = Boolean(behavior.animate_on_scroll);
-			controls.stickyOffsetTop.value = dimensionParts(behavior.sticky_offset_top || '0px').value;
-			hasCustomAfterScrollMargin = Boolean(sizing.container_margin_after_scroll);
-			controls.marginAfterScrollEnabled.checked = hasCustomAfterScrollMargin;
 
 			backgroundBlurControls.forEach(({ phase, toggle, intensity }) => {
 				const blur = config.effects?.background_blur?.[phase];
 				toggle.checked = Boolean(blur?.enabled);
 				intensity.value = blur?.intensity ?? intensity.defaultValue;
 			});
-
-			setSegmentedValue('logoPosition', state.logoPosition);
-			setSegmentedValue('menuPosition', state.menuPosition);
-			setSegmentedValue('containerMode', state.containerMode);
-			setSegmentedValue('headerBehavior', state.headerBehavior);
-			setSegmentedValue('headerPlacement', state.headerPlacement);
-			setSegmentedValue('outerBackgroundMode', state.outerBackgroundMode);
-			setSegmentedValue('transparentColorMode', state.transparentColorMode);
-			setSegmentedValue('linkShape', state.linkShape);
-			setSegmentedValue('leafDirection', state.leafDirection);
-
-			const height = dimensionParts(sizing.height || '76px');
-			controls.headerHeight.value = height.value;
-			controls.headerHeightUnit.value = height.unit;
 
 			const shadowX = dimensionParts(shadow.x || '0px');
 			controls.linkShadowEnabled.checked = Boolean(shadow.enabled);
@@ -1199,26 +1239,92 @@ const editor = document.getElementById('headerNavigationEditor');
 			controls.linkShadowSpread.value = dimensionParts(shadow.spread || '0px', shadowX.unit).value;
 			controls.linkShadowColor.value = shadow.color || '#e01d242e';
 			controls.linkShadowInset.checked = Boolean(shadow.inset);
+		}
+
+		function applyStoredLayout(config) {
+			const layout = config.layout || {};
+			sideProfiles = structuredClone(layout.sidemenus);
+			const sizing = config.sizing || {};
+
+			state.logoPosition = layout.logo_position || 'left';
+			state.menuPosition = layout.menu_position || 'left';
+			state.containerMode = layout.container || 'container';
+			state.outerBackgroundMode = layout.outer_background?.mode === 'custom' ? 'custom' : 'match';
+			state.linkShape = sizing.link_shape || 'default';
+			state.leafDirection = sizing.leaf_direction || 'forward';
+
+			controls.innerBg.checked = Boolean(layout.background_follows_container);
+			controls.outerBackgroundColor.value = layout.outer_background?.color || '#000000';
+
+			setSegmentedValue('logoPosition', state.logoPosition);
+			setSegmentedValue('menuPosition', state.menuPosition);
+			setSegmentedValue('containerMode', state.containerMode);
+			setSegmentedValue('outerBackgroundMode', state.outerBackgroundMode);
+			setSegmentedValue('linkShape', state.linkShape);
+			setSegmentedValue('leafDirection', state.leafDirection);
+
+			const height = dimensionParts(sizing.height || '76px');
+			controls.headerHeight.value = height.value;
+			controls.headerHeightUnit.value = height.unit;
 
 			applyStoredBox('headerRadius', sizing.header_radius);
 			applyStoredBox('headerPadding', sizing.header_padding);
 			applyStoredBox('navRadius', sizing.link_radius);
 			applyStoredBox('containerMargin', sizing.container_margin);
+			for (const shape of Object.keys(linkRadiusProfiles)) linkRadiusProfiles[shape] = null;
+			linkRadiusProfiles[currentLinkRadiusProfileKey()] = cloneResponsiveBoxState(responsiveBoxProfiles.navRadius);
+		}
+
+		function applyStoredBehavior(config) {
+			const transparent = config.colors?.transparent || {};
+			const behavior = config.behavior || {};
+			const sizing = config.sizing || {};
+
+			controls.transparentText.value = transparent.header_text || '#ffffff';
+			controls.transparentHover.value = transparent.hover || controls.linkHover.value;
+			controls.transparentFocus.value = transparent.focus || controls.linkFocus.value;
+			controls.transparentActive.value = transparent.active || controls.linkActive.value;
+			state.headerBehavior = behavior.position || 'stay';
+			state.headerPlacement = behavior.placement === 'overlay' ? 'overlay' : 'above';
+			state.transparentColorMode = behavior.transparent_color_mode || transparent.mode || 'auto';
+			controls.transparentStart.checked = Boolean(behavior.transparent_before_scroll);
+			controls.animateScroll.checked = Boolean(behavior.animate_on_scroll);
+			controls.stickyOffsetTop.value = dimensionParts(behavior.sticky_offset_top || '0px').value;
+			hasCustomAfterScrollMargin = Boolean(sizing.container_margin_after_scroll);
+			controls.marginAfterScrollEnabled.checked = hasCustomAfterScrollMargin;
 			applyStoredBox('containerMarginAfterScroll', sizing.container_margin_after_scroll);
 
-			globalResponsiveMode = normalizeResponsiveMode(sizing.header_radius?.mode || sizing.header_padding?.mode || 'desktop');
-			controls.deviceMode.value = globalResponsiveMode;
+			setSegmentedValue('headerBehavior', state.headerBehavior);
+			setSegmentedValue('headerPlacement', state.headerPlacement);
+			setSegmentedValue('transparentColorMode', state.transparentColorMode);
+		}
 
-			Object.keys(boxControls).forEach(name => {
-				const store = responsiveBoxProfiles[name];
-				if (!store) return;
-				store.mode = globalResponsiveMode;
-				writeBoxProfileToControls(name, profileForMode(name, globalResponsiveMode));
-			});
+		function applyStoredConfig(config, tab = null) {
+			if (!config || typeof config !== 'object') return;
 
-			linkRadiusProfiles[currentLinkRadiusProfileKey()] = cloneResponsiveBoxState(responsiveBoxProfiles.navRadius);
-			syncAllResponsiveBoxControls();
-			editor.querySelectorAll('[data-coloris]').forEach(updateColorisThumbnail);
+			if (!tab || tab === 'style') applyStoredAppearance(config);
+			if (!tab || tab === 'layout') applyStoredLayout(config);
+			if (!tab || tab === 'advanced') applyStoredBehavior(config);
+
+			// A tab reset keeps the editor's current device and the other tabs' drafts.
+			if (!tab) {
+				const sizing = config.sizing || {};
+				globalResponsiveMode = normalizeResponsiveMode(sizing.header_radius?.mode || sizing.header_padding?.mode || 'desktop');
+				controls.deviceMode.value = globalResponsiveMode;
+			}
+			if (tab !== 'style') {
+				for (const name of Object.keys(boxControls)) {
+					const owner = name === 'containerMarginAfterScroll' ? 'advanced' : 'layout';
+					if (tab && tab !== owner) continue;
+					const store = responsiveBoxProfiles[name];
+					if (!store) continue;
+					store.mode = globalResponsiveMode;
+					writeBoxProfileToControls(name, profileForMode(name, globalResponsiveMode));
+					syncResponsiveBoxControl(name);
+				}
+			}
+			const scope = tab ? editor.querySelector(`[data-inspector-panel="${tab}"]`) : editor;
+			scope.querySelectorAll('[data-coloris]').forEach(updateColorisThumbnail);
 		}
 
 		function setSaveStatus(status, message) {
@@ -1243,6 +1349,11 @@ const editor = document.getElementById('headerNavigationEditor');
 			if (!button || !currentConfig || !editorOptions.updateUrl) return;
 
 			const menu = window.headerNavigationMenuEditor;
+			const invalid = editor.querySelector('.design-inspector input:invalid');
+			if (invalid) {
+				setSaveStatus('failed', 'Check ' + (invalid.labels?.[0]?.textContent || invalid.getAttribute('aria-label') || 'the selected value') + ' before saving.');
+				return;
+			}
 			if (menu?.hasPendingIcon()) {
 				setSaveStatus('failed', 'Wait for the dropdown icon preview to finish.');
 				return;
@@ -1253,6 +1364,7 @@ const editor = document.getElementById('headerNavigationEditor');
 			button.innerHTML = '<i class="fas fa-circle-notch fa-spin me-1"></i> Saving';
 			setSaveStatus('saving', 'Saving changes');
 			const savedPayload = headerNavigationPayload();
+			if (editorOptions.version) savedPayload.header_version = editorOptions.version;
 
 			try {
 				const form = menu?.saveForm(savedPayload);
@@ -1271,6 +1383,7 @@ const editor = document.getElementById('headerNavigationEditor');
 					const message = typeof json.message === 'string' ? json.message : JSON.stringify(json.message);
 					throw new Error(message || 'Unable to save header navigation settings');
 				}
+				editorOptions.version = json.data.header_version;
 				if (form) menu.acceptSaved(json.data?.dropdown_items);
 			} catch (error) {
 				setSaveStatus('failed', error.message || 'Save failed');
@@ -1292,6 +1405,7 @@ const editor = document.getElementById('headerNavigationEditor');
 			syncPlacementControls();
 			syncBackgroundBlurControls();
 			syncPreviewDeviceButtons();
+			syncSidemenus();
 			updateJson();
 			editor.dispatchEvent(new Event('header-navigation:change'));
 		}

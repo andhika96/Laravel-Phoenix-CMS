@@ -147,7 +147,8 @@ const ManageArticleTemplateVue3 = Vue.createApp({
         const copy = articleTemplatePayload.copy || {};
 
         return {
-            surface: 'archive',
+            surface: articleTemplateRoot?.dataset.embedMode === 'detail' ? 'detail' : 'archive',
+            embedMode: articleTemplateRoot?.dataset.embedMode || '',
             frontendArchiveUrl: articleTemplateRoot?.dataset.frontendArchiveUrl || '',
             frontendDetailUrl: articleTemplateRoot?.dataset.frontendDetailUrl || '',
             device: 'desktop',
@@ -250,16 +251,15 @@ const ManageArticleTemplateVue3 = Vue.createApp({
 			const isMinimal = isArchive && this.activeTemplateKey === 'minimal-reading-list';
 			const sections = [{ key: 'header', label: 'Header content', icon: 'fa-align-left' }];
             if (!isArchive && this.activeTemplateKey === 'focused-reader' && options.focused_reader) sections.push({ key: 'focused-reader', label: 'Focused Reader', icon: 'fa-book-open' });
-            if (!isArchive || ['minimal-reading-list', 'editorial-journal', 'mosaic-magazine'].includes(this.activeTemplateKey)) sections.push({ key: 'display', label: 'Visible elements', icon: 'fa-eye' });
+            if (!isArchive || ['minimal-reading-list', 'featured-blog'].includes(this.activeTemplateKey)) sections.push({ key: 'display', label: 'Visible elements', icon: 'fa-eye' });
 
 			if (isArchive) sections.push({ key: 'toolbar', label: 'Archive toolbar', icon: 'fa-sliders-h' });
 			if (isMinimal && options.post_list) sections.push({ key: 'post-list', label: 'Post list', icon: 'fa-list-ul' });
 			if (isMinimal && options.sidebar) sections.push({ key: 'sidebar', label: 'Reading list sidebar', icon: 'fa-columns' });
 			if (isArchive && options.grid) sections.push({ key: 'grid', label: 'Grid columns', icon: 'fa-th-large' });
-			if (isArchive && this.activeTemplateKey === 'editorial-journal' && options.editorial_journal) sections.push({ key: 'editorial-journal', label: 'Editorial Journal', icon: 'fa-newspaper' });
-			if (isArchive && this.activeTemplateKey === 'mosaic-magazine' && options.mosaic_magazine) sections.push({ key: 'mosaic-magazine', label: 'Mosaic Magazine', icon: 'fa-th-large' });
-			if (isArchive && this.activeTemplateKey === 'mosaic-classic' && options.mosaic_classic) sections.push({ key: 'mosaic-classic', label: 'Mosaic Classic', icon: 'fa-columns' });
-			if (isArchive && this.activeTemplateKey === 'balanced-card-grid' && options.balanced_grid) sections.push({ key: 'balanced-card-grid', label: 'Balanced Card Grid', icon: 'fa-th' });
+			if (isArchive && this.activeTemplateKey === 'featured-blog' && options.editorial_journal) sections.push({ key: 'featured-blog', label: 'Featured Blog', icon: 'fa-newspaper' });
+			if (isArchive && this.activeTemplateKey === 'featured-blog' && options.mosaic_magazine) sections.push({ key: 'featured-supporting', label: 'Supporting posts', icon: 'fa-th-large' });
+			if (isArchive && this.activeTemplateKey === 'blog-news' && options.balanced_grid) sections.push({ key: 'blog-news', label: 'Blog & News cards', icon: 'fa-th' });
 			if (isArchive) {
 				sections.push({ key: 'thumbnail', label: 'Thumbnail', icon: 'fa-image' });
 				sections.push({ key: 'pagination', label: 'Pagination', icon: 'fa-ellipsis-h' });
@@ -341,6 +341,14 @@ const ManageArticleTemplateVue3 = Vue.createApp({
 				target.lead_grid.spacing.without_divider = ensureDimension(target.lead_grid.spacing.without_divider, '2rem');
 				target.thumbnail = target.thumbnail || {};
 				if (typeof target.thumbnail.edge_to_edge !== 'boolean') target.thumbnail.edge_to_edge = false;
+				target.lead ||= {};
+				if (typeof target.lead.enabled !== 'boolean') target.lead.enabled = true;
+				if (!['left', 'right'].includes(target.lead.image_position)) target.lead.image_position = 'left';
+				if (!['50-50', '60-40', '67-33'].includes(target.lead.ratio)) target.lead.ratio = '50-50';
+				target.lead.height ||= {};
+				for (const [device, height] of [['desktop', '22rem'], ['tablet', '19rem'], ['mobile', '13rem']]) {
+					target.lead.height[device] = ensureDimension(target.lead.height[device], height, 'border');
+				}
 				target.card = target.card || {};
 				target.card.border = target.card.border || {};
 				if (typeof target.card.border.enabled !== 'boolean') target.card.border.enabled = true;
@@ -410,7 +418,7 @@ const ManageArticleTemplateVue3 = Vue.createApp({
 				if (!['fas fa-chevron-right', 'fas fa-angle-right', 'fas fa-arrow-right'].includes(options.pagination.next_icon)) options.pagination.next_icon = 'fas fa-chevron-right';
 				if (typeof options.pagination.show_total !== 'boolean') options.pagination.show_total = true;
 				if (!['left', 'center', 'right'].includes(options.pagination.position)) options.pagination.position = 'right';
-				options.pagination.frame = ensureFrame(options.pagination.frame, !['minimal-reading-list', 'editorial-journal', 'mosaic-magazine', 'mosaic-classic', 'balanced-card-grid'].includes(this.activeTemplateKey));
+				options.pagination.frame = ensureFrame(options.pagination.frame, false);
 				options.pagination.padding = ensureBox(options.pagination.padding);
 				options.pagination.margin = ensureBox(options.pagination.margin);
 				options.article_title = options.article_title || {};
@@ -432,58 +440,30 @@ const ManageArticleTemplateVue3 = Vue.createApp({
 					const postListGap = ArticleTemplateUnitControls.parse(options.post_list.item_gap, '0.75rem', 'spacing');
 					options.post_list.item_gap = ArticleTemplateUnitControls.format(postListGap.value, postListGap.unit);
 				}
-				if (this.activeTemplateKey === 'editorial-journal') options.editorial_journal = ensureEditorialJournal(options.editorial_journal);
-				if (['mosaic-classic', 'balanced-card-grid'].includes(this.activeTemplateKey)) {
-					const classic = this.activeTemplateKey === 'mosaic-classic';
-					const key = classic ? 'mosaic_classic' : 'balanced_grid';
-					const layout = options[key] && typeof options[key] === 'object' ? options[key] : {};
-					for (const field of ['show_category', 'show_excerpt', 'show_date', 'show_read_more']) {
-						if (typeof layout[field] !== 'boolean') layout[field] = field !== 'show_read_more' || !classic;
+				if (this.activeTemplateKey === 'featured-blog') options.editorial_journal = ensureEditorialJournal(options.editorial_journal);
+				if (this.activeTemplateKey === 'blog-news') {
+					options.toolbar.category ||= { enabled: true, position: 'center', mode: 'button-list' };
+					if (!['select', 'button-list'].includes(options.toolbar.category.mode)) options.toolbar.category.mode = 'button-list';
+					const layout = options.balanced_grid || {};
+					for (const field of ['show_category', 'show_excerpt', 'show_date', 'show_read_more', 'show_author', 'show_reading_time']) {
+						if (typeof layout[field] !== 'boolean') layout[field] = true;
 					}
-					layout.gap = layout.gap || {};
+					layout.gap ||= {};
 					for (const [device, fallback] of [['desktop', '2rem'], ['tablet', '1.5rem'], ['mobile', '1.25rem']]) layout.gap[device] = ensureDimension(layout.gap[device], fallback);
-					options.grid = options.grid || { desktop: 3, tablet: 2, mobile: 1 };
-					if (classic) {
-						const count = Number(layout.side_count ?? 3);
-						layout.side_count = Number.isInteger(count) ? Math.min(24, Math.max(0, count)) : 3;
-						if (!['left', 'right'].includes(layout.side_position)) layout.side_position = 'right';
-						if (!['50-50', '60-40', '67-33'].includes(layout.lead_ratio)) layout.lead_ratio = '50-50';
-						if (!['list', 'stacked'].includes(layout.side_layout)) layout.side_layout = 'list';
-						if (typeof layout.divider !== 'boolean') layout.divider = true;
-						if (typeof layout.side_numbers !== 'boolean') layout.side_numbers = false;
-						if (!['headline-first', 'image-first'].includes(layout.lead_layout)) layout.lead_layout = 'headline-first';
-						if (!['left', 'right'].includes(layout.side_image_position)) layout.side_image_position = 'right';
-						const highlights = Number(layout.highlight_count ?? 2);
-						layout.highlight_count = Number.isInteger(highlights) ? Math.min(24, Math.max(0, highlights)) : 2;
-						layout.highlight_columns = layout.highlight_columns || {};
-						for (const [device, fallback, max] of [['desktop', 2, 4], ['tablet', 2, 3], ['mobile', 1, 2]]) {
-							const columns = Number(layout.highlight_columns[device] ?? fallback);
-							layout.highlight_columns[device] = Number.isFinite(columns) ? Math.min(max, Math.max(1, Math.trunc(columns))) : fallback;
-						}
-						if (typeof layout.latest_title !== 'string') layout.latest_title = 'Latest Articles';
-						for (const field of ['show_author', 'show_reading_time']) if (typeof layout[field] !== 'boolean') layout[field] = true;
-						layout.highlight_height = layout.highlight_height || {};
-						layout.lead_height = layout.lead_height || {};
-						layout.side_height = layout.side_height || {};
-						for (const [device, fallback] of [['desktop', '22rem'], ['tablet', '20rem'], ['mobile', '15rem']]) {
-							layout.lead_height[device] = ensureDimension(layout.lead_height[device], fallback, 'border');
-							layout.side_height[device] = ensureDimension(layout.side_height[device], device === 'mobile' ? '14rem' : '7rem', 'border');
-							layout.highlight_height[device] = ensureDimension(layout.highlight_height[device], device === 'mobile' ? '14rem' : '16rem', 'border');
-						}
-					} else {
-						if (!['flat', 'outline', 'elevated'].includes(layout.card_style)) layout.card_style = 'outline';
-						if (!['left', 'center'].includes(layout.text_align)) layout.text_align = 'left';
-						layout.card_padding = ensureDimension(layout.card_padding, '1.25rem');
-						layout.card_radius = ensureDimension(layout.card_radius, '0.75rem', 'radius');
-						const lines = Number(layout.excerpt_lines ?? 2);
-						layout.excerpt_lines = Number.isFinite(lines) ? Math.min(5, Math.max(1, Math.trunc(lines))) : 2;
-					}
-					options[key] = layout;
+					options.grid ||= { desktop: 3, tablet: 2, mobile: 1 };
+					if (!['flat', 'outline', 'elevated'].includes(layout.card_style)) layout.card_style = 'flat';
+					if (!['left', 'center'].includes(layout.text_align)) layout.text_align = 'left';
+					layout.card_padding = ensureDimension(layout.card_padding, '1.25rem');
+					layout.card_radius = ensureDimension(layout.card_radius, '0.75rem', 'radius');
+					const lines = Number(layout.excerpt_lines ?? 2);
+					layout.excerpt_lines = Number.isFinite(lines) ? Math.min(5, Math.max(1, Math.trunc(lines))) : 2;
+					if (typeof layout.latest_title !== 'string') layout.latest_title = 'Latest posts';
+					options.balanced_grid = layout;
 				}
-				if (this.activeTemplateKey === 'mosaic-magazine') {
+				if (this.activeTemplateKey === 'featured-blog') {
 					const mosaic = options.mosaic_magazine && typeof options.mosaic_magazine === 'object' ? options.mosaic_magazine : {};
-					const count = Number(mosaic.supporting_count ?? 2);
-					mosaic.supporting_count = Number.isInteger(count) ? Math.min(24, Math.max(0, count)) : 2;
+					const count = Number(mosaic.supporting_count ?? 0);
+					mosaic.supporting_count = Number.isInteger(count) ? Math.min(24, Math.max(0, count)) : 0;
 					if (typeof mosaic.match_grid !== 'boolean') mosaic.match_grid = false;
 					mosaic.columns = mosaic.columns && typeof mosaic.columns === 'object' ? mosaic.columns : {};
 					for (const [device, fallback, max] of [['desktop', 2, 4], ['tablet', 2, 3], ['mobile', 1, 2]]) {
@@ -1004,7 +984,29 @@ const ManageArticleTemplateVue3 = Vue.createApp({
                 if (toast && typeof bootstrap !== 'undefined') bootstrap.Toast.getOrCreateInstance(toast).show();
             });
         },
+        receiveWidgetOptions(event) {
+            if (event.origin !== window.location.origin || event.source !== window.parent || event.data?.type !== 'phoenix-article-widget-load') return;
+
+            const { archiveTemplate, archivePerPage, archiveOptions } = event.data;
+            if (Object.hasOwn(this.templates.archive, archiveTemplate)) this.draft.archive_template = archiveTemplate;
+            if ([12, 18, 24].includes(Number(archivePerPage))) this.draft.archive_per_page = Number(archivePerPage);
+            for (const key of Object.keys(this.templates.archive)) {
+                if (archiveOptions?.[key] && typeof archiveOptions[key] === 'object') {
+                    this.draft.archive_template_options[key] = this.cloneOptions(archiveOptions[key]);
+                }
+            }
+            this.rebuildPreview();
+        },
         async save() {
+            if (this.embedMode === 'archive') {
+                window.parent.postMessage({
+                    type: 'phoenix-article-widget-apply',
+                    archiveTemplate: this.draft.archive_template,
+                    archivePerPage: this.draft.archive_per_page,
+                    archiveOptions: this.cloneOptions(this.draft.archive_template_options),
+                }, window.location.origin);
+                return;
+            }
             this.saving = true;
             try {
                 const response = await axios.post(this.saveUrl, this.draft, { headers: { Accept: 'application/json' } });
@@ -1023,6 +1025,7 @@ const ManageArticleTemplateVue3 = Vue.createApp({
         },
     },
     mounted() {
+        if (this.embedMode === 'archive') window.addEventListener('message', this.receiveWidgetOptions);
         this.rebuildPreview();
 
 		if (typeof MutationObserver !== 'undefined' && document.documentElement) {
@@ -1043,6 +1046,7 @@ const ManageArticleTemplateVue3 = Vue.createApp({
         });
     },
     beforeUnmount() {
+		if (this.embedMode === 'archive') window.removeEventListener('message', this.receiveWidgetOptions);
 		if (this.previewLoadTimer) window.clearTimeout(this.previewLoadTimer);
 		this.clearModalPreviewTimers();
         this.previewResizeObserver?.disconnect();

@@ -8,6 +8,7 @@
 	<link href="{{ asset('assets/vendor/coloris/coloris.min.css?v=').time() }}" rel="stylesheet">
 	<link href="{{ asset('assets/css/header-navigation/awesome-admin-header-navigation.css?v=').time() }}" rel="stylesheet">
 	<link href="{{ asset('assets/css/header-navigation/awesome-admin-header-navigation-fullscreen.css?v=').time() }}" rel="stylesheet">
+	<link href="{{ asset('assets/css/header-navigation/header-design-inspector.css?v=').time() }}" rel="stylesheet">
 	<link href="{{ asset('assets/css/header-navigation/awesome-admin-header-navigation-menu.css?v=').time() }}" rel="stylesheet">
 @endpush
 
@@ -53,9 +54,25 @@
 							<button id="headerNavigationAdvancedTab" type="button" class="inspector-tab" data-inspector-tab="advanced" role="tab" aria-controls="headerNavigationAdvancedPanel" aria-selected="false">Behavior</button>
 							<button id="headerNavigationMenuTab" type="button" class="inspector-tab" data-inspector-tab="menu" role="tab" aria-controls="headerNavigationMenuPanel" aria-selected="false" tabindex="-1">Menu</button>
 						</div>
+						<button type="button" id="headerFindSettings" aria-haspopup="dialog" aria-controls="headerSettingSearch">
+							<i class="far fa-search" aria-hidden="true"></i> Find a setting <kbd>Ctrl K</kbd>
+						</button>
 						<div class="inspector-content">
 							@include('awesome_admin.header_navigation.header_navigation_menu')
 							<section id="headerNavigationLayoutPanel" class="inspector-tab-panel is-active" data-inspector-panel="layout" role="tabpanel" aria-labelledby="headerNavigationLayoutTab">
+								<div id="headerLayoutPatterns">
+									<details>
+										<summary class="header-setting-summary" aria-describedby="headerLayoutPatternsHelp">Starting layouts</summary>
+										<p id="headerLayoutPatternsHelp">Try a layout on all devices. Your links and logo stay in place.</p>
+										@foreach (['floating' => 'Floating bar', 'transparent' => 'Transparent header', 'capsule' => 'Menu capsule', 'divider' => 'Divider', 'rounded' => 'Rounded bottom'] as $pattern => $name)
+											<button type="button" data-layout-pattern="{{ $pattern }}">
+												<span class="design-thumbnail" aria-hidden="true"><i></i><i></i><i></i></span>
+												{{ $name }}
+											</button>
+										@endforeach
+										<button type="button" data-undo-layout aria-label="Undo layout" disabled><i class="far fa-undo" aria-hidden="true"></i> Undo</button>
+									</details>
+								</div>
 								<div class="inspector-selection-summary">
 									<strong>Header Navigation</strong>
 									<span>Frontend header</span>
@@ -143,6 +160,8 @@
 						</div>
 							</div>
 						</details>
+
+@include('awesome_admin.header_navigation.header_navigation_sidemenu')
 
 <details class="header-setting-group">
 							<summary class="header-setting-summary">
@@ -782,6 +801,10 @@
 							<div id="previewScaleStatus" class="preview-scale-status" aria-live="polite">Desktop 1440×900px · Fit 100%</div>
 						</div>
 						<div class="preview-toolbar-actions">
+							<label class="design-inspect-tool" title="Select a header element in the preview. Press Esc to stop.">
+								<input type="checkbox" class="visually-hidden" id="designInspect" aria-label="Inspect header elements">
+								<i class="far fa-mouse-pointer" aria-hidden="true"></i><span>Inspect</span>
+							</label>
 							<div class="preview-device-switcher" role="group" aria-label="Preview device">
 								<button type="button" class="preview-device-button is-active" data-preview-device="desktop" aria-pressed="true"><i class="fas fa-desktop" aria-hidden="true"></i><span>Desktop</span></button>
 								<button type="button" class="preview-device-button" data-preview-device="tablet" aria-pressed="false"><i class="fas fa-tablet-alt" aria-hidden="true"></i><span>Tablet</span></button>
@@ -800,6 +823,14 @@
 			</div>
 		</div>
 	</main>
+	<dialog id="headerSettingSearch" aria-labelledby="headerSearchTitle">
+		<form method="dialog">
+			<h2 id="headerSearchTitle">Find a setting</h2>
+			<button class="btn-close" aria-label="Close"></button>
+		</form>
+		<input type="search" class="form-control" id="headerSearchText" placeholder="Try logo, font size, button or gap…" aria-label="Search header settings" autocomplete="off" autofocus>
+		<div class="design-results" aria-label="Matching settings"></div>
+	</dialog>
 	<dialog id="headerEditorExitDialog" class="ph-modal-native ph-modal-dialog" aria-labelledby="headerEditorExitTitle" aria-describedby="headerEditorExitDescription">
         <div class="modal-content">
             <div class="modal-header"><h5 id="headerEditorExitTitle" class="modal-title">Leave without saving?</h5></div>
@@ -817,6 +848,10 @@
 	<script>
 		window.headerNavigationEditorOptions = {
 			config: {{ Illuminate\Support\Js::from($config) }},
+			sideButtons: {{ Illuminate\Support\Js::from(collect(\App\Support\FrontendMenuBuilder::sidemenus())->pluck('sidemenu_name', 'id')) }},
+			designSchema: {{ Illuminate\Support\Js::from(\App\Support\HeaderNavigationDesign::schema()) }},
+			version: {{ Illuminate\Support\Js::from($headerVersion ?? null) }},
+			iconBrowser: {{ Illuminate\Support\Js::from(asset('assets/plugins/ckfinder/ckfinder.js')) }},
 			isActive: {{ $is_active ? 'true' : 'false' }},
 			previewUrl: {{ Illuminate\Support\Js::from(route('cms.admin.awesome_admin.header_navigation.preview_header', [], false)) }},
 			previewDataUrl: {{ Illuminate\Support\Js::from(route('cms.admin.awesome_admin.header_navigation.preview_data', [], false)) }},
@@ -828,4 +863,7 @@
 	<script src="{{ asset('assets/js/awesome-admin-header-navigation.js?v=').time() }}"></script>
 	<script src="{{ asset('assets/js/awesome-admin-header-navigation-menu.js?v=').time() }}"></script>
 	<script src="{{ asset('assets/js/awesome-admin-header-navigation-fullscreen.js?v=').time() }}"></script>
+	<script src="{{ asset('assets/js/awesome-admin-header-patterns.js?v=').time() }}"></script>
+	<script src="{{ asset('assets/js/awesome-admin-header-design.js?v=').time() }}"></script>
+	<script src="{{ asset('assets/js/awesome-admin-header-search.js?v=').time() }}"></script>
 @endpush

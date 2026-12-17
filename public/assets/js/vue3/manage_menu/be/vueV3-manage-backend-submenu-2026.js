@@ -51,6 +51,8 @@ const ManageSubmenuVue3 = createApp(
 	},
 	components:
 	{
+		MenuIconPicker: window.MenuIconPicker,
+		MenuIconPreview: window.MenuIconPreview,
 		draggable: vuedraggable,
 		vSelect: window["vue-select"]
 	},
@@ -1637,10 +1639,6 @@ const ManageSubmenuVue3 = createApp(
 
 			this.responseNewDataSubmenu.submenu_name = getSpliteValue[0];
 			this.responseNewDataSubmenu.submenu_link = getSpliteValue[1];
-		},
-		selectSubmenuIconType: function(event)
-		{
-			this.responseNewDataSubmenu.submenu_icon_type = event.target.value;
 		}
 	},
 	mounted()

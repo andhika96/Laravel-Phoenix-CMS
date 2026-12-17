@@ -1,6 +1,18 @@
-<section v-if="optionsModal.section === 'editorial-journal' && surface === 'archive' && activeTemplateKey === 'editorial-journal' && optionsModal.value.editorial_journal" id="article-template-option-panel-editorial-journal" role="tabpanel" aria-labelledby="article-template-option-tab-editorial-journal" tabindex="-1" class="article-template-options-section">
-    <div class="article-template-options-section__heading"><span>4</span><div><h5>{{ t('Editorial Journal') }}</h5><small>{{ t('Control the lead divider, grid cards, and optional Read More links.') }}</small></div></div>
+<section v-if="optionsModal.section === 'featured-blog' && surface === 'archive' && activeTemplateKey === 'featured-blog' && optionsModal.value.editorial_journal" id="article-template-option-panel-featured-blog" role="tabpanel" aria-labelledby="article-template-option-tab-featured-blog" tabindex="-1" class="article-template-options-section">
+    <div class="article-template-options-section__heading"><span>4</span><div><h5>{{ t('Featured Blog') }}</h5><small>{{ t('Control the lead divider, grid cards, and optional Read More links.') }}</small></div></div>
     <div class="article-template-options-fields article-template-editorial-journal-fields">
+        <fieldset class="article-template-editorial-journal-group">
+            <legend>{{ t('Featured article') }}</legend>
+            <label class="form-check form-switch"><input class="form-check-input" type="checkbox" v-model="optionsModal.value.editorial_journal.lead.enabled"><span class="form-check-label">{{ t('Show featured article') }}</span></label>
+            <template v-if="optionsModal.value.editorial_journal.lead.enabled">
+                <label>{{ t('Featured image position') }}<select class="form-select" v-model="optionsModal.value.editorial_journal.lead.image_position"><option value="left">{{ t('Left') }}</option><option value="right">{{ t('Right') }}</option></select></label>
+                <label>{{ t('Image and text proportions') }}<select class="form-select" v-model="optionsModal.value.editorial_journal.lead.ratio"><option value="50-50">50 / 50</option><option value="60-40">60 / 40</option><option value="67-33">67 / 33</option></select></label>
+                @foreach (['desktop' => 'Desktop', 'tablet' => 'Tablet', 'mobile' => 'Mobile'] as $device => $label)
+                    @php($path = 'editorial_journal.lead.height.'.$device)
+                    <label>{{ t($label.' image height') }}<span class="article-template-unit-control"><input class="form-control" type="number" min="0" :max="dimensionMax('{{ $path }}', 'border')" :step="dimensionStep('{{ $path }}', 'border')" :value="dimensionValue('{{ $path }}', 'border')" @input="setDimensionValue('{{ $path }}', $event.target.value, 'border')"><select class="form-select" :aria-label="copy['{{ $device }}']" :value="dimensionUnit('{{ $path }}', 'border')" @change="setDimensionUnit('{{ $path }}', $event.target.value, 'border')"><option v-for="unit in unitChoices('border')" :key="unit" :value="unit">@{{ unit }}</option></select></span></label>
+                @endforeach
+            </template>
+        </fieldset>
         <fieldset class="article-template-editorial-journal-group">
             <legend>{{ t('Lead and grid') }}</legend>
             <label class="form-check form-switch"><input class="form-check-input" type="checkbox" v-model="optionsModal.value.editorial_journal.lead_grid.divider.enabled"><span class="form-check-label">{{ t('Show divider') }}</span></label>

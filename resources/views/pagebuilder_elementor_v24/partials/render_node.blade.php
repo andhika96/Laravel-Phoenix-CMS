@@ -28,6 +28,7 @@
 
 	if ($__pbHasDiscoveredView
 		&& ($settings['cacheMode'] ?? 'default') === 'active'
+		&& !in_array('request-dependent', $__pbDiscoveredModule['capabilities'] ?? [], true)
 		&& (($__pbDiscoveredModule['category'] ?? '') !== 'layout')) {
 		$__pbRoles = [];
 		if ($__pbUser && method_exists($__pbUser, 'getRoleNames')) {

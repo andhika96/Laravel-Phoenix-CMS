@@ -149,21 +149,25 @@ function bindAdvancedWidget(element) {
 function openMediaLightbox(source, type = 'image', alt = '', settings = {}) {
 		const mediaSource = String(source || '').trim();
 		const mediaType = type === 'video' ? 'video' : 'image';
-		if (!mediaSource || !/^(https?:\/\/|\/)/i.test(mediaSource) || mediaSource.startsWith('//')) return;
+		const canvasHost = mediaType === 'image' ? settings.trigger?.closest('.workspace') : null;
+		const validSource = url => /^(?:https?:\/\/|\/(?!\/))/i.test(url)
+			|| Boolean(canvasHost && /^data:image\/(?:png|gif|jpe?g|webp);base64,/i.test(url));
+		if (!validSource(mediaSource)) return;
 		const isNativeVideo = /\.(?:mp4|webm|ogg)(?:[?#].*)?$/i.test(mediaSource);
 		const isEmbedVideo = /^https:\/\/(?:www\.youtube\.com\/embed\/[A-Za-z0-9_-]+|player\.vimeo\.com\/video\/\d+|www\.dailymotion\.com\/embed\/video\/[A-Za-z0-9]+)$/i.test(mediaSource);
 		if (mediaType === 'video' && !isNativeVideo && !isEmbedVideo) return;
-		const returnFocus = typeof document.activeElement?.focus === 'function' ? document.activeElement : null;
-		const bodyStyle = document.body.style || {};
-		const previousOverflow = bodyStyle.overflow || '';
+		const returnFocus = settings.trigger || document.activeElement;
+		const scrollStyle = (canvasHost?.querySelector('.canvas-region') || document.body).style || {};
+		const previousOverflow = scrollStyle.overflow || '';
 		const overlay = document.createElement('div');
-		overlay.className = ['pb-media-lightbox', String(settings.className || '').trim()].filter(Boolean).join(' ');
+		overlay.className = ['pb-media-lightbox', canvasHost ? 'pb-canvas-image-lightbox' : String(settings.className || '').trim()].filter(Boolean).join(' ');
 		overlay.setAttribute('role', 'dialog');
 		overlay.setAttribute('aria-modal', 'true');
+		if (canvasHost) overlay.setAttribute('aria-label', 'Image preview');
 		overlay.style.background = String(settings.background || 'rgba(0,0,0,.92)');
 		const closeButton = document.createElement('button');
 		closeButton.type = 'button';
-		closeButton.className = 'pb-pro-media-lightbox__close';
+		closeButton.className = canvasHost ? 'pb-canvas-image-lightbox__close' : 'pb-pro-media-lightbox__close';
 		closeButton.setAttribute('aria-label', 'Close lightbox');
 		closeButton.textContent = '×';
 		const uiColor = String(settings.uiColor || '#fff');
@@ -179,6 +183,8 @@ function openMediaLightbox(source, type = 'image', alt = '', settings = {}) {
 		closeButton.addEventListener('blur', function () { closeFocused = false; renderCloseColor(); });
 		renderCloseColor();
 		overlay.appendChild(closeButton);
+		const controls = [closeButton];
+		let moveImage;
 		if (mediaType === 'video') {
 			const media = document.createElement(isNativeVideo ? 'video' : 'iframe');
 			media.src = mediaSource;
@@ -202,23 +208,70 @@ function openMediaLightbox(source, type = 'image', alt = '', settings = {}) {
 			image.src = mediaSource;
 			image.alt = String(alt || '');
 			overlay.appendChild(image);
+			const images = canvasHost && Array.isArray(settings.images)
+				? settings.images.filter(item => validSource(item?.url))
+				: [];
+			if (images.length > 1) {
+				let index = Math.max(0, images.indexOf(settings.images[settings.imageIndex]));
+				const status = document.createElement('span');
+				status.className = 'visually-hidden';
+				status.setAttribute('role', 'status');
+				const announceImage = () => { status.textContent = 'Image ' + (index + 1) + ' of ' + images.length; };
+				moveImage = step => {
+					index = (index + step + images.length) % images.length;
+					image.src = images[index].url;
+					image.alt = images[index].alt || images[index].title || '';
+					announceImage();
+				};
+				for (const [step, label, icon, side] of [[-1, 'Previous image', '‹', 'previous'], [1, 'Next image', '›', 'next']]) {
+					const button = document.createElement('button');
+					button.type = 'button';
+					button.className = 'pb-canvas-image-lightbox__arrow is-' + side;
+					button.setAttribute('aria-label', label);
+					button.textContent = icon;
+					button.addEventListener('click', () => moveImage(step));
+					controls.push(button);
+					overlay.appendChild(button);
+				}
+				announceImage();
+				overlay.appendChild(status);
+			}
 		}
+		const keyTarget = canvasHost ? overlay : document;
 		let closed = false;
 		const close = function () {
 			if (closed) return;
 			closed = true;
 			overlay.querySelectorAll('iframe,video').forEach(function (media) { media.removeAttribute('src'); media.load?.(); });
 			overlay.remove();
-			document.removeEventListener('keydown', onKeydown);
-			bodyStyle.overflow = previousOverflow;
-			if (returnFocus?.isConnected) returnFocus.focus();
+			keyTarget.removeEventListener('keydown', onKeydown);
+			scrollStyle.overflow = previousOverflow;
+			if (returnFocus?.isConnected) returnFocus.focus?.({ preventScroll: true });
 		};
-		const onKeydown = function (event) { if (event.key === 'Escape') close(); };
-		overlay.addEventListener('click', function (event) { if (event.target === overlay || event.target.closest('button')) close(); });
-		document.addEventListener('keydown', onKeydown);
-		document.body.appendChild(overlay);
-		bodyStyle.overflow = 'hidden';
-		closeButton.focus();
+		const onKeydown = function (event) {
+			if (event.key === 'Escape') {
+				if (canvasHost) event.stopPropagation();
+				close();
+			} else if (moveImage && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+				event.preventDefault();
+				event.stopPropagation();
+				moveImage(event.key === 'ArrowLeft' ? -1 : 1);
+			} else if (canvasHost && event.key === 'Tab') {
+				const first = controls[0];
+				const last = controls[controls.length - 1];
+				const active = document.activeElement;
+				if (event.shiftKey ? active === first : active === last) {
+					event.preventDefault();
+					(event.shiftKey ? last : first).focus({ preventScroll: true });
+				}
+			}
+		};
+		overlay.addEventListener('click', function (event) { if (event.target === overlay || event.target === closeButton) close(); });
+		keyTarget.addEventListener('keydown', onKeydown);
+		(canvasHost || document.body).appendChild(overlay);
+		scrollStyle.overflow = 'hidden';
+		closeButton.focus({ preventScroll: true });
+		return close;
 	}
 
 function init(scope) {

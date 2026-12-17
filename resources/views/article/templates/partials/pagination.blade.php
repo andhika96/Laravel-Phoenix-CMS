@@ -1,4 +1,10 @@
-@if ($articles->hasPages())
+@if ($articles->hasPages() && isset($articleWidgetId) && empty($previewDevice))
+    @foreach (['desktop', 'tablet', 'mobile'] as $paginationDevice)
+        <div class="article-widget-pagination article-widget-pagination--{{ $paginationDevice }}">
+            @include('article.templates.partials.pagination', ['previewDevice' => $paginationDevice])
+        </div>
+    @endforeach
+@elseif ($articles->hasPages())
     @php
         $currentPage = $articles->currentPage();
         $lastPage = $articles->lastPage();

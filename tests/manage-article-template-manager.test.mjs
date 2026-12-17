@@ -33,7 +33,7 @@ test('manager selection changes only the active surface and rebuilds the live pr
 	const state = {
 		surface: 'archive',
 		draft: { archive_template: 'minimal-reading-list', detail_template: 'focused-reader', archive_per_page: 12 },
-		activeTemplates: { 'mosaic-magazine': { label: 'Mosaic Magazine' } },
+		activeTemplates: { 'featured-blog': { label: 'Featured Blog' } },
 		previewBaseUrl: '/manage_article/templates/preview/__SURFACE__/__TEMPLATE__',
 		previewUrl: '',
 		buildPreviewUrl: options.methods.buildPreviewUrl,
@@ -41,11 +41,11 @@ test('manager selection changes only the active surface and rebuilds the live pr
 		get activeTemplateKey() { return this.surface === 'detail' ? this.draft.detail_template : this.draft.archive_template; },
 	};
 
-	options.methods.selectTemplate.call(state, 'mosaic-magazine');
+	options.methods.selectTemplate.call(state, 'featured-blog');
 
-	assert.equal(state.draft.archive_template, 'mosaic-magazine');
+	assert.equal(state.draft.archive_template, 'featured-blog');
 	assert.equal(state.draft.detail_template, 'focused-reader');
-	assert.equal(state.previewUrl, '/manage_article/templates/preview/archive/mosaic-magazine');
+	assert.equal(state.previewUrl, '/manage_article/templates/preview/archive/featured-blog');
 });
 
 test('manager passes the active CMS accent into the isolated preview and refreshes it when the theme changes', () => {
@@ -74,7 +74,7 @@ test('manager serializes the active template option draft into the iframe URL wi
 	const options = loadOptions();
 	const state = {
 		surface: 'archive',
-		draft: { archive_template: 'editorial-journal', detail_template: 'focused-reader' },
+		draft: { archive_template: 'featured-blog', detail_template: 'focused-reader' },
 		previewBaseUrl: '/manage_article/templates/preview/__SURFACE__/__TEMPLATE__',
 		previewUrl: '',
 		previewLoading: false,
@@ -94,7 +94,7 @@ test('manager serializes the active template option draft into the iframe URL wi
 test('applying modal options updates only the active draft and rebuilds the preview', () => {
 	const options = loadOptions();
 	const state = {
-		optionsModal: { key: 'editorial-journal', surface: 'archive', value: { grid: { desktop: 4, tablet: 3, mobile: 2 } } },
+		optionsModal: { key: 'featured-blog', surface: 'archive', value: { grid: { desktop: 4, tablet: 3, mobile: 2 } } },
 		draft: { archive_template_options: {}, detail_template_options: {} },
 		cloneOptions: options.methods.cloneOptions,
 		rebuildPreview() { this.previewRebuilt = true; },
@@ -104,7 +104,7 @@ test('applying modal options updates only the active draft and rebuilds the prev
 
 	options.methods.applyTemplateOptions.call(state);
 
-	assert.equal(JSON.stringify(state.draft.archive_template_options['editorial-journal']), JSON.stringify({ grid: { desktop: 4, tablet: 3, mobile: 2 } }));
+	assert.equal(JSON.stringify(state.draft.archive_template_options['featured-blog']), JSON.stringify({ grid: { desktop: 4, tablet: 3, mobile: 2 } }));
 	assert.equal(state.previewRebuilt, true);
 	assert.equal(state.modalClosed, true);
 	assert.equal(state.notice.type, 'success');
@@ -115,11 +115,11 @@ test('an unsaved preview selection is selected, not the persisted default', () =
 	const options = loadOptions();
 	const state = {
 		surface: 'archive',
-		draft: { archive_template: 'mosaic-magazine', detail_template: 'focused-reader' },
+		draft: { archive_template: 'featured-blog', detail_template: 'focused-reader' },
 		saved: { archive_template: 'minimal-reading-list', detail_template: 'focused-reader' },
 	};
 
-	assert.equal(options.methods.isPersistedDefault.call(state, 'mosaic-magazine'), false);
+	assert.equal(options.methods.isPersistedDefault.call(state, 'featured-blog'), false);
 	assert.equal(options.methods.isPersistedDefault.call(state, 'minimal-reading-list'), true);
 });
 
@@ -222,7 +222,7 @@ test('template selection displays a loading state until the iframe has loaded th
 	const state = {
 		surface: 'archive',
 		draft: { archive_template: 'minimal-reading-list', detail_template: 'focused-reader' },
-		activeTemplates: { 'mosaic-classic': { label: 'Mosaic Classic' } },
+		activeTemplates: { 'blog-news': { label: 'Blog & News' } },
 		previewBaseUrl: '/manage_article/templates/preview/__SURFACE__/__TEMPLATE__',
 		previewUrl: '',
 		previewLoading: false,
@@ -232,10 +232,10 @@ test('template selection displays a loading state until the iframe has loaded th
 	};
 	state.rebuildPreview = options.methods.rebuildPreview;
 
-	options.methods.selectTemplate.call(state, 'mosaic-classic');
+	options.methods.selectTemplate.call(state, 'blog-news');
 
 	assert.equal(state.previewLoading, true);
-	assert.equal(state.previewUrl, '/manage_article/templates/preview/archive/mosaic-classic');
+	assert.equal(state.previewUrl, '/manage_article/templates/preview/archive/blog-news');
 	options.methods.onPreviewLoad.call(state);
 	assert.equal(state.previewLoading, false);
 
@@ -367,13 +367,13 @@ test('Pagination options expose named models and independent desktop/tablet/mobi
 	assert.match(css, /article-template-pagination-range__fields[\s\S]*?grid-template-columns:\s*repeat\(3/);
 });
 
-test('Editorial Journal options expose scoped lead, card, background, height, and read more controls', () => {
+test('Featured Blog options expose scoped lead, card, background, height, and read more controls', () => {
 	const view = readFileSync(path.join(process.cwd(), 'resources/views/manage_article/templates/index.blade.php'), 'utf8');
 	const styling = readFileSync(path.join(process.cwd(), 'resources/views/manage_article/templates/partials/options-styling.blade.php'), 'utf8');
 	const managerSource = readFileSync(path.join(process.cwd(), 'public/assets/js/vue3/manage_article_templates/vueV3-manage-article-templates-2026.js'), 'utf8');
 
 	assert.match(view, /assets\/plugins\/ckfinder\/ckfinder\.js/);
-	assert.match(styling, /editorial-journal/);
+	assert.match(styling, /featured-blog/);
 	assert.match(styling, /Show divider/);
 	assert.match(styling, /Spacing with divider/);
 	assert.match(styling, /Spacing without divider/);
@@ -395,9 +395,9 @@ test('Editorial Journal options expose scoped lead, card, background, height, an
 	assert.match(managerSource, /chooseEditorialJournalBackground/);
 });
 
-test('manager prepares Editorial Journal defaults without changing other archive option shapes', () => {
+test('manager prepares Featured Blog defaults without changing other archive option shapes', () => {
 	const options = loadOptions();
-	const state = { activeTemplateKey: 'editorial-journal', optionsModal: { value: {} } };
+	const state = { activeTemplateKey: 'featured-blog', optionsModal: { value: {} } };
 	const prepared = options.methods.prepareTemplateOptions.call(state, {}, 'archive');
 
 	assert.equal(prepared.thumbnail.height, '13.5rem');
@@ -462,7 +462,7 @@ test('option sections follow the active surface and template schema', () => {
 		'header', 'display', 'toolbar', 'post-list', 'sidebar', 'thumbnail', 'pagination', 'article-title', 'shell',
 	]);
 
-	state.activeTemplateKey = 'editorial-journal';
+	state.activeTemplateKey = 'featured-blog';
 	state.optionsModal.value = { grid: { desktop: 3, tablet: 2, mobile: 1 } };
 	assert.deepEqual(JSON.parse(JSON.stringify(options.computed.optionSections.call(state).map((section) => section.key))), [
 		'header', 'display', 'toolbar', 'grid', 'thumbnail', 'pagination', 'article-title', 'shell',
@@ -685,7 +685,7 @@ test('Save Template reports success only after the server responds and preserves
 	});
 	const state = {
 		saveUrl: '/save', draft: { archive_template: 'minimal-reading-list', detail_template: 'focused-reader', archive_template_options: {}, detail_template_options: {} },
-		saved: { archive_template: 'editorial-journal' },
+		saved: { archive_template: 'featured-blog' },
 		showNotice(type, message) { this.notice = { type, message }; },
 		cloneOptions: options.methods.cloneOptions,
 	};

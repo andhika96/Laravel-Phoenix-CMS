@@ -22,7 +22,7 @@ test('v2.4 owns exactly one canonical shared Advanced source', () => {
 
 test('all active module Settings use the canonical Advanced component contract', () => {
     const settingsFiles = walk(modulesRoot, 'Settings.vue');
-    assert.equal(settingsFiles.length, 53);
+    assert.equal(settingsFiles.length, 54);
 
     for (const file of settingsFiles) {
         const source = fs.readFileSync(file, 'utf8');

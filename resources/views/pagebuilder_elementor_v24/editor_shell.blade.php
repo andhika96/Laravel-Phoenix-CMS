@@ -28,6 +28,14 @@
 	foreach (['Arial', 'Tahoma', 'Verdana', 'Georgia', 'Times New Roman', 'Courier New'] as $fontFamily) {
 		$pbElementorFontFamilies[] = ['label' => $fontFamily, 'value' => $fontFamily, 'group' => 'system'];
 	}
+	$pbArticleCatalog = app(\App\Support\Article\ArticleTemplateCatalog::class);
+	$pbArticleWidget = [
+		'templates' => array_map(fn ($template) => t($template['label']), $pbArticleCatalog->archive()),
+		'detailLabel' => t($pbArticleCatalog->detail()['focused-reader']['label']),
+		'optionsUrl' => route('cms.core.pagebuilder_elementor_v24.article.options', absolute: false),
+		'previewUrl' => route('cms.core.pagebuilder_elementor_v24.article.preview', absolute: false),
+		'detailUrl' => route('cms.core.manage_article.templates', ['embed' => 'detail'], absolute: false),
+	];
 @endphp
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
@@ -63,6 +71,7 @@
 			saveUrl: @json($saveUrl),
 			formDraftSubmitUrl: @json(route('cms.core.pagebuilder_elementor_v24.form.editor_draft')),
 			csrfToken: @json(csrf_token()),
+			articleWidget: @json($pbArticleWidget),
 			formDatasetEndpoints: @json($formDatasetEndpoints ?? []),
 			pageData: @json($pageData),
 			imageRenditionUrl: @json(route('cms.core.pagebuilder_elementor_v24.image_rendition')),

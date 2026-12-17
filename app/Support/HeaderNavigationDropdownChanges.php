@@ -130,9 +130,13 @@ class HeaderNavigationDropdownChanges
 	{
 		$input = $change['config_json'];
 		$change['config_json'] = array_replace_recursive($current, $input);
-		if (array_key_exists('units', $input))
+		// Empty groups explicitly clear overrides. Older clients can omit the group.
+		foreach (['units', 'styles', 'responsive'] as $group)
 		{
-			$change['config_json']['units'] = $input['units'];
+			if (array_key_exists($group, $input))
+			{
+				$change['config_json'][$group] = $input[$group];
+			}
 		}
 		if (array_key_exists('spacing', $input['bootstrap'] ?? []))
 		{

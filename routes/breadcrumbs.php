@@ -124,6 +124,12 @@ Breadcrumbs::for('awesome_admin.menu.fe.parent_menu', function (BreadcrumbTrail 
 	$trail->push(t('Parent Menus'), route('cms.admin.awesome_admin.menu.fe.parent_menu'));
 });
 
+Breadcrumbs::for('awesome_admin.menu.fe.sidemenu', function (BreadcrumbTrail $trail)
+{
+	$trail->parent('awesome_admin.menu.fe');
+	$trail->push(t('Sidemenus'), route('cms.admin.awesome_admin.menu.fe.sidemenu'));
+});
+
 // Awesome Admin > Menus > Frontend > Submenu
 Breadcrumbs::for('awesome_admin.menu.fe.submenu', function (BreadcrumbTrail $trail) 
 {

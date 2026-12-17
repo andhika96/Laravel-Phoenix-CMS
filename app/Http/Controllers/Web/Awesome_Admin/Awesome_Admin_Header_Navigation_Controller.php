@@ -34,8 +34,14 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 		return view('awesome_admin.header_navigation.awesome_admin_header_navigation',
 		[
 			'is_active' => $setting?->is_active ?? true,
-			'config' => $config
+			'config' => $config,
+			'headerVersion' => $this->version($setting)
 		]);
+	}
+
+	private function version(?Header_Navigation_Setting $setting): string
+	{
+		return hash('sha256', json_encode([$setting?->is_active, $setting?->config_json], JSON_THROW_ON_ERROR));
 	}
 
 	public function previewPage()
@@ -119,6 +125,15 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 
 		try
 		{
+			$current = Header_Navigation_Setting::where('menu_page', 'awesome_admin')->lockForUpdate()->first();
+			if ($request->has('header_version') && $request->input('header_version') !== $this->version($current))
+			{
+				throw new HttpResponseException(response()->json([
+					'success' => false,
+					'message' => t('Header settings changed. Reload before saving to avoid replacing newer changes.'),
+				], 409));
+			}
+
 			$config = FrontendHeaderNavigationConfigNormalizer::normalize($request->input('config_json', []));
 			$timestamp = now();
 			$dropdowns->persist($request->validated('dropdown_changes', []), $request->file('dropdown_icons', []));
@@ -148,6 +163,7 @@ class Awesome_Admin_Header_Navigation_Controller extends Controller
 					'is_active' => $setting->is_active,
 					'config_json' => $config,
 					'dropdown_items' => $this->dropdownItems(),
+					'header_version' => $this->version($setting),
 					'updated_at' => $setting->updated_at?->toIso8601String()
 				]
 			]);
